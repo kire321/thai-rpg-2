@@ -1,0 +1,353 @@
+{
+  "id": "lvl_003",
+  "title": "the dress that came back",
+  "location": "place_win_rank",
+  "episodeId": null,
+  "frc": "char_je_fah",
+  "cast": [
+    "char_je_fah",
+    "char_kwang"
+  ],
+  "reward": "obj_qr_sign",
+  "opening": [
+    {
+      "character": null,
+      "place": "place_win_rank",
+      "dialogue": "At the win, the drivers sit with their engines off and their phones face-up: a life is a sending, and the soi mouth is where the sending is counted. Je Fah's shophouse back room glows behind a curtain, and the rack inside is labeled for tonight."
+    },
+    {
+      "character": "char_je_fah",
+      "place": "place_win_rank",
+      "dialogue": "She holds the dress up to the rank's one streetlight and lets it hang there, a blue cotton with the temple-drive tag still pinned inside the hem. 'Nobody wore it. It came back to me washed. That's rotation, not theft.'"
+    },
+    {
+      "character": "char_bank",
+      "place": "place_win_rank",
+      "dialogue": "Bank leans on his bike, charger bank in one hand, and does not look at the dress. 'The bench watched it spin. The whole bench.'"
+    }
+  ],
+  "turns": [
+    {
+      "id": "fah_turn_1",
+      "tag": "tag_reassure_no_problem",
+      "speaker": "char_je_fah",
+      "stage_directions": [
+        "She drapes the dress over the laundry basket and presses the temple-drive tag flat with her thumb."
+      ],
+      "dialogue": "The donor's already waved it off — no problem, she said, it was for the flood. So it's no problem. I'm telling you it's no problem before anyone else tells me it is.",
+      "uses": "obj_laundry_basket",
+      "target": {
+        "type": "object",
+        "id": "obj_ring_light"
+      }
+    },
+    {
+      "id": "fah_turn_2",
+      "tag": "tag_guessing_and_agreeing",
+      "speaker": "char_je_fah",
+      "stage_directions": [
+        "She tilts the ring light toward the dress and squints at the hem, then nods at Lek's face for confirmation."
+      ],
+      "dialogue": "This is the one, isn't it — the blue with the mended seam. I think that's right. I think it is. Say it's the one so I can stop looking at it.",
+      "uses": "obj_ring_light",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "fah_turn_3",
+      "tag": "tag_admitting_no_thai",
+      "speaker": "char_je_fah",
+      "stage_directions": [
+        "She flaps one hand at the driver who has stepped up to ask about the dress, the other hand flat on the phone mount."
+      ],
+      "dialogue": "He's asking in the camp way and I'm answering in the market way and neither is landing. I can't speak that — and I won't hear it secondhand either. If the truth is in that tin I want to meet it myself.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "character",
+        "id": "char_bank"
+      }
+    },
+    {
+      "id": "fah_turn_4",
+      "tag": "tag_agreeing_to_try_food",
+      "speaker": "char_je_fah",
+      "stage_directions": [
+        "She lifts the lid of the biscuit tin with one finger, sniffs the old paper smell, and pushes it back across the counter toward Lek."
+      ],
+      "dialogue": "Your ledgers. Fine. I'll try it — I'll let the books say what the soi won't. The tin, clerk. Whatever it says, I want it in my own hands.",
+      "uses": "obj_biscuit_tin",
+      "target": {
+        "type": "object",
+        "id": "obj_laundry_basket"
+      }
+    },
+    {
+      "id": "fah_turn_5",
+      "tag": "tag_warning_about_changing_mind",
+      "speaker": "char_je_fah",
+      "stage_directions": [
+        "She wags one finger at the notebook in Lek's hand, then taps the ring light's switch without turning it on."
+      ],
+      "dialogue": "Write it down now, because I might change my mind by the time the live starts. I might change my mind twice. The light's warm and the room's cold and I'm both.",
+      "uses": "obj_ring_light",
+      "target": {
+        "type": "object",
+        "id": "obj_word_notebook"
+      }
+    },
+    {
+      "id": "fah_turn_6",
+      "tag": "tag_revealing_overheard_everything",
+      "speaker": "char_je_fah",
+      "stage_directions": [
+        "She steps out from behind the curtain with the phone mount still in her fist and sets it on the counter between them."
+      ],
+      "dialogue": "I heard everything. The bench, the driver, the donor's cousin — everything. So don't soften it for me now. Softening is a kind of standing still.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "fah_turn_7",
+      "tag": "tag_reflecting_on_good_experience",
+      "speaker": "char_je_fah",
+      "stage_directions": [
+        "She scrolls the phone in the mount to last year's flood-drive photos and holds the screen up beside the dress."
+      ],
+      "dialogue": "Look at that. The whole soi in rubber boots, handing boxes. It was a good experience. It was. I want it to have been a good experience and not a stock intake.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "object",
+        "id": "obj_laundry_basket"
+      }
+    },
+    {
+      "id": "fah_turn_8",
+      "tag": "tag_buffalo_grazes_constantly",
+      "speaker": "char_je_fah",
+      "stage_directions": [
+        "She nods at the soi's one water buffalo grazing the last rai's edge, then at the dress, then at the stamp-drawer keys on Lek's belt."
+      ],
+      "dialogue": "That buffalo eats and eats and never stops to be thanked. The soi's like that with a story. It'll chew this dress all night unless someone stamps it done.",
+      "uses": "obj_stamp_keys",
+      "target": {
+        "type": "object",
+        "id": "obj_laundry_basket"
+      }
+    }
+  ],
+  "finale": [
+    {
+      "character": "char_je_fah",
+      "place": "place_win_rank",
+      "dialogue": "She hangs the dress at the front of the rack, tag out, and turns the ring light on for the live. 'Tonight I sell a dress that came back. The soi can call it what it likes.'"
+    },
+    {
+      "character": null,
+      "place": "place_win_rank",
+      "dialogue": "The drivers' phones light up one by one as the live begins, and the soi mouth counts the sending the way it counts everything: by who arrives."
+    }
+  ],
+  "turnResults": {
+    "fah_turn_1": {
+      "speaker": "char_je_fah",
+      "line": "She pins the temple tag to the basket handle so it faces the rank, and the drivers read it without meaning to.",
+      "bubble": ""
+    },
+    "fah_turn_2": {
+      "speaker": "char_je_fah",
+      "line": "The ring light catches the mended seam and the whole rank sees the stitch was done by hand, not by a machine.",
+      "bubble": ""
+    },
+    "fah_turn_3": {
+      "speaker": "char_je_fah",
+      "line": "She sets the phone mount down and the driver steps back, waiting for a voice that can carry both ways.",
+      "bubble": ""
+    },
+    "fah_turn_4": {
+      "speaker": "char_je_fah",
+      "line": "The tin opens. Inside, three vendors' books and a folded receipt from the flood drive, dated last year, in Lek's own hand.",
+      "bubble": "Lek's ledgers show the dress was logged as donated"
+    },
+    "fah_turn_5": {
+      "speaker": "char_je_fah",
+      "line": "She switches the ring light off. The back room goes dark and the dress is just cloth on a rack, waiting.",
+      "bubble": ""
+    },
+    "fah_turn_6": {
+      "speaker": "char_je_fah",
+      "line": "She turns the phone mount face-down on the counter. 'Then write it plain. The soi can read plain.'",
+      "bubble": ""
+    },
+    "fah_turn_7": {
+      "speaker": "char_je_fah",
+      "line": "The photo shows the donor handing over the same blue dress, smiling, and Je Fah's own hand reaching to take it.",
+      "bubble": "The donor gave the dress to Je Fah's own hands"
+    },
+    "fah_turn_8": {
+      "speaker": "char_je_fah",
+      "line": "She lifts the stamp-drawer keys off Lek's belt and weighs them. 'A stamp says it left the drive. A stamp says it arrived here. That's all a stamp says.'",
+      "bubble": ""
+    }
+  },
+  "lekInventory": [
+    "obj_biscuit_tin",
+    "obj_word_notebook",
+    "obj_stamp_keys"
+  ],
+  "sceneObjects": [
+    "obj_charger_bank",
+    "obj_ring_light"
+  ],
+  "quest": {
+    "statement": "A flood-drive dress came back on the market rack, and the soi thinks Je Fah's charity was a costume. Prove the dress was a donation before her live starts — put the books on it, then stamp the proof when the night finishes its rounds.",
+    "stages": [
+      {
+        "id": "lvl_003_a",
+        "objective": "Let the books say what the soi won't.",
+        "item": "obj_biscuit_tin",
+        "target": "char_kwang",
+        "gateTurns": false,
+        "clues": [
+          "The soi won't take Je Fah's word, but it has never once argued with the strip's books — the biscuit tin of ledgers is the one voice the bench believes.",
+          "Kwang from 1208 is the one asking what Je Fah is; she is standing at the win rank with the dress between them, waiting for a record instead of a rumor."
+        ],
+        "actions": {
+          "give": "Open the tin for Kwang and let the books speak for free",
+          "keep": "Hold the tin's lid half-closed — the strip's books aren't a court of the soi's making",
+          "work": "Put the tin to work as the exhibit table, columns open to the flood page"
+        },
+        "speaker": "char_kwang",
+        "line": "Kwang reads the tin's columns the way she reads a brand's ledger, and her face changes at the flood-drive page. 'You logged it. In market hand, in a biscuit tin, before it was a scandal.' From the donation box she lifts the camp's charger bank — 'the drive's own gear' — and sets it in Lek's arms as the exhibit that speaks first.",
+        "bubble": "Kwang releases the flood drive's charger bank into Lek's keeping",
+        "afterLine": "The books have already said it; Kwang has already read them.",
+        "world": {
+          "addToLek": [
+            "obj_charger_bank"
+          ],
+          "hideSceneObjects": [
+            "obj_charger_bank"
+          ],
+          "setObjectDesc": {
+            "obj_charger_bank": "A palm-sized power bank, scuffed gray, with a strip of green tape on one side and a charge light that goes from red to white. Tonight it is in Lek's hands, handed over by Kwang."
+          }
+        }
+      },
+      {
+        "id": "lvl_003_b",
+        "objective": "Give Je Fah the drive's own gear — the proof that was there all along.",
+        "item": "obj_charger_bank",
+        "target": "char_je_fah",
+        "gateTurns": false,
+        "clues": [
+          "Je Fah's name won't be cleared by argument; it will be cleared by the flood drive's own gear, the charger bank Lek now holds, still labeled in the drive's marker pen.",
+          "Je Fah is at the rank with the live about to start; the gear belongs in her hands before the ring light comes on."
+        ],
+        "actions": {
+          "give": "Hand Je Fah the gear and let her tell it her own way",
+          "keep": "Hold the gear back one more minute — proof is only proof when it's timed right",
+          "work": "Put the gear to work as the live's first exhibit, ring light on, label out"
+        },
+        "speaker": "char_je_fah",
+        "line": "Je Fah turns the charger bank over and reads the marker-pen label out loud, the whole soi leaning in. 'The drive's own gear. On my rack, next to the dress they say I bought.' She doesn't cry; she shelves it where the dress was, in plain sight, and the bench goes quiet in the good way.",
+        "bubble": "Je Fah sets the drive's gear beside the dress, in plain sight",
+        "afterLine": "The gear already sits beside the dress; the live has already told it.",
+        "world": {
+          "removeFromLek": [
+            "obj_charger_bank"
+          ],
+          "giveCharObject": {
+            "char_je_fah": "obj_charger_bank"
+          },
+          "setObjectDesc": {
+            "obj_charger_bank": "A palm-sized power bank, scuffed gray, with a strip of green tape on one side and a charge light that goes from red to white. Tonight Je Fah carries it."
+          }
+        }
+      },
+      {
+        "id": "lvl_003_c",
+        "objective": "When the last round is taken, stamp the donation where the whole soi can watch.",
+        "item": "obj_stamp_keys",
+        "target": "obj_ring_light",
+        "gateTurns": true,
+        "clues": [
+          "When the night finishes its rounds, the dress needs one paper the soi can't rewrite — a stamped receipt, and the stamp-drawer keys are the only seal the strip has never sold.",
+          "At the end of the night the ring light is the brightest thing at the rank; under it, the stamped receipt becomes a document instead of a rumor."
+        ],
+        "actions": {
+          "give": "Stamp the receipt and give Je Fah the credit, seal and all",
+          "keep": "Stamp the fair copy for the tin — the strip keeps its own record",
+          "work": "Put the seal to work as the live's finale: stamped, held to the camera, sent"
+        },
+        "speaker": null,
+        "line": "The receipt takes the stamp with a sound like a full stop. Je Fah holds it under the ring light until the comment section finds it, and the dress that came back goes out again — this time with a seal on its story.",
+        "bubble": "The donation is stamped under the ring light",
+        "afterLine": "The stamped receipt already holds the light; the story is sealed.",
+        "world": {}
+      }
+    ]
+  },
+  "frcGoal": {
+    "who": "char_je_fah",
+    "objective": "Je Fah wants the truth aired on the live without softening it.",
+    "needsStages": [
+      "lvl_003_a",
+      "lvl_003_b"
+    ],
+    "turn": "fah_turn_6",
+    "rewardObject": "obj_mattress_ad",
+    "line": "Je Fah holds the drive's gear to the camera and reads the marker-pen label without drama, the way you'd read a weather report. 'Not stock. Never stock.' The live's numbers climb, and for once the climbing isn't the point.",
+    "rewardBubble": "The live tells it plain, and the soi stays to listen"
+  },
+  "objects": {
+    "obj_biscuit_tin": {
+      "name": "the biscuit tin of ledgers",
+      "description": "A square biscuit tin with a dented lid and three vendors' books inside, each page ruled by a different hand, the tin's corners soft with handling.",
+      "picture": "/img/obj_biscuit_tin.jpg"
+    },
+    "obj_word_notebook": {
+      "name": "the word notebook",
+      "description": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank.",
+      "picture": "/img/obj_word_notebook.jpg"
+    },
+    "obj_stamp_keys": {
+      "name": "the stamp-drawer keys",
+      "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+      "picture": "/img/obj_stamp_keys.jpg"
+    },
+    "obj_charger_bank": {
+      "name": "the charger bank",
+      "description": "A palm-sized power bank, scuffed gray, with a strip of green tape on one side and a charge light that goes from red to white.",
+      "picture": "/img/obj_charger_bank.jpg"
+    },
+    "obj_ring_light": {
+      "name": "the ring light",
+      "description": "A collapsible ring light on a bent tripod, its white LEDs dimmed with dust, the power cord wrapped in electrical tape at the join.",
+      "picture": "/img/obj_ring_light.jpg"
+    },
+    "obj_qr_sign": {
+      "name": "the QR sign",
+      "description": "Laminated card, corners curled from the heat, payment code printed over a photo of a rack of clothes.",
+      "picture": "/img/obj_qr_sign.jpg"
+    },
+    "obj_mattress_ad": {
+      "name": "the mattress ad printout",
+      "description": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket.",
+      "picture": "/img/obj_mattress_ad.jpg"
+    },
+    "obj_laundry_basket": {
+      "name": "the laundry basket",
+      "description": "A red plastic basket with one handle cracked and taped, holding one good shirt, one work shirt, and a folded slip of paper on top.",
+      "picture": "/img/obj_laundry_basket.jpg"
+    },
+    "obj_phone_mount": {
+      "name": "the phone mount",
+      "description": "Handlebar phone mount, clamp stiff with road dust, holding a cracked phone that still shows the camp-gate broker's number.",
+      "picture": "/img/obj_phone_mount.jpg"
+    }
+  }
+}

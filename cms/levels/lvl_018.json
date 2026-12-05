@@ -1,0 +1,363 @@
+{
+  "id": "lvl_018",
+  "title": "the multiplying pegs",
+  "location": "place_laundromat",
+  "episodeId": null,
+  "frc": "char_ko_naing",
+  "cast": [
+    "char_ko_naing",
+    "char_mae_tim"
+  ],
+  "reward": "obj_letter_washed",
+  "opening": [
+    {
+      "character": null,
+      "place": "place_laundromat",
+      "dialogue": "A life is a sending. The pegs on the last rai are bright orange and new, and there are more of them every morning, and nobody sent them."
+    },
+    {
+      "character": "char_ko_naing",
+      "place": "place_laundromat",
+      "dialogue": "Ko Naing folds his one good shirt on the bench under the fan, first slot, exact change. He keeps his name in a plastic sleeve, and the sleeve is damp from the machine."
+    },
+    {
+      "character": "char_mae_tim",
+      "place": "place_laundromat",
+      "dialogue": "Mae Tim counts the circle envelope twice and sets it under the counter. 'Ta Bunma's deed is in a rice bag inside a rice bag,' she says. 'Friday is close.'"
+    }
+  ],
+  "turns": [
+    {
+      "id": "ko_turn_1",
+      "tag": "tag_guess_thats_right",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "He taps the laminated score report on the bench between them, then points at the orange pegs through the glass."
+      ],
+      "dialogue": "The surveyor's marks — I counted them again this morning. More than yesterday. That's probably right, isn't it. The same as the tower.",
+      "uses": "obj_score_report",
+      "target": {
+        "type": "object",
+        "id": "obj_coin_stack"
+      }
+    },
+    {
+      "id": "ko_turn_2",
+      "tag": "tag_why_gone_so_long",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "He holds the orange queue vest up to the fan and turns it, looking for the torn seam, then glances at Lek over the collar."
+      ],
+      "dialogue": "You went to the camp gate and came back slow. What took so long? The broker's fee went up again, and I have the clinic letter to send.",
+      "uses": "obj_vest_orange",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    },
+    {
+      "id": "ko_turn_3",
+      "tag": "tag_please_write_it_down",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "He slides the phone mount across the bench and sets a pen on top of it, then waits with his hands flat on his knees."
+      ],
+      "dialogue": "The agent gave me a card with his name and his number on it. I read no Thai — the sleeve can hold the card but it cannot read it. By Friday a man at the camp will ask me what it says.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "object",
+        "id": "obj_word_notebook"
+      }
+    },
+    {
+      "id": "ko_turn_4",
+      "tag": "tag_everything_under_control",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "He lifts the circle envelope an inch off the counter and sets it back down squarely, aligning its edge with the seam."
+      ],
+      "dialogue": "Mae Tim says the circle holds. Is everything under control — the deed, the agent, the pegs? I only ask because I build the thing that is coming.",
+      "uses": "obj_share_envelope",
+      "target": {
+        "type": "object",
+        "id": "obj_mattress_ad"
+      }
+    },
+    {
+      "id": "ko_turn_5",
+      "tag": "tag_still_not_finished",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "He presses the score report flat against the bench with one thumb and does not let go."
+      ],
+      "dialogue": "I am not finished yet. The tower has eleven floors to go, and Ta Bunma has not said yes or no, and I have not sent the clinic letter.",
+      "uses": "obj_score_report",
+      "target": {
+        "type": "object",
+        "id": "obj_word_notebook"
+      }
+    },
+    {
+      "id": "ko_turn_6",
+      "tag": "tag_you_look_worn_out",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "He studies Lek's face over the top of the orange vest, then folds the vest small and sets it on the bench."
+      ],
+      "dialogue": "You look run down. The soi's books and the deed and the pegs — you carry all of them at once. Sit. The fan is paid for.",
+      "uses": "obj_vest_orange",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    },
+    {
+      "id": "ko_turn_7",
+      "tag": "tag_asking_which_province",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "He turns the mattress ad printout over and taps a beach photograph on the back, then looks at Lek."
+      ],
+      "dialogue": "My daughter's clinic is near the coast. Which province is that — do you know? I have the address in my plastic sleeve but not the map.",
+      "uses": "obj_mattress_ad",
+      "target": {
+        "type": "object",
+        "id": "obj_word_notebook"
+      }
+    },
+    {
+      "id": "ko_turn_8",
+      "tag": "tag_guessing_and_agreeing",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "He counts the coin stack into two equal piles and pushes one pile toward Lek, nodding at the phone mount."
+      ],
+      "dialogue": "I think that's the one — the province on the letter. I think so. Take the coins for the copy; the reading is yours.",
+      "uses": "obj_coin_stack",
+      "target": {
+        "type": "object",
+        "id": "obj_phone_mount"
+      }
+    }
+  ],
+  "finale": [
+    {
+      "character": "char_ko_naing",
+      "place": "place_laundromat",
+      "dialogue": "He folds the word notebook page into his plastic sleeve beside the birth certificate with his name spelled three ways, and the sleeve is a little fuller."
+    },
+    {
+      "character": null,
+      "place": "place_laundromat",
+      "dialogue": "The pegs on the last rai are still orange and still multiplying. The machine finishes its rotation, and the bench under the fan holds one more name."
+    }
+  ],
+  "turnResults": {
+    "ko_turn_1": {
+      "speaker": "char_ko_naing",
+      "line": "He counts the pegs through the glass again and holds up two fingers, then three. The count is not the same twice.",
+      "bubble": ""
+    },
+    "ko_turn_2": {
+      "speaker": "char_ko_naing",
+      "line": "He shows the torn seam in the vest and the clinic letter folded inside his plastic sleeve. The letter has been opened and refolded many times.",
+      "bubble": ""
+    },
+    "ko_turn_3": {
+      "speaker": "char_ko_naing",
+      "line": "He watches Lek write the agent's name and number into the word notebook, and asks that the page be folded so it fits the sleeve.",
+      "bubble": "The agent's name is now in Lek's notebook"
+    },
+    "ko_turn_4": {
+      "speaker": "char_ko_naing",
+      "line": "He holds the envelope up to the fan light: the payout is short by one member's share. Mae Tim has not said whose.",
+      "bubble": "The circle envelope is short"
+    },
+    "ko_turn_5": {
+      "speaker": "char_ko_naing",
+      "line": "He takes the score report back and reads the numbers as if they were a floor plan, then sets it down with the scores facing Lek.",
+      "bubble": ""
+    },
+    "ko_turn_6": {
+      "speaker": "char_ko_naing",
+      "line": "He moves his vest so Lek can sit on the bench under the fan. The machine beside them clicks over to the rinse cycle.",
+      "bubble": ""
+    },
+    "ko_turn_7": {
+      "speaker": "char_ko_naing",
+      "line": "He copies the province name from the letter into the margin of the mattress ad, spelling it the way the clinic spelled it.",
+      "bubble": ""
+    },
+    "ko_turn_8": {
+      "speaker": "char_ko_naing",
+      "line": "He pushes the coins across and keeps his hand on the phone mount, waiting for Lek to take it or refuse it.",
+      "bubble": ""
+    }
+  },
+  "lekInventory": [
+    "obj_score_report",
+    "obj_word_notebook",
+    "obj_stamp_keys"
+  ],
+  "sceneObjects": [
+    "obj_coin_stack",
+    "obj_mortar"
+  ],
+  "quest": {
+    "statement": "The agent wants the last rai and has offered earnest money for the deed, and the surveyor's pegs multiply every morning. Give the offer a weighing the bench will accept — put the state's number and Mae Tim's escrow on it, then write the rai's answer where the whole soi can read it when the night finishes its rounds.",
+    "stages": [
+      {
+        "id": "lvl_018_a",
+        "objective": "Get the agent's offer weighed where the bench will accept it.",
+        "item": "obj_score_report",
+        "target": "char_mae_tim",
+        "gateTurns": false,
+        "clues": [
+          "The agent's number is large and the rai's case is small, and a large number needs weighing against paper that can't be bought — the score report is the state's arithmetic, three points short, and it has weighed bigger numbers than this.",
+          "Mae Tim holds the bench, the circle, and — tonight — the agent's earnest money in escrow; she is the only weighing the soi will accept without an argument."
+        ],
+        "actions": {
+          "give": "Weigh the offer for Mae Tim for free — the bench's arithmetic is the soi's",
+          "keep": "Hold the report back — the state's paper shouldn't sit in a bidding war",
+          "work": "Put the number to work as the offer's scale: large against honest"
+        },
+        "speaker": "char_mae_tim",
+        "line": "Mae Tim sets the score report beside the agent's card on the counter and weighs the offer the way she weighs everything: out loud, in public, against the strip's arithmetic. 'Large number. Small paper. The paper's honest.' She slides the escrow — the agent's own coin stack, counted twice — across to Lek. 'Hold it where he can see it held. Earnest money behaves better in public.'",
+        "bubble": "Mae Tim puts the agent's escrow in Lek's public keeping",
+        "afterLine": "The offer is already weighed; the escrow is already public.",
+        "world": {
+          "addToLek": [
+            "obj_coin_stack"
+          ],
+          "hideSceneObjects": [
+            "obj_coin_stack"
+          ],
+          "setObjectDesc": {
+            "obj_coin_stack": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading. Tonight it is in Lek's hands, handed over by Mae Tim."
+          }
+        }
+      },
+      {
+        "id": "lvl_018_b",
+        "objective": "Give Ko Naing the escrowed coins — the offer, held where the camp can see it.",
+        "item": "obj_coin_stack",
+        "target": "char_ko_naing",
+        "gateTurns": false,
+        "clues": [
+          "The deed's fate is the camp's fate — the tower rises or the rai stays on every wage the gate sends home — and the escrow must sit with the man the camp already trusts with its sending; the coin stack is the offer made visible.",
+          "Ko Naing counted the pegs this morning and knows what a mark means; he is the one at the laundromat who can hold the camp's worry without dropping it."
+        ],
+        "actions": {
+          "give": "Give Ko Naing the escrow — the camp's worry belongs with the camp's sender",
+          "keep": "Hold the coins at the laundromat — escrow is safer with the machines than the tea stall",
+          "work": "Put the escrow to work as the gate's billboard: the offer, visible, countable"
+        },
+        "speaker": "char_ko_naing",
+        "line": "Ko Naing takes the escrow the way he takes rebar — two hands, tested weight, professional nod. 'I hold it where the gate sees it.' The coins sit in the tea stall's window all evening, the agent's own money watching the agent's own pegs, and every man who queues to send money home reads the scene correctly.",
+        "bubble": "Ko Naing holds the escrow where the gate can see it",
+        "afterLine": "The escrow already sits in the stall window; the gate already reads it.",
+        "world": {
+          "removeFromLek": [
+            "obj_coin_stack"
+          ],
+          "giveCharObject": {
+            "char_ko_naing": "obj_coin_stack"
+          },
+          "setObjectDesc": {
+            "obj_coin_stack": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading. Tonight Ko Naing carries it."
+          }
+        }
+      },
+      {
+        "id": "lvl_018_c",
+        "objective": "When the last round is taken, write the rai's answer where the whole soi can read it.",
+        "item": "obj_word_notebook",
+        "target": "obj_mortar",
+        "gateTurns": true,
+        "clues": [
+          "When the night finishes its rounds, the rai's answer must exist in words the agent can't misquote — the word notebook has the soi's clearest hand, and an answer written there is an answer that travels without changing.",
+          "At the end of the night the granite mortar stands where the soi's food is made, the one place every reader of the answer will pass before they pass the pegs; it is the weight the written answer waits under, held by the soi's own table."
+        ],
+        "actions": {
+          "give": "Write the answer and give it to the soi, unsigned",
+          "keep": "Write it and keep the page — the notebook keeps what the rai can't hold",
+          "work": "Put the answer to work as the strip's position: written, pinned, sent on"
+        },
+        "speaker": null,
+        "line": "Lek writes the rai's answer fair — OFFER WEIGHED. EARNEST HELD. PEGS CHALLENGED. — and pins the page under the mortar where the soi eats. By the first som tam of morning the whole strip has read it, and the agent, who misquotes everything, finds for once that the soi has a written version to check him against.",
+        "bubble": "The rai's answer is written and weighed under the mortar",
+        "afterLine": "The answer already holds its stone; the soi already reads.",
+        "world": {}
+      }
+    ]
+  },
+  "frcGoal": {
+    "who": "char_ko_naing",
+    "objective": "Ko Naing wants the pegs' count known to the whole queue.",
+    "needsStages": [
+      "lvl_018_a",
+      "lvl_018_b"
+    ],
+    "turn": "ko_turn_7",
+    "rewardObject": "obj_tea_glass",
+    "line": "Ko Naing chalks the morning's count on the stall's board — one peg more than yesterday, in his own steady numbers — and the queue reads it the way it reads the price of eggs: daily, silently, and with decisions forming. He pours the broker's tea without being asked. Even counters get thirsty.",
+    "rewardBubble": "The peg count goes up daily, in the camp's own hand"
+  },
+  "objects": {
+    "obj_score_report": {
+      "name": "the laminated score report",
+      "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+      "picture": "/img/obj_score_report.jpg"
+    },
+    "obj_word_notebook": {
+      "name": "the word notebook",
+      "description": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank.",
+      "picture": "/img/obj_word_notebook.jpg"
+    },
+    "obj_stamp_keys": {
+      "name": "the stamp-drawer keys",
+      "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+      "picture": "/img/obj_stamp_keys.jpg"
+    },
+    "obj_coin_stack": {
+      "name": "the stack of ten-baht coins",
+      "description": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading.",
+      "picture": "/img/obj_coin_stack.jpg"
+    },
+    "obj_mortar": {
+      "name": "the granite mortar",
+      "description": "Heavy granite mortar, chipped at the rim, used at the som tam cart to pound the day's first chilies before the soi wakes.",
+      "picture": "/img/obj_mortar.jpg"
+    },
+    "obj_letter_washed": {
+      "name": "the washed letter",
+      "description": "Letter run through a machine, address blurred to a grey ghost, stamp still legible.",
+      "picture": "/img/obj_letter_washed.jpg"
+    },
+    "obj_tea_glass": {
+      "name": "the tea-stall glass",
+      "description": "A small glass with a chip at the rim, the sweet tea gone amber and still, a ring of it dried on the outside where a hand held it.",
+      "picture": "/img/obj_tea_glass.jpg"
+    },
+    "obj_vest_orange": {
+      "name": "the orange queue vest",
+      "description": "Orange safety vest with a torn shoulder seam, worn over the one good shirt, washed on Sundays in the first slot.",
+      "picture": "/img/obj_vest_orange.jpg"
+    },
+    "obj_phone_mount": {
+      "name": "the phone mount",
+      "description": "Handlebar phone mount, clamp stiff with road dust, holding a cracked phone that still shows the camp-gate broker's number.",
+      "picture": "/img/obj_phone_mount.jpg"
+    },
+    "obj_share_envelope": {
+      "name": "the circle envelope",
+      "description": "Brown paper envelope with the share circle's payout inside, counted twice, short by one member's share, kept under Mae Tim's counter.",
+      "picture": "/img/obj_share_envelope.jpg"
+    },
+    "obj_mattress_ad": {
+      "name": "the mattress ad printout",
+      "description": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket.",
+      "picture": "/img/obj_mattress_ad.jpg"
+    }
+  }
+}

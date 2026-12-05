@@ -1,0 +1,358 @@
+{
+  "id": "lvl_010",
+  "title": "the machine that takes only QR",
+  "location": "place_laundromat",
+  "episodeId": null,
+  "frc": "char_note",
+  "cast": [
+    "char_note",
+    "char_mae_tim"
+  ],
+  "reward": "obj_mattress_ad",
+  "opening": [
+    {
+      "character": null,
+      "place": "place_laundromat",
+      "dialogue": "A life is a sending, and the change machine at Saduek Sak 24 has stopped sending coins — it sends only QR credit now, a green square blinking where the slot used to be. Mae Tim has taped a handwritten sign over it that says the machine is not broken, it is upgraded."
+    },
+    {
+      "character": "char_note",
+      "place": "place_laundromat",
+      "dialogue": "Note sits on his charging-corner stool with the change-machine key on a shoelace around his neck, though the key no longer opens anything. He watches the auntie at the machine pat her handkerchief of cash and does not get up."
+    },
+    {
+      "character": "char_mae_tim",
+      "place": "place_laundromat",
+      "dialogue": "Mae Tim folds her arms at the bench under the fan. 'The queue is three deep, Note. The machine is yours to explain.'"
+    }
+  ],
+  "turns": [
+    {
+      "id": "note_turn_1",
+      "tag": "tag_urge_walk_further",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note points down the soi toward the copy shop with the change-machine key dangling from his fist."
+      ],
+      "dialogue": "The QR reader is by the door, not the machine. Walk a bit further — past the dryers, past the folding table, to where the light is better.",
+      "uses": "obj_change_key",
+      "target": {
+        "type": "object",
+        "id": "obj_chalk_board"
+      }
+    },
+    {
+      "id": "note_turn_2",
+      "tag": "tag_thought_it_was_fine",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note turns the phone mount over in his hand, checking the clamp that holds it to the machine's edge."
+      ],
+      "dialogue": "I thought it was fine. The app said the update was small. Then the auntie's screen went gray and the machine stopped taking her cash.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "object",
+        "id": "obj_change_key"
+      }
+    },
+    {
+      "id": "note_turn_3",
+      "tag": "tag_shout_stop_it",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note raises one flat palm toward the camp worker stepping up with a basket, the tea-stall glass still in his other hand."
+      ],
+      "dialogue": "Stop — hold on. The auntie was here first. Her basket is full and her hands are last year's model; she gets the machine before the queue moves.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "character",
+        "id": "char_bank"
+      }
+    },
+    {
+      "id": "note_turn_4",
+      "tag": "tag_cant_make_it_back",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note taps the queue board with the change-machine key, reading the names chalked there."
+      ],
+      "dialogue": "The woman after the worker can't make it back — she has a plane at midnight and a wet load. If we lose her place, she carries it wet to the airport.",
+      "uses": "obj_change_key",
+      "target": {
+        "type": "object",
+        "id": "obj_chalk_board"
+      }
+    },
+    {
+      "id": "note_turn_5",
+      "tag": "tag_recognizing_surprise_visitor",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note looks up from the phone mount as Lek comes through the door, the key swinging against his chest."
+      ],
+      "dialogue": "Oh, it's you. Good. The auntie's app won't load and the machine only takes QR now. Half this soi can pay and none of them can prove it.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "character",
+        "id": "char_mae_tim"
+      }
+    },
+    {
+      "id": "note_turn_6",
+      "tag": "tag_estimating_high_odds",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note sets the tea-stall glass down on the folding table and weighs the change-machine key in his palm."
+      ],
+      "dialogue": "There's a high chance the reader takes her cash if I key it manual — but the manual code is on a card in the copy shop, and the shop is locked.",
+      "uses": "obj_change_key",
+      "target": {
+        "type": "object",
+        "id": "obj_tea_glass"
+      }
+    },
+    {
+      "id": "note_turn_7",
+      "tag": "tag_confirming_answer_found",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note closes the queue board's hinged lid and sets the chalk down with a click."
+      ],
+      "dialogue": "I got the answer now. The machine doesn't need her app — it needs a name on the board and a witness. She pays cash to the board, and the board pays the machine.",
+      "uses": "obj_chalk_board",
+      "target": {
+        "type": "object",
+        "id": "obj_change_key"
+      }
+    },
+    {
+      "id": "note_turn_8",
+      "tag": "tag_rubbing_something_in_eye",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note rubs his eye with the heel of his hand, the phone mount still clamped in his fingers."
+      ],
+      "dialogue": "There's something in my eye — chalk dust. Don't look at me, look at the machine. It's waiting for someone to send it a name.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "object",
+        "id": "obj_mattress_ad"
+      }
+    }
+  ],
+  "finale": [
+    {
+      "character": "char_note",
+      "place": "place_laundromat",
+      "dialogue": "Note chalks the auntie's name on the board and draws a line through it. The machine takes her cash from the tin and starts its rotation."
+    },
+    {
+      "character": "char_mae_tim",
+      "place": "place_laundromat",
+      "dialogue": "Mae Tim watches the drum turn and says nothing about the school, or the grandmother, or the phone business. She just nods at the board."
+    }
+  ],
+  "turnResults": {
+    "note_turn_1": {
+      "speaker": "char_note",
+      "line": "He walks Lek to the reader by the door and shows him the blinking green square, then steps back so the auntie can see it too.",
+      "bubble": ""
+    },
+    "note_turn_2": {
+      "speaker": "char_note",
+      "line": "He admits the update broke the old cash slot. The auntie's screen is still gray, and the queue has stopped pretending not to listen.",
+      "bubble": ""
+    },
+    "note_turn_3": {
+      "speaker": "char_note",
+      "line": "The camp worker steps back with his basket. The auntie's hands shake as she opens her handkerchief of cash.",
+      "bubble": ""
+    },
+    "note_turn_4": {
+      "speaker": "char_note",
+      "line": "He writes the airport woman's name on the board and draws a small plane beside it. The queue settles by one notch.",
+      "bubble": ""
+    },
+    "note_turn_5": {
+      "speaker": "char_note",
+      "line": "He hands Lek the phone mount so Lek can read the app's error message aloud to the auntie, who cannot read the small print.",
+      "bubble": ""
+    },
+    "note_turn_6": {
+      "speaker": "char_note",
+      "line": "He sets the key on the table between them and taps the copy-shop door visible through the window. The manual card is inside.",
+      "bubble": ""
+    },
+    "note_turn_7": {
+      "speaker": "char_note",
+      "line": "He chalks a line on the board and hands the auntie a stub. 'Pay the board. The board pays the machine.' The auntie's cash goes into the biscuit tin.",
+      "bubble": ""
+    },
+    "note_turn_8": {
+      "speaker": "char_note",
+      "line": "He blinks hard and points at the mattress ad taped to the wall — the small print at the bottom is the manual code, if anyone can read it.",
+      "bubble": ""
+    }
+  },
+  "lekInventory": [
+    "obj_score_report",
+    "obj_word_notebook",
+    "obj_biscuit_tin"
+  ],
+  "sceneObjects": [
+    "obj_green_jacket",
+    "obj_chalk_board"
+  ],
+  "quest": {
+    "statement": "The change machine trusts only the app, and the auntie's cash is folded in a handkerchief. Get the machine a paper it will believe — give Mae Tim the state's number to vouch with, then write the queue an order it can read when the night finishes its rounds.",
+    "stages": [
+      {
+        "id": "lvl_010_a",
+        "objective": "Give Mae Tim a paper the machine might trust.",
+        "item": "obj_score_report",
+        "target": "char_mae_tim",
+        "gateTurns": false,
+        "clues": [
+          "The machine turns away the handkerchief cash because paper it can't read might as well be blank; the one paper on the strip the machine has never rejected is the state's own — the laminated score report, three points short and unmistakably official.",
+          "Mae Tim runs the machines and the machine knows her; she is the one at the change slot holding the handkerchief like a flag of surrender."
+        ],
+        "actions": {
+          "give": "Give Mae Tim the state paper for the machine and ask nothing",
+          "keep": "Hold the report back — the exam's failure is his, not the auntie's",
+          "work": "Put the report to work as the machine's reference: official, laminated, accepted"
+        },
+        "speaker": "char_mae_tim",
+        "line": "Mae Tim holds the score report to the machine's scanner half as a joke, and the machine — after its long electronic think — accepts the state's paper as a reference. 'Well,' she says. 'Well.' From the lost-property hook she takes the green rider jacket Bank left at closing and folds it over Lek's arm. 'Its name tag did this once before. Take both.'",
+        "bubble": "Mae Tim releases the green jacket and the state's paper",
+        "afterLine": "The machine has already seen the state paper; the jacket is already given.",
+        "world": {
+          "addToLek": [
+            "obj_green_jacket"
+          ],
+          "hideSceneObjects": [
+            "obj_green_jacket"
+          ],
+          "setObjectDesc": {
+            "obj_green_jacket": "A green delivery jacket hung on the hoarding wire, reflective stripe peeling at the shoulder, the name of no company on the back. Tonight it is in Lek's hands, handed over by Mae Tim."
+          }
+        }
+      },
+      {
+        "id": "lvl_010_b",
+        "objective": "Give Note the green jacket — the name tag the machine remembers.",
+        "item": "obj_green_jacket",
+        "target": "char_note",
+        "gateTurns": false,
+        "clues": [
+          "Note's workaround needs an account the machine has already blessed, and the green jacket's name tag is stitched to exactly such an account; the jacket Lek carries is the key Note's district office has been missing.",
+          "Note is at the change machine with his stool and his understanding; the jacket belongs in his setup before the queue gives up."
+        ],
+        "actions": {
+          "give": "Let Note keep the jacket — every district office needs a uniform",
+          "keep": "Hold the jacket for Bank — a rider's shirt isn't a machine part",
+          "work": "Put the name tag to work as the workaround's seal: recognized, stitched, official"
+        },
+        "speaker": "char_note",
+        "line": "Note reads the name tag, confirms the account with two taps and one held breath, and grins at the machine the way you'd grin at a buffalo that finally moved. 'The machine and I have an understanding,' he announces to the queue, putting the jacket on the back of his stool like a magistrate's robe. 'Now it has a uniform.'",
+        "bubble": "Note installs the jacket's name tag as the machine's trusted account",
+        "afterLine": "The name tag already speaks for the machine; the robe is already hung.",
+        "world": {
+          "removeFromLek": [
+            "obj_green_jacket"
+          ],
+          "giveCharObject": {
+            "char_note": "obj_green_jacket"
+          },
+          "setObjectDesc": {
+            "obj_green_jacket": "A green delivery jacket hung on the hoarding wire, reflective stripe peeling at the shoulder, the name of no company on the back. Tonight Note carries it."
+          }
+        }
+      },
+      {
+        "id": "lvl_010_c",
+        "objective": "When the last round is taken, write the queue an order it can actually read.",
+        "item": "obj_word_notebook",
+        "target": "obj_chalk_board",
+        "gateTurns": true,
+        "clues": [
+          "When the night finishes its rounds, the queue behind the auntie needs an order written in words a frightened queue can follow — the word notebook has the soi's clearest hand, and the order must exist in words, not in the app's dialect.",
+          "At the end of the night the chalk board by the change machine comes down from its nail for the last rewrite of the night; it is the one surface the whole queue can read at once."
+        ],
+        "actions": {
+          "give": "Write the order and give it to the queue, unsigned",
+          "keep": "Write it in the notebook and keep the original — copies for the board",
+          "work": "Put the order to work as the night's wage: words that keep a line"
+        },
+        "speaker": null,
+        "line": "Lek writes the order fair — camp worker first, auntie second, the rest by need, not by noise — and copies it large on the queue board. The queue, which has been a rumor, becomes a line. The auntie's handkerchief goes into the machine's tray, and the machine, for once, takes the soi's word for it.",
+        "bubble": "The order is written on the queue board — the line holds",
+        "afterLine": "The board already carries the order; the line already holds.",
+        "world": {}
+      }
+    ]
+  },
+  "frcGoal": {
+    "who": "char_note",
+    "objective": "Note wants the auntie's cash accepted before the queue turns.",
+    "needsStages": [
+      "lvl_010_a",
+      "lvl_010_b"
+    ],
+    "turn": "note_turn_8",
+    "rewardObject": "obj_stamp_keys",
+    "line": "The machine, robed and reasoned with, takes the handkerchief's first folded note and returns the correct change in coins, which is the sound the whole queue has been waiting for. Note logs the transaction with the gravity of a birth certificate. 'It trusts us now,' he says. 'Machines are like grandmothers.'",
+    "rewardBubble": "The machine takes the cash — the queue relaxes"
+  },
+  "objects": {
+    "obj_score_report": {
+      "name": "the laminated score report",
+      "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+      "picture": "/img/obj_score_report.jpg"
+    },
+    "obj_word_notebook": {
+      "name": "the word notebook",
+      "description": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank.",
+      "picture": "/img/obj_word_notebook.jpg"
+    },
+    "obj_biscuit_tin": {
+      "name": "the biscuit tin of ledgers",
+      "description": "A square biscuit tin with a dented lid and three vendors' books inside, each page ruled by a different hand, the tin's corners soft with handling.",
+      "picture": "/img/obj_biscuit_tin.jpg"
+    },
+    "obj_green_jacket": {
+      "name": "the green rider jacket",
+      "description": "A green delivery jacket hung on the hoarding wire, reflective stripe peeling at the shoulder, the name of no company on the back.",
+      "picture": "/img/obj_green_jacket.jpg"
+    },
+    "obj_chalk_board": {
+      "name": "the queue board",
+      "description": "A small chalkboard propped by the change machine, the queue numbers written in a child's hand and half-erased by a sleeve.",
+      "picture": "/img/obj_chalk_board.jpg"
+    },
+    "obj_mattress_ad": {
+      "name": "the mattress ad printout",
+      "description": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket.",
+      "picture": "/img/obj_mattress_ad.jpg"
+    },
+    "obj_stamp_keys": {
+      "name": "the stamp-drawer keys",
+      "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+      "picture": "/img/obj_stamp_keys.jpg"
+    },
+    "obj_change_key": {
+      "name": "the change-machine key",
+      "description": "A brass key on a plastic fob, the fob worn blank, the key fitting the change machine's coin box that the owner opens at closing.",
+      "picture": "/img/obj_change_key.jpg"
+    },
+    "obj_phone_mount": {
+      "name": "the phone mount",
+      "description": "Handlebar phone mount, clamp stiff with road dust, holding a cracked phone that still shows the camp-gate broker's number.",
+      "picture": "/img/obj_phone_mount.jpg"
+    },
+    "obj_tea_glass": {
+      "name": "the tea-stall glass",
+      "description": "A small glass with a chip at the rim, the sweet tea gone amber and still, a ring of it dried on the outside where a hand held it.",
+      "picture": "/img/obj_tea_glass.jpg"
+    }
+  }
+}

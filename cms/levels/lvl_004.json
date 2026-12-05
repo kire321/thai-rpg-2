@@ -1,0 +1,358 @@
+{
+  "id": "lvl_004",
+  "title": "the stream that cut",
+  "location": "place_somtam_cart",
+  "episodeId": null,
+  "frc": "char_note",
+  "cast": [
+    "char_note",
+    "char_je_fah"
+  ],
+  "reward": "obj_green_jacket",
+  "opening": [
+    {
+      "character": null,
+      "place": "place_somtam_cart",
+      "dialogue": "A life is a sending, and tonight the sending is a funeral stream frozen on a phone propped against a som tam cart. Note holds the screen up to the light of the cart's bulb as if the angle could unstick it."
+    },
+    {
+      "character": "char_note",
+      "place": "place_somtam_cart",
+      "dialogue": "Three time zones are watching a picture that doesn't move. The bot heard the song and decided the song was somebody's property."
+    },
+    {
+      "character": null,
+      "place": "place_somtam_cart",
+      "dialogue": "Pa Yong keeps pounding the papaya. The mortar's rhythm is the only thing on the soi still running on time."
+    }
+  ],
+  "turns": [
+    {
+      "id": "note_turn_1",
+      "tag": "tag_call_for_adventurers",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note tilts the phone toward Lek, thumb hovering over the frozen frame, then taps the gimbal's clamp with his knuckle."
+      ],
+      "dialogue": "For anyone who likes an adventure — the wat's stream is dead and the hour is coming. I need a second pair of hands on this clamp.",
+      "uses": "obj_gimbal",
+      "target": {
+        "type": "object",
+        "id": "obj_score_report"
+      }
+    },
+    {
+      "id": "note_turn_2",
+      "tag": "tag_voice_deep_curiosity",
+      "speaker": "char_note",
+      "stage_directions": [
+        "He scrolls the phone with one finger, squinting at a line of small grey text, and holds the screen out so Lek can see the error code."
+      ],
+      "dialogue": "I really wonder what the bot heard that I didn't. It says the song belongs to someone. The song is older than the phone.",
+      "uses": "obj_gimbal",
+      "target": {
+        "type": "character",
+        "id": "char_note"
+      }
+    },
+    {
+      "id": "note_turn_3",
+      "tag": "tag_join_group_photo",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note waves Lek in close behind the cart's bulb and angles the phone so the som tam cart and the wat's roofline both fit the frame."
+      ],
+      "dialogue": "Come and take a picture with us — if the stream won't run, at least the relatives get one still frame that proves we were here.",
+      "uses": "obj_gimbal",
+      "target": {
+        "type": "object",
+        "id": "obj_qr_sign"
+      }
+    },
+    {
+      "id": "note_turn_4",
+      "tag": "tag_sprained_ankle_ouch",
+      "speaker": "char_note",
+      "stage_directions": [
+        "He shifts his weight off one foot and leans the gimbal against the cart's wheel, rubbing his ankle through the sock."
+      ],
+      "dialogue": "I sprained my ankle running the cable from the sala to the cart. The wat's Wi-Fi doesn't reach past the bodhi tree.",
+      "uses": "obj_change_key",
+      "target": {
+        "type": "object",
+        "id": "obj_gimbal"
+      }
+    },
+    {
+      "id": "note_turn_5",
+      "tag": "tag_lost_contact_drift",
+      "speaker": "char_note",
+      "stage_directions": [
+        "He turns the phone face-down on the cart's cutting board and presses the change-machine key flat with his palm."
+      ],
+      "dialogue": "The cousins abroad — we don't stay in touch except for funerals. Now the one time they're watching, the picture quits.",
+      "uses": "obj_change_key",
+      "target": {
+        "type": "character",
+        "id": "char_note"
+      }
+    },
+    {
+      "id": "note_turn_6",
+      "tag": "tag_swear_keep_secret",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note glances toward the shophouse strip and lowers his voice, one hand cupped near the gimbal's microphone."
+      ],
+      "dialogue": "Don't tell my grandmother about the phone business — she thinks I'm at the wat for the merit. The merit is real. The business is also real.",
+      "uses": "obj_gimbal",
+      "target": {
+        "type": "object",
+        "id": "obj_biscuit_tin"
+      }
+    },
+    {
+      "id": "note_turn_7",
+      "tag": "tag_warning_about_changing_mind",
+      "speaker": "char_note",
+      "stage_directions": [
+        "He wags a finger at the frozen screen, then taps the gimbal's record button twice, watching the red dot not appear."
+      ],
+      "dialogue": "You might change your mind about helping when you hear the hour. The astrologer gave us until the incense burns down.",
+      "uses": "obj_vest_orange",
+      "target": {
+        "type": "object",
+        "id": "obj_gimbal"
+      }
+    },
+    {
+      "id": "note_turn_8",
+      "tag": "tag_checking_if_tired",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note looks at Lek's shoulders, then at the tea-stall glass sweating on the cart, and pushes the glass a few inches closer."
+      ],
+      "dialogue": "Aren't you tired? You've been reading forms all day. This is just a phone and a song and a family three time zones away.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "character",
+        "id": "char_note"
+      }
+    }
+  ],
+  "finale": [
+    {
+      "character": "char_note",
+      "place": "place_somtam_cart",
+      "dialogue": "The stream comes back on a different account, and the sala's candle moves. Note holds the gimbal steady with both hands, his ankle forgotten."
+    },
+    {
+      "character": null,
+      "place": "place_somtam_cart",
+      "dialogue": "Three time zones lean toward their phones. The incense has a quarter left. The mortar keeps its rhythm, and the song goes out again, quieter this time, on a name that isn't in dispute."
+    }
+  ],
+  "turnResults": {
+    "note_turn_1": {
+      "speaker": "char_note",
+      "line": "Note unclamps the gimbal and hands Lek the phone end. The frozen frame shows the sala's candle and a row of monks' feet. The clamp's screw is stripped and turns without biting.",
+      "bubble": "The gimbal is loose in Note's hands"
+    },
+    "note_turn_2": {
+      "speaker": "char_note",
+      "line": "He reads the error code aloud twice, then writes it on the back of his hand with a pen from behind his ear. 'It's a claim,' he says. 'Somebody filed a claim on the song.'",
+      "bubble": "A copyright claim is blocking the stream"
+    },
+    "note_turn_3": {
+      "speaker": "char_note",
+      "line": "Note takes the still frame and sends it to the relatives' group. Three grey ticks appear, then a blue one. Somewhere a phone buzzes in another time zone.",
+      "bubble": "The relatives have seen one still frame"
+    },
+    "note_turn_4": {
+      "speaker": "char_note",
+      "line": "He digs the change-machine key from his pocket and pries the gimbal's battery door open with it. The battery is warm and swollen at one corner.",
+      "bubble": "The gimbal battery is swollen"
+    },
+    "note_turn_5": {
+      "speaker": "char_note",
+      "line": "Note sets the key down and looks at the frozen screen a long moment. 'The cousins sent money for the cremation,' he says. 'The money arrived. The picture didn't.'",
+      "bubble": ""
+    },
+    "note_turn_6": {
+      "speaker": "char_note",
+      "line": "He pockets the key and straightens his uniform collar. The gimbal's red dot stays dark. 'The wat's account is under Novice Toy's name,' he says. 'The claim came in on his name.'",
+      "bubble": "The claim is on Novice Toy's account"
+    },
+    "note_turn_7": {
+      "speaker": "char_note",
+      "line": "Note turns the orange vest over in his hands — the queue vest from the win, borrowed for the ceremony. 'If we don't fix it before the incense, the relatives watch a candle burn down on a still picture.'",
+      "bubble": ""
+    },
+    "note_turn_8": {
+      "speaker": "char_note",
+      "line": "He drinks the tea in two swallows and sets the glass down. 'I'm not tired,' he says. 'I'm just the only one here who knows which button does what, and the button isn't working.'",
+      "bubble": ""
+    }
+  },
+  "lekInventory": [
+    "obj_score_report",
+    "obj_word_notebook",
+    "obj_biscuit_tin"
+  ],
+  "sceneObjects": [
+    "obj_qr_sign",
+    "obj_gimbal"
+  ],
+  "quest": {
+    "statement": "The funeral stream at the wat froze before the hour, and the cousins abroad are watching a still phone. Find the song's owner so the stream can restart clean — name it through the market, then set it playing when the night finishes its rounds.",
+    "stages": [
+      {
+        "id": "lvl_004_a",
+        "objective": "Name the song through someone who was there.",
+        "item": "obj_word_notebook",
+        "target": "char_je_fah",
+        "gateTurns": false,
+        "clues": [
+          "The bot says the song belongs to someone, and a song that belongs to someone has a name in the market — the word notebook is where Lek keeps the words people bring him, song words included.",
+          "Je Fah sold at the market before the soi had a livestream; if anyone can name a song by its first line, it is her, standing at the cart with the frozen phone."
+        ],
+        "actions": {
+          "give": "Let Je Fah keep the notebook page — her grandmother is in that song too",
+          "keep": "Hold the notebook back — song words are the one currency he doesn't spend",
+          "work": "Put the notebook to work as the program: the song, its owner, its flood year, printed fair"
+        },
+        "speaker": "char_je_fah",
+        "line": "Je Fah reads the notebook's song page and sings three notes under her breath. 'Phrae market, flood year, everybody's grandmother.' She reaches into the cart's tin and lifts the QR sign Pa Yong never uses — 'for the merit money, if the stream ever wakes' — and hooks it into Lek's bag herself.",
+        "bubble": "Je Fah gives Lek the cart's QR sign for the merit money",
+        "afterLine": "The song is already named; the QR sign has already been given.",
+        "world": {
+          "addToLek": [
+            "obj_qr_sign"
+          ],
+          "hideSceneObjects": [
+            "obj_qr_sign"
+          ],
+          "setObjectDesc": {
+            "obj_qr_sign": "Laminated card, corners curled from the heat, payment code printed over a photo of a rack of clothes. Tonight it is in Lek's hands, handed over by Je Fah."
+          }
+        }
+      },
+      {
+        "id": "lvl_004_b",
+        "objective": "Give Note the cart's QR sign so the merit money has somewhere to land.",
+        "item": "obj_qr_sign",
+        "target": "char_note",
+        "gateTurns": false,
+        "clues": [
+          "Note's stream needs the cousins' merit money to have a landing place — the cart's QR sign Lek carries is the only code on the strip the wat already trusts.",
+          "Note is at the cart with the frozen phone and the quarter stick of incense; the sign belongs in his setup before the hour the astrologer set."
+        ],
+        "actions": {
+          "give": "Let Note keep the sign — his district office of one runs on codes",
+          "keep": "Hold the sign back — Pa Yong's code shouldn't live on a schoolboy's phone",
+          "work": "Put the sign to work as the stream's collection plate, announced every chorus"
+        },
+        "speaker": "char_note",
+        "line": "Note scans the sign, watches the test five-baht land in Pa Yong's tin, and makes the small sound he makes when a system finally behaves. 'The relatives can send now. The song just needs to not belong to a bot.' The sign stands propped against the phone like a tiny flag.",
+        "bubble": "Note wires the cart's QR sign into the stream",
+        "afterLine": "The sign already stands in Note's setup; merit money is already landing.",
+        "world": {
+          "removeFromLek": [
+            "obj_qr_sign"
+          ],
+          "giveCharObject": {
+            "char_note": "obj_qr_sign"
+          },
+          "setObjectDesc": {
+            "obj_qr_sign": "Laminated card, corners curled from the heat, payment code printed over a photo of a rack of clothes. Tonight Note carries it."
+          }
+        }
+      },
+      {
+        "id": "lvl_004_c",
+        "objective": "When the last round is taken, set the phone playing under a paper that steadies it.",
+        "item": "obj_score_report",
+        "target": "obj_gimbal",
+        "gateTurns": true,
+        "clues": [
+          "When the night finishes its rounds, the restarted stream needs the phone held at exactly the angle the frozen one died at — a flat, stiff, laminated card is the only shim that won't slip, and the score report is the only laminated card Lek owns.",
+          "At the end of the night the funeral gimbal surfaces from the cart's box, its motor still good; it is the mount the shimmed phone was always meant to sit in."
+        ],
+        "actions": {
+          "give": "Shim the stream with the card and tell nobody what it is",
+          "keep": "Slip the card out after the song — the exam failure is still his, not the wat's",
+          "work": "Put the card to work as the stream's standard mount — the state holding up a sending"
+        },
+        "speaker": null,
+        "line": "The score report slides into the gimbal's clamp as if the state had meant it that way all along — three points short, holding a funeral level. The song goes out under the incense's last quarter, and three time zones lean closer to their phones.",
+        "bubble": "The stream runs again, the exam card holding it true",
+        "afterLine": "The stream is already running; the card already holds.",
+        "world": {}
+      }
+    ]
+  },
+  "frcGoal": {
+    "who": "char_note",
+    "objective": "Note wants the stream restarted before the astrologer's hour.",
+    "needsStages": [
+      "lvl_004_a",
+      "lvl_004_b"
+    ],
+    "turn": "note_turn_7",
+    "rewardObject": "obj_coin_stack",
+    "line": "The song, named and paid for, clears the bot's complaint mid-chorus, and Note watches the cousins' names fill the merit log from three time zones. He tucks the first five-baht receipt into his shoe, the way you'd keep a ticket stub.",
+    "rewardBubble": "The stream clears before the hour — merit money moves"
+  },
+  "objects": {
+    "obj_score_report": {
+      "name": "the laminated score report",
+      "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+      "picture": "/img/obj_score_report.jpg"
+    },
+    "obj_word_notebook": {
+      "name": "the word notebook",
+      "description": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank.",
+      "picture": "/img/obj_word_notebook.jpg"
+    },
+    "obj_biscuit_tin": {
+      "name": "the biscuit tin of ledgers",
+      "description": "A square biscuit tin with a dented lid and three vendors' books inside, each page ruled by a different hand, the tin's corners soft with handling.",
+      "picture": "/img/obj_biscuit_tin.jpg"
+    },
+    "obj_qr_sign": {
+      "name": "the QR sign",
+      "description": "Laminated card, corners curled from the heat, payment code printed over a photo of a rack of clothes.",
+      "picture": "/img/obj_qr_sign.jpg"
+    },
+    "obj_gimbal": {
+      "name": "the funeral gimbal",
+      "description": "A handheld gimbal with a phone clamp, one arm taped where it was dropped at a funeral livestream, the motor still whining softly when switched on.",
+      "picture": "/img/obj_gimbal.jpg"
+    },
+    "obj_green_jacket": {
+      "name": "the green rider jacket",
+      "description": "A green delivery jacket hung on the hoarding wire, reflective stripe peeling at the shoulder, the name of no company on the back.",
+      "picture": "/img/obj_green_jacket.jpg"
+    },
+    "obj_coin_stack": {
+      "name": "the stack of ten-baht coins",
+      "description": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading.",
+      "picture": "/img/obj_coin_stack.jpg"
+    },
+    "obj_change_key": {
+      "name": "the change-machine key",
+      "description": "A brass key on a plastic fob, the fob worn blank, the key fitting the change machine's coin box that the owner opens at closing.",
+      "picture": "/img/obj_change_key.jpg"
+    },
+    "obj_vest_orange": {
+      "name": "the orange queue vest",
+      "description": "Orange safety vest with a torn shoulder seam, worn over the one good shirt, washed on Sundays in the first slot.",
+      "picture": "/img/obj_vest_orange.jpg"
+    },
+    "obj_tea_glass": {
+      "name": "the tea-stall glass",
+      "description": "A small glass with a chip at the rim, the sweet tea gone amber and still, a ring of it dried on the outside where a hand held it.",
+      "picture": "/img/obj_tea_glass.jpg"
+    }
+  }
+}
