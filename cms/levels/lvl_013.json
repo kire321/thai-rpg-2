@@ -1,0 +1,385 @@
+{
+  "id": "lvl_013",
+  "title": "two flags on one cart",
+  "location": "place_construction_camp",
+  "episodeId": null,
+  "frc": "char_kwang",
+  "cast": [
+    "char_kwang",
+    "char_ko_naing"
+  ],
+  "reward": "obj_chalk_board",
+  "opening": [
+    {
+      "character": null,
+      "place": "place_construction_camp",
+      "dialogue": "The camp gate sends its men out at six and takes their wages back at seven. Kwang stands at the hoarding with a phone mount clamped to a fence wire, a woman running at five percent, photographing a mortar that is not hers."
+    },
+    {
+      "character": "char_kwang",
+      "place": "place_construction_camp",
+      "dialogue": "Lek. Hold the mount steady — the light here is the only honest thing on this soi. My kitchen flew two flags and neither of them was this one."
+    },
+    {
+      "character": null,
+      "place": "place_construction_camp",
+      "dialogue": "Behind her, Pa Yong's cart sits under its tarp. The new item on the page has sold out three times. Pa Yong has not spoken to her daughter since the order came in."
+    },
+    {
+      "character": null,
+      "place": "place_construction_camp",
+      "dialogue": "Kwang will tell you the light here is the only honest thing on the soi; Ko Naing, who builds the tower, believes only in weight — and weighs the night's papers like rebar."
+    }
+  ],
+  "turns": [
+    {
+      "id": "kwang_turn_1",
+      "tag": "tag_shout_stop_it",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She raises her palm flat at the fence line, stopping a camp worker from walking through her shot."
+      ],
+      "dialogue": "Stop right there — one more step and the mortar's shadow lands on your boot. The frame is the whole argument.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    },
+    {
+      "id": "kwang_turn_2",
+      "tag": "tag_not_done_talking",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She keeps her hand up, the phone mount still level, and talks over the worker's apology."
+      ],
+      "dialogue": "I'm not finished. The caption has to say 'her mother's mortar' and mean it, or the whole page reads like a menu.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "object",
+        "id": "obj_tea_glass"
+      }
+    },
+    {
+      "id": "kwang_turn_3",
+      "tag": "tag_admitting_no_thai",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She turns the mount toward Ko Naing and waves her free hand flat, apologetic, at the tarp."
+      ],
+      "dialogue": "He can't speak Thai and I can't speak Mon, so we nod at each other like two clocks in different time zones. Ask him if the tarp can move.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "object",
+        "id": "obj_green_jacket"
+      }
+    },
+    {
+      "id": "kwang_turn_4",
+      "tag": "tag_refusing_an_offer",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "A vendor's boy holds out a tea glass; she pushes it gently back with two fingers."
+      ],
+      "dialogue": "I don't want it. If I hold a glass in the shot, the brand reads as a drink, and the mortar disappears.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    },
+    {
+      "id": "kwang_turn_5",
+      "tag": "tag_recognizing_surprise_visitor",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She lowers the mount and turns fully toward Lek, the charger bank in her other hand already unplugged."
+      ],
+      "dialogue": "Oh, it's you — good. The tower's laundry room is overpriced and my phone is at five percent. If the light dies before the shot, the whole night was a phone call.",
+      "uses": "obj_charger_bank",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    },
+    {
+      "id": "kwang_turn_6",
+      "tag": "tag_asking_for_a_promise",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She hooks her pinky around the change-machine key and holds it out toward Lek."
+      ],
+      "dialogue": "Promise me you won't tell Pa Yong I was here on a Sunday. She'll say I came to photograph her mortar for the tower's brochure.",
+      "uses": "obj_change_key",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    },
+    {
+      "id": "kwang_turn_7",
+      "tag": "tag_asking_for_directions",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She unfolds a printed map of the soi against the hoarding and taps the camp gate with the key."
+      ],
+      "dialogue": "Tell me how to get to the last rai from here without walking past the cart. I need the farmland in the background, not the tarp.",
+      "uses": "obj_change_key",
+      "target": {
+        "type": "object",
+        "id": "obj_phone_mount"
+      }
+    },
+    {
+      "id": "kwang_turn_8",
+      "tag": "tag_confirming_list_complete",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She scrolls the shot list on the mount's screen and taps the last line with the key."
+      ],
+      "dialogue": "Mortar, tarp, farmland, daughter's hands. That's all, isn't it? Then I can send it before the battery dies.",
+      "uses": "obj_change_key",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    }
+  ],
+  "finale": [
+    {
+      "character": "char_kwang",
+      "place": "place_construction_camp",
+      "dialogue": "She unclamps the mount and walks toward the tower, the phone at five percent and climbing. 'Tell Pa Yong the mortar photographs well. That's all I'll say.'"
+    },
+    {
+      "character": null,
+      "place": "place_construction_camp",
+      "dialogue": "The tarp goes back over the cart. The camp gate sends its men out at six, and the mortar waits under the canvas for whatever the page decides it is."
+    }
+  ],
+  "turnResults": {
+    "kwang_turn_1": {
+      "speaker": "char_kwang",
+      "line": "The worker steps back. The mortar's shadow falls clean across the tarp, and Kwang exhales like she has won something small.",
+      "bubble": ""
+    },
+    "kwang_turn_2": {
+      "speaker": "char_kwang",
+      "line": "She keeps talking to the fence wire. The tea glass sits untouched on the cart's edge, sweating in the heat.",
+      "bubble": ""
+    },
+    "kwang_turn_3": {
+      "speaker": "char_kwang",
+      "line": "Ko Naing nods once and drags the tarp a meter left. The mortar comes into the frame, and Kwang's thumb moves fast.",
+      "bubble": "The tarp has moved; the mortar is visible"
+    },
+    "kwang_turn_4": {
+      "speaker": "char_kwang",
+      "line": "The boy takes the glass back. Kwang's shot stays clean, and the vendor's boy watches her from the shade with no expression at all.",
+      "bubble": ""
+    },
+    "kwang_turn_5": {
+      "speaker": "char_kwang",
+      "line": "The charger bank clicks into her phone. The screen brightens, and the mortar on it looks older than the cart it sits on.",
+      "bubble": "Kwang's phone is charging"
+    },
+    "kwang_turn_6": {
+      "speaker": "char_kwang",
+      "line": "She presses the key into Lek's palm and closes his fingers over it. 'The change machine at the laundromat. If Pa Yong asks, you never saw me.'",
+      "bubble": ""
+    },
+    "kwang_turn_7": {
+      "speaker": "char_kwang",
+      "line": "She traces the route with the key and folds the map. 'Past the wat, then the last rai. I'll send the shot from the tower tonight.'",
+      "bubble": ""
+    },
+    "kwang_turn_8": {
+      "speaker": "char_kwang",
+      "line": "She reads the list twice, deletes the line about the daughter's hands, and says nothing about why.",
+      "bubble": "The shot list is final"
+    }
+  },
+  "lekInventory": [
+    "obj_stamp_keys",
+    "obj_biscuit_tin",
+    "obj_score_report"
+  ],
+  "sceneObjects": [
+    "obj_charger_bank",
+    "obj_green_jacket"
+  ],
+  "quest": {
+    "statement": "Kwang's shoot at the camp gate needs the camp's trust before the brand call, and the camp can't read the papers the brand sends. Certify the camp's copies fair — put the shop's seal on the camp's word, then stand the state's number beside the rider's jacket when the night finishes its rounds.",
+    "stages": [
+      {
+        "id": "lvl_013_a",
+        "objective": "Get the camp's work-permit copies certified fair.",
+        "item": "obj_stamp_keys",
+        "target": "char_ko_naing",
+        "gateTurns": false,
+        "clues": [
+          "The camp nods at Kwang like a clock in another time zone because her papers say nothing they can verify; the one thing both camps and brands believe is the shop's seal — the stamp-drawer keys certify copies fair on the whole strip.",
+          "Ko Naing is the camp's clock at the gate; his copies are the ones the broker 'loses' every month, and his are the hands the seal is for."
+        ],
+        "actions": {
+          "give": "Certify the copies for free — the seal's best use is the powerless",
+          "keep": "Hold the keys back — the shop's seal isn't the camp's passport",
+          "work": "Put the seal to work as the gate's translator: stamped, fair, readable both ways"
+        },
+        "speaker": "char_ko_naing",
+        "line": "Lek certifies Ko Naing's copies — permit, card, the one with three spellings now corrected — each seal landing like a small argument won. Ko Naing holds them like new tools and, after a moment's calculation, unplugs the camp's charger bank from the gate's one socket. 'For the cameras. The brand's phone is at five percent. Even a clock can be hospitable.' 'Paper is weight, phi,' Ko Naing says, testing the stack like rebar. 'Weight is the one thing that never performs.'",
+        "bubble": "Ko Naing lends the camp's charger bank for the shoot",
+        "afterLine": "The copies are already sealed; the charger bank is already lent.",
+        "world": {
+          "addToLek": [
+            "obj_charger_bank"
+          ],
+          "hideSceneObjects": [
+            "obj_charger_bank"
+          ],
+          "setObjectDesc": {
+            "obj_charger_bank": "A palm-sized power bank, scuffed gray, with a strip of green tape on one side and a charge light that goes from red to white. Tonight it is in Lek's hands, handed over by Ko Naing."
+          }
+        }
+      },
+      {
+        "id": "lvl_013_b",
+        "objective": "Give Kwang the charger bank — the camp's hospitality, in hardware.",
+        "item": "obj_charger_bank",
+        "target": "char_kwang",
+        "gateTurns": false,
+        "clues": [
+          "Kwang's frame is waiting on one thing the brand can't buy back from the camp: permission, and permission on the soi arrives as a loaned thing — the charger bank is the camp's word in a form the camera understands.",
+          "Kwang is at the hoarding with the caption still unwritten; the bank belongs in her setup before the light goes."
+        ],
+        "actions": {
+          "give": "Give Kwang the bank outright — a loan the soi can afford",
+          "keep": "Hold the bank back — the camp's one socket owes the camp first",
+          "work": "Put the bank to work as the shoot's sponsor: powered by the gate"
+        },
+        "speaker": "char_kwang",
+        "line": "Kwang plugs into the camp's bank and looks at Ko Naing across the frame with the respect of two professionals who have finally found a shared voltage. 'Her mother's mortar,' she says, typing the caption at last, 'and the gate's own power.' The frame closes. The soi's version of the story is the one in focus.",
+        "bubble": "Kwang's frame runs on the camp's own power",
+        "afterLine": "The bank already hums in Kwang's setup; the caption already says it.",
+        "world": {
+          "removeFromLek": [
+            "obj_charger_bank"
+          ],
+          "giveCharObject": {
+            "char_kwang": "obj_charger_bank"
+          },
+          "setObjectDesc": {
+            "obj_charger_bank": "A palm-sized power bank, scuffed gray, with a strip of green tape on one side and a charge light that goes from red to white. Tonight Kwang carries it."
+          }
+        }
+      },
+      {
+        "id": "lvl_013_c",
+        "objective": "When the last round is taken, stand the state's number beside the rider's jacket.",
+        "item": "obj_score_report",
+        "target": "obj_green_jacket",
+        "gateTurns": true,
+        "clues": [
+          "When the night finishes its rounds, the shot's last witness must be a number no brand can brandish — the score report is the state's own arithmetic, three points short and therefore beyond buying, and it stands for every rider the frame can't hold.",
+          "At the end of the night the green jacket comes off the cart's hook into the last light; beside it, the state's number becomes the caption the brand will never print and the soi will never forget."
+        ],
+        "actions": {
+          "give": "Stand the number for the riders and give the photograph to the soi",
+          "keep": "Keep the report after the shot — the state's failure is still his own",
+          "work": "Put the number to work as the frame's quietest witness: short, and standing"
+        },
+        "speaker": null,
+        "line": "The green jacket hangs in the last light, and Lek sets the laminated number against it like a second name tag — three points short, honestly kept, riding the soi's whole route every night. Kwang photographs it without being asked. Some captions you don't send to Seoul; you send them home.",
+        "bubble": "The state's number stands beside the rider's jacket",
+        "afterLine": "The number already stands; the photograph is already home.",
+        "world": {}
+      }
+    ]
+  },
+  "frcGoal": {
+    "who": "char_kwang",
+    "objective": "Kwang wants the page sent before the brand call.",
+    "needsStages": [
+      "lvl_013_a",
+      "lvl_013_b"
+    ],
+    "turn": "kwang_turn_8",
+    "rewardObject": "obj_gimbal",
+    "line": "Kwang sends the page — mortar, tarp, the gate's power in the corner of the frame — and the gimbal, its job done, goes still in her hand like a tool at rest. 'Her mother's mortar,' she says again, quieter. Somewhere above the twelfth floor, a phone receives the soi's version and does not reply.",
+    "rewardBubble": "The page sends — the soi's version of the story"
+  },
+  "objects": {
+    "obj_stamp_keys": {
+      "name": "the stamp-drawer keys",
+      "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+      "picture": "/img/obj_stamp_keys.jpg",
+      "helps": [
+        "obj_biscuit_tin"
+      ]
+    },
+    "obj_biscuit_tin": {
+      "name": "the biscuit tin of ledgers",
+      "description": "A square biscuit tin with a dented lid and three vendors' books inside, each page ruled by a different hand, the tin's corners soft with handling.",
+      "picture": "/img/obj_biscuit_tin.jpg"
+    },
+    "obj_score_report": {
+      "name": "the laminated score report",
+      "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+      "picture": "/img/obj_score_report.jpg"
+    },
+    "obj_charger_bank": {
+      "name": "the charger bank",
+      "description": "A palm-sized power bank, scuffed gray, with a strip of green tape on one side and a charge light that goes from red to white. It never stops buzzing — notifications lighting its face every few breaths, pulling the eye like a mosquito in the ear.",
+      "picture": "/img/obj_charger_bank.jpg",
+      "penalty": true
+    },
+    "obj_green_jacket": {
+      "name": "the green rider jacket",
+      "description": "A green delivery jacket hung on the hoarding wire, reflective stripe peeling at the shoulder, the name of no company on the back.",
+      "picture": "/img/obj_green_jacket.jpg"
+    },
+    "obj_chalk_board": {
+      "name": "the queue board",
+      "description": "A small chalkboard propped by the change machine, the queue numbers written in a child's hand and half-erased by a sleeve.",
+      "picture": "/img/obj_chalk_board.jpg"
+    },
+    "obj_gimbal": {
+      "name": "the funeral gimbal",
+      "description": "A handheld gimbal with a phone clamp, one arm taped where it was dropped at a funeral livestream, the motor still whining softly when switched on.",
+      "picture": "/img/obj_gimbal.jpg"
+    },
+    "obj_phone_mount": {
+      "name": "the phone mount",
+      "description": "Handlebar phone mount, clamp stiff with road dust, holding a cracked phone that still shows the camp-gate broker's number.",
+      "picture": "/img/obj_phone_mount.jpg"
+    },
+    "obj_tea_glass": {
+      "name": "the tea-stall glass",
+      "description": "A small glass with a chip at the rim, the sweet tea gone amber and still, a ring of it dried on the outside where a hand held it.",
+      "picture": "/img/obj_tea_glass.jpg"
+    },
+    "obj_change_key": {
+      "name": "the change-machine key",
+      "description": "A brass key on a plastic fob, the fob worn blank, the key fitting the change machine's coin box that the owner opens at closing.",
+      "picture": "/img/obj_change_key.jpg"
+    }
+  },
+  "containers": [
+    {
+      "id": "ctn_013_holder",
+      "name": "the site stores shelf",
+      "description": "A plank shelf under the camp awning, paint tins and cable ties in rows. The crew's small possessions wait here between shifts.",
+      "objectIds": [
+        "obj_charger_bank",
+        "obj_green_jacket"
+      ]
+    }
+  ],
+  "misfit": "char_ko_naing",
+  "readings": {
+    "objectId": "obj_charger_bank",
+    "lek": "current bought by the hour — heavier than it looks, lighter than it costs",
+    "frc": "the camp's hospitality in hardware. Hold it, and the light holds",
+    "frcWho": "char_kwang"
+  }
+}

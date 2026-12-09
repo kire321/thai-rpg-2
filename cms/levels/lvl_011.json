@@ -1,0 +1,381 @@
+{
+  "id": "lvl_011",
+  "title": "the machine that eats coins",
+  "location": "place_last_rai",
+  "episodeId": null,
+  "frc": "char_mae_tim",
+  "cast": [
+    "char_mae_tim",
+    "char_bank"
+  ],
+  "reward": "obj_mattress_ad",
+  "opening": [
+    {
+      "character": null,
+      "place": "place_last_rai",
+      "dialogue": "The last rai sends up its smell of wet clay through the hoarding cracks, and the smell arrives everywhere. Mae Tim stands at the edge of the unbuilt field with her change-machine key in one hand and her phone in the other, thumb on the share-circle app, reading the payout number twice."
+    },
+    {
+      "character": "char_mae_tim",
+      "place": "place_last_rai",
+      "dialogue": "Machine seven ate four baht before I opened. The landlord sent a man to raise the rent, and the circle paid out the same morning — same amount, almost to the satang."
+    },
+    {
+      "character": null,
+      "place": "place_last_rai",
+      "dialogue": "Behind her, the laundromat's fan turns on its stand, sending one bench's worth of air toward the soi. The field sends back nothing but the smell of a place that has not been built on yet."
+    },
+    {
+      "character": null,
+      "place": "place_last_rai",
+      "dialogue": "Mae Tim knows the rent is a tide that comes on the first no matter what the catch was; Bank, who times machines to the second, believes a count is a kind of safety — as if the tide reads numbers."
+    }
+  ],
+  "turns": [
+    {
+      "id": "mae_turn_1",
+      "tag": "tag_man_called_for_you",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She holds the change-machine key up between two fingers and taps it against the QR sign taped to the field's hoarding."
+      ],
+      "dialogue": "A man called for you at the shop. I told him you were out at the last rai, counting what the field sends up. He said he'd call back after the rent is settled.",
+      "uses": "obj_change_key",
+      "target": {
+        "type": "object",
+        "id": "obj_qr_sign"
+      }
+    },
+    {
+      "id": "mae_turn_2",
+      "tag": "tag_must_act_now",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She sets her tea glass down on the hoarding's ledge and presses the laundry basket flat against her hip."
+      ],
+      "dialogue": "We have to do something before the Sunday wash. If machine seven eats one more coin, the bench will split into two benches, and I will have to choose which one to sit on.",
+      "uses": "obj_laundry_basket",
+      "target": {
+        "type": "object",
+        "id": "obj_tea_glass"
+      }
+    },
+    {
+      "id": "mae_turn_3",
+      "tag": "tag_heading_out_now",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She pockets the change-machine key and lifts the laundry basket onto her shoulder, turning toward the soi mouth."
+      ],
+      "dialogue": "I'm heading out now — the rider said he'd meet me at the win before his midnight charge. If he brings the green number, I'll know which way the bench is leaning.",
+      "uses": "obj_laundry_basket",
+      "target": {
+        "type": "character",
+        "id": "char_bank"
+      }
+    },
+    {
+      "id": "mae_turn_4",
+      "tag": "tag_only_cares_about_one",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She sets the tea glass on the hoarding ledge and points at the QR sign with one finger."
+      ],
+      "dialogue": "The landlord's man is only interested in one thing — the rent, paid on the first, in full. He does not care that the circle paid me the same week. He does not care that the machines are old.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "object",
+        "id": "obj_qr_sign"
+      }
+    },
+    {
+      "id": "mae_turn_5",
+      "tag": "tag_we_were_so_bored",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She folds the laundry basket down flat and sets it on the hoarding's ledge beside the tea glass."
+      ],
+      "dialogue": "We were so bored waiting for the repairman last time that Bank timed the machine's cycle with his phone. Forty-one minutes. He said the machine was running at five percent of what it should.",
+      "uses": "obj_laundry_basket",
+      "target": {
+        "type": "object",
+        "id": "obj_tea_glass"
+      }
+    },
+    {
+      "id": "mae_turn_6",
+      "tag": "tag_realizing_the_truth",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She snaps her fingers and picks up the change-machine key from her pocket, holding it flat on her palm."
+      ],
+      "dialogue": "Now I know — the repairman quoted me almost exactly what the circle paid out. That is not a coincidence. That is the landlord's man and the repairman drinking at the same table.",
+      "uses": "obj_change_key",
+      "target": {
+        "type": "object",
+        "id": "obj_laundry_basket"
+      }
+    },
+    {
+      "id": "mae_turn_7",
+      "tag": "tag_declining_due_to_work",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She checks the time on her phone, then tucks it away and lifts the tea glass from the ledge."
+      ],
+      "dialogue": "I have work to do — the Sunday wash starts at six, and I need to decide before then whether to fix the machine or let it die. I can't stand here listening to the field.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "object",
+        "id": "obj_change_key"
+      }
+    },
+    {
+      "id": "mae_turn_8",
+      "tag": "tag_calling_out_evasion",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She points sharply at the QR sign on the hoarding, then at the change-machine key in her other hand."
+      ],
+      "dialogue": "Don't change the subject — you've been standing at this field for an hour, and you haven't told me what you think I should do. The circle paid me. The machine ate coins. Which one do I feed?",
+      "uses": "obj_change_key",
+      "target": {
+        "type": "object",
+        "id": "obj_qr_sign"
+      }
+    }
+  ],
+  "finale": [
+    {
+      "character": "char_mae_tim",
+      "place": "place_laundromat",
+      "dialogue": "She sets the change-machine key on the counter between them. 'The circle paid me, and the machine ate coins. I can't feed both. You keep the key — you decide which one gets fed.'"
+    },
+    {
+      "character": null,
+      "place": "place_laundromat",
+      "dialogue": "The bench under the fan holds its breath. The machine's rotation stops mid-cycle, and the room waits for someone to send it forward again."
+    }
+  ],
+  "turnResults": {
+    "mae_turn_1": {
+      "speaker": "char_mae_tim",
+      "line": "She taps the key against the QR sign twice, then tucks it back into her pocket. The sign's corner peels in the heat.",
+      "bubble": ""
+    },
+    "mae_turn_2": {
+      "speaker": "char_mae_tim",
+      "line": "She sets the basket down on the hoarding's ledge. The field sends up a smell of wet clay, and she does not look at it.",
+      "bubble": ""
+    },
+    "mae_turn_3": {
+      "speaker": "char_mae_tim",
+      "line": "She shoulders the basket and walks toward the soi mouth, leaving the tea glass on the ledge. The field stays behind her, unbuilt.",
+      "bubble": "Mae Tim has left the last rai"
+    },
+    "mae_turn_4": {
+      "speaker": "char_mae_tim",
+      "line": "She picks up the tea glass and drinks the last of it, then sets it down hard on the ledge. The QR sign flutters.",
+      "bubble": ""
+    },
+    "mae_turn_5": {
+      "speaker": "char_mae_tim",
+      "line": "She folds the basket flat and sets it on the ledge. The tea glass rocks once and settles.",
+      "bubble": ""
+    },
+    "mae_turn_6": {
+      "speaker": "char_mae_tim",
+      "line": "She holds the change-machine key flat on her palm, then closes her fist around it. The key's teeth leave marks in her skin.",
+      "bubble": "Mae Tim knows the repairman and the landlord's man are connected"
+    },
+    "mae_turn_7": {
+      "speaker": "char_mae_tim",
+      "line": "She lifts the tea glass, drinks, and sets it back down. The change-machine key stays in her pocket.",
+      "bubble": ""
+    },
+    "mae_turn_8": {
+      "speaker": "char_mae_tim",
+      "line": "She points at the QR sign, then at the key, and waits. The field sends up nothing but the smell of wet clay.",
+      "bubble": ""
+    }
+  },
+  "lekInventory": [
+    "obj_stamp_keys",
+    "obj_score_report",
+    "obj_word_notebook"
+  ],
+  "sceneObjects": [
+    "obj_qr_sign",
+    "obj_mortar"
+  ],
+  "quest": {
+    "statement": "Machine seven eats coins, and the repairman quoted Mae Tim almost exactly what the circle paid out. Prove the fault before the Sunday wash — put the state's arithmetic on the cycle, then press the evidence where the repairman must sign when the night finishes its rounds.",
+    "stages": [
+      {
+        "id": "lvl_011_a",
+        "objective": "Get the machine's fault counted in numbers that can't be argued with.",
+        "item": "obj_score_report",
+        "target": "char_bank",
+        "gateTurns": false,
+        "clues": [
+          "The repairman says 'almost exactly' is a coincidence, but a coincidence is only a number that hasn't been counted properly — the score report is the paper that says arithmetic is arithmetic, and it has been counting three points for years.",
+          "Bank timed the machine's cycle with his phone the last time it broke; he is the one at the rai with the stopwatch memory and the nineteen-percent battery."
+        ],
+        "actions": {
+          "give": "Count the fault for Mae Tim for free — the lunch hour is hers",
+          "keep": "Hold the report back — the state's paper shouldn't vouch for a machine",
+          "work": "Put the arithmetic to work as the circle's shield: counted, recited, undeniable"
+        },
+        "speaker": "char_bank",
+        "line": "Bank lays the score report on the machine's lid and recites the cycle times from memory, each one short by the same swallowed second. 'The state says three points short is still arithmetic. This machine's arithmetic eats forty baht a week.' Mae Tim, convinced at last, unhooks her QR sign from the good machine. 'Then the bench pays by code till it's fixed. Carry it where it'll do good.' 'It doesn't matter who sent it,' Bank says. 'What matters is we counted it.'",
+        "bubble": "Mae Tim gives Lek the QR sign — the bench pays by code now",
+        "afterLine": "The fault is already counted; the sign is already given.",
+        "world": {
+          "addToLek": [
+            "obj_qr_sign"
+          ],
+          "hideSceneObjects": [
+            "obj_qr_sign"
+          ],
+          "setObjectDesc": {
+            "obj_qr_sign": "Laminated card, corners curled from the heat, payment code printed over a photo of a rack of clothes. Tonight it is in Lek's hands, handed over by Bank."
+          }
+        }
+      },
+      {
+        "id": "lvl_011_b",
+        "objective": "Return the QR sign to Mae Tim — wired to the good machine.",
+        "item": "obj_qr_sign",
+        "target": "char_mae_tim",
+        "gateTurns": false,
+        "clues": [
+          "The bench's code-payments must land in the circle's own account, and the QR sign is hers — Mae Tim is the one who must hold it, wired to the one machine that has never eaten a coin.",
+          "Mae Tim is at the rai deciding the Sunday wash; the sign belongs in her hands before the repairman comes."
+        ],
+        "actions": {
+          "give": "Return the sign and let Mae Tim run the bench her way",
+          "keep": "Hold the sign back — the circle's money shouldn't chime in public",
+          "work": "Put the sign to work as the boycott's till: every chime a verdict"
+        },
+        "speaker": "char_mae_tim",
+        "line": "Mae Tim takes the sign, wires it to machine three with Bank's help and Lek's witness, and the bench's first coded payment lands with a chime the whole rai hears. 'There,' she says. 'The machine that eats coins can watch the machine that doesn't, and be ashamed.'",
+        "bubble": "Mae Tim wires the QR sign to the honest machine",
+        "afterLine": "The sign already rings on the honest machine; the bench pays by code.",
+        "world": {
+          "removeFromLek": [
+            "obj_qr_sign"
+          ],
+          "giveCharObject": {
+            "char_mae_tim": "obj_qr_sign"
+          },
+          "setObjectDesc": {
+            "obj_qr_sign": "Laminated card, corners curled from the heat, payment code printed over a photo of a rack of clothes. Tonight Mae Tim carries it."
+          }
+        }
+      },
+      {
+        "id": "lvl_011_c",
+        "objective": "When the last round is taken, press the evidence where the repairman must sign.",
+        "item": "obj_stamp_keys",
+        "target": "obj_mortar",
+        "gateTurns": true,
+        "clues": [
+          "When the night finishes its rounds, the repairman's quote must meet the counted cycle times under a seal he can't walk away from — the stamp-drawer keys certify the evidence, and stamped evidence on the strip is a debt he owes an answer to.",
+          "At the end of the night the granite mortar stands at the field's edge where the repairman's truck parks; it is the only weight on the rai that can hold a paper down in any weather."
+        ],
+        "actions": {
+          "give": "Press the evidence and give Mae Tim the win, unsigned",
+          "keep": "Stamp it and keep the copy — the shop keeps the paper that moves men",
+          "work": "Put the evidence to work as the quote's shadow: stamped, stoned, owing"
+        },
+        "speaker": null,
+        "line": "The certified times go under the registrar's seal, and the page goes under the granite mortar where the repairman's truck must park — evidence with a roof of stone. 'Let him sign under that,' Mae Tim says. 'Men sign more honestly under things they can't lift.'",
+        "bubble": "The evidence is stamped and stoned at the repairman's parking place",
+        "afterLine": "The page already holds its stone; the repairman already knows.",
+        "world": {}
+      }
+    ]
+  },
+  "frcGoal": {
+    "who": "char_mae_tim",
+    "objective": "Mae Tim wants the Sunday-wash decision made before six.",
+    "needsStages": [
+      "lvl_011_a",
+      "lvl_011_b"
+    ],
+    "turn": "mae_turn_7",
+    "rewardObject": "obj_vest_orange",
+    "line": "Mae Tim makes the decision out loud, to the machine itself: 'Machine seven rests. Machine three works. The circle pays by code.' The Sunday wash has its shape, and the rai — which has been holding its breath across two episodes — finally exhales.",
+    "rewardBubble": "The Sunday wash is decided — machine three carries it"
+  },
+  "objects": {
+    "obj_stamp_keys": {
+      "name": "the stamp-drawer keys",
+      "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+      "picture": "/img/obj_stamp_keys.jpg"
+    },
+    "obj_score_report": {
+      "name": "the laminated score report",
+      "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+      "picture": "/img/obj_score_report.jpg"
+    },
+    "obj_word_notebook": {
+      "name": "the word notebook",
+      "description": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank.",
+      "picture": "/img/obj_word_notebook.jpg"
+    },
+    "obj_qr_sign": {
+      "name": "the QR sign",
+      "description": "Laminated card, corners curled from the heat, payment code printed over a photo of a rack of clothes.",
+      "picture": "/img/obj_qr_sign.jpg"
+    },
+    "obj_mortar": {
+      "name": "the granite mortar",
+      "description": "Heavy granite mortar, chipped at the rim, used at the som tam cart to pound the day's first chilies before the soi wakes.",
+      "picture": "/img/obj_mortar.jpg"
+    },
+    "obj_mattress_ad": {
+      "name": "the mattress ad printout",
+      "description": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket.",
+      "picture": "/img/obj_mattress_ad.jpg"
+    },
+    "obj_vest_orange": {
+      "name": "the orange queue vest",
+      "description": "Orange safety vest with a torn shoulder seam, worn over the one good shirt, washed on Sundays in the first slot.",
+      "picture": "/img/obj_vest_orange.jpg"
+    },
+    "obj_change_key": {
+      "name": "the change-machine key",
+      "description": "A brass key on a plastic fob, the fob worn blank, the key fitting the change machine's coin box that the owner opens at closing.",
+      "picture": "/img/obj_change_key.jpg"
+    },
+    "obj_laundry_basket": {
+      "name": "the laundry basket",
+      "description": "A red plastic basket with one handle cracked and taped, holding one good shirt, one work shirt, and a folded slip of paper on top.",
+      "picture": "/img/obj_laundry_basket.jpg"
+    },
+    "obj_tea_glass": {
+      "name": "the tea-stall glass",
+      "description": "A small glass with a chip at the rim, the sweet tea gone amber and still, a ring of it dried on the outside where a hand held it.",
+      "picture": "/img/obj_tea_glass.jpg"
+    }
+  },
+  "containers": [
+    {
+      "id": "ctn_011_holder",
+      "name": "the field shed's plank table",
+      "description": "A plank door on two concrete blocks inside the field shed — seed packets, the string line, and what the day's work set down.",
+      "objectIds": [
+        "obj_qr_sign",
+        "obj_mortar"
+      ]
+    }
+  ],
+  "misfit": "char_bank",
+  "readings": {
+    "objectId": "obj_qr_sign",
+    "lek": "a green square that pays debts no coin can reach",
+    "frc": "the good machine's new mouth — wired to swallow what the circle sends, tide or no tide",
+    "frcWho": "char_mae_tim"
+  }
+}

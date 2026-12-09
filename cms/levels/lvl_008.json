@@ -1,0 +1,380 @@
+{
+  "id": "lvl_008",
+  "title": "The Late Member",
+  "location": "place_wat",
+  "episodeId": null,
+  "frc": "char_mae_tim",
+  "cast": [
+    "char_mae_tim",
+    "char_bank"
+  ],
+  "reward": "obj_coin_stack",
+  "opening": [
+    {
+      "character": null,
+      "place": "place_wat",
+      "dialogue": "The share circle's envelope sits unclaimed under the counter at Saduek Sak 24, a held breath that was never sent. Mae Tim has walked to the wat to light one candle and not say why."
+    },
+    {
+      "character": "char_mae_tim",
+      "place": "place_wat",
+      "dialogue": "She sets the change-machine key on the offering ledge beside the candle, then picks it up again. 'A woman running at five percent,' she says, to no one, to the flame."
+    },
+    {
+      "character": null,
+      "place": "place_wat",
+      "dialogue": "Everyone on the strip knows a circle is a wheel and a wheel must turn; Mae Tim believes the circle is a closed loop — nothing enters, nothing leaves — and empties the repair reserve to keep it that way."
+    }
+  ],
+  "turns": [
+    {
+      "id": "mae_turn_1",
+      "tag": "tag_girlfriend_gets_jealous",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She turns the change-machine key over in her palm, thumb rubbing the worn brass, and nods at the mattress ad printout under Lek's arm."
+      ],
+      "dialogue": "The vendor's husband is the jealous kind — he counts her phone, not her money. She asks me for two weeks and I hear his voice in it.",
+      "uses": "obj_change_key",
+      "target": {
+        "type": "object",
+        "id": "obj_mattress_ad"
+      }
+    },
+    {
+      "id": "mae_turn_2",
+      "tag": "tag_ask_their_opinion",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She holds up the QR sign from the laundromat wall, its corner curling, and taps the printed code with one fingernail."
+      ],
+      "dialogue": "You read the books for three vendors. What do you think about a circle that lets one wheel go two weeks flat?",
+      "uses": "obj_qr_sign",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "mae_turn_3",
+      "tag": "tag_just_heartbroken",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She lifts the phone mount from her bag and sets it on the ledge, screen dark, then turns it face-down."
+      ],
+      "dialogue": "Her daughter just had her heart broken and came home to the cart. That is the two weeks. Not the money — the girl on the mat.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "object",
+        "id": "obj_change_key"
+      }
+    },
+    {
+      "id": "mae_turn_4",
+      "tag": "tag_swear_keep_secret",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She presses the orange queue vest into Lek's hands and folds his fingers over the fabric, glancing toward the wat door."
+      ],
+      "dialogue": "Don't tell the bench, phi. The circle is a closed loop — nothing enters, nothing leaves, and it stays a circle. If the soi hears one member asked, the whole circle starts counting who might ask next.",
+      "uses": "obj_vest_orange",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "mae_turn_5",
+      "tag": "tag_home_so_late",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She unclips the charger bank from the laundromat bench and weighs it in her hand, cord dangling."
+      ],
+      "dialogue": "You're back late from the shop. Good — the bench is empty and I can say this once: I emptied the repair reserve to cover her. The machines are running on nothing now.",
+      "uses": "obj_charger_bank",
+      "target": {
+        "type": "object",
+        "id": "obj_biscuit_tin"
+      }
+    },
+    {
+      "id": "mae_turn_6",
+      "tag": "tag_must_act_now",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She sets the change-machine key down on the biscuit tin lid and pushes both toward Lek across the ledge."
+      ],
+      "dialogue": "We have to do something before Sunday. Either I take her name off the list, or I find the money in the tin. There is no third wheel.",
+      "uses": "obj_change_key",
+      "target": {
+        "type": "object",
+        "id": "obj_biscuit_tin"
+      }
+    },
+    {
+      "id": "mae_turn_7",
+      "tag": "tag_heading_out_now",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She loops the phone mount back onto her bag strap and steps toward the wat gate, candle still burning behind her."
+      ],
+      "dialogue": "I'm heading out now — the vendor is waiting at the cart. Walk with me or don't, but decide before the soi wakes up.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "mae_turn_8",
+      "tag": "tag_checking_if_tired",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She stops at the gate and looks at Lek's shoulders, then at the score report sticking out of his bag."
+      ],
+      "dialogue": "Aren't you tired? You carry that paper everywhere like it still weighs something. I have been carrying mine for thirty years and it never got lighter.",
+      "uses": "obj_score_report",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    }
+  ],
+  "finale": [
+    {
+      "character": "char_mae_tim",
+      "place": "place_wat",
+      "dialogue": "She blows out the candle and puts the change-machine key back in her pocket. 'Sunday the circle pays her, and I find a belt somewhere. A woman at five percent still walks.'"
+    },
+    {
+      "character": null,
+      "place": "place_wat",
+      "dialogue": "The wat gate closes behind them. The envelope under the counter is lighter by one name, and the soi does not know it yet."
+    }
+  ],
+  "turnResults": {
+    "mae_turn_1": {
+      "speaker": "char_mae_tim",
+      "line": "She names the vendor's husband once, flatly, then puts the key in her pocket. The mattress ad in Lek's hand is for the vendor's daughter's new room — the reason for the two weeks.",
+      "bubble": ""
+    },
+    "mae_turn_2": {
+      "speaker": "char_mae_tim",
+      "line": "She waits. The QR sign curls in her fingers, and for once she does not fill the silence with the circle's rules.",
+      "bubble": ""
+    },
+    "mae_turn_3": {
+      "speaker": "char_mae_tim",
+      "line": "She turns the phone mount face-down and leaves it there. 'The girl sleeps on the cart mat now. The two weeks are for a mattress, not a debt.'",
+      "bubble": "Mae Tim has named the real reason"
+    },
+    "mae_turn_4": {
+      "speaker": "char_mae_tim",
+      "line": "She takes the vest back and folds it small. 'Then it stays between the two of us and the tin.'",
+      "bubble": ""
+    },
+    "mae_turn_5": {
+      "speaker": "char_mae_tim",
+      "line": "She opens the tin and shows him the gap where the repair money was. The ledgers sit lower than they should. 'Sunday the machines stop if one belt goes.'",
+      "bubble": "The repair reserve is empty"
+    },
+    "mae_turn_6": {
+      "speaker": "char_mae_tim",
+      "line": "She puts the key on the tin and steps back. 'You keep the vendors' books. Tell me which wheel I can afford to let go flat.'",
+      "bubble": ""
+    },
+    "mae_turn_7": {
+      "speaker": "char_mae_tim",
+      "line": "She waits at the gate with the candle behind her, bag on her shoulder, not looking back.",
+      "bubble": ""
+    },
+    "mae_turn_8": {
+      "speaker": "char_mae_tim",
+      "line": "She takes the score report out of his bag without asking, reads the three points short, and hands it back. 'We are the same paper, you and me. Only mine got laminated later.'",
+      "bubble": "Mae Tim has seen the score report"
+    }
+  },
+  "lekInventory": [
+    "obj_score_report",
+    "obj_stamp_keys",
+    "obj_biscuit_tin"
+  ],
+  "sceneObjects": [
+    "obj_mattress_ad",
+    "obj_qr_sign"
+  ],
+  "quest": {
+    "statement": "The share circle is short one member's two weeks, and Mae Tim must decide before Sunday: strike the name or bridge the gap. Prove how long the stall has really been dark — put a number the bench can't argue with on it, then certify the bridge when the night finishes its rounds.",
+    "stages": [
+      {
+        "id": "lvl_008_a",
+        "objective": "Get a number on how long the member's stall has been dark.",
+        "item": "obj_score_report",
+        "target": "char_bank",
+        "gateTurns": false,
+        "clues": [
+          "The bench argues in gossip, but a dark stall has a countable shape — the score report is the paper that says a number is a number even when the number is short, and Bank is the one who counts dark hours for a living.",
+          "Bank charges at the machines at midnight and knows the member's route; he is the one who can say to the hour when the stall went quiet."
+        ],
+        "actions": {
+          "give": "Take Bank's count for the circle and charge the bench nothing",
+          "keep": "Hold the report back — the state's arithmetic is a poor witness for a broken stall",
+          "work": "Put the count to work as the circle's mirror: two weeks, measured, not mourned"
+        },
+        "speaker": "char_bank",
+        "line": "Bank looks at the score report's three-points-short and laughs once, without bitterness. 'The state can't add either.' His app ledger says the member's stall went dark exactly fourteen days — two weeks, to the hour. From his delivery bag he pulls the ad sheet the daughter's phone was playing when it happened, smoothed flat like evidence. 'Kept it. Didn't know why.'",
+        "bubble": "Bank gives Lek the ad sheet kept from the dark stall",
+        "afterLine": "The count is already made — fourteen days, to the hour.",
+        "world": {
+          "addToLek": [
+            "obj_mattress_ad"
+          ],
+          "hideSceneObjects": [
+            "obj_mattress_ad"
+          ],
+          "setObjectDesc": {
+            "obj_mattress_ad": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket. Tonight it is in Lek's hands, handed over by Bank."
+          }
+        }
+      },
+      {
+        "id": "lvl_008_b",
+        "objective": "Give Mae Tim the ad sheet — the two weeks, in paper.",
+        "item": "obj_mattress_ad",
+        "target": "char_mae_tim",
+        "gateTurns": false,
+        "clues": [
+          "Mae Tim can't take gossip to the circle, but she can take the paper the daughter's phone was playing when the stall went dark — the ad sheet is the two weeks in a form the bench will recognize.",
+          "Mae Tim is at the counter with the envelope under it; the sheet belongs on the counter, in the open, before Sunday."
+        ],
+        "actions": {
+          "give": "Give Mae Tim the sheet and let her decide alone, the way she's always decided",
+          "keep": "Hold the sheet back — evidence isn't the same as mercy",
+          "work": "Put the sheet to work as the bridge's foundation: two weeks, witnessed, entered"
+        },
+        "speaker": "char_mae_tim",
+        "line": "Mae Tim lays the ad sheet on the counter beside the envelope and looks at it for a long time. 'Nine hundred baht a mattress, and the circle couldn't hold one wheel for a fortnight.' She doesn't strike the name. She writes BRIDGE across the envelope's corner, the way she'd chalk a machine: OUT OF ORDER, being fixed.",
+        "bubble": "Mae Tim marks the envelope BRIDGE instead of striking the name",
+        "afterLine": "The envelope already says BRIDGE; the name already stays.",
+        "world": {
+          "removeFromLek": [
+            "obj_mattress_ad"
+          ],
+          "giveCharObject": {
+            "char_mae_tim": "obj_mattress_ad"
+          },
+          "setObjectDesc": {
+            "obj_mattress_ad": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket. Tonight Mae Tim carries it."
+          }
+        }
+      },
+      {
+        "id": "lvl_008_c",
+        "objective": "When the last round is taken, certify the bridge where the circle trades on Sundays.",
+        "item": "obj_stamp_keys",
+        "target": "obj_qr_sign",
+        "gateTurns": true,
+        "clues": [
+          "When the night finishes its rounds, the BRIDGE needs one paper the whole circle will honor — a stamped note, and the stamp-drawer keys are the seal that has never once bounced.",
+          "At the end of the night the QR sign comes out from the counter at the car-park market, where the circle's order is quietly confirmed between stalls; it is where a certified bridge must stand."
+        ],
+        "actions": {
+          "give": "Stamp the bridge and give the circle the note, no copies kept",
+          "keep": "Stamp it and keep the fair copy — the shop audits what it seals",
+          "work": "Put the seal to work as the bridge's toll: honored Sunday, paid fortnightly"
+        },
+        "speaker": null,
+        "line": "Lek stamps the bridge note — fee, fortnight, name uncrossed — and Mae Tim sets it against the market's QR sign where the circle will see it first on Sunday. 'A bridge with a seal on it,' she says. 'That's not charity. That's engineering.'",
+        "bubble": "The bridge is stamped and set where the circle trades",
+        "afterLine": "The bridge note already stands; Sunday already has its answer.",
+        "world": {}
+      }
+    ]
+  },
+  "frcGoal": {
+    "who": "char_mae_tim",
+    "objective": "Mae Tim wants the vendor told before Sunday — walk with me or don't.",
+    "needsStages": [
+      "lvl_008_a",
+      "lvl_008_b"
+    ],
+    "turn": "mae_turn_7",
+    "rewardObject": "obj_coin_stack",
+    "line": "Mae Tim walks to the cart with the stamped note in her apron pocket, and the vendor reads it twice under the awning. The circle's money moves — not all of it, but the part that keeps a name on the list, which is the part the list is for.",
+    "rewardBubble": "The vendor keeps her name — the bridge holds"
+  },
+  "objects": {
+    "obj_score_report": {
+      "name": "the laminated score report",
+      "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+      "picture": "/img/obj_score_report.jpg"
+    },
+    "obj_stamp_keys": {
+      "name": "the stamp-drawer keys",
+      "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+      "picture": "/img/obj_stamp_keys.jpg",
+      "helps": [
+        "obj_biscuit_tin"
+      ]
+    },
+    "obj_biscuit_tin": {
+      "name": "the biscuit tin of ledgers",
+      "description": "A square biscuit tin with a dented lid and three vendors' books inside, each page ruled by a different hand, the tin's corners soft with handling.",
+      "picture": "/img/obj_biscuit_tin.jpg"
+    },
+    "obj_mattress_ad": {
+      "name": "the mattress ad printout",
+      "description": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket.",
+      "picture": "/img/obj_mattress_ad.jpg"
+    },
+    "obj_qr_sign": {
+      "name": "the QR sign",
+      "description": "Laminated card, corners curled from the heat, payment code printed over a photo of a rack of clothes.",
+      "picture": "/img/obj_qr_sign.jpg"
+    },
+    "obj_coin_stack": {
+      "name": "the stack of ten-baht coins",
+      "description": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading.",
+      "picture": "/img/obj_coin_stack.jpg"
+    },
+    "obj_change_key": {
+      "name": "the change-machine key",
+      "description": "A brass key on a plastic fob, the fob worn blank, the key fitting the change machine's coin box that the owner opens at closing.",
+      "picture": "/img/obj_change_key.jpg"
+    },
+    "obj_phone_mount": {
+      "name": "the phone mount",
+      "description": "Handlebar phone mount, clamp stiff with road dust, holding a cracked phone that still shows the camp-gate broker's number.",
+      "picture": "/img/obj_phone_mount.jpg"
+    },
+    "obj_vest_orange": {
+      "name": "the orange queue vest",
+      "description": "Orange safety vest with a torn shoulder seam, worn over the one good shirt, washed on Sundays in the first slot.",
+      "picture": "/img/obj_vest_orange.jpg"
+    },
+    "obj_charger_bank": {
+      "name": "the charger bank",
+      "description": "A palm-sized power bank, scuffed gray, with a strip of green tape on one side and a charge light that goes from red to white. It never stops buzzing — notifications lighting its face every few breaths, pulling the eye like a mosquito in the ear.",
+      "picture": "/img/obj_charger_bank.jpg",
+      "penalty": true
+    }
+  },
+  "containers": [
+    {
+      "id": "ctn_008_holder",
+      "name": "the merit table under the awning",
+      "description": "A low table by the wat wall, incense sticks and bottled water for merit-makers, and the small goods the temple keeps for those who ask.",
+      "objectIds": [
+        "obj_mattress_ad",
+        "obj_qr_sign"
+      ]
+    }
+  ],
+  "misfit": "char_mae_tim",
+  "readings": {
+    "objectId": "obj_mattress_ad",
+    "lek": "an advertisement for sleep, priced in somebody's two weeks",
+    "frc": "the two weeks in print — paper evidence, so the wheel can pretend it was always turning",
+    "frcWho": "char_mae_tim"
+  }
+}

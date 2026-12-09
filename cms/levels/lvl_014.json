@@ -1,0 +1,376 @@
+{
+  "id": "lvl_014",
+  "title": "the machine that takes only QR",
+  "location": "place_copy_shop",
+  "episodeId": null,
+  "frc": "char_note",
+  "cast": [
+    "char_note",
+    "char_ko_naing"
+  ],
+  "reward": "obj_permit_photo",
+  "opening": [
+    {
+      "character": null,
+      "place": "place_copy_shop",
+      "dialogue": "Tonight the sending has stalled at the change machine: the auntie's cash is folded in a handkerchief, the screen wants a code she cannot make, and the queue behind her is learning its own patience. Note sits on his charging-corner stool with the laundry basket at his feet, a boy with no power-saving mode, watching the machine the way a doctor watches a fever."
+    },
+    {
+      "character": "char_note",
+      "place": "place_copy_shop",
+      "dialogue": "I can make it take her money. I just need the machine to believe she's her. He taps the laminated score report on the counter, then the word notebook. Write it down for me — what the app says when it fails. I'll read it back to the machine."
+    },
+    {
+      "character": null,
+      "place": "place_copy_shop",
+      "dialogue": "Note knows the machine is a reader that believes print and nothing else; Ko Naing, who owns one printed word, believes a word must be spoken to count — and wonders how the machine hears anything at all."
+    }
+  ],
+  "turns": [
+    {
+      "id": "note_turn_1",
+      "tag": "tag_predict_she_wont_come",
+      "speaker": "char_note",
+      "stage_directions": [
+        "He lifts the laundry basket onto his knees and squints at the auntie's phone, thumb hovering over the queue of names in her app."
+      ],
+      "dialogue": "Her grandson's the one who tops her up. He's probably not coming tonight — the app's already guessing it. See how it greys out his name?",
+      "uses": "obj_laundry_basket",
+      "target": {
+        "type": "object",
+        "id": "obj_word_notebook"
+      }
+    },
+    {
+      "id": "note_turn_2",
+      "tag": "tag_please_write_it_down",
+      "speaker": "char_note",
+      "stage_directions": [
+        "He slides the word notebook across the counter and presses a pen into Lek's hand, then points at the error screen on the auntie's phone."
+      ],
+      "dialogue": "The screen says one thing and means another, phi. The machine only trusts the letters it printed — it wants to be read, not just obeyed.",
+      "uses": "obj_word_notebook",
+      "target": {
+        "type": "object",
+        "id": "obj_laundry_basket"
+      }
+    },
+    {
+      "id": "note_turn_3",
+      "tag": "tag_everything_under_control",
+      "speaker": "char_note",
+      "stage_directions": [
+        "He stands on the stool's rung and holds the orange queue vest up to the light, checking the camp worker's name tag against the auntie's app photo."
+      ],
+      "dialogue": "Everything's under control — the queue just doesn't know it yet. The camp worker goes first, then the airport woman, then her. That's the order the machine will accept.",
+      "uses": "obj_vest_orange",
+      "target": {
+        "type": "character",
+        "id": "char_note"
+      }
+    },
+    {
+      "id": "note_turn_4",
+      "tag": "tag_you_look_worn_out",
+      "speaker": "char_note",
+      "stage_directions": [
+        "He sets the circle envelope on the counter beside the mattress ad printout and rubs his eyes with the heel of his hand."
+      ],
+      "dialogue": "You look run down, phi. Sit. The machine and I have an understanding — it takes my word for things, and I take its word for things. We're both tired of the other.",
+      "uses": "obj_share_envelope",
+      "target": {
+        "type": "object",
+        "id": "obj_mattress_ad"
+      }
+    },
+    {
+      "id": "note_turn_5",
+      "tag": "tag_asking_which_province",
+      "speaker": "char_note",
+      "stage_directions": [
+        "He turns the permit photo over and traces the camp's address with one finger, then holds it up beside the auntie's app profile."
+      ],
+      "dialogue": "The app wants a province. She's from here, but the machine only knows the province on the photo. Which province is on the photo, phi?",
+      "uses": "obj_permit_photo",
+      "target": {
+        "type": "object",
+        "id": "obj_word_notebook"
+      }
+    },
+    {
+      "id": "note_turn_6",
+      "tag": "tag_estimating_high_odds",
+      "speaker": "char_note",
+      "stage_directions": [
+        "He holds the laminated score report up to the ring light and taps the score line, then sets it down beside the stamp-drawer keys."
+      ],
+      "dialogue": "There's a high chance the machine takes the score instead of the app. It's the only paper in the soi with a number the machine already believes.",
+      "uses": "obj_score_report",
+      "target": {
+        "type": "object",
+        "id": "obj_ring_light"
+      }
+    },
+    {
+      "id": "note_turn_7",
+      "tag": "tag_checking_relationship_status",
+      "speaker": "char_note",
+      "stage_directions": [
+        "He glances sideways at the airport woman's phone screen, then back at the auntie's, and taps the two profiles side by side on the counter."
+      ],
+      "dialogue": "She's still single on the app — no family account linked. That's the problem. The machine wants a second name on her, and she's only ever had her own.",
+      "uses": "obj_word_notebook",
+      "target": {
+        "type": "character",
+        "id": "char_note"
+      }
+    },
+    {
+      "id": "note_turn_8",
+      "tag": "tag_asking_preferred_style",
+      "speaker": "char_note",
+      "stage_directions": [
+        "He holds up the orange queue vest in one hand and the auntie's handkerchief in the other, then lays both across the laundry basket's rim."
+      ],
+      "dialogue": "Which kind does the machine like — the vest with the name tag, or the handkerchief with the cash? One it reads, one it counts. Pick.",
+      "uses": "obj_vest_orange",
+      "target": {
+        "type": "object",
+        "id": "obj_laundry_basket"
+      }
+    }
+  ],
+  "finale": [
+    {
+      "character": "char_note",
+      "place": "place_copy_shop",
+      "dialogue": "He takes the stamp-drawer keys from Lek's hand and turns them once in the lock, then hands back the basket, dry and folded. The machine takes only QR, but tonight it took her word for it."
+    },
+    {
+      "character": null,
+      "place": "place_copy_shop",
+      "dialogue": "The auntie carries her basket home herself, and the queue behind her closes like water. Note goes back to his stool, a boy with no power-saving mode, already helping the next phone."
+    }
+  ],
+  "turnResults": {
+    "note_turn_1": {
+      "speaker": "char_note",
+      "line": "He names the grandson as a no-show and shows Lek how the app greys out the missing name — the machine has already decided she is alone tonight.",
+      "bubble": ""
+    },
+    "note_turn_2": {
+      "speaker": "char_note",
+      "line": "Lek writes the error text into the word notebook, and Note reads it back to the machine in the flat voice the screen trusts.",
+      "bubble": ""
+    },
+    "note_turn_3": {
+      "speaker": "char_note",
+      "line": "He reorders the queue by name tag and app photo: camp worker, airport woman, then the auntie — and the machine's screen stops blinking at her.",
+      "bubble": "The queue has been reordered"
+    },
+    "note_turn_4": {
+      "speaker": "char_note",
+      "line": "He sets the circle envelope on the counter, its flap already loose, and admits the machine and he are both tired of being the only ones who know.",
+      "bubble": ""
+    },
+    "note_turn_5": {
+      "speaker": "char_note",
+      "line": "Note reads the camp's province off the permit photo and types it into the auntie's app — the profile accepts it, and the error screen changes color.",
+      "bubble": "The app accepts the province"
+    },
+    "note_turn_6": {
+      "speaker": "char_note",
+      "line": "He holds the score report to the light and bets the machine will take a printed number over a spoken name — the screen flickers, considering.",
+      "bubble": ""
+    },
+    "note_turn_7": {
+      "speaker": "char_note",
+      "line": "Note points out the auntie has no linked family account, which is why the machine keeps asking her to prove she is herself.",
+      "bubble": ""
+    },
+    "note_turn_8": {
+      "speaker": "char_note",
+      "line": "He lays the vest and the handkerchief on the basket rim and waits for Lek to choose which one the machine will read as proof.",
+      "bubble": ""
+    }
+  },
+  "lekInventory": [
+    "obj_word_notebook",
+    "obj_score_report",
+    "obj_stamp_keys"
+  ],
+  "sceneObjects": [
+    "obj_mattress_ad",
+    "obj_permit_photo"
+  ],
+  "quest": {
+    "statement": "The machine at the laundromat takes only what it can print, and the auntie's province is missing from her app. Find the machine a printed word it will accept — give Ko Naing's paper a second reading, then certify the province when the night finishes its rounds.",
+    "stages": [
+      {
+        "id": "lvl_014_a",
+        "objective": "Find the machine a printed word it will accept.",
+        "item": "obj_word_notebook",
+        "target": "char_ko_naing",
+        "gateTurns": false,
+        "clues": [
+          "The machine trusts letters it can print, and the only print on the strip that isn't the app's dialect is Lek's own — the word notebook is full of words in a hand the machine's maker never licensed.",
+          "Ko Naing was handed a printed sheet at the gate and keeps every paper he's ever been given; he is in the queue with the camp's paperwork, the one man who knows what print means to the powerless."
+        ],
+        "actions": {
+          "give": "Take Ko Naing's print for the machine and owe him a reading in return",
+          "keep": "Hold the notebook back — his words aren't machine feed",
+          "work": "Put the printed word to work as the queue's key: one word the machine can't refuse"
+        },
+        "speaker": "char_ko_naing",
+        "line": "Ko Naing unrolls the sheet he's carried since the camp — the ad printout the broker wrapped his copy in, the only printed word he owns — and reads it aloud for the machine's benefit: 'It says the foam is firm. The machine should know the feeling.' The queue laughs once, kindly, and the printout passes from his hands to Lek's as evidence of print. 'A word has to be said out loud to count,' Ko Naing says. 'How does the machine hear it?'",
+        "bubble": "Ko Naing gives Lek the camp's only printed sheet",
+        "afterLine": "The print is already found; the sheet is already given.",
+        "world": {
+          "addToLek": [
+            "obj_mattress_ad"
+          ],
+          "hideSceneObjects": [
+            "obj_mattress_ad"
+          ],
+          "setObjectDesc": {
+            "obj_mattress_ad": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket. Tonight it is in Lek's hands, handed over by Ko Naing."
+          }
+        }
+      },
+      {
+        "id": "lvl_014_b",
+        "objective": "Give Note the printed sheet — the machine's first accepted word.",
+        "item": "obj_mattress_ad",
+        "target": "char_note",
+        "gateTurns": false,
+        "clues": [
+          "Note's workaround needs a printed word to teach the machine with, and the ad printout is the only paper in the queue the machine has ever half-accepted; the sheet belongs in Note's district office before the auntie's turn comes.",
+          "Note is at the machine with his stool, waiting on one printable thing; the sheet is the word his understanding with the machine has been missing."
+        ],
+        "actions": {
+          "give": "Let Note keep the sheet — a district office needs its statutes",
+          "keep": "Hold the sheet back — the broker's wrapping paper is still a camp man's property",
+          "work": "Put the printout to work as the machine's curriculum: word one of the treaty"
+        },
+        "speaker": "char_note",
+        "line": "Note feeds the sheet's edge to the machine's reader and watches it accept the printed line with the stunned joy of a boy who's taught a buffalo a trick. 'It knows this word,' he breathes. 'The whole soi knows this word.' The printout goes up on the machine like a tariff board, the first document the machine and the queue have ever shared.",
+        "bubble": "Note hangs the printout on the machine — the first shared document",
+        "afterLine": "The printout already hangs; the machine already knows the word.",
+        "world": {
+          "removeFromLek": [
+            "obj_mattress_ad"
+          ],
+          "giveCharObject": {
+            "char_note": "obj_mattress_ad"
+          },
+          "setObjectDesc": {
+            "obj_mattress_ad": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket. Tonight Note carries it."
+          }
+        }
+      },
+      {
+        "id": "lvl_014_c",
+        "objective": "When the last round is taken, certify the auntie's province where the machine can read it.",
+        "item": "obj_stamp_keys",
+        "target": "obj_permit_photo",
+        "gateTurns": true,
+        "clues": [
+          "When the night finishes its rounds, the auntie's missing province needs one paper with a seal on it — the stamp-drawer keys certify the copy, and a stamped province is a province the machine's maker can't argue with.",
+          "At the end of the night the permit photo comes off the auntie's folder, its province field legible at last; it is the photograph the stamped copy must match, line for line."
+        ],
+        "actions": {
+          "give": "Certify the province and give the copy to the auntie, seal and all",
+          "keep": "Stamp it and keep the fair copy — the shop audits what it seals",
+          "work": "Put the seal to work as the machine's lesson: provinces exist where seals say they do"
+        },
+        "speaker": null,
+        "line": "The certified copy takes the seal — PROVINCE: THIS ONE, WITNESSED — and the machine, shown the stamped line beside the permit photo, finds the province it pretended not to know. The auntie's handkerchief opens like a flower. Change comes out. Nobody applauds; the queue just moves, which is the soi's standing ovation.",
+        "bubble": "The province is certified — the machine pays out",
+        "afterLine": "The seal already holds; the handkerchief is already open.",
+        "world": {}
+      }
+    ]
+  },
+  "frcGoal": {
+    "who": "char_note",
+    "objective": "Note wants the machine to know the auntie's province before her turn.",
+    "needsStages": [
+      "lvl_014_a",
+      "lvl_014_b"
+    ],
+    "turn": "note_turn_5",
+    "rewardObject": "obj_qr_sign",
+    "line": "Note reads the province field to the machine in the slow official voice he saves for ceremonies, and the machine — out of respect, or defeat — files it under KNOWN. 'There,' he tells the auntie, with the satisfied nod of a magistrate. 'You're from here. The machine has been notified.'",
+    "rewardBubble": "The machine files the auntie under KNOWN"
+  },
+  "objects": {
+    "obj_word_notebook": {
+      "name": "the word notebook",
+      "description": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank.",
+      "picture": "/img/obj_word_notebook.jpg"
+    },
+    "obj_score_report": {
+      "name": "the laminated score report",
+      "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+      "picture": "/img/obj_score_report.jpg"
+    },
+    "obj_stamp_keys": {
+      "name": "the stamp-drawer keys",
+      "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+      "picture": "/img/obj_stamp_keys.jpg"
+    },
+    "obj_mattress_ad": {
+      "name": "the mattress ad printout",
+      "description": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket.",
+      "picture": "/img/obj_mattress_ad.jpg"
+    },
+    "obj_permit_photo": {
+      "name": "the permit photo",
+      "description": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard.",
+      "picture": "/img/obj_permit_photo.jpg"
+    },
+    "obj_qr_sign": {
+      "name": "the QR sign",
+      "description": "Laminated card, corners curled from the heat, payment code printed over a photo of a rack of clothes.",
+      "picture": "/img/obj_qr_sign.jpg"
+    },
+    "obj_laundry_basket": {
+      "name": "the laundry basket",
+      "description": "A red plastic basket with one handle cracked and taped, holding one good shirt, one work shirt, and a folded slip of paper on top.",
+      "picture": "/img/obj_laundry_basket.jpg"
+    },
+    "obj_vest_orange": {
+      "name": "the orange queue vest",
+      "description": "Orange safety vest with a torn shoulder seam, worn over the one good shirt, washed on Sundays in the first slot.",
+      "picture": "/img/obj_vest_orange.jpg"
+    },
+    "obj_share_envelope": {
+      "name": "the circle envelope",
+      "description": "Brown paper envelope with the share circle's payout inside, counted twice, short by one member's share, kept under Mae Tim's counter.",
+      "picture": "/img/obj_share_envelope.jpg"
+    },
+    "obj_ring_light": {
+      "name": "the ring light",
+      "description": "A collapsible ring light on a bent tripod, its white LEDs dimmed with dust, the power cord wrapped in electrical tape at the join.",
+      "picture": "/img/obj_ring_light.jpg"
+    }
+  },
+  "containers": [
+    {
+      "id": "ctn_014_holder",
+      "name": "the counter's out-tray",
+      "description": "Stacked sign-here trays on the counter's end, each labeled in Khun Sanga's careful hand. Jobs wait their turn; so do the things people leave behind.",
+      "objectIds": [
+        "obj_mattress_ad",
+        "obj_permit_photo"
+      ]
+    }
+  ],
+  "misfit": "char_ko_naing",
+  "readings": {
+    "objectId": "obj_mattress_ad",
+    "lek": "an advertisement for sleep, folded around a man's only printed word",
+    "frc": "the first word the machine ever accepted — print is a passport, phi, and this is the auntie's",
+    "frcWho": "char_note"
+  }
+}

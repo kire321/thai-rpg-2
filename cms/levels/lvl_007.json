@@ -1,0 +1,381 @@
+{
+  "id": "lvl_007",
+  "title": "the washed letter",
+  "location": "place_win_rank",
+  "episodeId": null,
+  "frc": "char_mae_tim",
+  "cast": [
+    "char_mae_tim",
+    "char_ko_naing"
+  ],
+  "reward": "obj_qr_sign",
+  "opening": [
+    {
+      "character": null,
+      "place": "place_laundromat",
+      "dialogue": "The machines at Saduek Sak 24 send everything through water first, whatever the pocket hoped to keep. Mae Tim folds a camp worker's shirt and a letter falls out of the pocket, soft as a leaf."
+    },
+    {
+      "character": "char_mae_tim",
+      "place": "place_laundromat",
+      "dialogue": "She holds the letter up to the fan light. The ink has run to the edges. 'A bus she finally boarded at fifty-eight,' she says, 'and it still cannot read Burmese.'"
+    },
+    {
+      "character": "char_mae_tim",
+      "place": "place_laundromat",
+      "dialogue": "She pins it to the lost-and-found board beside a single glove and a child's sock, then steps back. 'Three orphans now. The board is getting full of other people's waiting.'"
+    },
+    {
+      "character": null,
+      "place": "place_laundromat",
+      "dialogue": "The letter fell out of the camp worker's shirt in the wash, and Mae Tim — who keeps the strip's lost things on a board and calls it keeping — does not see that a name is a load that must be carried to one counter or it travels forever."
+    }
+  ],
+  "turns": [
+    {
+      "id": "mae_turn_1",
+      "tag": "tag_why_no_call_first",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She lifts the wet letter from the basket and taps it against the lid, scattering droplets onto the lost-and-found board."
+      ],
+      "dialogue": "You come at midnight with a basket and no word first. Why no call? The board already has three things nobody came back for.",
+      "uses": "obj_laundry_basket",
+      "target": {
+        "type": "object",
+        "id": "obj_permit_photo"
+      }
+    },
+    {
+      "id": "mae_turn_2",
+      "tag": "tag_sprained_ankle_ouch",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She limps to the bench and lowers herself, one hand flat on the share envelope to keep it from sliding."
+      ],
+      "dialogue": "My ankle went on the wet tile by the dryers. I sprained it chasing a sock. The machines do not care whose ankle.",
+      "uses": "obj_share_envelope",
+      "target": {
+        "type": "character",
+        "id": "char_mae_tim"
+      }
+    },
+    {
+      "id": "mae_turn_3",
+      "tag": "tag_lost_contact_drift",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She turns the tea-stall glass in her hands and looks at the letter on the board, not at Lek."
+      ],
+      "dialogue": "The man who owns that shirt, I know his face and not his name. He washes Sundays, first slot. We do not stay in touch. Nobody on this strip stays in touch with the ones who fold fastest.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "object",
+        "id": "obj_permit_photo"
+      }
+    },
+    {
+      "id": "mae_turn_4",
+      "tag": "tag_ask_what_its_called",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She points a bent finger at the permit photo pinned beside the letter, its corner curled from steam."
+      ],
+      "dialogue": "This one, with the red seal and the three spellings of one name — what is it called when a paper knows you better than the counter does?",
+      "uses": "obj_laundry_basket",
+      "target": {
+        "type": "object",
+        "id": "obj_permit_photo"
+      }
+    },
+    {
+      "id": "mae_turn_5",
+      "tag": "tag_man_called_for_you",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She sets the tea glass down and slides the share envelope toward Lek across the folding table."
+      ],
+      "dialogue": "A man called for you at the shop, Sanga said. About a letter. I told him the letter was still in the water. He kept his name in a plastic sleeve, Sanga said, and would not take it out.",
+      "uses": "obj_share_envelope",
+      "target": {
+        "type": "character",
+        "id": "char_mae_tim"
+      }
+    },
+    {
+      "id": "mae_turn_6",
+      "tag": "tag_thought_it_was_fine",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She presses the wet letter flat under the tea glass and frowns at the running ink."
+      ],
+      "dialogue": "I thought it was fine to leave it on the board. A letter is a letter, and the board keeps what the water can't. But the ink is going, and I am only the board, phi — boards don't carry; they wait to be read.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "object",
+        "id": "obj_permit_photo"
+      }
+    },
+    {
+      "id": "mae_turn_7",
+      "tag": "tag_whats_in_there",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She lifts the laundry basket lid and peers into the drum where the shirt was washed."
+      ],
+      "dialogue": "What is in there, in the pocket still? A receipt, a coin, a girl with no login waiting six hundred miles. The drum keeps what the pocket forgets.",
+      "uses": "obj_laundry_basket",
+      "target": {
+        "type": "object",
+        "id": "obj_green_jacket"
+      }
+    },
+    {
+      "id": "mae_turn_8",
+      "tag": "tag_heading_out_now",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She stands, ankle stiff, and holds the share envelope out to Lek with both hands."
+      ],
+      "dialogue": "I am heading out now to lock the back gate. The circle paid me; the circle can pay for one more sending.",
+      "uses": "obj_share_envelope",
+      "target": {
+        "type": "character",
+        "id": "char_mae_tim"
+      }
+    }
+  ],
+  "finale": [
+    {
+      "character": "char_mae_tim",
+      "place": "place_laundromat",
+      "dialogue": "She locks the gate and stands under the fan with the board behind her. 'A bus she finally boarded at fifty-eight,' she says, 'and it still runs on other people's change.'"
+    },
+    {
+      "character": null,
+      "place": "place_win_rank",
+      "dialogue": "The win's lamp is on at the soi mouth. The letter goes into Lek's pocket, dry now, half an address and three spellings of one name."
+    }
+  ],
+  "turnResults": {
+    "mae_turn_1": {
+      "speaker": "char_mae_tim",
+      "line": "She takes the permit photo off the board and presses it into Lek's hand. 'The man who asked about the letter left this. Keep it dry.'",
+      "bubble": ""
+    },
+    "mae_turn_2": {
+      "speaker": "char_mae_tim",
+      "line": "She props her ankle on the bench and pulls the share envelope from under the counter, counting its contents twice.",
+      "bubble": ""
+    },
+    "mae_turn_3": {
+      "speaker": "char_mae_tim",
+      "line": "She names the Sunday slot and the exact change he always brings. 'First machine, cold water. He does not speak to anyone.'",
+      "bubble": "The letter's owner washes Sundays, first slot"
+    },
+    "mae_turn_4": {
+      "speaker": "char_mae_tim",
+      "line": "She reads the three spellings aloud, slowly, and shakes her head at the third. 'Verified, but not believed. That is what the counter does.'",
+      "bubble": ""
+    },
+    "mae_turn_5": {
+      "speaker": "char_mae_tim",
+      "line": "She pushes the envelope across the table. 'The circle's payout. One member asked to be late, so it is short. Use it as you like.'",
+      "bubble": ""
+    },
+    "mae_turn_6": {
+      "speaker": "char_mae_tim",
+      "line": "She lifts the tea glass and the letter stays flat, ink fixed where it dried. Half the address is still legible.",
+      "bubble": ""
+    },
+    "mae_turn_7": {
+      "speaker": "char_mae_tim",
+      "line": "She pulls the green rider jacket from the drum and hangs it on the rail. 'Bank's. He will want it before midnight.'",
+      "bubble": "The green rider jacket is out of the wash"
+    },
+    "mae_turn_8": {
+      "speaker": "char_mae_tim",
+      "line": "She limps to the back gate, then turns. 'The board is full of other people's waiting, teacher. Do not add to it.'",
+      "bubble": ""
+    }
+  },
+  "lekInventory": [
+    "obj_stamp_keys",
+    "obj_score_report",
+    "obj_word_notebook"
+  ],
+  "sceneObjects": [
+    "obj_permit_photo",
+    "obj_green_jacket"
+  ],
+  "quest": {
+    "statement": "A camp worker's letter went through the drum and came out blue ghosts, and his name is spelled three ways across four cards. Certify one true spelling before the win's midnight charge — cut the paper fair, then set the name where the waiting jacket can carry it when the night finishes its rounds.",
+    "stages": [
+      {
+        "id": "lvl_007_a",
+        "objective": "Get the three-spelling paper cut down to one certified name.",
+        "item": "obj_stamp_keys",
+        "target": "char_ko_naing",
+        "gateTurns": false,
+        "clues": [
+          "The red-sealed paper fails because it answers to three names; one true spelling needs the shop's authority behind it — the stamp-drawer keys are the only seal on the strip that has never been rented.",
+          "Ko Naing is at the machines with the red seal in his hands and rebar in his eyes; the paper is his, and he is the one who must say which spelling is the true one."
+        ],
+        "actions": {
+          "give": "Certify the name for Ko Naing and charge nothing — the seal is the shop's free gift",
+          "keep": "Hold the keys back — a seal is a responsibility, not a favor",
+          "work": "Put the seal to work as the fair copy's wage: one true name, witnessed"
+        },
+        "speaker": "char_ko_naing",
+        "line": "Lek unlocks the stamp drawer and sets out a fair copy sheet, and Ko Naing — slowly, the pen like a trowel — writes his own name once, the way his mother wrote it. The seal lands beside it. Then, lighter: he gives Lek the permit photo with the three old spellings. 'Copy it fair. Keep the new one.'",
+        "bubble": "Ko Naing writes his name once, sealed — and gives Lek the permit photo",
+        "afterLine": "The name is already written once and sealed; the photo is already given.",
+        "world": {
+          "addToLek": [
+            "obj_permit_photo"
+          ],
+          "hideSceneObjects": [
+            "obj_permit_photo"
+          ],
+          "setObjectDesc": {
+            "obj_permit_photo": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard. Tonight it is in Lek's hands, handed over by Ko Naing."
+          }
+        }
+      },
+      {
+        "id": "lvl_007_b",
+        "objective": "Give Mae Tim the permit photo so the circle's records hold one name.",
+        "item": "obj_permit_photo",
+        "target": "char_mae_tim",
+        "gateTurns": false,
+        "clues": [
+          "Mae Tim's books and the camp's money cross every Sunday, and the circle's records fail on the same three spellings — the certified photo Lek holds is the paper that makes the accounts meet.",
+          "Mae Tim is folding the camp's shirts at the win rank; the photo belongs in her keeping before the Sunday wash."
+        ],
+        "actions": {
+          "give": "Let Mae Tim keep the photo — her shop is its natural home",
+          "keep": "Hold the photo back — the camp's paper shouldn't hang in a laundry",
+          "work": "Put the photo to work as the account's anchor: one line per week, no arguments"
+        },
+        "speaker": "char_mae_tim",
+        "line": "Mae Tim pins the photo above the folding table like a household god. 'One name. At last, one name in this shop.' Her column for the camp worker stops being three arguments and becomes a single line, and the single line, she says, is the whole difference between a debt and a record.",
+        "bubble": "Mae Tim pins the certified photo above the folding table",
+        "afterLine": "The photo already hangs above the table; the accounts already meet.",
+        "world": {
+          "removeFromLek": [
+            "obj_permit_photo"
+          ],
+          "giveCharObject": {
+            "char_mae_tim": "obj_permit_photo"
+          },
+          "setObjectDesc": {
+            "obj_permit_photo": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard. Tonight Mae Tim carries it."
+          }
+        }
+      },
+      {
+        "id": "lvl_007_c",
+        "objective": "When the last round is taken, set the true spelling where the night can carry it.",
+        "item": "obj_word_notebook",
+        "target": "obj_green_jacket",
+        "gateTurns": true,
+        "clues": [
+          "When the night finishes its rounds, the one true spelling must travel with the one person who rides the soi's whole length at midnight — the word notebook is where Lek writes the words the soi will need again.",
+          "At the end of the night Bank's green jacket comes out of machine 3, warm and spinning; its deep pocket is the one place a name survives a rider's whole route."
+        ],
+        "actions": {
+          "give": "Send the name for free and tell no one it travels",
+          "keep": "Keep the name in the notebook — some sendings are safer unsent",
+          "work": "Put the name to work as the night's errand: one spelling, the whole route"
+        },
+        "speaker": null,
+        "line": "Lek writes the one true spelling in the notebook, tears the strip fair, and sets it in the green jacket's chest pocket against the midnight route. The rider won't know what he carries. The name will arrive anyway — that, Lek thinks, is what a sending is.",
+        "bubble": "The true spelling rides the jacket's pocket the length of the soi",
+        "afterLine": "The spelling already rides; the jacket is already warm.",
+        "world": {}
+      }
+    ]
+  },
+  "frcGoal": {
+    "who": "char_mae_tim",
+    "objective": "Mae Tim wants the camp's accounts settled before the Sunday wash.",
+    "needsStages": [
+      "lvl_007_a",
+      "lvl_007_b"
+    ],
+    "turn": "mae_turn_8",
+    "rewardObject": "obj_vest_orange",
+    "line": "Mae Tim finishes the last fold, locks the back gate, and hangs the orange market vest on its peg with the certified photo folded into its pocket — Sunday's circle order, already in order. 'One name,' she tells the gate. 'We can work with one name.'",
+    "rewardBubble": "The Sunday accounts stand on a single line"
+  },
+  "objects": {
+    "obj_stamp_keys": {
+      "name": "the stamp-drawer keys",
+      "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+      "picture": "/img/obj_stamp_keys.jpg"
+    },
+    "obj_score_report": {
+      "name": "the laminated score report",
+      "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+      "picture": "/img/obj_score_report.jpg"
+    },
+    "obj_word_notebook": {
+      "name": "the word notebook",
+      "description": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank.",
+      "picture": "/img/obj_word_notebook.jpg"
+    },
+    "obj_permit_photo": {
+      "name": "the permit photo",
+      "description": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard.",
+      "picture": "/img/obj_permit_photo.jpg"
+    },
+    "obj_green_jacket": {
+      "name": "the green rider jacket",
+      "description": "A green delivery jacket hung on the hoarding wire, reflective stripe peeling at the shoulder, the name of no company on the back.",
+      "picture": "/img/obj_green_jacket.jpg"
+    },
+    "obj_qr_sign": {
+      "name": "the QR sign",
+      "description": "Laminated card, corners curled from the heat, payment code printed over a photo of a rack of clothes.",
+      "picture": "/img/obj_qr_sign.jpg"
+    },
+    "obj_vest_orange": {
+      "name": "the orange queue vest",
+      "description": "Orange safety vest with a torn shoulder seam, worn over the one good shirt, washed on Sundays in the first slot.",
+      "picture": "/img/obj_vest_orange.jpg"
+    },
+    "obj_laundry_basket": {
+      "name": "the laundry basket",
+      "description": "A red plastic basket with one handle cracked and taped, holding one good shirt, one work shirt, and a folded slip of paper on top.",
+      "picture": "/img/obj_laundry_basket.jpg"
+    },
+    "obj_share_envelope": {
+      "name": "the circle envelope",
+      "description": "Brown paper envelope with the share circle's payout inside, counted twice, short by one member's share, kept under Mae Tim's counter.",
+      "picture": "/img/obj_share_envelope.jpg"
+    },
+    "obj_tea_glass": {
+      "name": "the tea-stall glass",
+      "description": "A small glass with a chip at the rim, the sweet tea gone amber and still, a ring of it dried on the outside where a hand held it.",
+      "picture": "/img/obj_tea_glass.jpg"
+    }
+  },
+  "containers": [
+    {
+      "id": "ctn_007_holder",
+      "name": "the fare box on the post",
+      "description": "A biscuit tin nailed to the win post, the day's fares pressed flat under a rubber band. The boys' gloves and water bottles crowd its lip.",
+      "objectIds": [
+        "obj_permit_photo",
+        "obj_green_jacket"
+      ]
+    }
+  ],
+  "misfit": "char_mae_tim",
+  "readings": {
+    "objectId": "obj_permit_photo",
+    "lek": "the camp's one spelled-right name, laminated against the rain and the landlord",
+    "frc": "a household god for the folding table — pin it up and the three spellings kneel into one",
+    "frcWho": "char_mae_tim"
+  }
+}

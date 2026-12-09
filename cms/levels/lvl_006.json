@@ -1,0 +1,390 @@
+{
+  "id": "lvl_006",
+  "title": "Two Flags on One Cart",
+  "location": "place_last_rai",
+  "episodeId": null,
+  "frc": "char_kwang",
+  "cast": [
+    "char_kwang",
+    "char_je_fah"
+  ],
+  "reward": "obj_letter_washed",
+  "opening": [
+    {
+      "character": null,
+      "place": "place_last_rai",
+      "dialogue": "The last rai sends up its smell of wet clay and diesel, and asks nothing for it. Kwang stands at the edge of the unbuilt field with a phone mount clamped to a fence post, a woman running at five percent, filming a mortar that has not yet been sold."
+    },
+    {
+      "character": "char_kwang",
+      "place": "place_last_rai",
+      "dialogue": "The light is better here than at the cart. Pa Yong's mortar on the last rai — that's the whole campaign in one frame."
+    },
+    {
+      "character": null,
+      "place": "place_last_rai",
+      "dialogue": "The granite mortar sits on a plastic stool where the field meets the soi. Mint's laminated menu is taped to its side. Nobody has pounded anything in it since the order came in."
+    },
+    {
+      "character": null,
+      "place": "place_last_rai",
+      "dialogue": "Everyone on the strip knows the mortar is Pa Yong's patience pounded thin; Kwang believes patience can be lit, framed, and sent — as long as the caption tells the truth."
+    }
+  ],
+  "turns": [
+    {
+      "id": "kwang_turn_1",
+      "tag": "tag_invite_to_the_beach",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She tilts the phone mount toward the mortar and taps the screen with one finger."
+      ],
+      "dialogue": "I told my team this was a beach shoot. Sand, salt, a mortar — they believed me. Nobody checks a background twice when the light is good.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "object",
+        "id": "obj_mortar"
+      }
+    },
+    {
+      "id": "kwang_turn_2",
+      "tag": "tag_reassure_no_problem",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She lifts the laundry basket off the stool and sets it on the grass, then brushes a leaf from the rim."
+      ],
+      "dialogue": "Pa Yong thinks I'm stealing something. I'm not. The mortar stays hers. I just need it to look like it belongs to everyone.",
+      "uses": "obj_laundry_basket",
+      "target": {
+        "type": "object",
+        "id": "obj_mortar"
+      }
+    },
+    {
+      "id": "kwang_turn_3",
+      "tag": "tag_buffalo_grazes_constantly",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She points the phone mount at a water buffalo grazing at the field's far edge, then pans back to the mortar."
+      ],
+      "dialogue": "That buffalo has been eating since I got here. No stopping, no posing. If I could sell that kind of patience, I'd be finished by noon.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "character",
+        "id": "char_kwang"
+      }
+    },
+    {
+      "id": "kwang_turn_4",
+      "tag": "tag_girlfriend_gets_jealous",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She checks the phone mount's clamp, then glances at the orange queue vest folded on the basket."
+      ],
+      "dialogue": "My mother thinks I work in a bank. If she saw me photographing a mortar for a brand, she'd ask why I can't just come home and pound som tam like a normal daughter.",
+      "uses": "obj_vest_orange",
+      "target": {
+        "type": "object",
+        "id": "obj_phone_mount"
+      }
+    },
+    {
+      "id": "kwang_turn_5",
+      "tag": "tag_ask_their_opinion",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She turns the phone mount toward Lek and holds it steady, waiting."
+      ],
+      "dialogue": "You read documents for people. You know what a thing means before it's said. Tell me — does this mortar look like a memory or a product?",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "character",
+        "id": "char_kwang"
+      }
+    },
+    {
+      "id": "kwang_turn_6",
+      "tag": "tag_ask_what_its_called",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She taps the laminated menu taped to the mortar's side, then looks at Lek."
+      ],
+      "dialogue": "Mint calls it 'Heritage Fusion.' Pa Yong calls it nothing — but nothing is also a name, isn't it, the name she chose. I need a word that sells without lying. What would you call it?",
+      "uses": "obj_mortar",
+      "target": {
+        "type": "character",
+        "id": "char_kwang"
+      }
+    },
+    {
+      "id": "kwang_turn_7",
+      "tag": "tag_agreeing_to_try_food",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She opens the laundry basket and takes out a small plastic container of som tam, holding it toward Lek."
+      ],
+      "dialogue": "Mint's new recipe. I'm supposed to taste it before I photograph it. I'll try it if you will — one bite each, and then we decide.",
+      "uses": "obj_laundry_basket",
+      "target": {
+        "type": "object",
+        "id": "obj_mortar"
+      }
+    },
+    {
+      "id": "kwang_turn_8",
+      "tag": "tag_lost_contact_drift",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She lowers the phone mount and sets it on the stool beside the mortar."
+      ],
+      "dialogue": "Pa Yong and I used to talk every week. Now she sends the order through Mint. We don't stay in touch — we just send things and hope they arrive.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "object",
+        "id": "obj_mortar"
+      }
+    }
+  ],
+  "finale": [
+    {
+      "character": "char_kwang",
+      "place": "place_last_rai",
+      "dialogue": "She hands Lek the funeral gimbal — the one from the wat, still scuffed from Novice Toy's livestream. 'For your shop,' she says. 'You read things for people. Maybe you can read this.'"
+    },
+    {
+      "character": null,
+      "place": "place_last_rai",
+      "dialogue": "The mortar stays on the last rai. The buffalo keeps eating. Kwang walks back toward the tower with her phone dark in her hand, a woman running at five percent, and the field sends up its smell of clay and diesel into the night."
+    }
+  ],
+  "turnResults": {
+    "kwang_turn_1": {
+      "speaker": "char_kwang",
+      "line": "She frames the mortar against the field and the buffalo, and the shot looks like a postcard from a place that no longer exists.",
+      "bubble": ""
+    },
+    "kwang_turn_2": {
+      "speaker": "char_kwang",
+      "line": "She folds the basket's rim and sets it beside the mortar. The two objects sit together like a before and after.",
+      "bubble": ""
+    },
+    "kwang_turn_3": {
+      "speaker": "char_kwang",
+      "line": "The buffalo keeps eating. Kwang keeps filming. Neither of them stops for the other.",
+      "bubble": ""
+    },
+    "kwang_turn_4": {
+      "speaker": "char_kwang",
+      "line": "She smooths the orange vest flat on the basket and says nothing about her mother for a long moment.",
+      "bubble": ""
+    },
+    "kwang_turn_5": {
+      "speaker": "char_kwang",
+      "line": "She waits. The phone mount trembles slightly in her hand, the way a hand does when it has been holding a question too long.",
+      "bubble": ""
+    },
+    "kwang_turn_6": {
+      "speaker": "char_kwang",
+      "line": "She peels back the tape on the menu and reads Mint's handwriting aloud, then laughs once, without humor.",
+      "bubble": ""
+    },
+    "kwang_turn_7": {
+      "speaker": "char_kwang",
+      "line": "She takes a bite, chews, and sets the container down. 'It's good,' she says. 'That's the problem.'",
+      "bubble": "Kwang has tasted Mint's fusion som tam"
+    },
+    "kwang_turn_8": {
+      "speaker": "char_kwang",
+      "line": "She picks up the phone mount and turns it off. The screen goes dark; the mortar sits in the last daylight like something waiting to be claimed.",
+      "bubble": ""
+    }
+  },
+  "lekInventory": [
+    "obj_stamp_keys",
+    "obj_biscuit_tin",
+    "obj_word_notebook"
+  ],
+  "sceneObjects": [
+    "obj_coin_stack",
+    "obj_gimbal"
+  ],
+  "quest": {
+    "statement": "Kwang's brand shoot on the last rai needs a name that sells without lying, and the mortar's owner must be paid before the frame closes. Get the campaign its honest name, then set the books against the footage when the night finishes its rounds.",
+    "stages": [
+      {
+        "id": "lvl_006_a",
+        "objective": "Get the campaign a name that sells without lying.",
+        "item": "obj_word_notebook",
+        "target": "char_je_fah",
+        "gateTurns": false,
+        "clues": [
+          "Kwang's 'Heritage Fusion' lies and Pa Yong's silence lies the other way; a name that sells without lying lives where the soi's words are actually kept — in Lek's word notebook.",
+          "Je Fah has sold out a rack in nine minutes without ever lying twice; she is at the rai's edge, watching the frame and the buffalo with professional interest."
+        ],
+        "actions": {
+          "give": "Let Je Fah take the word for free — the soi's words shouldn't have a toll",
+          "keep": "Hold the notebook back — his words aren't a brand's raw material",
+          "work": "Put the word to work at a market rate: paid, chosen, and spelled the soi's way"
+        },
+        "speaker": "char_je_fah",
+        "line": "Je Fah reads the notebook's columns like a menu and taps one line. 'There. What the mortar does to the chili — that word. It's not fusion, it's patience, and patience is what they're actually buying.' She dips into the cart's cash and counts out a seller's fee into Lek's palm. 'For the word. Words that work get paid.'",
+        "bubble": "Je Fah pays the word's fee from the cart's coin stack",
+        "afterLine": "The name is already chosen and already paid for.",
+        "world": {
+          "addToLek": [
+            "obj_coin_stack"
+          ],
+          "hideSceneObjects": [
+            "obj_coin_stack"
+          ],
+          "setObjectDesc": {
+            "obj_coin_stack": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading. Tonight it is in Lek's hands, handed over by Je Fah."
+          }
+        }
+      },
+      {
+        "id": "lvl_006_b",
+        "objective": "Give Kwang the word's fee to hold as Pa Yong's stake.",
+        "item": "obj_coin_stack",
+        "target": "char_kwang",
+        "gateTurns": false,
+        "clues": [
+          "Kwang can't pay Pa Yong until the brand's money lands, but the word's fee — the coin stack Lek holds — is money already in the frame, and holding it is the honestst thing the shoot can do.",
+          "Kwang is at the rai waiting on the frame; the coins belong in her hands as the stake that says the mortar stays Pa Yong's."
+        ],
+        "actions": {
+          "give": "Give Kwang the stake outright — the shoot needs it more than his pocket does",
+          "keep": "Hold the coins back — a stake is only real if the staker keeps watching it",
+          "work": "Put the stake to work as the contract's first line: mortar stays hers"
+        },
+        "speaker": "char_kwang",
+        "line": "Kwang closes her hand over the coin stack and exhales a week. 'A deposit with a witness. I can work with that.' She writes a receipt on the back of the call sheet — her own hand, her own name — and the receipt says the mortar stays Pa Yong's no matter what the brand decides.",
+        "bubble": "Kwang holds the word's fee as the mortar's stake",
+        "afterLine": "The stake already sits in Kwang's fist with a receipt to match.",
+        "world": {
+          "removeFromLek": [
+            "obj_coin_stack"
+          ],
+          "giveCharObject": {
+            "char_kwang": "obj_coin_stack"
+          },
+          "setObjectDesc": {
+            "obj_coin_stack": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading. Tonight Kwang carries it."
+          }
+        }
+      },
+      {
+        "id": "lvl_006_c",
+        "objective": "When the last round is taken, set the strip's books against the footage.",
+        "item": "obj_biscuit_tin",
+        "target": "obj_gimbal",
+        "gateTurns": true,
+        "clues": [
+          "When the night finishes its rounds, the shoot's debts — the word, the stake, the hour — need to exist in the only ledger the soi audits: the biscuit tin of ledgers, in Lek's small hand.",
+          "At the end of the night the brand's gimbal comes off the tripod, still warm; it is the witness that the footage and the books describe the same rai."
+        ],
+        "actions": {
+          "give": "Enter the shoot in the books and give the brand a clean copy, free",
+          "keep": "Enter the shoot and keep the original — copies are for Seoul, truth stays in the tin",
+          "work": "Put the entry to work as the invoice's shadow: what the brand owes, written first"
+        },
+        "speaker": null,
+        "line": "Lek enters the shoot in the tin — word, fee, stake, hour — each in its column, and sets the open ledger against the gimbal's black eye. Whatever the brand sends back from Seoul, the rai's copy of the night is already true, already witnessed, already sent.",
+        "bubble": "The shoot enters the strip's books, witnessed by the lens",
+        "afterLine": "The entry already stands in the tin; the rai's copy is already sent.",
+        "world": {}
+      }
+    ]
+  },
+  "frcGoal": {
+    "who": "char_kwang",
+    "objective": "Kwang wants the shot finished and sent before the brand call.",
+    "needsStages": [
+      "lvl_006_a",
+      "lvl_006_b"
+    ],
+    "turn": "kwang_turn_7",
+    "rewardObject": "obj_charger_bank",
+    "line": "Kwang frames the last take — mortar, tarp, the buffalo refusing to care — and sends it with the honest name in the caption. Her phone, at five percent and holding, makes it onto the camp's charger bank with eleven seconds to spare. 'Arrived,' she says, to nobody, to the rai.",
+    "rewardBubble": "The shot sends with its honest name"
+  },
+  "objects": {
+    "obj_stamp_keys": {
+      "name": "the stamp-drawer keys",
+      "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+      "picture": "/img/obj_stamp_keys.jpg",
+      "helps": [
+        "obj_biscuit_tin"
+      ]
+    },
+    "obj_biscuit_tin": {
+      "name": "the biscuit tin of ledgers",
+      "description": "A square biscuit tin with a dented lid and three vendors' books inside, each page ruled by a different hand, the tin's corners soft with handling.",
+      "picture": "/img/obj_biscuit_tin.jpg"
+    },
+    "obj_word_notebook": {
+      "name": "the word notebook",
+      "description": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank.",
+      "picture": "/img/obj_word_notebook.jpg"
+    },
+    "obj_coin_stack": {
+      "name": "the stack of ten-baht coins",
+      "description": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading.",
+      "picture": "/img/obj_coin_stack.jpg"
+    },
+    "obj_gimbal": {
+      "name": "the funeral gimbal",
+      "description": "A handheld gimbal with a phone clamp, one arm taped where it was dropped at a funeral livestream, the motor still whining softly when switched on.",
+      "picture": "/img/obj_gimbal.jpg"
+    },
+    "obj_letter_washed": {
+      "name": "the washed letter",
+      "description": "Letter run through a machine, address blurred to a grey ghost, stamp still legible.",
+      "picture": "/img/obj_letter_washed.jpg"
+    },
+    "obj_charger_bank": {
+      "name": "the charger bank",
+      "description": "A palm-sized power bank, scuffed gray, with a strip of green tape on one side and a charge light that goes from red to white. It never stops buzzing — notifications lighting its face every few breaths, pulling the eye like a mosquito in the ear.",
+      "picture": "/img/obj_charger_bank.jpg",
+      "penalty": true
+    },
+    "obj_phone_mount": {
+      "name": "the phone mount",
+      "description": "Handlebar phone mount, clamp stiff with road dust, holding a cracked phone that still shows the camp-gate broker's number.",
+      "picture": "/img/obj_phone_mount.jpg"
+    },
+    "obj_mortar": {
+      "name": "the granite mortar",
+      "description": "Heavy granite mortar, chipped at the rim, used at the som tam cart to pound the day's first chilies before the soi wakes.",
+      "picture": "/img/obj_mortar.jpg"
+    },
+    "obj_laundry_basket": {
+      "name": "the laundry basket",
+      "description": "A red plastic basket with one handle cracked and taped, holding one good shirt, one work shirt, and a folded slip of paper on top.",
+      "picture": "/img/obj_laundry_basket.jpg"
+    },
+    "obj_vest_orange": {
+      "name": "the orange queue vest",
+      "description": "Orange safety vest with a torn shoulder seam, worn over the one good shirt, washed on Sundays in the first slot.",
+      "picture": "/img/obj_vest_orange.jpg"
+    }
+  },
+  "containers": [
+    {
+      "id": "ctn_006_holder",
+      "name": "the field shed's plank table",
+      "description": "A plank door on two concrete blocks inside the field shed — seed packets, the string line, and what the day's work set down.",
+      "objectIds": [
+        "obj_coin_stack",
+        "obj_gimbal"
+      ]
+    }
+  ],
+  "misfit": "char_kwang",
+  "readings": {
+    "objectId": "obj_coin_stack",
+    "lek": "the night's wages, counted twice so no one can say they weren't",
+    "frc": "a deposit with a witness — proof the field has a price and someone willing to say it out loud",
+    "frcWho": "char_kwang"
+  }
+}

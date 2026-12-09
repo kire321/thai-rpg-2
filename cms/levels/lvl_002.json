@@ -1,0 +1,381 @@
+{
+  "id": "lvl_002",
+  "title": "the broker's new fee",
+  "location": "place_somtam_cart",
+  "episodeId": null,
+  "frc": "char_ko_naing",
+  "cast": [
+    "char_ko_naing",
+    "char_mae_tim"
+  ],
+  "reward": "obj_ring_light",
+  "opening": [
+    {
+      "character": null,
+      "place": "place_somtam_cart",
+      "dialogue": "The som tam cart at the soi mouth is where every sending on the strip gets weighed. Ko Naing stands at the cart's edge with his phone mount in one hand and a tea-stall glass in the other, neither of them his."
+    },
+    {
+      "character": "char_ko_naing",
+      "place": "place_somtam_cart",
+      "dialogue": "The broker says the fee is new. Same tea stall, same glass, new fee. I have the rent and the fee is the rent."
+    },
+    {
+      "character": null,
+      "place": "place_somtam_cart",
+      "dialogue": "Pa Yong pounds the papaya twice and stops. The cart's radio is turned down so low the market forgets it. Ko Naing's name is spelled three ways on the cards in his plastic sleeve, and the broker's ledger has a fourth."
+    },
+    {
+      "character": null,
+      "place": "place_somtam_cart",
+      "dialogue": "Mae Tim reads fees the way she reads labels on shrinking dresses — line by line, out loud; Ko Naing has decided the broker's fee is weather, and you cannot read weather."
+    }
+  ],
+  "turns": [
+    {
+      "id": "ko_naing_turn_1",
+      "tag": "tag_voice_deep_curiosity",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "He turns the phone mount over in his palm, thumb on the cracked bracket, and holds it out toward Lek like a question he cannot read."
+      ],
+      "dialogue": "I wonder about this thing all the time. It holds the phone that holds the money that holds the room. But the bracket is cracked and the phone still fits.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "ko_naing_turn_2",
+      "tag": "tag_buffalo_grazes_constantly",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "He sets the tea-stall glass on the cart's cutting board and taps its rim, watching the ice settle without stopping."
+      ],
+      "dialogue": "The broker eats like the buffalo at my father's village. He eats and eats and the grass keeps coming. The fee is his grass.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "object",
+        "id": "obj_coin_stack"
+      }
+    },
+    {
+      "id": "ko_naing_turn_3",
+      "tag": "tag_pressing_for_yes_or_no",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "He pulls the circle envelope from his shirt pocket and presses it flat on the cart's edge with two fingers, looking at Lek and not at the envelope."
+      ],
+      "dialogue": "Mae Tim's circle. She said the payout is mine this week if I ask. So I am asking you: will you read it, or not?",
+      "uses": "obj_share_envelope",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "ko_naing_turn_4",
+      "tag": "tag_announcing_news_to_share",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "He leans across the cart and slides the permit photo out of his plastic sleeve, laying it beside the envelope."
+      ],
+      "dialogue": "I have something to tell you. The broker wants a copy of this photo for his ledger. He says the name on it must match the name on the transfer. It does not match. It never has.",
+      "uses": "obj_permit_photo",
+      "target": {
+        "type": "object",
+        "id": "obj_share_envelope"
+      }
+    },
+    {
+      "id": "ko_naing_turn_5",
+      "tag": "tag_voicing_disagreement",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "He shakes his head hard and pushes the green rider jacket across the cart toward Lek, the sleeve catching on a coin."
+      ],
+      "dialogue": "No. I do not agree with the broker. The jacket is Bank's, he left it here, and the broker says a rider's jacket is proof of address. It is not proof of anything.",
+      "uses": "obj_green_jacket",
+      "target": {
+        "type": "object",
+        "id": "obj_permit_photo"
+      }
+    },
+    {
+      "id": "ko_naing_turn_6",
+      "tag": "tag_declining_due_to_work",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "He glances at the phone mount's clock and stands, tucking the tea-stall glass back into his shirt."
+      ],
+      "dialogue": "I have work. The tower does not wait and the broker's stall closes at eight. Read the envelope before then, or the room is let to someone else.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "object",
+        "id": "obj_phone_mount"
+      }
+    },
+    {
+      "id": "ko_naing_turn_7",
+      "tag": "tag_dismissing_fear",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "He laughs once and flicks the stack of ten-baht coins with his thumbnail, scattering two across the cart."
+      ],
+      "dialogue": "The broker is not scary at all. He is a man with a glass and a ledger, and the fee is weather — you do not read weather, you put out a bowl and wait. What is scary is the rent due tomorrow.",
+      "uses": "obj_coin_stack",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    },
+    {
+      "id": "ko_naing_turn_8",
+      "tag": "tag_hearing_stomach_growl",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "He presses his palm to his belly and looks at the som tam cart's papaya, then at the coin stack, then away."
+      ],
+      "dialogue": "My stomach is starting to growl. Pa Yong's som tam costs forty. The broker's fee costs the room. I will eat after the transfer, or I will eat after the room is gone.",
+      "uses": "obj_coin_stack",
+      "target": {
+        "type": "object",
+        "id": "obj_phone_mount"
+      }
+    }
+  ],
+  "finale": [
+    {
+      "character": "char_ko_naing",
+      "place": "place_somtam_cart",
+      "dialogue": "The envelope goes back into his shirt with the coins and the glass. He keeps his name in a plastic sleeve, and the sleeve is what the broker will see."
+    },
+    {
+      "character": null,
+      "place": "place_somtam_cart",
+      "dialogue": "Pa Yong turns the radio up. The cart's light falls on the empty cutting board, and the soi sends what it can."
+    }
+  ],
+  "turnResults": {
+    "ko_naing_turn_1": {
+      "speaker": "char_ko_naing",
+      "line": "He fits the phone into the cracked mount and the screen lights his face. The bracket holds. He does not look relieved.",
+      "bubble": ""
+    },
+    "ko_naing_turn_2": {
+      "speaker": "char_ko_naing",
+      "line": "He drinks the tea down to the ice and sets the glass back on the board. The ice keeps melting; the fee keeps standing.",
+      "bubble": ""
+    },
+    "ko_naing_turn_3": {
+      "speaker": "char_ko_naing",
+      "line": "He opens the envelope and counts the notes twice. It is short by exactly the new fee. He folds it shut and does not put it away.",
+      "bubble": "The circle envelope is short by the broker's fee"
+    },
+    "ko_naing_turn_4": {
+      "speaker": "char_ko_naing",
+      "line": "He holds the photo up beside the envelope. The name on the photo and the name on the envelope are the same name spelled two ways. The broker's ledger has a third.",
+      "bubble": "The permit photo shows a different spelling than the envelope"
+    },
+    "ko_naing_turn_5": {
+      "speaker": "char_ko_naing",
+      "line": "He takes the jacket back and folds it small. 'Bank will want this. The broker can want something else.'",
+      "bubble": ""
+    },
+    "ko_naing_turn_6": {
+      "speaker": "char_ko_naing",
+      "line": "He stands and shoulders his bag. The tea-stall glass goes back in his shirt; the envelope stays on the cart. 'Eight o'clock,' he says, and walks toward the hoarding.",
+      "bubble": "Ko Naing has left the envelope on the cart"
+    },
+    "ko_naing_turn_7": {
+      "speaker": "char_ko_naing",
+      "line": "He gathers the scattered coins and stacks them again, one by one, the way the broker stacks fees.",
+      "bubble": ""
+    },
+    "ko_naing_turn_8": {
+      "speaker": "char_ko_naing",
+      "line": "He buys nothing. He takes the coin stack and drops it into his shirt pocket, and the pocket hangs heavy against his belly.",
+      "bubble": ""
+    }
+  },
+  "lekInventory": [
+    "obj_word_notebook",
+    "obj_stamp_keys",
+    "obj_score_report"
+  ],
+  "sceneObjects": [
+    "obj_permit_photo",
+    "obj_green_jacket"
+  ],
+  "quest": {
+    "statement": "The broker at the camp gate has invented a new fee, and Ko Naing's remittance is due before the stall closes at eight. Get the fee written down in words Ko Naing can weigh, then see the envelope off when the night finishes its rounds.",
+    "stages": [
+      {
+        "id": "lvl_002_a",
+        "objective": "Get the broker's fee into words Mae Tim will vouch for.",
+        "item": "obj_word_notebook",
+        "target": "char_mae_tim",
+        "gateTurns": false,
+        "clues": [
+          "The broker's fee exists only as a number he says; to make it real, it must be written down in weighed words — the word notebook is where Lek keeps the words that cost people.",
+          "Mae Tim runs the share circle the payout comes from; her bench is the only court the broker's fee will ever face."
+        ],
+        "actions": {
+          "give": "Write the fee in plain words for Mae Tim and ask nothing for the reading",
+          "keep": "Hold the notebook back — the broker's number doesn't deserve Lek's good words",
+          "work": "Write the fee large, the way a debt should look when it's dragged into the light"
+        },
+        "speaker": "char_mae_tim",
+        "line": "Mae Tim reads the fee Lek writes in the notebook, line by line, the way she reads a label on a shrinking dress. 'So. He eats like the buffalo and bills like the district.' She lifts the camp's permit photo from her counter — 'He left this as his collateral' — and gives it over.",
+        "bubble": "Mae Tim gives Lek the permit photo the broker left behind",
+        "afterLine": "The fee is already written in weighed words; Mae Tim's verdict stands.",
+        "world": {
+          "addToLek": [
+            "obj_permit_photo"
+          ],
+          "hideSceneObjects": [
+            "obj_permit_photo"
+          ],
+          "setObjectDesc": {
+            "obj_permit_photo": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard. Tonight it is in Lek's hands, handed over by Mae Tim."
+          }
+        }
+      },
+      {
+        "id": "lvl_002_b",
+        "objective": "Put the permit photo in Ko Naing's hands — the broker's own collateral, returned.",
+        "item": "obj_permit_photo",
+        "target": "char_ko_naing",
+        "gateTurns": false,
+        "clues": [
+          "The broker claims the fee is law, but he left his permit photo as collateral in the circle's keeping — the photo is the paper that says he is the one who owes.",
+          "Ko Naing is at the cart's edge waiting on the payout; the photo belongs in his hands before the stall closes at eight."
+        ],
+        "actions": {
+          "give": "Give Ko Naing the photo outright — a man should hold his broker's paper",
+          "keep": "Hold the photo back — collateral stays in safer hands than a shirt pocket",
+          "work": "Put the photo to work as a bargaining weight at the eight-o'clock stall"
+        },
+        "speaker": "char_ko_naing",
+        "line": "Ko Naing turns the photo over twice. 'His face. His paper. He gives this to a washing machine and calls himself a bank.' He tucks it into his shirt, against the room his wife asked about, and for the first time all night the number is on his side.",
+        "bubble": "Ko Naing carries the broker's own permit photo against the remittance",
+        "afterLine": "The photo already sits against Ko Naing's chest; the broker will answer for it.",
+        "world": {
+          "removeFromLek": [
+            "obj_permit_photo"
+          ],
+          "giveCharObject": {
+            "char_ko_naing": "obj_permit_photo"
+          },
+          "setObjectDesc": {
+            "obj_permit_photo": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard. Tonight Ko Naing carries it."
+          }
+        }
+      },
+      {
+        "id": "lvl_002_c",
+        "objective": "When the last round is taken, send the payout off under a number that can be checked.",
+        "item": "obj_score_report",
+        "target": "obj_green_jacket",
+        "gateTurns": true,
+        "clues": [
+          "When the night finishes its rounds, the envelope goes to the broker's ledger — and it goes under a number that can be checked against the state's own arithmetic, the three-points-short score report Lek carries like a receipt.",
+          "At the end of the night the green jacket is still on the cart's hook where Bank left it; its name tag is the only signature the broker's ledger has never questioned."
+        ],
+        "actions": {
+          "give": "Send the payout with no mention of what the checking cost him",
+          "keep": "Copy the number and keep the fair figure — the strip's arithmetic stays his",
+          "work": "Put the checked number to work as the start of the broker's reckoning"
+        },
+        "speaker": null,
+        "line": "Lek copies the checked number onto the envelope and lays it against the green jacket's name tag, and the ledger — for once — accepts a signature that isn't the broker's. The sending goes out before the stall's light dies, and the room six hundred miles away is paid for.",
+        "bubble": "The remittance goes out under a number the broker can't inflate",
+        "afterLine": "The envelope is already in the ledger's own hand; the sending is done.",
+        "world": {}
+      }
+    ]
+  },
+  "frcGoal": {
+    "who": "char_ko_naing",
+    "objective": "Ko Naing wants the remittance read and sent before the broker's stall closes at eight.",
+    "needsStages": [
+      "lvl_002_a",
+      "lvl_002_b"
+    ],
+    "turn": "ko_naing_turn_6",
+    "rewardObject": "obj_coin_stack",
+    "line": "Ko Naing reads the envelope himself this time, slowly, the numbers holding still under his eyes. He hands Pa Yong forty for the som tam and puts the rest in the sending queue with both hands, the way you'd hand over a bird.",
+    "rewardBubble": "The remittance is read, weighed, and sent"
+  },
+  "objects": {
+    "obj_word_notebook": {
+      "name": "the word notebook",
+      "description": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank.",
+      "picture": "/img/obj_word_notebook.jpg"
+    },
+    "obj_stamp_keys": {
+      "name": "the stamp-drawer keys",
+      "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+      "picture": "/img/obj_stamp_keys.jpg"
+    },
+    "obj_score_report": {
+      "name": "the laminated score report",
+      "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+      "picture": "/img/obj_score_report.jpg"
+    },
+    "obj_permit_photo": {
+      "name": "the permit photo",
+      "description": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard.",
+      "picture": "/img/obj_permit_photo.jpg"
+    },
+    "obj_green_jacket": {
+      "name": "the green rider jacket",
+      "description": "A green delivery jacket hung on the hoarding wire, reflective stripe peeling at the shoulder, the name of no company on the back.",
+      "picture": "/img/obj_green_jacket.jpg"
+    },
+    "obj_ring_light": {
+      "name": "the ring light",
+      "description": "A collapsible ring light on a bent tripod, its white LEDs dimmed with dust, the power cord wrapped in electrical tape at the join.",
+      "picture": "/img/obj_ring_light.jpg"
+    },
+    "obj_coin_stack": {
+      "name": "the stack of ten-baht coins",
+      "description": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading.",
+      "picture": "/img/obj_coin_stack.jpg"
+    },
+    "obj_phone_mount": {
+      "name": "the phone mount",
+      "description": "Handlebar phone mount, clamp stiff with road dust, holding a cracked phone that still shows the camp-gate broker's number.",
+      "picture": "/img/obj_phone_mount.jpg"
+    },
+    "obj_tea_glass": {
+      "name": "the tea-stall glass",
+      "description": "A small glass with a chip at the rim, the sweet tea gone amber and still, a ring of it dried on the outside where a hand held it.",
+      "picture": "/img/obj_tea_glass.jpg"
+    },
+    "obj_share_envelope": {
+      "name": "the circle envelope",
+      "description": "Brown paper envelope with the share circle's payout inside, counted twice, short by one member's share, kept under Mae Tim's counter.",
+      "picture": "/img/obj_share_envelope.jpg"
+    }
+  },
+  "containers": [
+    {
+      "id": "ctn_002_holder",
+      "name": "the cart's side table",
+      "description": "A folding table lashed to the cart's flank — the mortar's rest, the change cup, and whatever Pa Yong sets down mid-rush.",
+      "objectIds": [
+        "obj_permit_photo",
+        "obj_green_jacket"
+      ]
+    }
+  ],
+  "misfit": "char_ko_naing",
+  "readings": {
+    "objectId": "obj_permit_photo",
+    "lek": "the state's spelling of a man, laminated against the rain and the landlord",
+    "frc": "proof of address, nothing more — the broker wants it, and that is all a paper is",
+    "frcWho": "char_ko_naing"
+  }
+}

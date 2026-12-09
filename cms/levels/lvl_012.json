@@ -1,0 +1,380 @@
+{
+  "id": "lvl_012",
+  "title": "the multiplying pegs",
+  "location": "place_last_rai",
+  "episodeId": null,
+  "frc": "char_kwang",
+  "cast": [
+    "char_kwang",
+    "char_mae_tim"
+  ],
+  "reward": "obj_charger_bank",
+  "opening": [
+    {
+      "character": null,
+      "place": "place_last_rai",
+      "dialogue": "The last rai is a quiet name in a loud soi, and the surveyor's pegs are bright as new teeth in the morning glory."
+    },
+    {
+      "character": "char_kwang",
+      "place": "place_last_rai",
+      "dialogue": "She steps between two pegs in her office shoes, phone held up to the light, and takes a photo of the mud on her heel."
+    },
+    {
+      "character": "char_kwang",
+      "place": "place_last_rai",
+      "dialogue": "Ta Bunma, they told me you grow the best morning glory on the strip. I've come to see it before Friday."
+    },
+    {
+      "character": null,
+      "place": "place_last_rai",
+      "dialogue": "Mae Tim reads maps with her thumbnail on the pegs and knows land is a sentence the khlong punctuates; Kwang, who stages photographs for a living, believes paper is the one honest image."
+    }
+  ],
+  "turns": [
+    {
+      "id": "kwang_turn_1",
+      "tag": "tag_only_cares_about_one",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She holds her phone mount up to the light and tilts it so the peg row lines up behind the screen."
+      ],
+      "dialogue": "The agent only cares about the plot line — the rest of the soi could be a parking lot. I care about how it photographs.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "object",
+        "id": "obj_score_report"
+      }
+    },
+    {
+      "id": "kwang_turn_2",
+      "tag": "tag_cant_make_it_back",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She scrolls her phone with one thumb and presses the orange vest against her chest with the other."
+      ],
+      "dialogue": "My driver can't make it back out here — the road floods past the khlong. I'll have to walk out in these shoes.",
+      "uses": "obj_vest_orange",
+      "target": {
+        "type": "object",
+        "id": "obj_phone_mount"
+      }
+    },
+    {
+      "id": "kwang_turn_3",
+      "tag": "tag_we_were_so_bored",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She flips the laminated score report over and fans herself with it, then sets it face-up on the biscuit tin."
+      ],
+      "dialogue": "The pitch meeting was so boring I drew the soi from memory on the back of the agenda. My boss said it looked like a village.",
+      "uses": "obj_score_report",
+      "target": {
+        "type": "object",
+        "id": "obj_biscuit_tin"
+      }
+    },
+    {
+      "id": "kwang_turn_4",
+      "tag": "tag_noticing_someone_aged",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She looks at the orange vest on the fence post, then at Lek, and holds the vest up against his shoulders."
+      ],
+      "dialogue": "You've aged since the copy shop days — the exam, was it? I heard three points. My mother still thinks I work in a bank.",
+      "uses": "obj_vest_orange",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "kwang_turn_5",
+      "tag": "tag_refusing_an_offer",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She pushes the circle envelope back across the biscuit tin with two fingers, not looking at it."
+      ],
+      "dialogue": "I don't want the share circle's money. I want the plot to stay a plot — on paper, at least. Paper is honest, phi; it's the one photograph that can't be staged.",
+      "uses": "obj_share_envelope",
+      "target": {
+        "type": "object",
+        "id": "obj_biscuit_tin"
+      }
+    },
+    {
+      "id": "kwang_turn_6",
+      "tag": "tag_realizing_the_truth",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She snaps her fingers and points at the score report, then at the pegs, then at the report again."
+      ],
+      "dialogue": "Now I know — the agent's map and the deed don't match. The pegs are on the wrong side of the khlong line.",
+      "uses": "obj_score_report",
+      "target": {
+        "type": "object",
+        "id": "obj_phone_mount"
+      }
+    },
+    {
+      "id": "kwang_turn_7",
+      "tag": "tag_offering_food_for_thought",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She sets the phone mount down on the biscuit tin and taps the tin's lid twice."
+      ],
+      "dialogue": "It's something to think about — a quiet name in a loud soi, and the loudest thing here is a peg. What's in the tin?",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "object",
+        "id": "obj_biscuit_tin"
+      }
+    },
+    {
+      "id": "kwang_turn_8",
+      "tag": "tag_whats_in_there",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She lifts the biscuit tin's lid with one thumb and peers inside, the orange vest draped over her arm."
+      ],
+      "dialogue": "What's in there — ledgers? The whole strip's books in a biscuit tin, and the developer's agent thinks he's buying a field.",
+      "uses": "obj_vest_orange",
+      "target": {
+        "type": "object",
+        "id": "obj_biscuit_tin"
+      }
+    }
+  ],
+  "finale": [
+    {
+      "character": "char_kwang",
+      "place": "place_last_rai",
+      "dialogue": "She walks out along the khlong path, phone mount in her bag, and does not look back at the pegs."
+    },
+    {
+      "character": null,
+      "place": "place_last_rai",
+      "dialogue": "The morning glory closes for the afternoon. The pegs stay bright, a loud name in a quiet soi, until someone pulls them."
+    }
+  ],
+  "turnResults": {
+    "kwang_turn_1": {
+      "speaker": "char_kwang",
+      "line": "She lowers the phone and the peg row slides out of frame. 'The plot line is all they see. I see the morning glory, and I see what it would look like plated.'",
+      "bubble": ""
+    },
+    "kwang_turn_2": {
+      "speaker": "char_kwang",
+      "line": "She pockets the phone and folds the orange vest over her arm. 'The driver's gone. I'll walk to the wat and call from there — the signal's better by the bend.'",
+      "bubble": ""
+    },
+    "kwang_turn_3": {
+      "speaker": "char_kwang",
+      "line": "She sets the score report face-up on the tin. The laminate catches the light, and the exam scores show through: three points short, in red.",
+      "bubble": "Kwang has seen the score report"
+    },
+    "kwang_turn_4": {
+      "speaker": "char_kwang",
+      "line": "She lets the vest drop back onto the fence post. 'Three points. My mother still thinks I work in a bank, and I let her — it's easier than the truth.'",
+      "bubble": ""
+    },
+    "kwang_turn_5": {
+      "speaker": "char_kwang",
+      "line": "She leaves the envelope where it lies. 'The circle's money is for the soi. The plot is for the campaign. Don't mix them — the agent already tried.'",
+      "bubble": ""
+    },
+    "kwang_turn_6": {
+      "speaker": "char_kwang",
+      "line": "She taps the report against the nearest peg. 'The agent's map has the boundary on this side. The deed, if it's in that tin, will say the other. Friday's cash is for a plot he doesn't own.'",
+      "bubble": "Kwang has found the boundary error"
+    },
+    "kwang_turn_7": {
+      "speaker": "char_kwang",
+      "line": "She lifts the lid a crack. 'Ledgers. The strip's books. If the deed's in there too, the agent's offer is a bet against a biscuit tin.'",
+      "bubble": ""
+    },
+    "kwang_turn_8": {
+      "speaker": "char_kwang",
+      "line": "She sets the lid back down and steps away from the tin. 'I came to photograph a field. Now I want to see the paper that says whose field it is.'",
+      "bubble": ""
+    }
+  },
+  "lekInventory": [
+    "obj_score_report",
+    "obj_biscuit_tin",
+    "obj_stamp_keys"
+  ],
+  "sceneObjects": [
+    "obj_letter_washed",
+    "obj_charger_bank"
+  ],
+  "quest": {
+    "statement": "The agent's map and the deed don't match, and the surveyor's pegs multiply every morning. Give the mismatch a witness the soi trusts — set Mae Tim's eye on the numbers, then enter the last rai's copy in the strip's books when the night finishes its rounds.",
+    "stages": [
+      {
+        "id": "lvl_012_a",
+        "objective": "Get Mae Tim's eye on the map that doesn't match the deed.",
+        "item": "obj_score_report",
+        "target": "char_mae_tim",
+        "gateTurns": false,
+        "clues": [
+          "Kwang's map and the deed disagree, and a disagreement between numbers is decided by the eye that has kept the strip's money straight for nine years — the score report is the paper that says Lek counts honestly even when the counting costs him.",
+          "Mae Tim reads labels the way surveyors read theodolites; she is the one at the rai who can look at the agent's map and say which line is lying."
+        ],
+        "actions": {
+          "give": "Show Mae Tim the map for free — her eye is the soi's, not his",
+          "keep": "Hold the report back — the state's paper is no match for a khlong",
+          "work": "Put her reading to work as the mismatch's wage: witnessed, thumbnailed, said aloud"
+        },
+        "speaker": "char_mae_tim",
+        "line": "Mae Tim reads the map against the deed twice, thumbnail on each peg mark. 'The pegs are on the wrong side of the khlong. That's not a survey, that's a prediction.' From her basket she lifts the letter the drum once washed — the district's old notice, half an address, kept for the paper — 'You'll want something the agent's never seen. Everyone's seen this district's letters except the district.'",
+        "bubble": "Mae Tim gives Lek the washed district letter",
+        "afterLine": "The mismatch is already witnessed; the letter is already given.",
+        "world": {
+          "addToLek": [
+            "obj_letter_washed"
+          ],
+          "hideSceneObjects": [
+            "obj_letter_washed"
+          ],
+          "setObjectDesc": {
+            "obj_letter_washed": "Letter run through a machine, address blurred to a grey ghost, stamp still legible. Tonight it is in Lek's hands, handed over by Mae Tim."
+          }
+        }
+      },
+      {
+        "id": "lvl_012_b",
+        "objective": "Give Kwang the washed letter — the district paper the agent never saw.",
+        "item": "obj_letter_washed",
+        "target": "char_kwang",
+        "gateTurns": false,
+        "clues": [
+          "Kwang's case against the pegs needs one document the agent can't have pre-read, and the washed district letter — blue ghosts, half an address, kept through the drum — is the only district paper on the strip nobody has used yet.",
+          "Kwang is at the rai with the deed in her phone case; the letter belongs in her hand before the walk out past the flooded khlong."
+        ],
+        "actions": {
+          "give": "Give Kwang the letter outright — the last rai needs its clerk",
+          "keep": "Hold the letter back — district paper belongs to the district, even ruined",
+          "work": "Put the letter to work as the case's hinge: the district's own silence, in writing"
+        },
+        "speaker": "char_kwang",
+        "line": "Kwang reads the washed letter against the morning light, the blue ghosts yielding their half-address. 'The district wrote to this rai once and never followed up. That's the whole scandal in one sentence.' She sleeves it with the deed, official beside ruined, and the plot stops being a product and starts being a place.",
+        "bubble": "Kwang sleeves the washed letter with the deed",
+        "afterLine": "The letter already rides with the deed; the plot is already a place.",
+        "world": {
+          "removeFromLek": [
+            "obj_letter_washed"
+          ],
+          "giveCharObject": {
+            "char_kwang": "obj_letter_washed"
+          },
+          "setObjectDesc": {
+            "obj_letter_washed": "Letter run through a machine, address blurred to a grey ghost, stamp still legible. Tonight Kwang carries it."
+          }
+        }
+      },
+      {
+        "id": "lvl_012_c",
+        "objective": "When the last round is taken, enter the last rai's copy in the strip's books.",
+        "item": "obj_biscuit_tin",
+        "target": "obj_charger_bank",
+        "gateTurns": true,
+        "clues": [
+          "When the night finishes its rounds, the mismatch must exist somewhere the pegs can't multiply — the biscuit tin of ledgers is the one record on the strip that has outlived every map ever drawn of it.",
+          "At the end of the night the charger bank comes off the dying phone, full; it is the power that lets the deed's photograph travel with the entry, proof and record leaving together."
+        ],
+        "actions": {
+          "give": "Enter the rai for free — the books belong to the soi that feeds them",
+          "keep": "Enter it and keep the original page — copies are for clerks, truth keeps to the tin",
+          "work": "Put the entry to work as the rai's title deed of record: kept, pinned, sent"
+        },
+        "speaker": null,
+        "line": "Lek enters the rai in the tin — pegs on the wrong side, khlong true, letter witnessed — and pins the deed's photograph to the page. The charger bank, full, goes back into Kwang's bag for the walk out. Whatever the agent draws tomorrow, the strip's copy of the last rai is already true, already kept, already sent ahead.",
+        "bubble": "The last rai enters the strip's books, photograph pinned",
+        "afterLine": "The entry already stands; the photograph already travels.",
+        "world": {}
+      }
+    ]
+  },
+  "frcGoal": {
+    "who": "char_kwang",
+    "objective": "Kwang wants the mismatch documented before the agent redraws the map.",
+    "needsStages": [
+      "lvl_012_a",
+      "lvl_012_b"
+    ],
+    "turn": "kwang_turn_6",
+    "rewardObject": "obj_ring_light",
+    "line": "Kwang photographs the pegs from the khlong's true side, the washed letter's half-address in the frame's corner, and sends it to the one colleague who still answers. 'Wrong side of the water,' she captions it. 'As usual.' The phone survives on the charger bank just long enough.",
+    "rewardBubble": "The mismatch is photographed from the true side"
+  },
+  "objects": {
+    "obj_score_report": {
+      "name": "the laminated score report",
+      "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+      "picture": "/img/obj_score_report.jpg"
+    },
+    "obj_biscuit_tin": {
+      "name": "the biscuit tin of ledgers",
+      "description": "A square biscuit tin with a dented lid and three vendors' books inside, each page ruled by a different hand, the tin's corners soft with handling.",
+      "picture": "/img/obj_biscuit_tin.jpg"
+    },
+    "obj_stamp_keys": {
+      "name": "the stamp-drawer keys",
+      "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+      "picture": "/img/obj_stamp_keys.jpg",
+      "helps": [
+        "obj_biscuit_tin"
+      ]
+    },
+    "obj_letter_washed": {
+      "name": "the washed letter",
+      "description": "Letter run through a machine, address blurred to a grey ghost, stamp still legible.",
+      "picture": "/img/obj_letter_washed.jpg"
+    },
+    "obj_charger_bank": {
+      "name": "the charger bank",
+      "description": "A palm-sized power bank, scuffed gray, with a strip of green tape on one side and a charge light that goes from red to white. It never stops buzzing — notifications lighting its face every few breaths, pulling the eye like a mosquito in the ear.",
+      "picture": "/img/obj_charger_bank.jpg",
+      "penalty": true
+    },
+    "obj_ring_light": {
+      "name": "the ring light",
+      "description": "A collapsible ring light on a bent tripod, its white LEDs dimmed with dust, the power cord wrapped in electrical tape at the join.",
+      "picture": "/img/obj_ring_light.jpg"
+    },
+    "obj_phone_mount": {
+      "name": "the phone mount",
+      "description": "Handlebar phone mount, clamp stiff with road dust, holding a cracked phone that still shows the camp-gate broker's number.",
+      "picture": "/img/obj_phone_mount.jpg"
+    },
+    "obj_vest_orange": {
+      "name": "the orange queue vest",
+      "description": "Orange safety vest with a torn shoulder seam, worn over the one good shirt, washed on Sundays in the first slot.",
+      "picture": "/img/obj_vest_orange.jpg"
+    },
+    "obj_share_envelope": {
+      "name": "the circle envelope",
+      "description": "Brown paper envelope with the share circle's payout inside, counted twice, short by one member's share, kept under Mae Tim's counter.",
+      "picture": "/img/obj_share_envelope.jpg"
+    }
+  },
+  "containers": [
+    {
+      "id": "ctn_012_holder",
+      "name": "the field shed's plank table",
+      "description": "A plank door on two concrete blocks inside the field shed — seed packets, the string line, and what the day's work set down.",
+      "objectIds": [
+        "obj_letter_washed",
+        "obj_charger_bank"
+      ]
+    }
+  ],
+  "misfit": "char_kwang",
+  "readings": {
+    "objectId": "obj_letter_washed",
+    "lek": "half an address that outranks the agent's map",
+    "frc": "the district's own handwriting — the one photograph the developer never got to stage",
+    "frcWho": "char_kwang"
+  }
+}
