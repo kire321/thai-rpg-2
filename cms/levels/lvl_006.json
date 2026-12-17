@@ -1,0 +1,389 @@
+{
+ "id": "lvl_006",
+ "title": "the count in the frame",
+ "location": "place_last_rai",
+ "episodeId": null,
+ "frc": "char_kwang",
+ "cast": [
+  "char_kwang",
+  "char_je_fah"
+ ],
+ "reward": "obj_charger_bank",
+ "opening": [
+  {
+   "character": null,
+   "place": "place_last_rai",
+   "dialogue": "The last rai lies flat under the diesel haze, wet clay and a buffalo chewing at the field's edge. Kwang stands at the fence post with the phone mount clamped tight, filming the field as if it were a thing that could be sent."
+  },
+  {
+   "character": "char_kwang",
+   "place": "place_last_rai",
+   "dialogue": "Dawn after tomorrow they raise the wall at the field's far edge. Every ten-baht coin the soi lays on that mortar is a pole in the ground — and I'm the one who makes the district see it."
+  },
+  {
+   "character": "char_je_fah",
+   "place": "place_last_rai",
+   "dialogue": "Je Fah tips the coin stack onto the mortar's flat top and squares it with two fingers. 'Every pledge I weigh against my stock,' she says, 'so the merit comes out even. Nothing gets counted twice.'"
+  },
+  {
+   "character": null,
+   "place": "place_last_rai",
+   "dialogue": "Kwang swings the phone mount toward the mortar and taps record. The frame fills with coins; the scale, the two piles, the small arguments over them — all of it lands soft, and he does not reach for the ring."
+  }
+ ],
+ "turns": [
+  {
+   "id": "kwang_turn_1",
+   "tag": "tag_b2_001",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "He swings the phone mount toward the mortar, where the coin stack will sit, and checks the histogram against the sky."
+   ],
+   "dialogue": "Je Fah says 'watch my shop for a sec, yeah?' to anyone standing still — she's off to calibrate her scale. I'm filming the bench either way. The frame keeps the shop.",
+   "uses": "obj_phone_mount",
+   "target": {
+    "type": "object",
+    "id": "obj_mortar"
+   }
+  },
+  {
+   "id": "kwang_turn_2",
+   "tag": "tag_join_group_photo",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "He lifts the laundry basket of donated goods onto the grass, pats its rim flat, and widens the shot to hold it."
+   ],
+   "dialogue": "Come and take a picture with us — squeeze in by the mortar. The district fund loves a full bench. A full bench is proof the soi shows up.",
+   "uses": "obj_laundry_basket",
+   "target": {
+    "type": "object",
+    "id": "obj_mortar"
+   }
+  },
+  {
+   "id": "kwang_turn_3",
+   "tag": "tag_noticing_someone_aged",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "He turns the phone mount on himself for one beat, an aside for the film he hasn't shot yet."
+   ],
+   "dialogue": "He's really aged — the uncle who mortared the last wall. I framed this field at the first raising and he was a boy. The district needs both frames.",
+   "uses": "obj_phone_mount",
+   "target": {
+    "type": "character",
+    "id": "char_kwang"
+   }
+  },
+  {
+   "id": "kwang_turn_4",
+   "tag": "tag_b2_035",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "He hangs the orange vest over the phone mount's top edge, flagging the live corner of the shot."
+   ],
+   "dialogue": "Could you keep it down a bit while I'm rolling? The orange vest on the mount means the field is live. That's the whole signal the soi needs.",
+   "uses": "obj_vest_orange",
+   "target": {
+    "type": "object",
+    "id": "obj_phone_mount"
+   }
+  },
+  {
+   "id": "kwang_turn_5",
+   "tag": "tag_b2_036",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "He holds the phone mount very still against his chest, the way a man holds a lantern in wind."
+   ],
+   "dialogue": "We live near each other — this field, that wall, these poles. The district calls it a community fund; the frame calls it a neighborhood. I just hold the line between the two names.",
+   "uses": "obj_phone_mount",
+   "target": {
+    "type": "character",
+    "id": "char_kwang"
+   }
+  },
+  {
+   "id": "kwang_turn_6",
+   "tag": "tag_we_live_nearby",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "He lifts the last coin off the mortar's rim, calls the goodbye over his shoulder without turning, and checks the frame first."
+   ],
+   "dialogue": "See you around, okay — dawn after tomorrow, first pole. I'll have the camera up before the coffee. Tell the wall to be ready for its close-up.",
+   "uses": "obj_mortar",
+   "target": {
+    "type": "character",
+    "id": "char_kwang"
+   }
+  },
+  {
+   "id": "kwang_turn_7",
+   "tag": "tag_b2_040",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "He cocks his head at the floodlights, then swings the phone mount toward the sound at the field's far edge."
+   ],
+   "dialogue": "Does my next-door neighbor keep a dog? Something's been barking at those lights all night. If it's hers it's in the film; if it's a stray it's in the film. Either way it signs the frame.",
+   "uses": "obj_laundry_basket",
+   "target": {
+    "type": "object",
+    "id": "obj_mortar"
+   }
+  },
+  {
+   "id": "kwang_turn_8",
+   "tag": "tag_b2_034",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "He lays the laundry basket flat on the bench as a steadier, and settles the phone mount on it."
+   ],
+   "dialogue": "That's the take. The district gets its proof before the fund closes, and the poles stand by morning. Don't move anything — the bench looks like the soi, and the soi is the shot.",
+   "uses": "obj_phone_mount",
+   "target": {
+    "type": "object",
+    "id": "obj_mortar"
+   }
+  }
+ ],
+ "finale": [
+  {
+   "character": "char_kwang",
+   "place": "place_last_rai",
+   "dialogue": "Kwang hands the funeral gimbal back toward Lek, nudged close enough for him to hold. 'That's the wall's first page,' he says. 'The district will want the second one at the raising.'"
+  },
+  {
+   "character": null,
+   "place": "place_last_rai",
+   "dialogue": "Je Fah pockets the notebook without asking what was in it. The coin stack sits warm in Kwang's palm from the count, the buffalo keeps eating at the field's edge as the light turns — and behind him the soi is still talking, all of it on the audio, none of it in the frame."
+  }
+ ],
+ "turnResults": {
+  "kwang_turn_1": {
+   "speaker": "char_kwang",
+   "line": "She frames the mortar against the field and the buffalo, and the shot looks like a postcard from a place that no longer exists.",
+   "bubble": ""
+  },
+  "kwang_turn_2": {
+   "speaker": "char_kwang",
+   "line": "She folds the basket's rim and sets it beside the mortar. The two objects sit together like a before and after.",
+   "bubble": ""
+  },
+  "kwang_turn_3": {
+   "speaker": "char_kwang",
+   "line": "The buffalo keeps eating. Kwang keeps filming. Neither of them stops for the other.",
+   "bubble": ""
+  },
+  "kwang_turn_4": {
+   "speaker": "char_kwang",
+   "line": "She smooths the orange vest flat on the basket and says nothing about her mother for a long moment.",
+   "bubble": ""
+  },
+  "kwang_turn_5": {
+   "speaker": "char_kwang",
+   "line": "She waits. The phone mount trembles slightly in her hand, the way a hand does when it has been holding a question too long.",
+   "bubble": ""
+  },
+  "kwang_turn_6": {
+   "speaker": "char_kwang",
+   "line": "She peels back the tape on the menu and reads Mint's handwriting aloud, then laughs once, without humor.",
+   "bubble": ""
+  },
+  "kwang_turn_7": {
+   "speaker": "char_kwang",
+   "line": "She takes a bite, chews, and sets the container down. 'It's good,' she says. 'That's the problem.'",
+   "bubble": "Kwang has tasted Mint's fusion som tam"
+  },
+  "kwang_turn_8": {
+   "speaker": "char_kwang",
+   "line": "She picks up the phone mount and turns it off. The screen goes dark; the mortar sits in the last daylight like something waiting to be claimed.",
+   "bubble": ""
+  }
+ },
+ "lekInventory": [
+  "obj_stamp_keys",
+  "obj_biscuit_tin",
+  "obj_word_notebook"
+ ],
+ "sceneObjects": [
+  "obj_coin_stack"
+ ],
+ "quest": {
+  "statement": "Kwang needs the pole collection to look like a community building itself before dawn after tomorrow — the district's fund closes the moment the light goes wrong. Get the coin stack past Je Fah's scale and into Kwang's hands, and the wall gets its poles.",
+  "stages": [
+   {
+    "id": "lvl_006_a",
+    "objective": "Get the campaign a name that sells without lying.",
+    "item": "obj_word_notebook",
+    "target": "char_je_fah",
+    "gateTurns": false,
+    "clues": [
+     "Kwang's 'Heritage Fusion' lies and Pa Yong's silence lies the other way; a name that sells without lying lives where the soi's words are actually kept — in Lek's word notebook.",
+     "Je Fah has sold out a rack in nine minutes without ever lying twice; she is at the rai's edge, watching the frame and the buffalo with professional interest."
+    ],
+    "actions": {
+     "give": "Let Je Fah take the word for free — the soi's words shouldn't have a toll",
+     "keep": "Hold the notebook back — his words aren't a brand's raw material",
+     "work": "Put the word to work at a market rate: paid, chosen, and spelled the soi's way"
+    },
+    "speaker": "char_je_fah",
+    "line": "Je Fah takes the word notebook from you and reads the pledge list aloud, ticking names against her stock; the coin stack has come off the bench into your keeping, ten pieces counted twice.",
+    "bubble": "Je Fah pays the word's fee from the cart's coin stack",
+    "afterLine": "The name is already chosen and already paid for.",
+    "world": {
+     "addToLek": [
+      "obj_coin_stack"
+     ],
+     "hideSceneObjects": [
+      "obj_coin_stack"
+     ],
+     "setObjectDesc": {
+      "obj_coin_stack": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading. Tonight it is in Lek's hands, handed over by Je Fah."
+     }
+    }
+   },
+   {
+    "id": "lvl_006_b",
+    "objective": "Give Kwang the word's fee to hold as Pa Yong's stake.",
+    "item": "obj_coin_stack",
+    "target": "char_kwang",
+    "gateTurns": false,
+    "clues": [
+     "Kwang can't pay Pa Yong until the brand's money lands, but the word's fee — the coin stack Lek holds — is money already in the frame, and holding it is the honestst thing the shoot can do.",
+     "Kwang is at the rai waiting on the frame; the coins belong in her hands as the stake that says the mortar stays Pa Yong's."
+    ],
+    "actions": {
+     "give": "Give Kwang the stake outright — the shoot needs it more than his pocket does",
+     "keep": "Hold the coins back — a stake is only real if the staker keeps watching it",
+     "work": "Put the stake to work as the contract's first line: mortar stays hers"
+    },
+    "speaker": "char_kwang",
+    "line": "Kwang takes the stack into the frame's best light and counts it once for the fund and once for the camera. Only the second count is in focus.",
+    "bubble": "Kwang holds the word's fee as the mortar's stake",
+    "afterLine": "The stake already sits in Kwang's fist with a receipt to match.",
+    "world": {
+     "removeFromLek": [
+      "obj_coin_stack"
+     ],
+     "giveCharObject": {
+      "char_kwang": "obj_coin_stack"
+     },
+     "setObjectDesc": {
+      "obj_coin_stack": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading. Tonight Kwang carries it."
+     }
+    }
+   },
+   {
+    "id": "lvl_006_c",
+    "objective": "When the last round is taken, set the strip's books against the footage.",
+    "item": "obj_biscuit_tin",
+    "target": "obj_gimbal",
+    "gateTurns": true,
+    "clues": [
+     "When the night finishes its rounds, the shoot's debts — the word, the stake, the hour — need to exist in the only ledger the soi audits: the biscuit tin of ledgers, in Lek's small hand.",
+     "At the end of the night the brand's gimbal comes off the tripod, still warm; it is the witness that the footage and the books describe the same rai."
+    ],
+    "actions": {
+     "give": "Enter the shoot in the books and give the brand a clean copy, free",
+     "keep": "Enter the shoot and keep the original — copies are for Seoul, truth stays in the tin",
+     "work": "Put the entry to work as the invoice's shadow: what the brand owes, written first"
+    },
+    "speaker": null,
+    "line": "The biscuit tin of ledgers comes out from under the bench and settles against the funeral gimbal's case. Kwang frames the pair and does not open either — the frame has already decided what the night says.",
+    "bubble": "The shoot enters the strip's books, witnessed by the lens",
+    "afterLine": "The entry already stands in the tin; the rai's copy is already sent.",
+    "world": {}
+   }
+  ]
+ },
+ "frcGoal": {
+  "who": "char_kwang",
+  "objective": "Kwang wants the shot finished and sent before the brand call.",
+  "needsStages": [
+   "lvl_006_a",
+   "lvl_006_b"
+  ],
+  "turn": "kwang_turn_7",
+  "rewardObject": "obj_charger_bank",
+  "line": "Kwang frames the last take — mortar, tarp, the buffalo refusing to care — and sends it with the honest name in the caption. Her phone, at five percent and holding, makes it onto the camp's charger bank with eleven seconds to spare. 'Arrived,' she says, to nobody, to the rai.",
+  "rewardBubble": "The shot sends with its honest name"
+ },
+ "objects": {
+  "obj_stamp_keys": {
+   "name": "the stamp-drawer keys",
+   "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+   "picture": "/img/obj_stamp_keys.jpg",
+   "helps": [
+    "obj_biscuit_tin"
+   ]
+  },
+  "obj_biscuit_tin": {
+   "name": "the biscuit tin of ledgers",
+   "description": "A square biscuit tin with a dented lid and three vendors' books inside, each page ruled by a different hand, the tin's corners soft with handling.",
+   "picture": "/img/obj_biscuit_tin.jpg"
+  },
+  "obj_word_notebook": {
+   "name": "the word notebook",
+   "description": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank.",
+   "picture": "/img/obj_word_notebook.jpg"
+  },
+  "obj_coin_stack": {
+   "name": "the stack of ten-baht coins",
+   "description": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading.",
+   "picture": "/img/obj_coin_stack.jpg"
+  },
+  "obj_gimbal": {
+   "name": "the funeral gimbal",
+   "description": "A handheld gimbal with a phone clamp, one arm taped where it was dropped at a funeral livestream, the motor still whining softly when switched on.",
+   "picture": "/img/obj_gimbal.jpg"
+  },
+  "obj_letter_washed": {
+   "name": "the washed letter",
+   "description": "Letter run through a machine, address blurred to a grey ghost, stamp still legible.",
+   "picture": "/img/obj_letter_washed.jpg"
+  },
+  "obj_charger_bank": {
+   "name": "the charger bank",
+   "description": "A palm-sized power bank, scuffed gray, with a strip of green tape on one side and a charge light that goes from red to white. It never stops buzzing — notifications lighting its face every few breaths, pulling the eye like a mosquito in the ear.",
+   "picture": "/img/obj_charger_bank.jpg",
+   "penalty": true
+  },
+  "obj_phone_mount": {
+   "name": "the phone mount",
+   "description": "Handlebar phone mount, clamp stiff with road dust, holding a cracked phone that still shows the camp-gate broker's number.",
+   "picture": "/img/obj_phone_mount.jpg"
+  },
+  "obj_mortar": {
+   "name": "the granite mortar",
+   "description": "Heavy granite mortar, chipped at the rim, used at the som tam cart to pound the day's first chilies before the soi wakes.",
+   "picture": "/img/obj_mortar.jpg"
+  },
+  "obj_laundry_basket": {
+   "name": "the laundry basket",
+   "description": "A red plastic basket with one handle cracked and taped, holding one good shirt, one work shirt, and a folded slip of paper on top.",
+   "picture": "/img/obj_laundry_basket.jpg"
+  },
+  "obj_vest_orange": {
+   "name": "the orange queue vest",
+   "description": "Orange safety vest with a torn shoulder seam, worn over the one good shirt, washed on Sundays in the first slot.",
+   "picture": "/img/obj_vest_orange.jpg"
+  }
+ },
+ "containers": [
+  {
+   "id": "ctn_006_holder",
+   "name": "the field shed's plank table",
+   "description": "A plank door on two concrete blocks inside the field shed — seed packets, the string line, and what the day's work set down.",
+   "objectIds": [
+    "obj_coin_stack"
+   ],
+   "picture": "/img/ctn_plank_table.jpg"
+  }
+ ],
+ "misfit": "char_kwang",
+ "readings": {
+  "objectId": "obj_coin_stack",
+  "lek": "the wall's height told in ten-baht pieces — you count them and the poles stand up",
+  "frc": "proof the soi still builds itself, one frame at a time, and the fund stays open as long as the frame holds",
+  "frcWho": "char_kwang"
+ }
+}

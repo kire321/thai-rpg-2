@@ -1,0 +1,382 @@
+{
+ "id": "lvl_005",
+ "title": "the tide in the tin",
+ "location": "place_laundromat",
+ "episodeId": null,
+ "frc": "char_je_fah",
+ "cast": [
+  "char_je_fah",
+  "char_mae_tim"
+ ],
+ "reward": "obj_chalk_board",
+ "opening": [
+  {
+   "character": null,
+   "place": "place_laundromat",
+   "dialogue": "Every drum at Saduek Sak 24 turns other people's week into a wet knot and calls it clean. The debt that waits in water is patient, Je Fah says, and she says it like stock — something you hold through the flood."
+  },
+  {
+   "character": "char_je_fah",
+   "place": "place_laundromat",
+   "dialogue": "Listen. The machines on the left are the whole soi's week — the nurse's uniforms, the camp's towels. Then this rain came in, and the khlong kept what it was owed."
+  },
+  {
+   "character": "char_je_fah",
+   "place": "place_laundromat",
+   "dialogue": "Mae Tim pulled a letter out of a donated bag this morning, ran through the drum. Ink goes a grey ghost, but a stamp is a stamp. She wants the tin read against it before she decides the thing is alive."
+  },
+  {
+   "character": null,
+   "place": "place_laundromat",
+   "dialogue": "Je Fah counts the laundry like merit: nothing enters this shop that she does not add to a column. The washed letter on the counter is the one thing tonight nobody has priced."
+  }
+ ],
+ "turns": [
+  {
+   "id": "je_fah_turn_1",
+   "tag": "tag_b2_003",
+   "speaker": "char_je_fah",
+   "stage_directions": [
+    "She nods at the queue board, then tips her chin at the row of drums turning with other people's washing."
+   ],
+   "dialogue": "All the washing machines are taken tonight — the soi brought its whole week down in one flood. Eight drums and not a slot free. There's no drum for a debt to dry in either.",
+   "uses": "obj_chalk_board",
+   "target": {
+    "type": "character",
+    "id": "char_je_fah"
+   }
+  },
+  {
+   "id": "je_fah_turn_2",
+   "tag": "tag_b2_004",
+   "speaker": "char_je_fah",
+   "stage_directions": [
+    "She checks the dryer's timer, then jiggles the change key on its wrist-tie and holds it up to the light."
+   ],
+   "dialogue": "How many more minutes till it's done? Nine, maybe ten — the dryer's holding the camp's whole week. And this key goes back on its hook at first light, or Mae Tim counts it against the shop.",
+   "uses": "obj_change_key",
+   "target": {
+    "type": "object",
+    "id": "obj_tea_glass"
+   }
+  },
+  {
+   "id": "je_fah_turn_3",
+   "tag": "tag_b2_006",
+   "speaker": "char_je_fah",
+   "stage_directions": [
+    "She lifts a wet nurse's uniform from the drum, pinches the soapy cuff, and pushes the detergent box toward him."
+   ],
+   "dialogue": "Can I get a bit more detergent? The nurse's set came out still soapy and the box is low — the counter keeps the good powder behind the jars.",
+   "uses": "obj_letter_washed",
+   "target": {
+    "type": "character",
+    "id": "char_je_fah"
+   }
+  },
+  {
+   "id": "je_fah_turn_4",
+   "tag": "tag_b2_005",
+   "speaker": "char_je_fah",
+   "stage_directions": [
+    "She keeps both hands flat on the biscuit tin like a till and nods at the coin slot, her chin doing the asking."
+   ],
+   "dialogue": "Could you drop the coins in for me? My hands are full with the camp's order and the corner dryer won't turn for promises — it wants two coins and the key's tie.",
+   "uses": "obj_biscuit_tin",
+   "target": {
+    "type": "character",
+    "id": "char_bank"
+   }
+  },
+  {
+   "id": "je_fah_turn_5",
+   "tag": "tag_b2_007",
+   "speaker": "char_je_fah",
+   "stage_directions": [
+    "She points at an empty peg above the counter where a towel has been untied from its rope and notes the wire is newly slack."
+   ],
+   "dialogue": "One of my clothes went missing, phi. The camp's grey towel was on this line an hour ago and the rope is slack. Nobody carried a towel past the hoarding, so it went missing in here.",
+   "uses": "obj_share_envelope",
+   "target": {
+    "type": "character",
+    "id": "char_mae_tim"
+   }
+  },
+  {
+   "id": "je_fah_turn_6",
+   "tag": "tag_b2_008",
+   "speaker": "char_je_fah",
+   "stage_directions": [
+    "She folds a patterned blouse across both arms and holds it out toward Mae Tim, her voice pitched polite and low."
+   ],
+   "dialogue": "This one is not mine, and the name tape says it belongs across the soi. Is this yours, elder? I folded it so it wouldn't wrinkle — tell me whose column it goes back in.",
+   "uses": "obj_word_notebook",
+   "target": {
+    "type": "character",
+    "id": "char_je_fah"
+   }
+  },
+  {
+   "id": "je_fah_turn_7",
+   "tag": "tag_b2_013",
+   "speaker": "char_je_fah",
+   "stage_directions": [
+    "She sets the folded towels down at the counter and taps the laminated price list beside the key hook."
+   ],
+   "dialogue": "How much is it, all told? Eight loads, folded and counted. Before I carry the camp's order across the soi I need the counter's number, so the night's column closes clean.",
+   "uses": "obj_chalk_board",
+   "target": {
+    "type": "object",
+    "id": "obj_word_notebook"
+   }
+  },
+  {
+   "id": "je_fah_turn_8",
+   "tag": "tag_everything_under_control",
+   "speaker": "char_je_fah",
+   "stage_directions": [
+    "She folds the deed bag's string back into its knot, pats the bag flat, and folds her hands over it."
+   ],
+   "dialogue": "The flood only spoiled the week's washing. The shop is still standing and the fan still spins — everything is under control, phi. The machines are turning on schedule. Everything in the shop is in the column.",
+   "uses": "obj_deed_bag",
+   "target": {
+    "type": "character",
+    "id": "char_je_fah"
+   }
+  }
+ ],
+ "finale": [
+  {
+   "character": null,
+   "place": "place_laundromat",
+   "dialogue": "Je Fah pins the washed letter flat against the fan cage and sets a coin on one corner to hold it. The drum turns on the nurse's uniforms; the letter sits still under the coin. In the tin, Mae Tim's old line closes at a number that does not end, and the machines keep their own count."
+  }
+ ],
+ "turnResults": {
+  "je_fah_turn_1": {
+   "speaker": "char_je_fah",
+   "line": "She wipes the queue board clean with her sleeve. 'Write the appraiser's name on it anyway. If she comes, she comes.'",
+   "bubble": ""
+  },
+  "je_fah_turn_2": {
+   "speaker": "char_je_fah",
+   "line": "She tucks the tea glass into his hand along with the key. 'The broker drinks from it. It's how you know he's listening.'",
+   "bubble": ""
+  },
+  "je_fah_turn_3": {
+   "speaker": "char_je_fah",
+   "line": "She smooths the washed letter flat on the folding table. 'There. Read it now, before the ink decides to leave.'",
+   "bubble": ""
+  },
+  "je_fah_turn_4": {
+   "speaker": "char_je_fah",
+   "line": "She slides the tin's lid open. Inside, three vendors' ledgers sit in order, and one thin notebook of words sits on top. 'You keep other people's books. Keep your own voice in one too.'",
+   "bubble": ""
+  },
+  "je_fah_turn_5": {
+   "speaker": "char_je_fah",
+   "line": "She counts the envelope twice and writes the shortfall on the back with her thumbnail. 'Mae Tim won't ask. That's the trouble with her.'",
+   "bubble": ""
+  },
+  "je_fah_turn_6": {
+   "speaker": "char_je_fah",
+   "line": "She taps the notebook's cover. 'Write your name in it. Then it's yours, whatever the app says.'",
+   "bubble": ""
+  },
+  "je_fah_turn_7": {
+   "speaker": "char_je_fah",
+   "line": "She laughs, but she looks at the view count longer than she looks at him. 'Famous. And still here, folding shirts.'",
+   "bubble": ""
+  },
+  "je_fah_turn_8": {
+   "speaker": "char_je_fah",
+   "line": "She pushes the deed bag until it touches his hand. 'That's the paperwork nobody's written yet. A voice with a deed.'",
+   "bubble": ""
+  }
+ },
+ "lekInventory": [
+  "obj_word_notebook",
+  "obj_biscuit_tin",
+  "obj_score_report"
+ ],
+ "sceneObjects": [
+  "obj_letter_washed",
+  "obj_deed_bag"
+ ],
+ "quest": {
+  "statement": "Mae Tim wants the biscuit-tin ledger read aloud against the washed letter before she says whether a closed debt has risen with the flood. Je Fah wants the tin's balance proven to her own column first — and the machines are already turning the soi's whole week.",
+  "stages": [
+   {
+    "id": "lvl_005_a",
+    "objective": "Show Mae Tim where the circle's envelope went short.",
+    "item": "obj_biscuit_tin",
+    "target": "char_mae_tim",
+    "gateTurns": false,
+    "clues": [
+     "Mae Tim's share circle is short one member's payout, and a shortfall is a thing the strip's books can find — the biscuit tin of ledgers has never once lost other people's baht.",
+     "Mae Tim is on her own bench under the fan; the envelope with the crossed-out name is in her lap, and she is counting it the way clerks count what hurts."
+    ],
+    "actions": {
+     "give": "Read the tin's columns aloud for Mae Tim and charge nothing",
+     "keep": "Hold the tin back — the strip's books don't open on a broken heart",
+     "work": "Put the tin to work as the circle's mirror: two weeks paid, two weeks owed, in her own sight"
+    },
+    "speaker": "char_mae_tim",
+    "line": "Mae Tim takes the biscuit tin in both hands and sets it on the counter between you — the ledger she has kept closed for years, opened tonight. The washed letter has come into your keeping from the drum, its ink a grey ghost, the stamp still reading.",
+    "bubble": "Mae Tim gives Lek the washed letter from the drum",
+    "afterLine": "The shortfall is already found in the books; the letter is already given.",
+    "world": {
+     "addToLek": [
+      "obj_letter_washed"
+     ],
+     "hideSceneObjects": [
+      "obj_letter_washed"
+     ],
+     "setObjectDesc": {
+      "obj_letter_washed": "Letter run through a machine, address blurred to a grey ghost, stamp still legible. Tonight it is in Lek's hands, handed over by Mae Tim."
+     }
+    }
+   },
+   {
+    "id": "lvl_005_b",
+    "objective": "Give Je Fah the washed letter — the contract's missing witness.",
+    "item": "obj_letter_washed",
+    "target": "char_je_fah",
+    "gateTurns": false,
+    "clues": [
+     "The appraiser never came because nobody could show her the voice had a paper trail; the washed letter Lek holds is the one document that was in the drum before the ads began.",
+     "Je Fah is on the bench with the phone face-down between them; the letter is the proof she has been improvising around all night."
+    ],
+    "actions": {
+     "give": "Let Je Fah keep the letter with the ledgers, where records belong",
+     "keep": "Take the letter back — a washed thing is still a person's, not a prop",
+     "work": "Put the letter to work as the contract's first exhibit: older than the app, in writing"
+    },
+    "speaker": "char_je_fah",
+    "line": "Je Fah takes the letter to dry flat under the fan. She holds it by two corners like a fresh shirt, and her mouth counts the interest before her eyes reach the name.",
+    "bubble": "Je Fah shelves the washed letter in the tin, on top of the ledgers",
+    "afterLine": "The letter already rests on the ledgers; the record is already kept.",
+    "world": {
+     "removeFromLek": [
+      "obj_letter_washed"
+     ],
+     "giveCharObject": {
+      "char_je_fah": "obj_letter_washed"
+     },
+     "setObjectDesc": {
+      "obj_letter_washed": "Letter run through a machine, address blurred to a grey ghost, stamp still legible. Tonight Je Fah carries it."
+     }
+    }
+   },
+   {
+    "id": "lvl_005_c",
+    "objective": "When the last round is taken, set Lek's name where the voice's deed can find it.",
+    "item": "obj_word_notebook",
+    "target": "obj_deed_bag",
+    "gateTurns": true,
+    "clues": [
+     "When the night finishes its rounds, the deed of the voice needs Lek's name on paper first — and the word notebook is the paper that has carried his name for free all along.",
+     "At the end of the night the deed in the rice bag comes off the folding table and into the open; it is the only paper at the laundromat heavy enough to hold a voice."
+    ],
+    "actions": {
+     "give": "Write the name and give the page away — let the contract carry it",
+     "keep": "Write the name and keep the notebook — what is his stays where he can see it",
+     "work": "Write the name as the wage it is: the deed's first line, in his own hand"
+    },
+    "speaker": null,
+    "line": "You read the tin's entries into the word notebook, line against line; Mae Tim's finger does not move from the line that says paid in full. The deed bag waits on the folding table, its string still knotted.",
+    "bubble": "Lek's name is written, witnessed, and set against the deed",
+    "afterLine": "The name is already written and witnessed; the page is already against the deed.",
+    "world": {}
+   }
+  ]
+ },
+ "frcGoal": {
+  "who": "char_je_fah",
+  "objective": "Je Fah wants the hundred-recording deal put on paper before the company cools.",
+  "needsStages": [
+   "lvl_005_a",
+   "lvl_005_b"
+  ],
+  "turn": "je_fah_turn_6",
+  "rewardObject": "obj_qr_sign",
+  "line": "Je Fah dials with the ring light still glowing and reads the terms down the line, the crossed-out t's included, until the company's man stops interrupting. 'Per word,' she says, 'and his name on the contract.' The deal holds its first full minute.",
+  "rewardBubble": "The hundred-recording deal survives its first full minute"
+ },
+ "objects": {
+  "obj_word_notebook": {
+   "name": "the word notebook",
+   "description": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank.",
+   "picture": "/img/obj_word_notebook.jpg"
+  },
+  "obj_biscuit_tin": {
+   "name": "the biscuit tin of ledgers",
+   "description": "A square biscuit tin with a dented lid and three vendors' books inside, each page ruled by a different hand, the tin's corners soft with handling.",
+   "picture": "/img/obj_biscuit_tin.jpg"
+  },
+  "obj_score_report": {
+   "name": "the laminated score report",
+   "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+   "picture": "/img/obj_score_report.jpg"
+  },
+  "obj_letter_washed": {
+   "name": "the washed letter",
+   "description": "Letter run through a machine, address blurred to a grey ghost, stamp still legible.",
+   "picture": "/img/obj_letter_washed.jpg"
+  },
+  "obj_deed_bag": {
+   "name": "the deed in the rice bag",
+   "description": "A rice bag folded twice and tied with string, the deed inside soft at the creases from being carried to the camp and back.",
+   "picture": "/img/obj_deed_bag.jpg"
+  },
+  "obj_coin_stack": {
+   "name": "the stack of ten-baht coins",
+   "description": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading.",
+   "picture": "/img/obj_coin_stack.jpg"
+  },
+  "obj_qr_sign": {
+   "name": "the QR sign",
+   "description": "Laminated card, corners curled from the heat, payment code printed over a photo of a rack of clothes.",
+   "picture": "/img/obj_qr_sign.jpg"
+  },
+  "obj_chalk_board": {
+   "name": "the queue board",
+   "description": "A small chalkboard propped by the change machine, the queue numbers written in a child's hand and half-erased by a sleeve.",
+   "picture": "/img/obj_chalk_board.jpg"
+  },
+  "obj_change_key": {
+   "name": "the change-machine key",
+   "description": "A brass key on a plastic fob, the fob worn blank, the key fitting the change machine's coin box that the owner opens at closing.",
+   "picture": "/img/obj_change_key.jpg"
+  },
+  "obj_tea_glass": {
+   "name": "the tea-stall glass",
+   "description": "A small glass with a chip at the rim, the sweet tea gone amber and still, a ring of it dried on the outside where a hand held it.",
+   "picture": "/img/obj_tea_glass.jpg"
+  },
+  "obj_share_envelope": {
+   "name": "the circle envelope",
+   "description": "Brown paper envelope with the share circle's payout inside, counted twice, short by one member's share, kept under Mae Tim's counter.",
+   "picture": "/img/obj_share_envelope.jpg"
+  }
+ },
+ "containers": [
+  {
+   "id": "ctn_005_holder",
+   "name": "the lost-and-found shelf",
+   "description": "A wire shelf by the window, three baskets deep — everything the machines and the customers gave back: buttons, receipts, a child's hairclip. Whatever the soi loses, it waits here a while.",
+   "objectIds": [
+    "obj_letter_washed",
+    "obj_deed_bag"
+   ],
+   "picture": "/img/ctn_lost_found.jpg"
+  }
+ ],
+ "misfit": "char_je_fah",
+ "readings": {
+  "objectId": "obj_letter_washed",
+  "lek": "the soi's one cold account — everything in it is true and nothing in it is paid",
+  "frc": "the storehouse. Merit banked, merit spent, the night balanced to the last coin.",
+  "frcWho": "char_je_fah"
+ }
+}

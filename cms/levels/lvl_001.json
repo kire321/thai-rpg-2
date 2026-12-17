@@ -1,0 +1,380 @@
+{
+ "id": "lvl_001",
+ "title": "chalk before rain",
+ "location": "place_last_rai",
+ "episodeId": null,
+ "frc": "char_bank",
+ "cast": [
+  "char_bank",
+  "char_note"
+ ],
+ "reward": "obj_letter_washed",
+ "opening": [
+  {
+   "character": null,
+   "place": "place_last_rai",
+   "dialogue": "Rain hangs off the khlong end of the soi, four hundred grams of waiting on the food scale, and the last rai sends up its weeds through the chalk lines while the queue board leans on a rice sack with forty names still in order."
+  },
+  {
+   "character": "char_bank",
+   "place": "place_last_rai",
+   "dialogue": "He brakes the bike on the field edge, jacket zipped to the chin, and sets the laundry basket down with both hands. 'The district man came at noon. Photographed the board, said the app doesn't read chalk.'"
+  },
+  {
+   "character": "char_bank",
+   "place": "place_last_rai",
+   "dialogue": "He lifts the orange vest out of the basket, shakes the field dust off it, and folds it once on his knee. 'Lung Prasoet won't register. Says a queue is a thing you stand in, not a thing you tap.'"
+  },
+  {
+   "character": null,
+   "place": "place_last_rai",
+   "dialogue": "The field tilts its leaves at the first fat drops and keeps adding its names; Bank, reading the chalk already as a load sheet, does not hear the water taking the writing whether or not anyone is counted."
+  }
+ ],
+ "turns": [
+  {
+   "id": "bank_turn_1",
+   "tag": "tag_whats_in_there",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "He props the phone mount on his shoulder, stoops over the board, and jerks his chin at the laundry basket beside it."
+   ],
+   "dialogue": "What's in there, phi? Chalk and a rice sack. Set it on the scale with me — a corner weighs what it weighs, and rain doesn't pay by the gram.",
+   "uses": "obj_laundry_basket",
+   "target": {
+    "type": "object",
+    "id": "obj_chalk_board"
+   }
+  },
+  {
+   "id": "bank_turn_2",
+   "tag": "tag_claiming_public_knowledge",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "He crouches, thumbs the change-machine key around the basket rim, and presses the basket flat against his knee."
+   ],
+   "dialogue": "That's the one — this corner's the rank the app wants gone, and everyone knew it and no one said it. Sixty meals out today, and tonight one corner to settle before Friday.",
+   "uses": "obj_change_key",
+   "target": {
+    "type": "character",
+    "id": "char_lek"
+   }
+  },
+  {
+   "id": "bank_turn_3",
+   "tag": "tag_swear_keep_secret",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "He holds the orange vest up between them at the collar seam and does not put it on."
+   ],
+   "dialogue": "If the district man asks tonight whether I told Lung Prasoet, I have to say I did. So don't tell him yet — not until the board is off this field. He hears it from me first, straight.",
+   "uses": "obj_vest_orange",
+   "target": {
+    "type": "character",
+    "id": "char_lek"
+   }
+  },
+  {
+   "id": "bank_turn_4",
+   "tag": "tag_shout_stop_it",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "He tilts the board to the light and lays his palm flat over the lower third of the names."
+   ],
+   "dialogue": "Wipe it before the rain sets — no, stop. Look: Lung Prasoet's hand shook on this line. Forty years his name's been first on this board. You don't wash that off.",
+   "uses": "obj_chalk_board",
+   "target": {
+    "type": "object",
+    "id": "obj_laundry_basket"
+   }
+  },
+  {
+   "id": "bank_turn_5",
+   "tag": "tag_confirming_answer_found",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "He sets the basket down on the field edge and taps the lamination of the score report twice with one finger."
+   ],
+   "dialogue": "My cousin graduates Friday — same day the rank closes. She's been reading the board out for us every night after class. If the corner goes, she reads for nobody.",
+   "uses": "obj_letter_washed",
+   "target": {
+    "type": "object",
+    "id": "obj_laundry_basket"
+   }
+  },
+  {
+   "id": "bank_turn_6",
+   "tag": "tag_p2_429_10",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "He turns the score report over and taps it against the basket handle, the board still tucked under his arm."
+   ],
+   "dialogue": "I wanna ask you something, phi, before I carry this in. You read to whoever can't read, and the district office reads nobody. When the list goes up tonight — which of them is the one this corner believes?",
+   "uses": "obj_score_report",
+   "target": {
+    "type": "object",
+    "id": "obj_laundry_basket"
+   }
+  },
+  {
+   "id": "bank_turn_7",
+   "tag": "tag_warning_about_changing_mind",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "He tips the board upright against the basket and wags one finger at the field edge where the next rider will turn in."
+   ],
+   "dialogue": "You might change your mind about the list — say the rain gets all of it before I ping. That's why the board stays with me. One photograph and this corner is real.",
+   "uses": "obj_stamp_keys",
+   "target": {
+    "type": "object",
+    "id": "obj_chalk_board"
+   }
+  },
+  {
+   "id": "bank_turn_8",
+   "tag": "tag_urge_walk_further",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "He shifts the basket's weight, points with two fingers down the khlong path where the light holds, and swings the board onto his shoulder."
+   ],
+   "dialogue": "A bit further and stand where the app can see you — the tower's weak at the bend. I'll bring the board up behind, and you'll read this list out to the last line before the ink gives.",
+   "uses": "obj_vest_orange",
+   "target": {
+    "type": "object",
+    "id": "obj_laundry_basket"
+   }
+  }
+ ],
+ "finale": [
+  {
+   "character": null,
+   "place": "place_last_rai",
+   "dialogue": "Bank shoulders the board under the vest, plain side out, and sets the basket on the rack. 'Friday, then. I'll tell Lung Prasoet tonight — the board keeps its order, the app keeps its list.' The field goes dark behind him; the board rides pillion, and the corner's forty names are one short of whatever the district calls a volume."
+  }
+ ],
+ "turnResults": {
+  "bank_turn_1": {
+   "speaker": "char_bank",
+   "line": "The phone shutter clicks. In the photo the board is a grey smear and Bank's face is half out of frame, already turning to check the basket.",
+   "bubble": ""
+  },
+  "bank_turn_2": {
+   "speaker": "char_bank",
+   "line": "He sets the basket on the bench under the fan and the change key on top of it. The machines start their rotation; the key stays where he put it.",
+   "bubble": ""
+  },
+  "bank_turn_3": {
+   "speaker": "char_bank",
+   "line": "He folds the vest over his arm and waits. The rank behind him is quiet — every rider on it is waiting for someone to answer first.",
+   "bubble": ""
+  },
+  "bank_turn_4": {
+   "speaker": "char_bank",
+   "line": "He lifts the board and sets it against the rice sack so the names face the soi. Lung Prasoet's chalk is the only hand on it that still holds.",
+   "bubble": "The queue board now faces the soi"
+  },
+  "bank_turn_5": {
+   "speaker": "char_bank",
+   "line": "He lays the washed letter flat on the basket lid. Two words survive in the blue ghost: a date, and a name the water took the rest of.",
+   "bubble": "The washed letter shows a date"
+  },
+  "bank_turn_6": {
+   "speaker": "char_bank",
+   "line": "He holds the score report up so the lamination catches the field light. The stamp on it is the district's, and the date under it is Friday.",
+   "bubble": ""
+  },
+  "bank_turn_7": {
+   "speaker": "char_bank",
+   "line": "He takes the stamp-drawer keys from Lek's hand, weighs them once, and puts them back in Lek's palm with the worn side up.",
+   "bubble": ""
+  },
+  "bank_turn_8": {
+   "speaker": "char_bank",
+   "line": "He picks the loose stitch out with his thumbnail and lets the thread fall into the basket. The vest is plain orange now, no number on it.",
+   "bubble": ""
+  }
+ },
+ "lekInventory": [
+  "obj_score_report",
+  "obj_stamp_keys",
+  "obj_biscuit_tin"
+ ],
+ "sceneObjects": [
+  "obj_chalk_board",
+  "obj_letter_washed"
+ ],
+ "quest": {
+  "statement": "The app retenders the field-edge pickup corner on Friday, and Bank wants the queue board's forty names photographed and posted to Note's listing page before the rain washes them. Get the board's proof into Bank's hands, then let the washed letter take its stamp before the night closes.",
+  "stages": [
+   {
+    "id": "lvl_001_a",
+    "objective": "Get the board's names into the group chat in a form the chat can't argue with.",
+    "item": "obj_score_report",
+    "target": "char_note",
+    "gateTurns": false,
+    "clues": [
+     "Before the board's names can travel, the chat wants proof the district list is real — state paper carries weight, and the laminated score report in Lek's pocket is the only state paper on the strip.",
+     "Note keeps the rai's names slate under cover at his help desk so the rain can't erase Lung Prasoet's chalk; he is the one holding the slate tonight, photographing everything the neighbors ask him to."
+    ],
+    "actions": {
+     "give": "Show Note the score report and let him post the proof, asking nothing for it",
+     "keep": "Hold the score report back — the state paper stays in his pocket",
+     "work": "Put the score report to work as the chat's evidence, photographed beside the slate"
+    },
+    "speaker": "char_note",
+    "line": "Note takes the score report flat across both palms, photographs it twice against the screen's light, and starts the listing. 'Panel on the back's for chalk,' he says, sliding the report under the counter weight. 'This page goes up; that page stays dry.'",
+    "bubble": "Note posts the slate against the state paper and gives Lek the names slate",
+    "afterLine": "The slate is already photographed and posted; the chat has moved on to arguing about Friday.",
+    "world": {
+     "addToLek": [
+      "obj_chalk_board"
+     ],
+     "hideSceneObjects": [
+      "obj_chalk_board"
+     ],
+     "setObjectDesc": {
+      "obj_chalk_board": "A small chalkboard propped by the change machine, the queue numbers written in a child's hand and half-erased by a sleeve. Tonight it is in Lek's hands, handed over by Note."
+     }
+    }
+   },
+   {
+    "id": "lvl_001_b",
+    "objective": "Give Bank the names slate so his cousin can read it against the district list.",
+    "item": "obj_chalk_board",
+    "target": "char_bank",
+    "gateTurns": false,
+    "clues": [
+     "Bank's cousin at the district office will read the list for him, but only against the board's own names — the slate Lek now carries is the only copy the district didn't write.",
+     "Bank is waiting at the rai for the slate; it is his cousin's name on the Friday list that everything now hangs on."
+    ],
+    "actions": {
+     "give": "Let Bank keep the slate — his cousin's reading is worth more than the chalk",
+     "keep": "Take the slate back — forty years of names shouldn't ride a motorbike",
+     "work": "Trade the slate for Bank's promise to read the list aloud to the rai afterwards"
+    },
+    "speaker": "char_bank",
+    "line": "Bank takes the board by both edges, tilts it under the wi-fi light, and photographs every name in his own order — forty lines, one corner, all of it into the listing. 'Ping was lost at the tower,' he says. 'This gets them out.'",
+    "bubble": "Bank carries the names slate against the Friday list",
+    "afterLine": "The slate already sits in Bank's jacket pocket, on its way to the district office.",
+    "world": {
+     "removeFromLek": [
+      "obj_chalk_board"
+     ],
+     "giveCharObject": {
+      "char_bank": "obj_chalk_board"
+     },
+     "setObjectDesc": {
+      "obj_chalk_board": "A small chalkboard propped by the change machine, the queue numbers written in a child's hand and half-erased by a sleeve. Tonight Bank carries it."
+     }
+    }
+   },
+   {
+    "id": "lvl_001_c",
+    "objective": "When the last round is taken, post the certified list where the rai can read it.",
+    "item": "obj_stamp_keys",
+    "target": "obj_letter_washed",
+    "gateTurns": true,
+    "clues": [
+     "When the night finishes its rounds, the district's list needs the shop's authority behind it — the stamp-drawer keys certify the copy the rai will actually believe.",
+     "At the end of the night the washed letter surfaces on the rice sack, dry at last; it is the only flat paper at the rai that can carry a stamped list."
+    ],
+    "actions": {
+     "give": "Post the list for the rai and take no credit for the reading",
+     "keep": "Seal the list and keep a fair copy — the shop's authority stays his",
+     "work": "Put the seal to work: the list is the shop's advertisement, stamped and legible"
+    },
+    "speaker": null,
+    "line": "Lek reads the washed letter aloud once for the field and once for the drawer, fits his stamp-drawer key to the lock, and brings the stamp down flat and clean while the last of the chalk holds.",
+    "bubble": "The retender list is posted under the shop's seal",
+    "afterLine": "The list already leans on the rice sack, sealed and read.",
+    "world": {}
+   }
+  ]
+ },
+ "frcGoal": {
+  "who": "char_bank",
+  "objective": "Bank wants the district list photographed and posted before Friday's deadline.",
+  "needsStages": [
+   "lvl_001_a",
+   "lvl_001_b"
+  ],
+  "turn": "bank_turn_6",
+  "rewardObject": "obj_phone_mount",
+  "line": "Bank's cousin answers on the third ring, reads the slate against the Friday list, and laughs once. 'It's fair,' she says. Bank mounts the phone on his handlebar like a dashboard and posts the photograph before the rai's smell can change.",
+  "rewardBubble": "Bank's cousin confirms the list — his phone goes up on the mount"
+ },
+ "objects": {
+  "obj_score_report": {
+   "name": "the laminated score report",
+   "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+   "picture": "/img/obj_score_report.jpg"
+  },
+  "obj_stamp_keys": {
+   "name": "the stamp-drawer keys",
+   "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+   "picture": "/img/obj_stamp_keys.jpg",
+   "helps": [
+    "obj_biscuit_tin"
+   ]
+  },
+  "obj_biscuit_tin": {
+   "name": "the biscuit tin of ledgers",
+   "description": "A square biscuit tin with a dented lid and three vendors' books inside, each page ruled by a different hand, the tin's corners soft with handling.",
+   "picture": "/img/obj_biscuit_tin.jpg"
+  },
+  "obj_chalk_board": {
+   "name": "the queue board",
+   "description": "A small chalkboard propped by the change machine, the queue numbers written in a child's hand and half-erased by a sleeve.",
+   "picture": "/img/obj_chalk_board.jpg"
+  },
+  "obj_letter_washed": {
+   "name": "the washed letter",
+   "description": "Letter run through a machine, address blurred to a grey ghost, stamp still legible.",
+   "picture": "/img/obj_letter_washed.jpg"
+  },
+  "obj_deed_bag": {
+   "name": "the deed in the rice bag",
+   "description": "A rice bag folded twice and tied with string, the deed inside soft at the creases from being carried to the camp and back.",
+   "picture": "/img/obj_deed_bag.jpg"
+  },
+  "obj_phone_mount": {
+   "name": "the phone mount",
+   "description": "Handlebar phone mount, clamp stiff with road dust, holding a cracked phone that still shows the camp-gate broker's number.",
+   "picture": "/img/obj_phone_mount.jpg"
+  },
+  "obj_laundry_basket": {
+   "name": "the laundry basket",
+   "description": "A red plastic basket with one handle cracked and taped, holding one good shirt, one work shirt, and a folded slip of paper on top.",
+   "picture": "/img/obj_laundry_basket.jpg"
+  },
+  "obj_change_key": {
+   "name": "the change-machine key",
+   "description": "A brass key on a plastic fob, the fob worn blank, the key fitting the change machine's coin box that the owner opens at closing.",
+   "picture": "/img/obj_change_key.jpg"
+  },
+  "obj_vest_orange": {
+   "name": "the orange queue vest",
+   "description": "Orange safety vest with a torn shoulder seam, worn over the one good shirt, washed on Sundays in the first slot.",
+   "picture": "/img/obj_vest_orange.jpg"
+  }
+ },
+ "containers": [
+  {
+   "id": "ctn_001_holder",
+   "name": "the field shed's plank table",
+   "description": "A plank door on two concrete blocks inside the field shed — seed packets, the string line, and what the day's work set down.",
+   "objectIds": [
+    "obj_chalk_board",
+    "obj_letter_washed"
+   ],
+   "picture": "/img/ctn_plank_table.jpg"
+  }
+ ],
+ "misfit": "char_bank",
+ "readings": {
+  "objectId": "obj_chalk_board",
+  "lek": "where the field asks to be read aloud before the water takes the writing",
+  "frc": "forty orders waiting on the one corner the app can't see — nothing is real until it pings",
+  "frcWho": "char_bank"
+ }
+}

@@ -1,0 +1,387 @@
+[
+ {
+  "id": "lvl_001",
+  "title": "chalk before rain",
+  "level": "lvl_001",
+  "acts": [
+   {
+    "tag": "tag_join_group_photo",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_advise_some_rest",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_pressing_for_yes_or_no",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_noticing_someone_aged",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_claiming_public_knowledge",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_announcing_upcoming_graduation",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_encouraging_to_ask",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_offering_to_inspect",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   }
+  ]
+ },
+ {
+  "id": "lvl_002",
+  "title": "the weight of a receipt",
+  "level": "lvl_002",
+  "acts": [
+   {
+    "tag": "tag_voice_deep_curiosity",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_buffalo_grazes_constantly",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_pressing_for_yes_or_no",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_announcing_news_to_share",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_voicing_disagreement",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_declining_due_to_work",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_dismissing_fear",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_hearing_stomach_growl",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   }
+  ]
+ },
+ {
+  "id": "lvl_003",
+  "title": "the basket's second heart",
+  "level": "lvl_003",
+  "acts": [
+   {
+    "tag": "tag_reassure_no_problem",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_guessing_and_agreeing",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_admitting_no_thai",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_agreeing_to_try_food",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_warning_about_changing_mind",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_revealing_overheard_everything",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_reflecting_on_good_experience",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_buffalo_grazes_constantly",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   }
+  ]
+ },
+ {
+  "id": "lvl_004",
+  "title": "standing on the sign",
+  "level": "lvl_004",
+  "acts": [
+   {
+    "tag": "tag_call_for_adventurers",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_voice_deep_curiosity",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_join_group_photo",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_sprained_ankle_ouch",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_lost_contact_drift",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_swear_keep_secret",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_warning_about_changing_mind",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_checking_if_tired",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   }
+  ]
+ },
+ {
+  "id": "lvl_005",
+  "title": "the tide in the tin",
+  "level": "lvl_005",
+  "acts": [
+   {
+    "tag": "tag_predict_she_wont_come",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_urge_walk_further",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_advise_some_rest",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_why_no_call_first",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_just_heartbroken",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_announcing_news_to_share",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_claiming_public_knowledge",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_voicing_disagreement",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   }
+  ]
+ },
+ {
+  "id": "lvl_006",
+  "title": "the count in the frame",
+  "level": "lvl_006",
+  "acts": [
+   {
+    "tag": "tag_invite_to_the_beach",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_reassure_no_problem",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_buffalo_grazes_constantly",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_girlfriend_gets_jealous",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_ask_their_opinion",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_ask_what_its_called",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_agreeing_to_try_food",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_lost_contact_drift",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   }
+  ]
+ },
+ {
+  "id": "lvl_007",
+  "title": "the portrait at the door",
+  "level": "lvl_007",
+  "acts": [
+   {
+    "tag": "tag_why_no_call_first",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_sprained_ankle_ouch",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_lost_contact_drift",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_ask_what_its_called",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_man_called_for_you",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_thought_it_was_fine",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_whats_in_there",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   },
+   {
+    "tag": "tag_heading_out_now",
+    "lines_before": [],
+    "lines_after": [],
+    "decision": null
+   }
+  ]
+ }
+]
