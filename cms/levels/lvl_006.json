@@ -1,0 +1,414 @@
+{
+  "id": "lvl_006",
+  "title": "the count in the frame",
+  "location": "place_last_rai",
+  "episodeId": null,
+  "frc": "char_kwang",
+  "cast": [
+    "char_kwang",
+    "char_je_fah"
+  ],
+  "reward": "obj_charger_bank",
+  "opening": [
+    {
+      "character": null,
+      "place": "place_last_rai",
+      "dialogue": "The last rai lies flat under the diesel haze, wet clay and a buffalo chewing at the field's edge. Kwang stands at the fence post with the phone mount clamped tight, filming the field as if it were a thing that could be sent."
+    },
+    {
+      "character": "char_kwang",
+      "place": "place_last_rai",
+      "dialogue": "Dawn after tomorrow they raise the wall at the field's far edge. Every ten-baht coin the soi lays on that mortar is a pole in the ground — and I'm the one who makes the district see it."
+    },
+    {
+      "character": "char_je_fah",
+      "place": "place_last_rai",
+      "dialogue": "Je Fah tips the coin stack onto the mortar's flat top and squares it with two fingers. 'Every pledge I weigh against my stock,' she says, 'so the merit comes out even. Nothing gets counted twice.'"
+    },
+    {
+      "character": null,
+      "place": "place_last_rai",
+      "dialogue": "Kwang swings the phone mount toward the mortar and taps record. The frame fills with coins; the scale, the two piles, the small arguments over them — all of it lands soft, and she does not reach for the ring."
+    }
+  ],
+  "turns": [
+    {
+      "id": "kwang_turn_1",
+      "tag": "tag_b2_001",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She holds the funeral gimbal up toward Je Fah and gets to work."
+      ],
+      "dialogue": "Je Fah says 'watch my shop for a sec, yeah?' to anyone standing still — she's off to calibrate her scale. I'm filming the bench either way. The frame keeps the shop.",
+      "uses": "obj_gimbal",
+      "target": {
+        "type": "character",
+        "id": "char_je_fah"
+      }
+    },
+    {
+      "id": "kwang_turn_2",
+      "tag": "tag_join_group_photo",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She keeps the call sheet in hand and slides the buzzing charger bank to Je Fah."
+      ],
+      "dialogue": "Come and take a picture with us — squeeze in by the mortar. The district fund loves a full bench. A full bench is proof the soi shows up.",
+      "uses": "obj_call_sheet",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    },
+    {
+      "id": "kwang_turn_3",
+      "tag": "tag_noticing_someone_aged",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She keeps the brand look-book in hand and moves the buzzing charger bank to Kwang."
+      ],
+      "dialogue": "He's really aged — the uncle who mortared the last wall. I framed this field at the first raising and he was a boy. The district needs both frames.",
+      "uses": "obj_brand_board",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    },
+    {
+      "id": "kwang_turn_4",
+      "tag": "tag_b2_035",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She keeps the call sheet in hand and carries the buzzing charger bank to the field shed's plank table."
+      ],
+      "dialogue": "Could you keep it down a bit while I'm rolling? The orange vest on the mount means the field is live. That's the whole signal the soi needs.",
+      "uses": "obj_call_sheet",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    },
+    {
+      "id": "kwang_turn_5",
+      "tag": "tag_b2_036",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She keeps the funeral gimbal in hand and shifts the buzzing charger bank to Je Fah."
+      ],
+      "dialogue": "We live near each other — this field, that wall, these poles. The district calls it a community fund; the frame calls it a neighborhood. I just hold the line between the two names.",
+      "uses": "obj_gimbal",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    },
+    {
+      "id": "kwang_turn_6",
+      "tag": "tag_we_live_nearby",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She turns the brand look-book over in her hands, keeping her attention on Lek."
+      ],
+      "dialogue": "See you around, okay — dawn after tomorrow, first pole. I'll have the camera up before the coffee. Tell the wall to be ready for its close-up.",
+      "uses": "obj_brand_board",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "kwang_turn_7",
+      "tag": "tag_b2_040",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "With the call sheet ready in her hand, she steps to the field shed's plank table."
+      ],
+      "dialogue": "Does my next-door neighbor keep a dog? Something's been barking at those lights all night. If it's hers it's in the film; if it's a stray it's in the film. Either way it signs the frame.",
+      "uses": "obj_call_sheet",
+      "target": {
+        "type": "container",
+        "id": "ctn_006_holder"
+      }
+    },
+    {
+      "id": "kwang_turn_8",
+      "tag": "tag_b2_034",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "She puts the brand look-book to use right in front of the charger bank."
+      ],
+      "dialogue": "That's the take. The district gets its proof before the fund closes, and the poles stand by morning. Don't move anything — the bench looks like the soi, and the soi is the shot.",
+      "uses": "obj_brand_board",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    }
+  ],
+  "finale": [
+    {
+      "character": "char_kwang",
+      "place": "place_last_rai",
+      "dialogue": "Kwang hands the funeral gimbal back toward Lek, nudged close enough for her to hold. 'That's the wall's first page,' she says. 'The district will want the second one at the raising.'"
+    },
+    {
+      "character": null,
+      "place": "place_last_rai",
+      "dialogue": "Je Fah pockets the notebook without asking what was in it. The coin stack sits warm in Kwang's palm from the count, the buffalo keeps eating at the field's edge as the light turns — and behind her the soi is still talking, all of it on the audio, none of it in the frame."
+    }
+  ],
+  "turnResults": {
+    "kwang_turn_1": {
+      "speaker": "char_kwang",
+      "line": "She puts the funeral gimbal to the task in front of Je Fah, and the job moves a notch."
+    },
+    "kwang_turn_2": {
+      "speaker": "char_kwang",
+      "line": "The charger bank ends up beside Je Fah, its hum carrying into the work there while she still holds the call sheet.",
+      "moveItems": {
+        "obj_charger_bank": "char_je_fah"
+      }
+    },
+    "kwang_turn_3": {
+      "speaker": "char_kwang",
+      "line": "The charger bank ends up beside Kwang, its hum carrying into the work there while she still holds the brand look-book.",
+      "moveItems": {
+        "obj_charger_bank": "char_kwang"
+      }
+    },
+    "kwang_turn_4": {
+      "speaker": "char_kwang",
+      "line": "The charger bank ends up beside the field shed's plank table, its hum carrying into the work there while she still holds the call sheet.",
+      "moveItems": {
+        "obj_charger_bank": "ctn_006_holder"
+      }
+    },
+    "kwang_turn_5": {
+      "speaker": "char_kwang",
+      "line": "The charger bank ends up beside Je Fah, its hum carrying into the work there while she still holds the funeral gimbal.",
+      "moveItems": {
+        "obj_charger_bank": "char_je_fah"
+      }
+    },
+    "kwang_turn_6": {
+      "speaker": "char_kwang",
+      "line": "The brand look-book stays in her hand from start to finish, and Lek gets a close look at how she uses it."
+    },
+    "kwang_turn_7": {
+      "speaker": "char_kwang",
+      "line": "She finishes the pass with the call sheet and glances back toward the field shed's plank table."
+    },
+    "kwang_turn_8": {
+      "speaker": "char_kwang",
+      "line": "She sets the brand look-book to work cleanly without letting it out of her sight."
+    }
+  },
+  "lekInventory": [
+    "obj_stamp_keys",
+    "obj_biscuit_tin",
+    "obj_word_notebook"
+  ],
+  "sceneObjects": [
+    "obj_coin_stack",
+    "obj_mortar",
+    "obj_charger_bank"
+  ],
+  "quest": {
+    "statement": "Kwang needs the pole collection to look like a community building itself before dawn after tomorrow — the district's fund closes the moment the light goes wrong. Get the coin stack past Je Fah's scale and into Kwang's hands, and the wall gets its poles.",
+    "stages": [
+      {
+        "id": "lvl_006_a",
+        "objective": "Get the campaign a name that sells without lying.",
+        "item": "obj_word_notebook",
+        "target": "char_je_fah",
+        "gateTurns": false,
+        "clues": [
+          "Kwang's 'Heritage Fusion' lies and Pa Yong's silence lies the other way; a name that sells without lying lives where the soi's words are actually kept — in Lek's word notebook.",
+          "Je Fah has sold out a rack in nine minutes without ever lying twice; she is at the rai's edge, watching the frame and the buffalo with professional interest."
+        ],
+        "actions": {
+          "give": "Let Je Fah take the word for free — the soi's words shouldn't have a toll",
+          "keep": "Hold the notebook back — his words aren't a brand's raw material",
+          "work": "Put the word to work at a market rate: paid, chosen, and spelled the soi's way"
+        },
+        "speaker": "char_je_fah",
+        "line": "You open the word notebook and read the pledge list aloud with Je Fah, ticking names against her stock; she nods toward the plank table, and the coin stack comes off the field shed's plank table into your keeping, ten pieces counted twice.",
+        "bubble": "Je Fah pays the word's fee from the cart's coin stack",
+        "afterLine": "The name is already chosen and already paid for.",
+        "world": {
+          "addToLek": [
+            "obj_coin_stack"
+          ],
+          "setObjectDesc": {
+            "obj_coin_stack": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading. Tonight it is in Lek's hands, passed over in plain sight."
+          },
+          "hideSceneObjects": [
+            "obj_coin_stack"
+          ]
+        }
+      },
+      {
+        "id": "lvl_006_b",
+        "objective": "Give Kwang the word's fee to hold as Pa Yong's stake.",
+        "item": "obj_coin_stack",
+        "target": "char_kwang",
+        "gateTurns": false,
+        "clues": [
+          "Kwang can't pay Pa Yong until the brand's money lands, but the word's fee — the coin stack Lek holds — is money already in the frame, and holding it is the honestst thing the shoot can do — use the stack of ten-baht coins.",
+          "Kwang is at the rai waiting on the frame; the coins belong in her hands as the stake that says the mortar stays Pa Yong's."
+        ],
+        "actions": {
+          "give": "Give Kwang the stake outright — the shoot needs it more than her pocket does",
+          "keep": "Hold the coins back — a stake is only real if the staker keeps watching it",
+          "work": "Put the stake to work as the contract's first line: mortar stays hers"
+        },
+        "speaker": "char_kwang",
+        "line": "Kwang takes the stack into the frame's best light and counts it once for the fund and once for the camera. Only the second count is in focus.",
+        "bubble": "Kwang holds the word's fee as the mortar's stake",
+        "afterLine": "The stake already sits in Kwang's fist with a receipt to match.",
+        "world": {
+          "removeFromLek": [
+            "obj_coin_stack"
+          ],
+          "giveCharObject": {
+            "char_kwang": "obj_coin_stack"
+          },
+          "setObjectDesc": {
+            "obj_coin_stack": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading. Tonight Kwang carries it."
+          }
+        }
+      },
+      {
+        "id": "lvl_006_c",
+        "objective": "Enter the shoot's debts in the biscuit tin on the field shed's plank table.",
+        "item": "obj_biscuit_tin",
+        "target": "ctn_006_holder",
+        "gateTurns": false,
+        "clues": [
+          "The word, the stake, and the hour need to exist in one audited ledger — the biscuit tin of ledgers is the only book the soi trusts.",
+          "On the field shed's plank table stands the granite mortar; bring the biscuit tin to the field shed's plank table to write the shoot's account."
+        ],
+        "actions": {
+          "give": "Open {item} on {scene} and give the brand a free copy",
+          "keep": "Write the entry on {scene} and keep the original in {item}",
+          "work": "Put {item} to work on {scene} as the invoice's first line"
+        },
+        "speaker": "char_kwang",
+        "line": "You open the biscuit tin on the field shed's plank table beside the granite mortar and write the word, the stake, and the hour into the ledger. Kwang leans her gimbal over the page and frames it, dry-eyed and exact.",
+        "bubble": "The shoot enters the strip's books, witnessed by the lens",
+        "afterLine": "The entry already stands in the tin; the rai's copy is already sent.",
+        "world": {}
+      }
+    ]
+  },
+  "frcGoal": {
+    "who": "char_kwang",
+    "objective": "Kwang wants the shot finished and sent before the brand call.",
+    "needsStages": [
+      "lvl_006_a",
+      "lvl_006_b"
+    ],
+    "turn": "kwang_turn_7",
+    "rewardObject": "obj_gimbal",
+    "line": "Kwang frames the last take — mortar, tarp, the buffalo refusing to care — and sends it with the honest name in the caption. Her phone, at five percent and holding, makes it onto the camp's charger bank with eleven seconds to spare. 'Arrived,' she says, to nobody, to the rai.",
+    "rewardBubble": "The shot sends with its honest name"
+  },
+  "objects": {
+    "obj_biscuit_tin": {
+      "name": "the biscuit tin of ledgers",
+      "description": "A square biscuit tin with a dented lid and three vendors' books inside, each page ruled by a different hand, the tin's corners soft with handling.",
+      "picture": "/img/obj_biscuit_tin.jpg"
+    },
+    "obj_brand_board": {
+      "name": "the brand look-book",
+      "description": "A pocket look-book of approved warm light, approved smiles, and approved dust. Kwang's thumb rests on the swatch marked authentic.",
+      "picture": null
+    },
+    "obj_call_sheet": {
+      "name": "the call sheet",
+      "description": "A folded call sheet with columns for shot, prop, and minute. Kwang keeps the rows square; the column for who is standing outside the frame is blank.",
+      "picture": null
+    },
+    "obj_charger_bank": {
+      "name": "the charger bank",
+      "description": "A palm-sized power bank, scuffed gray, with a strip of green tape on one side and a charge light that goes from red to white. It never stops buzzing — notifications lighting its face every few breaths, pulling the eye like a mosquito in the ear.",
+      "picture": "/img/obj_charger_bank.jpg",
+      "penalty": true
+    },
+    "obj_coin_stack": {
+      "name": "the stack of ten-baht coins",
+      "description": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading.",
+      "picture": "/img/obj_coin_stack.jpg"
+    },
+    "obj_gimbal": {
+      "name": "the funeral gimbal",
+      "description": "A handheld gimbal with a phone clamp, one arm taped where it was dropped at a funeral livestream, the motor still whining softly when switched on.",
+      "picture": "/img/obj_gimbal.jpg"
+    },
+    "obj_mortar": {
+      "name": "the granite mortar",
+      "description": "Heavy granite mortar, chipped at the rim, used at the som tam cart to pound the day's first chilies before the soi wakes.",
+      "picture": "/img/obj_mortar.jpg"
+    },
+    "obj_qr_sign": {
+      "name": "the QR sign",
+      "description": "Laminated card, corners curled from the heat, payment code printed over a photo of a rack of clothes.",
+      "picture": "/img/obj_qr_sign.jpg"
+    },
+    "obj_ring_light": {
+      "name": "the ring light",
+      "description": "A collapsible ring light on a bent tripod, its white LEDs dimmed with dust, the power cord wrapped in electrical tape at the join.",
+      "picture": "/img/obj_ring_light.jpg"
+    },
+    "obj_stamp_keys": {
+      "name": "the stamp-drawer keys",
+      "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+      "picture": "/img/obj_stamp_keys.jpg",
+      "helps": [
+        "obj_biscuit_tin"
+      ]
+    },
+    "obj_stock_tags": {
+      "name": "the bundle of stock tags",
+      "description": "A rubber-banded bundle of handwritten price tags, each with a baht figure on one side and a cost on the back that Je Fah never reads aloud.",
+      "picture": null
+    },
+    "obj_word_notebook": {
+      "name": "the word notebook",
+      "description": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank.",
+      "picture": "/img/obj_word_notebook.jpg"
+    }
+  },
+  "containers": [
+    {
+      "id": "ctn_006_holder",
+      "name": "the field shed's plank table",
+      "description": "A plank door on two concrete blocks inside the field shed — seed packets, the string line, and what the day's work set down.",
+      "objectIds": [
+        "obj_coin_stack",
+        "obj_mortar",
+        "obj_charger_bank"
+      ],
+      "picture": "/img/ctn_plank_table.jpg"
+    }
+  ],
+  "misfit": "char_kwang",
+  "readings": {
+    "objectId": "obj_coin_stack",
+    "lek": "the wall's height told in ten-baht pieces — you count them and the poles stand up",
+    "frc": "proof the soi still builds itself, one frame at a time, and the fund stays open as long as the frame holds",
+    "frcWho": "char_kwang"
+  },
+  "charInventory": {
+    "char_kwang": [
+      "obj_gimbal",
+      "obj_call_sheet",
+      "obj_brand_board"
+    ],
+    "char_je_fah": [
+      "obj_ring_light",
+      "obj_qr_sign",
+      "obj_stock_tags"
+    ]
+  }
+}

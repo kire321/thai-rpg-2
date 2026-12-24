@@ -1,0 +1,411 @@
+{
+  "id": "lvl_002",
+  "title": "the weight of a receipt",
+  "location": "place_somtam_cart",
+  "episodeId": null,
+  "frc": "char_ko_naing",
+  "cast": [
+    "char_ko_naing",
+    "char_mae_tim"
+  ],
+  "reward": "obj_permit_photo",
+  "opening": [
+    {
+      "character": null,
+      "place": "place_somtam_cart",
+      "dialogue": "The som tam cart at the soi mouth keeps its recipe in a notebook of words and its history in one granite mortar. Ko Naing stands at the cart's edge weighing the night: the phone mount in one hand, a tea-stall glass gone warm in the other — both of them counted for other people, nothing on the scale for his own evening."
+    },
+    {
+      "character": "char_ko_naing",
+      "place": "place_somtam_cart",
+      "dialogue": "The market inspector folded the paper back on his clipboard and said the photo is missing. The retake is at eight tonight. At eight, the cart loses its corner or keeps it."
+    },
+    {
+      "character": null,
+      "place": "place_somtam_cart",
+      "dialogue": "Pa Yong pounds the papaya twice and stops. The radio is down so low the soi forgets it. Mae Tim holds the recipe ink flat under the cart light, and she has asked for the mortar to be weighed against it before the inspector's eight o'clock."
+    },
+    {
+      "character": null,
+      "place": "place_somtam_cart",
+      "dialogue": "The permit photo is already in your hand; you are reading its stamped corner a second time. Ko Naing says a photo does not need to be weighed. He has said it twice, and he will not touch the mortar."
+    }
+  ],
+  "turns": [
+    {
+      "id": "ko_naing_turn_1",
+      "tag": "tag_b2_015",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "He holds the circle envelope up toward Mae Tim and gets to work."
+      ],
+      "dialogue": "Two of this one, please — from the skewer glass, not the papaya. Everything tonight comes in twos, phi: two papers, two signatures, two hands to hold this mount steady. Paper travels best in pairs. A single page is just litter with a stamp.",
+      "uses": "obj_share_envelope",
+      "target": {
+        "type": "character",
+        "id": "char_mae_tim"
+      }
+    },
+    {
+      "id": "ko_naing_turn_2",
+      "tag": "tag_b2_019",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "He keeps the stack of ten-baht coins in hand and slides the buzzing charger bank to Mae Tim."
+      ],
+      "dialogue": "Is the rice all gone already? Good — sold out is a weight off the tray, and a light tray is an honest tray. The papaya pounds itself lighter all evening; only the corner stays heavy.",
+      "uses": "obj_coin_stack",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    },
+    {
+      "id": "ko_naing_turn_3",
+      "tag": "tag_no_need_for_that",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "He turns the bus ticket stub over in his hands, keeping his attention on Lek."
+      ],
+      "dialogue": "Weigh the mortar against the notebook? It is not necessary that granite answer to ink — the photo answers for both. Paper never goes stale, phi. That is why the camp pays in paper.",
+      "uses": "obj_bus_ticket",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "ko_naing_turn_4",
+      "tag": "tag_b2_016",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "He keeps the stack of ten-baht coins in hand and moves the buzzing charger bank to Ko Naing."
+      ],
+      "dialogue": "Lots of fish sauce, yeah. Salt is the one ingredient the notebook can't lose — the paper can burn and the papaya can rot, and a measure of salt is still a measure of salt. The inspector can't hold that up to the light.",
+      "uses": "obj_coin_stack",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    },
+    {
+      "id": "ko_naing_turn_5",
+      "tag": "tag_b2_017",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "He keeps the circle envelope in hand and carries the buzzing charger bank to the cart's side table."
+      ],
+      "dialogue": "Not spicy at all, please. Everything on this cart is negotiable except the two papers — the photo and the payout — and neither of them weighs a thing. That is how I know they are true.",
+      "uses": "obj_share_envelope",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    },
+    {
+      "id": "ko_naing_turn_6",
+      "tag": "tag_b2_038",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "With the bus ticket stub ready in his hand, he steps to the cart's side table."
+      ],
+      "dialogue": "Really? Wow, unbelievable. The broker's ledger says a rider's jacket standing on a hook is proof of address — the one signature his book has never questioned. The photo says nothing of the sort, and the photo is the one that carries.",
+      "uses": "obj_bus_ticket",
+      "target": {
+        "type": "container",
+        "id": "ctn_002_holder"
+      }
+    },
+    {
+      "id": "ko_naing_turn_7",
+      "tag": "tag_b2_024",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "He keeps the stack of ten-baht coins in hand and shifts the buzzing charger bank to Mae Tim."
+      ],
+      "dialogue": "Have you eaten yet? I count glasses and coins all night, phi, and the one plate I never put on the scale is my own.",
+      "uses": "obj_coin_stack",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    },
+    {
+      "id": "ko_naing_turn_8",
+      "tag": "tag_p2_441_10",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "He puts the bus ticket stub to use right in front of the charger bank."
+      ],
+      "dialogue": "I'm the luckiest man on this win. The photo rides dry against my chest, the jacket keeps its hook, the mortar — the mortar was never mine to carry, and tonight that is a kind of fortune.",
+      "uses": "obj_bus_ticket",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    }
+  ],
+  "finale": [
+    {
+      "character": "char_ko_naing",
+      "place": "place_somtam_cart",
+      "dialogue": "Ko Naing kicks the win alive and settles the sleeved photo flat against his chest like a second license. 'Eight o'clock, corner kept — the paper held, Mae Tim. The paper always holds.'"
+    },
+    {
+      "character": null,
+      "place": "place_somtam_cart",
+      "dialogue": "The mortar goes back to the papaya without having been weighed by the one man who weighs everything. The radio comes up; the soi eats; the corner holds, true to the ink — and the win takes the long way past the scale shop."
+    }
+  ],
+  "turnResults": {
+    "ko_naing_turn_1": {
+      "speaker": "char_ko_naing",
+      "line": "He puts the circle envelope to the task in front of Mae Tim, and the job moves a notch."
+    },
+    "ko_naing_turn_2": {
+      "speaker": "char_ko_naing",
+      "line": "The charger bank ends up beside Mae Tim, its hum carrying into the work there while he still holds the stack of ten-baht coins.",
+      "moveItems": {
+        "obj_charger_bank": "char_mae_tim"
+      }
+    },
+    "ko_naing_turn_3": {
+      "speaker": "char_ko_naing",
+      "line": "The bus ticket stub stays in his hand from start to finish, and Lek gets a close look at how he uses it."
+    },
+    "ko_naing_turn_4": {
+      "speaker": "char_ko_naing",
+      "line": "The charger bank ends up beside Ko Naing, its hum carrying into the work there while he still holds the stack of ten-baht coins.",
+      "moveItems": {
+        "obj_charger_bank": "char_ko_naing"
+      }
+    },
+    "ko_naing_turn_5": {
+      "speaker": "char_ko_naing",
+      "line": "The charger bank ends up beside the cart's side table, its hum carrying into the work there while he still holds the circle envelope.",
+      "moveItems": {
+        "obj_charger_bank": "ctn_002_holder"
+      }
+    },
+    "ko_naing_turn_6": {
+      "speaker": "char_ko_naing",
+      "line": "He finishes the pass with the bus ticket stub and glances back toward the cart's side table."
+    },
+    "ko_naing_turn_7": {
+      "speaker": "char_ko_naing",
+      "line": "The charger bank ends up beside Mae Tim, its hum carrying into the work there while he still holds the stack of ten-baht coins.",
+      "moveItems": {
+        "obj_charger_bank": "char_mae_tim"
+      }
+    },
+    "ko_naing_turn_8": {
+      "speaker": "char_ko_naing",
+      "line": "He sets the bus ticket stub to work cleanly without letting it out of his sight."
+    }
+  },
+  "lekInventory": [
+    "obj_word_notebook",
+    "obj_stamp_keys",
+    "obj_score_report"
+  ],
+  "sceneObjects": [
+    "obj_permit_photo",
+    "obj_green_jacket",
+    "obj_charger_bank"
+  ],
+  "quest": {
+    "statement": "The market inspector retakes the cart's permit photo at eight. Read the word notebook with Mae Tim to get the retaken photo into your hands, give the permit photo to Ko Naing before the stall closes, then match the score report against the green jacket's name tag on the cart's side table.",
+    "stages": [
+      {
+        "id": "lvl_002_a",
+        "objective": "Get the broker's fee into words Mae Tim will vouch for.",
+        "item": "obj_word_notebook",
+        "target": "char_mae_tim",
+        "gateTurns": false,
+        "clues": [
+          "The broker's fee exists only as a number he says; to make it real, it must be written down in weighed words — the word notebook is where Lek keeps the words that cost people.",
+          "Mae Tim runs the share circle the payout comes from; her bench is the only court the broker's fee will ever face."
+        ],
+        "actions": {
+          "give": "Write the fee in plain words for Mae Tim and ask nothing for the reading",
+          "keep": "Hold the notebook back — the broker's number doesn't deserve Lek's good words",
+          "work": "Write the fee large, the way a debt should look when it's dragged into the light"
+        },
+        "speaker": "char_mae_tim",
+        "line": "You open the word notebook flat beside Mae Tim's recipe ink and read her mother's counts aloud. She checks them once against her circle book, then lifts the permit photo off the cart's side table and presses it into your palm. 'Fresh stamp,' she says. 'Keep the notebook — the cart will want its spelling.'",
+        "bubble": "Mae Tim gives Lek the permit photo the broker left behind",
+        "afterLine": "The fee is already written in weighed words; Mae Tim's verdict stands.",
+        "world": {
+          "addToLek": [
+            "obj_permit_photo"
+          ],
+          "setObjectDesc": {
+            "obj_permit_photo": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard. Tonight it is in Lek's hands, passed over in plain sight."
+          },
+          "hideSceneObjects": [
+            "obj_permit_photo"
+          ]
+        }
+      },
+      {
+        "id": "lvl_002_b",
+        "objective": "Put the permit photo in Ko Naing's hands — the broker's own collateral, returned.",
+        "item": "obj_permit_photo",
+        "target": "char_ko_naing",
+        "gateTurns": false,
+        "clues": [
+          "The broker claims the fee is law, but he left his permit photo as collateral in the circle's keeping — the photo is the paper that says he is the one who owes.",
+          "Ko Naing is at the cart's edge waiting on the payout; the photo belongs in his hands before the stall closes at eight."
+        ],
+        "actions": {
+          "give": "Give Ko Naing the photo outright — a man should hold his broker's paper",
+          "keep": "Hold the photo back — collateral stays in safer hands than a shirt pocket",
+          "work": "Put the photo to work as a bargaining weight at the eight-o'clock stall"
+        },
+        "speaker": "char_ko_naing",
+        "line": "Ko Naing takes the permit photo by its free corner, slips it upright into the plastic sleeve against his chest, and is already walking toward the win — collar up, the mortar untouched behind him.",
+        "bubble": "Ko Naing carries the broker's own permit photo against the remittance",
+        "afterLine": "The photo already sits against Ko Naing's chest; the broker will answer for it.",
+        "world": {
+          "removeFromLek": [
+            "obj_permit_photo"
+          ],
+          "giveCharObject": {
+            "char_ko_naing": "obj_permit_photo"
+          },
+          "setObjectDesc": {
+            "obj_permit_photo": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard. Tonight Ko Naing carries it."
+          }
+        }
+      },
+      {
+        "id": "lvl_002_c",
+        "objective": "Match the score report to the green jacket's name tag on the cart's side table.",
+        "item": "obj_score_report",
+        "target": "ctn_002_holder",
+        "gateTurns": false,
+        "clues": [
+          "The broker's ledger needs a number it cannot argue with — the laminated score report Lek carries is the state's own arithmetic.",
+          "On the cart's side table hangs the green jacket; match the score report against its name tag at the cart's side table."
+        ],
+        "actions": {
+          "give": "Check the number on {scene} and ask nothing for the reading",
+          "keep": "Copy the figure from {scene} and keep the fair paper his",
+          "work": "Put {item} to work on {scene} to settle the broker's claim"
+        },
+        "speaker": "char_ko_naing",
+        "line": "You lay the laminated score report on the cart's side table beside the green jacket and match the number against the name stitched inside its collar: the quarter-point belongs to that rider, not to the broker's fourth spelling.",
+        "bubble": "The remittance goes out under a number the broker can't inflate",
+        "afterLine": "The envelope is already in the ledger's own hand; the sending is done.",
+        "world": {}
+      }
+    ]
+  },
+  "frcGoal": {
+    "who": "char_ko_naing",
+    "objective": "Ko Naing wants the remittance read and sent before the broker's stall closes at eight.",
+    "needsStages": [
+      "lvl_002_a",
+      "lvl_002_b"
+    ],
+    "turn": "ko_naing_turn_6",
+    "rewardObject": "obj_coin_stack",
+    "line": "Ko Naing reads the envelope himself this time, slowly, the numbers holding still under his eyes. He hands Pa Yong forty for the som tam and puts the rest in the sending queue with both hands, the way you'd hand over a bird.",
+    "rewardBubble": "The remittance is read, weighed, and sent"
+  },
+  "objects": {
+    "obj_bus_ticket": {
+      "name": "the bus ticket stub",
+      "description": "A folded bus ticket stub to Ko Naing's home province, kept soft from handling. The date on it has been postponed twice.",
+      "picture": null
+    },
+    "obj_change_key": {
+      "name": "the change-machine key",
+      "description": "A brass key on a plastic fob, the fob worn blank, the key fitting the change machine's coin box that the owner opens at closing.",
+      "picture": "/img/obj_change_key.jpg"
+    },
+    "obj_charger_bank": {
+      "name": "the charger bank",
+      "description": "A palm-sized power bank, scuffed gray, with a strip of green tape on one side and a charge light that goes from red to white. It never stops buzzing — notifications lighting its face every few breaths, pulling the eye like a mosquito in the ear.",
+      "picture": "/img/obj_charger_bank.jpg",
+      "penalty": true
+    },
+    "obj_coin_stack": {
+      "name": "the stack of ten-baht coins",
+      "description": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading.",
+      "picture": "/img/obj_coin_stack.jpg"
+    },
+    "obj_green_jacket": {
+      "name": "the green rider jacket",
+      "description": "A green delivery jacket hung on the hoarding wire, reflective stripe peeling at the shoulder, the name of no company on the back.",
+      "picture": "/img/obj_green_jacket.jpg"
+    },
+    "obj_laundry_basket": {
+      "name": "the laundry basket",
+      "description": "A red plastic basket with one handle cracked and taped, holding one good shirt, one work shirt, and a folded slip of paper on top.",
+      "picture": "/img/obj_laundry_basket.jpg"
+    },
+    "obj_permit_photo": {
+      "name": "the permit photo",
+      "description": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard.",
+      "picture": "/img/obj_permit_photo.jpg"
+    },
+    "obj_score_report": {
+      "name": "the laminated score report",
+      "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+      "picture": "/img/obj_score_report.jpg"
+    },
+    "obj_share_envelope": {
+      "name": "the circle envelope",
+      "description": "Brown paper envelope with the share circle's payout inside, counted twice, short by one member's share, kept under Mae Tim's counter.",
+      "picture": "/img/obj_share_envelope.jpg"
+    },
+    "obj_stamp_keys": {
+      "name": "the stamp-drawer keys",
+      "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+      "picture": "/img/obj_stamp_keys.jpg"
+    },
+    "obj_vest_orange": {
+      "name": "the orange queue vest",
+      "description": "Orange safety vest with a torn shoulder seam, worn over the one good shirt, washed on Sundays in the first slot.",
+      "picture": "/img/obj_vest_orange.jpg"
+    },
+    "obj_word_notebook": {
+      "name": "the word notebook",
+      "description": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank.",
+      "picture": "/img/obj_word_notebook.jpg"
+    }
+  },
+  "containers": [
+    {
+      "id": "ctn_002_holder",
+      "name": "the cart's side table",
+      "description": "A folding table lashed to the cart's flank — the mortar's rest, the change cup, and whatever Pa Yong sets down mid-rush.",
+      "objectIds": [
+        "obj_permit_photo",
+        "obj_green_jacket",
+        "obj_charger_bank"
+      ],
+      "picture": "/img/ctn_side_table.jpg"
+    }
+  ],
+  "misfit": "char_ko_naing",
+  "readings": {
+    "objectId": "obj_permit_photo",
+    "lek": "The cart's one organ that cannot be bought twice — granite carries the recipe's history in its pits, and no copy-shop stamp can print a new one.",
+    "frc": "Granite is just heavy; it weighs only what the receipt says it weighs. The photo is the claim, and if the photo stands, the mortar may too.",
+    "frcWho": "char_ko_naing"
+  },
+  "charInventory": {
+    "char_ko_naing": [
+      "obj_share_envelope",
+      "obj_coin_stack",
+      "obj_bus_ticket"
+    ],
+    "char_mae_tim": [
+      "obj_laundry_basket",
+      "obj_change_key",
+      "obj_vest_orange"
+    ]
+  }
+}

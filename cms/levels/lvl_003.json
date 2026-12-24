@@ -1,0 +1,407 @@
+{
+  "id": "lvl_003",
+  "title": "the basket's second heart",
+  "location": "place_win_rank",
+  "episodeId": null,
+  "frc": "char_je_fah",
+  "cast": [
+    "char_je_fah",
+    "char_kwang"
+  ],
+  "reward": "obj_qr_sign",
+  "opening": [
+    {
+      "character": null,
+      "place": "place_win_rank",
+      "dialogue": "At the win rank the drivers sit with their engines off and their phones face-up: the soi mouth is where the night's fares get counted. Je Fah's shophouse back room glows behind a curtain, and the rack inside is labeled for tonight."
+    },
+    {
+      "character": "char_je_fah",
+      "place": "place_win_rank",
+      "dialogue": "She lifts the gray charger bank out of the laundry basket and turns it in the streetlight. 'Kwang's ride runs on this,' she says. 'Tonight every passenger pays by QR. A dead phone is a free ride, and a free ride is a hole in my count.'"
+    },
+    {
+      "character": "char_kwang",
+      "place": "place_win_rank",
+      "dialogue": "Kwang keeps the phone mount pointed at the rank, the ring light clipped to the basket rim. 'The ride will be a document,' she says. 'The tin keeps sliding into my frame, and the frame will have it. Everything a camera has ever caught can be filed.'"
+    },
+    {
+      "character": null,
+      "place": "place_win_rank",
+      "dialogue": "Je Fah sets the charger bank down and slides it back into the basket, then wipes the counter where it rested. The red light stares up at her; she turns the basket so it faces the wall, and does not look at the ride."
+    }
+  ],
+  "turns": [
+    {
+      "id": "fah_turn_1",
+      "tag": "tag_b2_032",
+      "speaker": "char_je_fah",
+      "stage_directions": [
+        "She holds the ring light up toward Kwang and gets to work."
+      ],
+      "dialogue": "No rush — ride carefully, okay? The basket rides pillion tonight, and the basket is the till.",
+      "uses": "obj_ring_light",
+      "target": {
+        "type": "character",
+        "id": "char_kwang"
+      }
+    },
+    {
+      "id": "fah_turn_2",
+      "tag": "tag_b2_033",
+      "speaker": "char_je_fah",
+      "stage_directions": [
+        "She keeps the QR sign in hand and slides the buzzing charger bank to Kwang."
+      ],
+      "dialogue": "Drop me at the soi entrance, okay? I say it to every driver, Lek. The rank is my counter, and the soi mouth is where my stock turns around.",
+      "uses": "obj_qr_sign",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    },
+    {
+      "id": "fah_turn_3",
+      "tag": "tag_b2_030",
+      "speaker": "char_je_fah",
+      "stage_directions": [
+        "She turns the bundle of stock tags over in her hands, keeping her attention on Lek."
+      ],
+      "dialogue": "Is the motorbike taxi free? I ask it like asking after rice at my own stall — and the answer is always stock, never a ride.",
+      "uses": "obj_stock_tags",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "fah_turn_4",
+      "tag": "tag_girlfriend_gets_jealous",
+      "speaker": "char_je_fah",
+      "stage_directions": [
+        "She keeps the QR sign in hand and moves the buzzing charger bank to Je Fah."
+      ],
+      "dialogue": "He says 'my girlfriend gets jealous' — that's why his win stands empty after nine. An empty win is a debt the night owes my count.",
+      "uses": "obj_qr_sign",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    },
+    {
+      "id": "fah_turn_5",
+      "tag": "tag_b2_029",
+      "speaker": "char_je_fah",
+      "stage_directions": [
+        "She keeps the ring light in hand and carries the buzzing charger bank to the fare box on the post."
+      ],
+      "dialogue": "Could I borrow your phone for a sec? I lend charge out all night; let me see the bars I am actually buying.",
+      "uses": "obj_ring_light",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    },
+    {
+      "id": "fah_turn_6",
+      "tag": "tag_call_for_adventurers",
+      "speaker": "char_je_fah",
+      "stage_directions": [
+        "With the bundle of stock tags ready in her hand, she steps to the fare box on the post."
+      ],
+      "dialogue": "(For) the adventurous — that's the passenger Kwang wants in frame. The adventurous ride free in her film and pay full in my count.",
+      "uses": "obj_stock_tags",
+      "target": {
+        "type": "container",
+        "id": "ctn_003_holder"
+      }
+    },
+    {
+      "id": "fah_turn_7",
+      "tag": "tag_b2_022",
+      "speaker": "char_je_fah",
+      "stage_directions": [
+        "She keeps the QR sign in hand and shifts the buzzing charger bank to Kwang."
+      ],
+      "dialogue": "Let's meet in front of 7-Eleven, okay? The whole soi sets its watches by that door — and a watch is just stock that ticks.",
+      "uses": "obj_qr_sign",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    },
+    {
+      "id": "fah_turn_8",
+      "tag": "tag_b2_023",
+      "speaker": "char_je_fah",
+      "stage_directions": [
+        "She puts the bundle of stock tags to use right in front of the charger bank."
+      ],
+      "dialogue": "I'll be there in ten minutes. Ten minutes is a unit, Lek, like a kilo. The night buys them from me one red light at a time.",
+      "uses": "obj_stock_tags",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    }
+  ],
+  "finale": [
+    {
+      "character": "char_je_fah",
+      "place": "place_win_rank",
+      "dialogue": "Je Fah loops the ring light's cable around the charger bank like a second strap. 'The charge walks into the basket,' she says. 'The night borrows from every phone and pays me back in rides.'"
+    },
+    {
+      "character": null,
+      "place": "place_win_rank",
+      "dialogue": "Lek copies the QR sign for the rank's post. On the gray tape the red light turns white, and behind them the stream peaks: forty faces lit by the one good light, every one of them mid-ride, and not one of them owing her a thing."
+    }
+  ],
+  "turnResults": {
+    "fah_turn_1": {
+      "speaker": "char_je_fah",
+      "line": "She puts the ring light to the task in front of Kwang, and the job moves a notch."
+    },
+    "fah_turn_2": {
+      "speaker": "char_je_fah",
+      "line": "The charger bank ends up beside Kwang, its hum carrying into the work there while she still holds the QR sign.",
+      "moveItems": {
+        "obj_charger_bank": "char_kwang"
+      }
+    },
+    "fah_turn_3": {
+      "speaker": "char_je_fah",
+      "line": "The bundle of stock tags stays in her hand from start to finish, and Lek gets a close look at how she uses it."
+    },
+    "fah_turn_4": {
+      "speaker": "char_je_fah",
+      "line": "The charger bank ends up beside Je Fah, its hum carrying into the work there while she still holds the QR sign.",
+      "moveItems": {
+        "obj_charger_bank": "char_je_fah"
+      }
+    },
+    "fah_turn_5": {
+      "speaker": "char_je_fah",
+      "line": "The charger bank ends up beside the fare box on the post, its hum carrying into the work there while she still holds the ring light.",
+      "moveItems": {
+        "obj_charger_bank": "ctn_003_holder"
+      }
+    },
+    "fah_turn_6": {
+      "speaker": "char_je_fah",
+      "line": "She finishes the pass with the bundle of stock tags and glances back toward the fare box on the post."
+    },
+    "fah_turn_7": {
+      "speaker": "char_je_fah",
+      "line": "The charger bank ends up beside Kwang, its hum carrying into the work there while she still holds the QR sign.",
+      "moveItems": {
+        "obj_charger_bank": "char_kwang"
+      }
+    },
+    "fah_turn_8": {
+      "speaker": "char_je_fah",
+      "line": "She sets the bundle of stock tags to work cleanly without letting it out of her sight."
+    }
+  },
+  "lekInventory": [
+    "obj_biscuit_tin",
+    "obj_word_notebook",
+    "obj_stamp_keys"
+  ],
+  "sceneObjects": [
+    "obj_share_envelope",
+    "obj_charger_bank"
+  ],
+  "quest": {
+    "statement": "Kwang's night-ride stream peaks at the win rank, and her frame keeps catching Lek's biscuit tin of ledgers. Read the donor names from Lek's word notebook to Kwang for her caption, carry the collection envelope from the fare box to Je Fah, then stamp the flood-drive receipt on the fare box on the post.",
+    "stages": [
+      {
+        "id": "lvl_003_a",
+        "objective": "Read the donor names from the word notebook to Kwang for her stream caption.",
+        "item": "obj_word_notebook",
+        "target": "char_kwang",
+        "gateTurns": false,
+        "clues": [
+          "Kwang's frame needs exact words, not a rumor — the word notebook Lek carries holds the donor spellings the flood-drive page recorded.",
+          "Kwang is filming at the win rank with her call sheet in hand; bring her the word notebook so the names land right in her caption."
+        ],
+        "actions": {
+          "give": "Read the donor names from {item} to {scene} and take no fee",
+          "keep": "Check the spellings in {item} with {scene} and keep the notebook",
+          "work": "Put {item} to work on {scene}'s caption so every name is right"
+        },
+        "speaker": "char_kwang",
+        "line": "You read the donor spellings from your word notebook while Kwang checks them against her call sheet. 'Those three names,' she says, lifting the collection envelope off the fare box on the post and into your hands. 'Get it to Je Fah — and keep the tin out of my lens.'",
+        "bubble": "Kwang releases the flood drive's charger bank into Lek's keeping",
+        "afterLine": "The books have already said it; Kwang has already read them.",
+        "world": {
+          "addToLek": [
+            "obj_share_envelope"
+          ],
+          "setObjectDesc": {
+            "obj_share_envelope": "A cream envelope of folded bills and receipts, marked with three donors' initials in Lek's hand. Tonight it is in Lek's hands, passed over in plain sight."
+          },
+          "hideSceneObjects": [
+            "obj_share_envelope"
+          ]
+        }
+      },
+      {
+        "id": "lvl_003_b",
+        "objective": "Carry the flood-drive collection envelope to Je Fah.",
+        "item": "obj_share_envelope",
+        "target": "char_je_fah",
+        "gateTurns": false,
+        "clues": [
+          "Je Fah's count is short one clean proof — the collection envelope holds the folded donations and the flood-drive receipt with Lek's note.",
+          "Je Fah stands by her ring light at the rank; the collection envelope belongs in Je Fah's hands before the stream peaks."
+        ],
+        "actions": {
+          "give": "Give {scene} {item} outright for the drive's account",
+          "keep": "Count {item} with {scene} before you let it go",
+          "work": "Put {item} to work in {scene}'s hands on the live"
+        },
+        "speaker": "char_je_fah",
+        "line": "Je Fah takes the collection envelope with both hands and holds it against her apron like a till. She counts once without speaking, then sets it beside the ring light where the lens can catch the seal.",
+        "bubble": "Je Fah sets the drive's gear beside the dress, in plain sight",
+        "afterLine": "The gear already sits beside the dress; the live has already told it.",
+        "world": {
+          "removeFromLek": [
+            "obj_share_envelope"
+          ],
+          "giveCharObject": {
+            "char_je_fah": "obj_share_envelope"
+          },
+          "setObjectDesc": {
+            "obj_share_envelope": "A cream envelope of folded bills and receipts, marked with three donors' initials in Lek's hand. Tonight Je Fah carries it."
+          }
+        }
+      },
+      {
+        "id": "lvl_003_c",
+        "objective": "Stamp the flood-drive receipt on the fare box on the post.",
+        "item": "obj_stamp_keys",
+        "target": "ctn_003_holder",
+        "gateTurns": false,
+        "clues": [
+          "A receipt on the live is only talk until it carries the shop's seal — the stamp-drawer keys are the one authority nobody on the rank can buy.",
+          "The fare box on the post sits square under the rank's lamp; bring the stamp-drawer keys to the fare box on the post to finish the receipt."
+        ],
+        "actions": {
+          "give": "Stamp the receipt at {scene} and credit the drive, not yourself",
+          "keep": "Stamp a careful copy at {scene} and keep the drawer key close",
+          "work": "Put {item} to work on {scene} for a seal the camera can read"
+        },
+        "speaker": "char_je_fah",
+        "line": "Lek fits the stamp-drawer key to the lock and stamps the flood-drive receipt; the sealed sheet lies flat on the fare box lid under the rank's lamp, where Kwang's camera catches the seal and not the tin.",
+        "bubble": "The donation is stamped under the ring light",
+        "afterLine": "The stamped receipt already holds the light; the story is sealed.",
+        "world": {}
+      }
+    ]
+  },
+  "frcGoal": {
+    "who": "char_je_fah",
+    "objective": "Je Fah wants the truth aired on the live without softening it.",
+    "needsStages": [
+      "lvl_003_a",
+      "lvl_003_b"
+    ],
+    "turn": "fah_turn_6",
+    "rewardObject": "obj_ring_light",
+    "line": "Je Fah tilts the ring light full on the collection envelope and reads the marker-pen label without drama, the way you'd read a weather report. 'Not stock. Never stock.' The live's numbers climb, and for once the climbing isn't the point.",
+    "rewardBubble": "The live tells it plain, and the soi stays to listen"
+  },
+  "objects": {
+    "obj_biscuit_tin": {
+      "name": "the biscuit tin of ledgers",
+      "description": "A square biscuit tin with a dented lid and three vendors' books inside, each page ruled by a different hand, the tin's corners soft with handling.",
+      "picture": "/img/obj_biscuit_tin.jpg"
+    },
+    "obj_brand_board": {
+      "name": "the brand look-book",
+      "description": "A pocket look-book of approved warm light, approved smiles, and approved dust. Kwang's thumb rests on the swatch marked authentic.",
+      "picture": null
+    },
+    "obj_call_sheet": {
+      "name": "the call sheet",
+      "description": "A folded call sheet with columns for shot, prop, and minute. Kwang keeps the rows square; the column for who is standing outside the frame is blank.",
+      "picture": null
+    },
+    "obj_charger_bank": {
+      "name": "the charger bank",
+      "description": "A palm-sized power bank, scuffed gray, with a strip of green tape on one side and a charge light that goes from red to white. It never stops buzzing — notifications lighting its face every few breaths, pulling the eye like a mosquito in the ear.",
+      "picture": "/img/obj_charger_bank.jpg",
+      "penalty": true
+    },
+    "obj_gimbal": {
+      "name": "the funeral gimbal",
+      "description": "A handheld gimbal with a phone clamp, one arm taped where it was dropped at a funeral livestream, the motor still whining softly when switched on.",
+      "picture": "/img/obj_gimbal.jpg"
+    },
+    "obj_qr_sign": {
+      "name": "the QR sign",
+      "description": "Laminated card, corners curled from the heat, payment code printed over a photo of a rack of clothes.",
+      "picture": "/img/obj_qr_sign.jpg"
+    },
+    "obj_ring_light": {
+      "name": "the ring light",
+      "description": "A collapsible ring light on a bent tripod, its white LEDs dimmed with dust, the power cord wrapped in electrical tape at the join.",
+      "picture": "/img/obj_ring_light.jpg"
+    },
+    "obj_share_envelope": {
+      "name": "the collection envelope",
+      "description": "A cream envelope of folded bills and receipts, marked with three donors' initials in Lek's hand. Tonight the flood-drive collection rides in it.",
+      "picture": "/img/obj_share_envelope.jpg"
+    },
+    "obj_stamp_keys": {
+      "name": "the stamp-drawer keys",
+      "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+      "picture": "/img/obj_stamp_keys.jpg",
+      "helps": [
+        "obj_biscuit_tin"
+      ]
+    },
+    "obj_stock_tags": {
+      "name": "the bundle of stock tags",
+      "description": "A rubber-banded bundle of handwritten price tags, each with a baht figure on one side and a cost on the back that Je Fah never reads aloud.",
+      "picture": null
+    },
+    "obj_word_notebook": {
+      "name": "the word notebook",
+      "description": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank.",
+      "picture": "/img/obj_word_notebook.jpg"
+    }
+  },
+  "containers": [
+    {
+      "id": "ctn_003_holder",
+      "name": "the fare box on the post",
+      "description": "A biscuit tin nailed to the win post, the day's fares pressed flat under a rubber band. The boys' gloves and water bottles crowd its lip.",
+      "objectIds": [
+        "obj_share_envelope",
+        "obj_charger_bank"
+      ],
+      "picture": "/img/ctn_fare_box.jpg"
+    }
+  ],
+  "misfit": "char_je_fah",
+  "readings": {
+    "objectId": "obj_charger_bank",
+    "lek": "the basket's heart under red tape: strangers' phones kept breathing till their own doors",
+    "frc": "stock that walks. Charge out, favor in — the only exchange on the soi a person can count.",
+    "frcWho": "char_je_fah"
+  },
+  "charInventory": {
+    "char_je_fah": [
+      "obj_ring_light",
+      "obj_qr_sign",
+      "obj_stock_tags"
+    ],
+    "char_kwang": [
+      "obj_gimbal",
+      "obj_call_sheet",
+      "obj_brand_board"
+    ]
+  }
+}

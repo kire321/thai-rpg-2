@@ -1,0 +1,411 @@
+{
+  "id": "lvl_007",
+  "title": "the portrait at the door",
+  "location": "place_win_rank",
+  "episodeId": null,
+  "frc": "char_mae_tim",
+  "cast": [
+    "char_mae_tim",
+    "char_ko_naing"
+  ],
+  "reward": "obj_permit_photo",
+  "opening": [
+    {
+      "character": null,
+      "place": "place_win_rank",
+      "dialogue": "The win rank's last lamp is the only light still on at the soi mouth, and Ko Naing has the permit photo propped against his meter. Mae Tim's square of paper is a year old, the district says; by morning it must show her as she is tonight."
+    },
+    {
+      "character": "char_mae_tim",
+      "place": "place_laundromat",
+      "dialogue": "Mae Tim does not look at the photo. She has the machine count open on the folding table — seven washers, four dryers, the numbers written in her own hand — and she checks them against the permit's list one more time."
+    },
+    {
+      "character": "char_mae_tim",
+      "place": "place_laundromat",
+      "dialogue": "'The machines are the same machines,' she says, tapping the count. 'A new picture will not change one drum. But the district wants a new picture, so the win will take the new picture, and I will hold the old one until it is replaced.'"
+    },
+    {
+      "character": null,
+      "place": "place_laundromat",
+      "dialogue": "She sets the old photo face-down under the tea glass and goes back to the count. Ko Naing, zipping his jacket at the door, says the inspector will look at her, not at the drums. She has already picked the count back up."
+    }
+  ],
+  "turns": [
+    {
+      "id": "mae_turn_1",
+      "tag": "tag_cant_make_it_back",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She holds the laundry basket up toward Ko Naing and gets to work."
+      ],
+      "dialogue": "I can't make it back from the district window before the machines stop — not tonight, not with the count half-open. The permit has to come to the door instead.",
+      "uses": "obj_laundry_basket",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    },
+    {
+      "id": "mae_turn_2",
+      "tag": "tag_asking_for_directions",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She keeps the change-machine key in hand and slides the buzzing charger bank to Ko Naing."
+      ],
+      "dialogue": "Could you tell me how to get to the win rank's lamp? Six hours ago I could walk it blind. Tonight the ankle says the long way is closed, and the lamp is the only light the district's man will trust.",
+      "uses": "obj_change_key",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    },
+    {
+      "id": "mae_turn_3",
+      "tag": "tag_man_called_for_you",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She turns the orange queue vest over in her hands, keeping her attention on Lek."
+      ],
+      "dialogue": "A man called for you at the shop — Khun Sanga took it. He asked if the counter in the old photo was still open. I told him the counter is the same counter. He didn't believe me.",
+      "uses": "obj_vest_orange",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "mae_turn_4",
+      "tag": "tag_p2_429_1",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She keeps the change-machine key in hand and moves the buzzing charger bank to Mae Tim."
+      ],
+      "dialogue": "The counts are open and the stamp drawer is unlocked. Let's do it — read the numbers back to me and I will stamp them, and the win can carry the filing copy before the charge.",
+      "uses": "obj_change_key",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    },
+    {
+      "id": "mae_turn_5",
+      "tag": "tag_p2_431_10",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She keeps the laundry basket in hand and carries the buzzing charger bank to the fare box on the post."
+      ],
+      "dialogue": "It's not that the machines changed. Seven washers, four dryers, same as the permit says. Not that. The district wants a new picture of me, and I have not stood at that door since the last one.",
+      "uses": "obj_laundry_basket",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    },
+    {
+      "id": "mae_turn_6",
+      "tag": "tag_he_hung_up",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "With the orange queue vest ready in her hand, she steps to the fare box on the post."
+      ],
+      "dialogue": "He hung up before Sanga could ask for a number. Men with plastic sleeves do that — they check one thing and vanish.",
+      "uses": "obj_vest_orange",
+      "target": {
+        "type": "container",
+        "id": "ctn_007_holder"
+      }
+    },
+    {
+      "id": "mae_turn_7",
+      "tag": "tag_admitting_feelings_changed",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She keeps the change-machine key in hand and shifts the buzzing charger bank to Ko Naing."
+      ],
+      "dialogue": "I am heading out now to lock the back gate. The circle paid me; the circle can pay for one more sending. I don't feel the same as before about the board — it is getting full of other people's waiting.",
+      "uses": "obj_change_key",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    },
+    {
+      "id": "mae_turn_8",
+      "tag": "tag_asking_which_province",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "She puts the orange queue vest to use right in front of the charger bank."
+      ],
+      "dialogue": "What province is the camp in — the one written hard on the permit? Point it out on the filing copy. The jacket takes it to the district at dawn, and I want the right name riding in the pocket.",
+      "uses": "obj_vest_orange",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    }
+  ],
+  "finale": [
+    {
+      "character": "char_mae_tim",
+      "place": "place_laundromat",
+      "dialogue": "Mae Tim locks the gate with the new photo face-down against her palm and the count still open on the table. 'Filed is filed,' she says. 'The drums will be drums in the morning.'"
+    },
+    {
+      "character": null,
+      "place": "place_laundromat",
+      "dialogue": "The win's lamp is on at the soi mouth; the filing copy rides the jacket's pocket to the district. Behind her the shop's door stays open a crack — the one thing in the shop she has never counted."
+    }
+  ],
+  "turnResults": {
+    "mae_turn_1": {
+      "speaker": "char_mae_tim",
+      "line": "She puts the laundry basket to the task in front of Ko Naing, and the job moves a notch."
+    },
+    "mae_turn_2": {
+      "speaker": "char_mae_tim",
+      "line": "The charger bank ends up beside Ko Naing, its hum carrying into the work there while she still holds the change-machine key.",
+      "moveItems": {
+        "obj_charger_bank": "char_ko_naing"
+      }
+    },
+    "mae_turn_3": {
+      "speaker": "char_mae_tim",
+      "line": "The orange queue vest stays in her hand from start to finish, and Lek gets a close look at how she uses it."
+    },
+    "mae_turn_4": {
+      "speaker": "char_mae_tim",
+      "line": "The charger bank ends up beside Mae Tim, its hum carrying into the work there while she still holds the change-machine key.",
+      "moveItems": {
+        "obj_charger_bank": "char_mae_tim"
+      }
+    },
+    "mae_turn_5": {
+      "speaker": "char_mae_tim",
+      "line": "The charger bank ends up beside the fare box on the post, its hum carrying into the work there while she still holds the laundry basket.",
+      "moveItems": {
+        "obj_charger_bank": "ctn_007_holder"
+      }
+    },
+    "mae_turn_6": {
+      "speaker": "char_mae_tim",
+      "line": "She finishes the pass with the orange queue vest and glances back toward the fare box on the post."
+    },
+    "mae_turn_7": {
+      "speaker": "char_mae_tim",
+      "line": "The charger bank ends up beside Ko Naing, its hum carrying into the work there while she still holds the change-machine key.",
+      "moveItems": {
+        "obj_charger_bank": "char_ko_naing"
+      }
+    },
+    "mae_turn_8": {
+      "speaker": "char_mae_tim",
+      "line": "She sets the orange queue vest to work cleanly without letting it out of her sight."
+    }
+  },
+  "lekInventory": [
+    "obj_stamp_keys",
+    "obj_score_report",
+    "obj_word_notebook"
+  ],
+  "sceneObjects": [
+    "obj_permit_photo",
+    "obj_green_jacket",
+    "obj_charger_bank"
+  ],
+  "quest": {
+    "statement": "The district moves Mae Tim's machines off the sidewalk by morning unless a fresh permit photo is filed. Ko Naing rides the night's last win to re-take it under the rank's lamp — get the stamp-drawer keys to him, the new photo into Mae Tim's hands, and the certified counts into the green jacket's pocket before the charge ends.",
+    "stages": [
+      {
+        "id": "lvl_007_a",
+        "objective": "Get the three-spelling paper cut down to one certified name.",
+        "item": "obj_stamp_keys",
+        "target": "char_ko_naing",
+        "gateTurns": false,
+        "clues": [
+          "The red-sealed paper fails because it answers to three names; one true spelling needs the shop's authority behind it — the stamp-drawer keys are the only seal on the strip that has never been rented.",
+          "Ko Naing is at the machines with the red seal in his hands and rebar in his eyes; the paper is his, and he is the one who must say which spelling is the true one."
+        ],
+        "actions": {
+          "give": "Certify the name for Ko Naing and charge nothing — the seal is the shop's free gift",
+          "keep": "Hold the keys back — a seal is a responsibility, not a favor",
+          "work": "Put the seal to work as the fair copy's wage: one true name, witnessed"
+        },
+        "speaker": "char_ko_naing",
+        "line": "You hold the stamp-drawer keys over Ko Naing's palm and read the three spellings against the permit; he shakes his head at the third and points to the old permit photo on the fare box on the post. You take the photo into your keeping, its stamped corner still legible and its year-old edge curled.",
+        "bubble": "Ko Naing writes his name once, sealed — and gives Lek the permit photo",
+        "afterLine": "The name is already written once and sealed; the photo is already given.",
+        "world": {
+          "addToLek": [
+            "obj_permit_photo"
+          ],
+          "setObjectDesc": {
+            "obj_permit_photo": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard. Tonight it is in Lek's hands, passed over in plain sight."
+          },
+          "hideSceneObjects": [
+            "obj_permit_photo"
+          ]
+        }
+      },
+      {
+        "id": "lvl_007_b",
+        "objective": "Give Mae Tim the permit photo so the circle's records hold one name.",
+        "item": "obj_permit_photo",
+        "target": "char_mae_tim",
+        "gateTurns": false,
+        "clues": [
+          "Mae Tim's books and the camp's money cross every Sunday, and the circle's records fail on the same three spellings — the certified photo Lek holds is the paper that makes the accounts meet.",
+          "Mae Tim is folding the camp's shirts at the win rank; the photo belongs in her keeping before the Sunday wash."
+        ],
+        "actions": {
+          "give": "Let Mae Tim keep the photo — her shop is its natural home",
+          "keep": "Hold the photo back — the camp's paper shouldn't hang in a laundry",
+          "work": "Put the photo to work as the account's anchor: one line per week, no arguments"
+        },
+        "speaker": "char_mae_tim",
+        "line": "Ko Naing comes back from the door with the new picture — same paper, new date, her in it this time. Mae Tim takes it, turns it face-down on the folding table, and puts her thumb on the corner. 'The machines are the same machines,' she says, and does not look at the door in the picture.",
+        "bubble": "Mae Tim pins the certified photo above the folding table",
+        "afterLine": "The photo already hangs above the table; the accounts already meet.",
+        "world": {
+          "removeFromLek": [
+            "obj_permit_photo"
+          ],
+          "giveCharObject": {
+            "char_mae_tim": "obj_permit_photo"
+          },
+          "setObjectDesc": {
+            "obj_permit_photo": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard. Tonight Mae Tim carries it."
+          }
+        }
+      },
+      {
+        "id": "lvl_007_c",
+        "objective": "Write the certified counts in the word notebook at the fare box on the post by the green jacket.",
+        "item": "obj_word_notebook",
+        "target": "ctn_007_holder",
+        "gateTurns": false,
+        "clues": [
+          "The dawn run needs one spelling that cannot be argued away — the word notebook carries Lek's small exact hand.",
+          "At the fare box on the post hangs the green jacket; bring the word notebook to the fare box on the post and write the certified counts against its pocket."
+        ],
+        "actions": {
+          "give": "Write the count at {scene} and send no invoice",
+          "keep": "Check {item} at {scene} and keep the page dry",
+          "work": "Put {item} to work on {scene} as the dawn run's filing copy"
+        },
+        "speaker": "char_mae_tim",
+        "line": "You write the certified counts into the word notebook and press the page against the green jacket's breast pocket on the fare box — one spelling, checked and ready for the dawn run.",
+        "bubble": "The true spelling rides the jacket's pocket the length of the soi",
+        "afterLine": "The spelling already rides; the jacket is already warm.",
+        "world": {}
+      }
+    ]
+  },
+  "frcGoal": {
+    "who": "char_mae_tim",
+    "objective": "Mae Tim wants the camp's accounts settled before the Sunday wash.",
+    "needsStages": [
+      "lvl_007_a",
+      "lvl_007_b"
+    ],
+    "turn": "mae_turn_8",
+    "rewardObject": "obj_vest_orange",
+    "line": "Mae Tim finishes the last fold, locks the back gate, and hangs the orange market vest on its peg with the certified photo folded into its pocket — Sunday's circle order, already in order. 'One name,' she tells the gate. 'We can work with one name.'",
+    "rewardBubble": "The Sunday accounts stand on a single line"
+  },
+  "objects": {
+    "obj_bus_ticket": {
+      "name": "the bus ticket stub",
+      "description": "A folded bus ticket stub to Ko Naing's home province, kept soft from handling. The date on it has been postponed twice.",
+      "picture": null
+    },
+    "obj_change_key": {
+      "name": "the change-machine key",
+      "description": "A brass key on a plastic fob, the fob worn blank, the key fitting the change machine's coin box that the owner opens at closing.",
+      "picture": "/img/obj_change_key.jpg"
+    },
+    "obj_charger_bank": {
+      "name": "the charger bank",
+      "description": "A palm-sized power bank, scuffed gray, with a strip of green tape on one side and a charge light that goes from red to white. It never stops buzzing — notifications lighting its face every few breaths, pulling the eye like a mosquito in the ear.",
+      "picture": "/img/obj_charger_bank.jpg",
+      "penalty": true
+    },
+    "obj_coin_stack": {
+      "name": "the stack of ten-baht coins",
+      "description": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading.",
+      "picture": "/img/obj_coin_stack.jpg"
+    },
+    "obj_green_jacket": {
+      "name": "the green rider jacket",
+      "description": "A green delivery jacket hung on the hoarding wire, reflective stripe peeling at the shoulder, the name of no company on the back.",
+      "picture": "/img/obj_green_jacket.jpg"
+    },
+    "obj_laundry_basket": {
+      "name": "the laundry basket",
+      "description": "A red plastic basket with one handle cracked and taped, holding one good shirt, one work shirt, and a folded slip of paper on top.",
+      "picture": "/img/obj_laundry_basket.jpg"
+    },
+    "obj_permit_photo": {
+      "name": "the permit photo",
+      "description": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard.",
+      "picture": "/img/obj_permit_photo.jpg"
+    },
+    "obj_score_report": {
+      "name": "the laminated score report",
+      "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+      "picture": "/img/obj_score_report.jpg"
+    },
+    "obj_share_envelope": {
+      "name": "the circle envelope",
+      "description": "Brown paper envelope with the share circle's payout inside, counted twice, short by one member's share, kept under Mae Tim's counter.",
+      "picture": "/img/obj_share_envelope.jpg"
+    },
+    "obj_stamp_keys": {
+      "name": "the stamp-drawer keys",
+      "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+      "picture": "/img/obj_stamp_keys.jpg"
+    },
+    "obj_vest_orange": {
+      "name": "the orange queue vest",
+      "description": "Orange safety vest with a torn shoulder seam, worn over the one good shirt, washed on Sundays in the first slot.",
+      "picture": "/img/obj_vest_orange.jpg"
+    },
+    "obj_word_notebook": {
+      "name": "the word notebook",
+      "description": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank.",
+      "picture": "/img/obj_word_notebook.jpg"
+    }
+  },
+  "containers": [
+    {
+      "id": "ctn_007_holder",
+      "name": "the fare box on the post",
+      "description": "A biscuit tin nailed to the win post, the day's fares pressed flat under a rubber band. The boys' gloves and water bottles crowd its lip.",
+      "objectIds": [
+        "obj_permit_photo",
+        "obj_green_jacket",
+        "obj_charger_bank"
+      ],
+      "picture": "/img/ctn_fare_box.jpg"
+    }
+  ],
+  "misfit": "char_mae_tim",
+  "readings": {
+    "objectId": "obj_permit_photo",
+    "lek": "a year of her standing at the door, caught in one square — the shop behind her is what makes it true",
+    "frc": "a stamp that happens to have her shop behind it",
+    "frcWho": "char_mae_tim"
+  },
+  "charInventory": {
+    "char_mae_tim": [
+      "obj_laundry_basket",
+      "obj_change_key",
+      "obj_vest_orange"
+    ],
+    "char_ko_naing": [
+      "obj_share_envelope",
+      "obj_coin_stack",
+      "obj_bus_ticket"
+    ]
+  }
+}
