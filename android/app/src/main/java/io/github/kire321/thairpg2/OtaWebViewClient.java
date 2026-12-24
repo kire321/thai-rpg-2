@@ -57,6 +57,8 @@ public class OtaWebViewClient extends BridgeWebViewClient {
     public OtaWebViewClient(Bridge bridge) {
         super(bridge);
         this.otaDir = new File(bridge.getContext().getFilesDir(), "ota/current");
+        // 2026-12-24 diagnostics: the /_ota/ 404 on first device test.
+        android.util.Log.i("OTA-SERVE", "client installed, otaDir=" + otaDir.getAbsolutePath());
     }
 
     @Override
@@ -66,6 +68,7 @@ public class OtaWebViewClient extends BridgeWebViewClient {
         if (path != null && path.startsWith(PREFIX) && "GET".equalsIgnoreCase(request.getMethod())) {
             WebResourceResponse response = serveOtaFile(path);
             if (response != null) return response;
+            android.util.Log.w("OTA-SERVE", "fallthrough (super/404) for " + path);
             // Fall through to the default loader: a missing update file 404s
             // through the normal asset path rather than hanging the boot.
         }
@@ -79,7 +82,11 @@ public class OtaWebViewClient extends BridgeWebViewClient {
             : requestPath;
         if (rel.isEmpty() || rel.contains("..")) return null;
         File file = new File(otaDir, rel);
-        if (!file.isFile()) return null;
+        if (!file.isFile()) {
+            android.util.Log.w("OTA-SERVE", "not a file: " + file.getAbsolutePath()
+                + " exists=" + file.exists() + " isDir=" + file.isDirectory());
+            return null;
+        }
 
         byte[] body;
         try (InputStream in = new FileInputStream(file)) {
@@ -99,6 +106,7 @@ public class OtaWebViewClient extends BridgeWebViewClient {
 
         Map<String, String> headers = new HashMap<>();
         headers.put("Cache-Control", "no-cache");
+        android.util.Log.i("OTA-SERVE", "serving " + rel + " (" + mime + ", " + body.length + " bytes)");
         return new WebResourceResponse(mime, "utf-8", 200, "OK", headers,
             new ByteArrayInputStream(body));
     }
