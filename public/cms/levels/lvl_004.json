@@ -1,0 +1,404 @@
+{
+  "id": "lvl_004",
+  "title": "standing on the sign",
+  "location": "place_somtam_cart",
+  "episodeId": null,
+  "frc": "char_note",
+  "cast": [
+    "char_note",
+    "char_je_fah"
+  ],
+  "reward": "obj_coin_stack",
+  "opening": [
+    {
+      "character": null,
+      "place": "place_somtam_cart",
+      "dialogue": "Pa Yong's som tam cart has fed the soi by hand over one granite mortar for thirty years. Tonight, before the festival crowd, the hand-sold list is meant to stand under a printed code."
+    },
+    {
+      "character": "char_note",
+      "place": "place_somtam_cart",
+      "dialogue": "The cart's spine at last — a board of squares stuck in the greased butt of the som tam table. Note works a splinter loose so the code sits level."
+    },
+    {
+      "character": null,
+      "place": "place_somtam_cart",
+      "dialogue": "Je Fah crosses the strip with her ledger already open, counting the dishes Pa Yong actually fed the soi today against whatever this board will claim the cart sold by dawn."
+    },
+    {
+      "character": null,
+      "place": "place_somtam_cart",
+      "dialogue": "Pa Yong's ladle keeps the rhythm that fed everyone before any of this stood. Note sights the board's edge down to the cart's wheel, and the wheel turns under his eye like something waiting to be thanked."
+    }
+  ],
+  "turns": [
+    {
+      "id": "note_turn_1",
+      "tag": "tag_b2_025",
+      "speaker": "char_note",
+      "stage_directions": [
+        "He holds the braided charging cable up toward Je Fah and gets to work."
+      ],
+      "dialogue": "It's so hot today. Glue gives up by noon on this stretch, phi. Last time the board peeled, I blamed the sticker. It is never the sticker. It is what the sticker is holding.",
+      "uses": "obj_usb_cable",
+      "target": {
+        "type": "character",
+        "id": "char_je_fah"
+      }
+    },
+    {
+      "id": "note_turn_2",
+      "tag": "tag_b2_026",
+      "speaker": "char_note",
+      "stage_directions": [
+        "He keeps the incense packet in hand and slides the buzzing charger bank to Je Fah."
+      ],
+      "dialogue": "Looks like it's gonna rain again, huh. Water sheeting through that code would read me a script and send the orders to the street fish. I'm keeping the board under the roof.",
+      "uses": "obj_incense_pack",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    },
+    {
+      "id": "note_turn_3",
+      "tag": "tag_invite_to_the_beach",
+      "speaker": "char_note",
+      "stage_directions": [
+        "He keeps the microSD card in hand and moves the buzzing charger bank to Note."
+      ],
+      "dialogue": "Shall we go to the seaside? That's what that corner mark means on the delivery map. One push from here and the order travels farther than I can walk today.",
+      "uses": "obj_memory_card",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    },
+    {
+      "id": "note_turn_4",
+      "tag": "tag_b2_027",
+      "speaker": "char_note",
+      "stage_directions": [
+        "He keeps the incense packet in hand and carries the buzzing charger bank to the cart's side table."
+      ],
+      "dialogue": "Could you help carry stuff upstairs? Not upstairs — up the cart. The plaster is soft and the stencil here won't hold. I need a second pair of hands on this corner.",
+      "uses": "obj_incense_pack",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    },
+    {
+      "id": "note_turn_5",
+      "tag": "tag_b2_028",
+      "speaker": "char_note",
+      "stage_directions": [
+        "He keeps the braided charging cable in hand and shifts the buzzing charger bank to Je Fah."
+      ],
+      "dialogue": "Please open the door for me. I'm holding the board and a roll of tape, and I can't drip-launch it. The cart's gate has one hinge, phi.",
+      "uses": "obj_usb_cable",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    },
+    {
+      "id": "note_turn_6",
+      "tag": "tag_b2_002",
+      "speaker": "char_note",
+      "stage_directions": [
+        "He turns the microSD card over in his hands, keeping his attention on Lek."
+      ],
+      "dialogue": "Can I borrow a pen? If the corner measures a hair off, I'll mark the true edge on this board — the way the cart has always cut. A pen settles a corner.",
+      "uses": "obj_memory_card",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "note_turn_7",
+      "tag": "tag_admitting_no_thai",
+      "speaker": "char_note",
+      "stage_directions": [
+        "With the incense packet ready in his hand, he steps to the cart's side table."
+      ],
+      "dialogue": "She can't speak Thai, and this board speaks none either. That's the point of it. I'll scan the code for her — she pays, Pa Yong cooks, the stomach keeps the promise.",
+      "uses": "obj_incense_pack",
+      "target": {
+        "type": "container",
+        "id": "ctn_004_holder"
+      }
+    },
+    {
+      "id": "note_turn_8",
+      "tag": "tag_b2_039",
+      "speaker": "char_note",
+      "stage_directions": [
+        "He puts the microSD card to use right in front of the charger bank."
+      ],
+      "dialogue": "Good luck—hope business goes well. If the board stands tonight, Pa Yong will hear the ping before the festival crowd and the orders will carry her name farther than the soi.",
+      "uses": "obj_memory_card",
+      "target": {
+        "type": "object",
+        "id": "obj_charger_bank"
+      }
+    }
+  ],
+  "finale": [
+    {
+      "character": null,
+      "place": "place_somtam_cart",
+      "dialogue": "Note leaves the sign standing and walks to the cable reel, phone map open, checking bars against a wall. The board takes an order the cart has not yet cooked. Pa Yong pounds papaya; the rewrite will come in under the mortar's rhythm. Je Fah's ledger still has the true count."
+    }
+  ],
+  "turnResults": {
+    "note_turn_1": {
+      "speaker": "char_note",
+      "line": "He puts the braided charging cable to the task in front of Je Fah, and the job moves a notch."
+    },
+    "note_turn_2": {
+      "speaker": "char_note",
+      "line": "The charger bank ends up beside Je Fah, its hum carrying into the work there while he still holds the incense packet.",
+      "moveItems": {
+        "obj_charger_bank": "char_je_fah"
+      }
+    },
+    "note_turn_3": {
+      "speaker": "char_note",
+      "line": "The charger bank ends up beside Note, its hum carrying into the work there while he still holds the microSD card.",
+      "moveItems": {
+        "obj_charger_bank": "char_note"
+      }
+    },
+    "note_turn_4": {
+      "speaker": "char_note",
+      "line": "The charger bank ends up beside the cart's side table, its hum carrying into the work there while he still holds the incense packet.",
+      "moveItems": {
+        "obj_charger_bank": "ctn_004_holder"
+      }
+    },
+    "note_turn_5": {
+      "speaker": "char_note",
+      "line": "The charger bank ends up beside Je Fah, its hum carrying into the work there while he still holds the braided charging cable.",
+      "moveItems": {
+        "obj_charger_bank": "char_je_fah"
+      }
+    },
+    "note_turn_6": {
+      "speaker": "char_note",
+      "line": "The microSD card stays in his hand from start to finish, and Lek gets a close look at how he uses it."
+    },
+    "note_turn_7": {
+      "speaker": "char_note",
+      "line": "He finishes the pass with the incense packet and glances back toward the cart's side table."
+    },
+    "note_turn_8": {
+      "speaker": "char_note",
+      "line": "He sets the microSD card to work cleanly without letting it out of his sight."
+    }
+  },
+  "lekInventory": [
+    "obj_score_report",
+    "obj_word_notebook",
+    "obj_biscuit_tin"
+  ],
+  "sceneObjects": [
+    "obj_gimbal",
+    "obj_charger_bank"
+  ],
+  "quest": {
+    "statement": "Pa Yong wants the cart on the delivery app before the festival crowd: Note must get the QR board standing through a night of test orders, while Je Fah audits the notebook's dish counts against whatever the board will claim the cart sold by dawn.",
+    "stages": [
+      {
+        "id": "lvl_004_a",
+        "objective": "Name the song through someone who was there.",
+        "item": "obj_word_notebook",
+        "target": "char_je_fah",
+        "gateTurns": false,
+        "clues": [
+          "The bot says the song belongs to someone, and a song that belongs to someone has a name in the market — the word notebook is where Lek keeps the words people bring him, song words included.",
+          "Je Fah sold at the market before the soi had a livestream; if anyone can name a song by its first line, it is her, standing at the cart with the frozen phone."
+        ],
+        "actions": {
+          "give": "Let Je Fah keep the notebook page — her grandmother is in that song too",
+          "keep": "Hold the notebook back — song words are the one currency he doesn't spend",
+          "work": "Put the notebook to work as the program: the song, its owner, its flood year, printed fair"
+        },
+        "speaker": "char_je_fah",
+        "line": "You open the word notebook and read the dish counts aloud beside Je Fah's ledger, line by line. She stops arguing with the bot long enough to hear her own day's numbers, unclips the QR sign from her rack, and presses it into your palm.",
+        "bubble": "Je Fah gives Lek the cart's QR sign for the merit money",
+        "afterLine": "The song is already named; the QR sign has already been given.",
+        "world": {
+          "addToLek": [
+            "obj_qr_sign"
+          ],
+          "setObjectDesc": {
+            "obj_qr_sign": "Laminated card, corners curled from the heat, payment code printed over a photo of a rack of clothes. Tonight it is in Lek's hands, passed over in plain sight."
+          },
+          "removeFromChar": {
+            "char_je_fah": "obj_qr_sign"
+          }
+        }
+      },
+      {
+        "id": "lvl_004_b",
+        "objective": "Give Note the cart's QR sign so the merit money has somewhere to land.",
+        "item": "obj_qr_sign",
+        "target": "char_note",
+        "gateTurns": false,
+        "clues": [
+          "Note's stream needs the cousins' merit money to have a landing place — the cart's QR sign Lek carries is the only code on the strip the wat already trusts.",
+          "Note is at the cart with the frozen phone and the quarter stick of incense; the sign belongs in his setup before the hour the astrologer set."
+        ],
+        "actions": {
+          "give": "Let Note keep the sign — his district office of one runs on codes",
+          "keep": "Hold the sign back — Pa Yong's code shouldn't live on a schoolboy's phone",
+          "work": "Put the sign to work as the stream's collection plate, announced every chorus"
+        },
+        "speaker": "char_note",
+        "line": "Note slots the sign into its splinter, sighting down the board to the wheel's edge, and takes the whole thing from Lek's hands. The code catches the bulb and holds.",
+        "bubble": "Note wires the cart's QR sign into the stream",
+        "afterLine": "The sign already stands in Note's setup; merit money is already landing.",
+        "world": {
+          "removeFromLek": [
+            "obj_qr_sign"
+          ],
+          "giveCharObject": {
+            "char_note": "obj_qr_sign"
+          },
+          "setObjectDesc": {
+            "obj_qr_sign": "Laminated card, corners curled from the heat, payment code printed over a photo of a rack of clothes. Tonight Note carries it."
+          }
+        }
+      },
+      {
+        "id": "lvl_004_c",
+        "objective": "Use the score report as a shim on the cart's side table with the funeral gimbal.",
+        "item": "obj_score_report",
+        "target": "ctn_004_holder",
+        "gateTurns": false,
+        "clues": [
+          "The restarted stream needs the phone held at the angle the frozen one died at — a flat laminated card is the only shim that won't slip, and the score report is Lek's laminated card — use the laminated score report.",
+          "On the cart's side table sits the funeral gimbal, its motor still good; lay the score report on the cart's side table to steady the mount."
+        ],
+        "actions": {
+          "give": "Set {item} on {scene} and ask no credit for the shim",
+          "keep": "Try {item} on {scene} and keep the card after the stream",
+          "work": "Put {item} to work on {scene} so the mount holds steady"
+        },
+        "speaker": "char_note",
+        "line": "The laminated score report lies flat on the cart's side table under the gimbal's mount plate, the red dot holding still for the first time all night. Note's hand steadies the clamp while the phone waits under the bulb.",
+        "bubble": "The stream runs again, the exam card holding it true",
+        "afterLine": "The stream is already running; the card already holds.",
+        "world": {}
+      }
+    ]
+  },
+  "frcGoal": {
+    "who": "char_note",
+    "objective": "Note wants the stream restarted before the astrologer's hour.",
+    "needsStages": [
+      "lvl_004_a",
+      "lvl_004_b"
+    ],
+    "turn": "note_turn_7",
+    "rewardObject": "obj_memory_card",
+    "line": "The song, named and paid for, clears the bot's complaint mid-chorus, and Note watches the cousins' names fill the merit log from three time zones. He tucks the first five-baht receipt into his shoe, the way you'd keep a ticket stub.",
+    "rewardBubble": "The stream clears before the hour — merit money moves"
+  },
+  "objects": {
+    "obj_biscuit_tin": {
+      "name": "the biscuit tin of ledgers",
+      "description": "A square biscuit tin with a dented lid and three vendors' books inside, each page ruled by a different hand, the tin's corners soft with handling.",
+      "picture": "/img/obj_biscuit_tin.jpg"
+    },
+    "obj_charger_bank": {
+      "name": "the charger bank",
+      "description": "A palm-sized power bank, scuffed gray, with a strip of green tape on one side and a charge light that goes from red to white. It never stops buzzing — notifications lighting its face every few breaths, pulling the eye like a mosquito in the ear.",
+      "picture": "/img/obj_charger_bank.jpg",
+      "penalty": true
+    },
+    "obj_coin_stack": {
+      "name": "the stack of ten-baht coins",
+      "description": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading.",
+      "picture": "/img/obj_coin_stack.jpg"
+    },
+    "obj_gimbal": {
+      "name": "the funeral gimbal",
+      "description": "A handheld gimbal with a phone clamp, one arm taped where it was dropped at a funeral livestream, the motor still whining softly when switched on.",
+      "picture": "/img/obj_gimbal.jpg"
+    },
+    "obj_incense_pack": {
+      "name": "the incense packet",
+      "description": "A cellophane packet of temple incense from Novice Toy's wat, half used. Note carries it beside the phone cables like part of the same toolkit.",
+      "picture": null
+    },
+    "obj_memory_card": {
+      "name": "the microSD card",
+      "description": "A microSD card in a chipped plastic case, holding still frames nobody has backed up yet. Note labels the case with the date and who is missing from the shot.",
+      "picture": null
+    },
+    "obj_qr_sign": {
+      "name": "the QR sign",
+      "description": "Laminated card, corners curled from the heat, payment code printed over a photo of a rack of clothes.",
+      "picture": "/img/obj_qr_sign.jpg"
+    },
+    "obj_ring_light": {
+      "name": "the ring light",
+      "description": "A collapsible ring light on a bent tripod, its white LEDs dimmed with dust, the power cord wrapped in electrical tape at the join.",
+      "picture": "/img/obj_ring_light.jpg"
+    },
+    "obj_score_report": {
+      "name": "the laminated score report",
+      "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+      "picture": "/img/obj_score_report.jpg"
+    },
+    "obj_stock_tags": {
+      "name": "the bundle of stock tags",
+      "description": "A rubber-banded bundle of handwritten price tags, each with a baht figure on one side and a cost on the back that Je Fah never reads aloud.",
+      "picture": null
+    },
+    "obj_usb_cable": {
+      "name": "the braided charging cable",
+      "description": "A braided charging cable with a frayed cuff and three owners' initials in marker. Note can coax a charge out of it that a shop charger refuses.",
+      "picture": null
+    },
+    "obj_word_notebook": {
+      "name": "the word notebook",
+      "description": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank.",
+      "picture": "/img/obj_word_notebook.jpg"
+    }
+  },
+  "containers": [
+    {
+      "id": "ctn_004_holder",
+      "name": "the cart's side table",
+      "description": "A folding table lashed to the cart's flank — the mortar's rest, the change cup, and whatever Pa Yong sets down mid-rush.",
+      "objectIds": [
+        "obj_gimbal",
+        "obj_charger_bank"
+      ],
+      "picture": "/img/ctn_side_table.jpg"
+    }
+  ],
+  "misfit": "char_note",
+  "readings": {
+    "objectId": "obj_qr_sign",
+    "lek": "a beggar's bowl held upside down — it receives only what the cart actually gives",
+    "frc": "the cart's spine at last — once it stands, nothing between order and mouth can go dark",
+    "frcWho": "char_note"
+  },
+  "charInventory": {
+    "char_note": [
+      "obj_usb_cable",
+      "obj_incense_pack",
+      "obj_memory_card"
+    ],
+    "char_je_fah": [
+      "obj_ring_light",
+      "obj_qr_sign",
+      "obj_stock_tags"
+    ]
+  }
+}

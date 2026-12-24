@@ -1,0 +1,82 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace "io.github.kire321.thairpg2"
+    compileSdk rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "io.github.kire321.thairpg2"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        // MUST bump on every release: Obtainium decides "update installed?"
+        // from versionCode/versionName in the APK metadata. Shipping two
+        // builds with equal versionCodes makes Android reinstall
+        // same-version packages and Obtainium prompt forever (freeder
+        // 2026-12-17 incident). Scheme: versionCode = major*10000 + minor*100 + patch.
+        versionCode 10000
+        versionName "1.0.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    // Release signing (Capacitor migration, 2026-12-24): the keystore NEVER
+    // lives in the repo. Credentials come from environment variables at build
+    // time — THAIRPG2_KEYSTORE_PATH, THAIRPG2_KEYSTORE_PASSWORD, THAIRPG2_KEY_ALIAS,
+    // THAIRPG2_KEY_PASSWORD. The CI release flow exports the four variables;
+    // local builds without them produce a debug-signed APK.
+    signingConfigs {
+        release {
+            def ksPath = System.getenv('THAIRPG2_KEYSTORE_PATH')
+            if (ksPath) {
+                storeFile file(ksPath)
+                storePassword System.getenv('THAIRPG2_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('THAIRPG2_KEY_ALIAS') ?: 'thairpg2'
+                keyPassword System.getenv('THAIRPG2_KEY_PASSWORD') ?: System.getenv('THAIRPG2_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (System.getenv('THAIRPG2_KEYSTORE_PATH')) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    // OTA: OtaWebViewClient imports androidx.webkit types (capacitor-android
+    // depends on webkit as `implementation`, so it is not visible here
+    // without this).
+    implementation "androidx.webkit:webkit:$androidxWebkitVersion"
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

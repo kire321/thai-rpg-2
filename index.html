@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f1f5f9" media="(prefers-color-scheme: light)" />
+    <title>Lek II — The Night Ledger</title>
+    <style>
+      /* Prevent white flash before the target page mounts */
+      html, body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+      }
+      html.dark, html.dark body {
+        background-color: #020617;
+      }
+      html:not(.dark), html:not(.dark) body {
+        background-color: #f1f5f9;
+      }
+    </style>
+    <script>
+      (function() {
+        const mql = window.matchMedia('(prefers-color-scheme: dark)');
+        function setTheme(e) {
+          document.documentElement.classList.toggle('dark', e.matches);
+        }
+        setTheme(mql);
+        mql.addEventListener('change', setTheme);
+      })();
+    </script>
+    <!--
+      OTA bootloader — INLINE ON PURPOSE: the service worker precaches this
+      HTML by URL, and an external module chunk would need its own cache
+      plumbing. Keeping the bootloader inline makes the cached page
+      self-sufficient, for both offline PWA boots and the native WebView.
+
+      PWA: redirect straight into the app (app.html, precached by sw.js).
+      Native: decide between the stock app (app.html, from APK assets) and an
+      OTA-downloaded bundle (/_ota/index.html, served by OtaWebViewClient from
+      app-private storage).
+
+      State machine (markers in app-private files, directory DATA = files/ota/):
+        current/index.html   installed update bundle (written by the OTA client)
+        attempted.json       written at hand-off; consumed on the next boot
+        confirmed.json       written by the app once its init completed
+        attempted && !confirmed on boot → the update crashed the app before
+        init → auto-rollback: delete current/, record the version in
+        localStorage 'ota-rejected', boot the stock app. That is the entire
+        auto-rollback mechanism.
+
+      APK precedence (freeder incident 2026-12-22): an APK upgrade carries its
+      own web layer. A staged bundle older than (or equal to) the code baked
+      into this APK is redundant — without this check, installing a newer APK
+      keeps booting the OLD staged OTA bundle forever ("up to date" while
+      running pre-fix code).
+    -->
+    <script>
+      (function () {
+        var cap = window.Capacitor;
+        var isNative = !!(cap && cap.isNativePlatform && cap.isNativePlatform());
+
+        function boot(target) {
+          if (location.pathname.endsWith(target)) return;
+          location.replace(target);
+        }
+
+        if (!isNative) {
+          boot('app.html');
+          return;
+        }
+
+        var FS = cap.Plugins && cap.Plugins.Filesystem;
+        if (!FS) { boot('app.html'); return; }
+        var DATA = 'DATA';
+
+        // The web-layer version BAKED INTO THIS APK (injected at build time,
+        // same value as __OTA_VERSION__ in src/ota/client.ts). A staged OTA
+        // bundle is only booted when it is NEWER than the APK's own code.
+        var APK_VERSION = __OTA_VERSION__;
+        function compareVersions(a, b) {
+          function tuple(v) {
+            return String(v).split('.').map(function (p) {
+              var n = parseInt(p, 10);
+              return isNaN(n) ? 0 : n;
+            });
+          }
+          var ta = tuple(a), tb = tuple(b);
+          for (var i = 0; i < Math.max(ta.length, tb.length); i++) {
+            var d = (ta[i] || 0) - (tb[i] || 0);
+            if (d !== 0) return d < 0 ? -1 : 1;
+          }
+          return 0;
+        }
+
+        function stat(path) {
+          return FS.stat({ path: path, directory: DATA }).then(function () { return true; })
+            .catch(function () { return false; });
+        }
+        function rm(path) {
+          return FS.deleteFile({ path: path, directory: DATA }).catch(function () {})
+            .then(function () { return FS.rmdir({ path: path, directory: DATA, recursive: true }); })
+            .catch(function () {});
+        }
+
+        stat('ota/current/index.html').then(function (hasUpdate) {
+          if (!hasUpdate) {
+            return rm('ota/attempted.json').then(function () {
+              return rm('ota/confirmed.json');
+            }).then(function () { boot('app.html'); });
+          }
+          // Filesystem v9: string reads are base64 by default — version.txt is UTF8 text.
+          return FS.readFile({ path: 'ota/current/version.txt', directory: DATA, encoding: 'utf8' }).then(function (v) {
+            return String(v.data).trim();
+          }).catch(function () { return ''; }).then(function (stagedVersion) {
+            if (stagedVersion && compareVersions(stagedVersion, APK_VERSION) <= 0) {
+              return rm('ota/current').then(function () { return rm('ota/attempted.json'); }).then(function () {
+                return rm('ota/confirmed.json');
+              }).then(function () { boot('app.html'); });
+            }
+            return Promise.all([stat('ota/attempted.json'), stat('ota/confirmed.json')]).then(function (m) {
+              var attempted = m[0], confirmed = m[1];
+              if (attempted && !confirmed) {
+                // Rollback: the last update boot never reached the app's init.
+                return FS.readFile({ path: 'ota/current/version.txt', directory: DATA, encoding: 'utf8' }).then(function (v) {
+                  var version = String(v.data).trim();
+                  if (version) {
+                    var rejected = JSON.parse(localStorage.getItem('ota-rejected') || '[]');
+                    if (rejected.indexOf(version) === -1) {
+                      rejected.push(version);
+                      localStorage.setItem('ota-rejected', JSON.stringify(rejected));
+                    }
+                  }
+                }).catch(function () {}).then(function () {
+                  return rm('ota/current');
+                }).then(function () {
+                  return rm('ota/attempted.json');
+                }).then(function () {
+                  return rm('ota/confirmed.json');
+                }).then(function () { boot('app.html'); });
+              }
+              // Arm the attempt marker BEFORE handing off to the update; consume
+              // any leftover confirmed marker from the previous successful boot.
+              return FS.writeFile({ path: 'ota/attempted.json', data: String(Date.now()), directory: DATA, recursive: true, encoding: 'utf8' }).then(function () {
+                return confirmed ? rm('ota/confirmed.json') : null;
+              }).then(function () {
+                boot('/_ota/index.html');
+              });
+            });
+          });
+        }).catch(function (e) {
+          console.warn('[OTA] bootloader failed, booting stock:', e);
+          boot('app.html');
+        });
+      })();
+    </script>
+  </head>
+  <body>
+  </body>
+</html>

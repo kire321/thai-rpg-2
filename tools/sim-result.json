@@ -1,0 +1,2030 @@
+{
+  "winner": "lvl_sim_036",
+  "winnerTags": [
+    "tag_account_absence",
+    "tag_260",
+    "tag_094",
+    "tag_103",
+    "tag_264",
+    "tag_187"
+  ],
+  "levels": [
+    {
+      "id": "lvl_sim_000",
+      "tags": [
+        "tag_071",
+        "tag_336",
+        "tag_313",
+        "tag_089",
+        "tag_216",
+        "tag_approach_house"
+      ]
+    },
+    {
+      "id": "lvl_sim_001",
+      "tags": [
+        "tag_080",
+        "tag_295",
+        "tag_319",
+        "tag_330",
+        "tag_085",
+        "tag_account_absence"
+      ]
+    },
+    {
+      "id": "lvl_sim_002",
+      "tags": [
+        "tag_103",
+        "tag_289",
+        "tag_112",
+        "tag_286",
+        "tag_134",
+        "tag_060"
+      ]
+    },
+    {
+      "id": "lvl_sim_003",
+      "tags": [
+        "tag_302",
+        "tag_131",
+        "tag_118",
+        "tag_093",
+        "tag_246",
+        "tag_080"
+      ]
+    },
+    {
+      "id": "lvl_sim_004",
+      "tags": [
+        "tag_remember_abundance",
+        "tag_017",
+        "tag_050",
+        "tag_220",
+        "tag_119",
+        "tag_331"
+      ]
+    },
+    {
+      "id": "lvl_sim_005",
+      "tags": [
+        "tag_007",
+        "tag_257",
+        "tag_217",
+        "tag_282",
+        "tag_230",
+        "tag_get_working"
+      ]
+    },
+    {
+      "id": "lvl_sim_006",
+      "tags": [
+        "tag_224",
+        "tag_212",
+        "tag_what_matters",
+        "tag_015",
+        "tag_283",
+        "tag_164"
+      ]
+    },
+    {
+      "id": "lvl_sim_007",
+      "tags": [
+        "tag_255",
+        "tag_136",
+        "tag_what_matters",
+        "tag_254",
+        "tag_287",
+        "tag_028"
+      ]
+    },
+    {
+      "id": "lvl_sim_008",
+      "tags": [
+        "tag_004",
+        "tag_103",
+        "tag_258",
+        "tag_280",
+        "tag_press_decision",
+        "tag_ask_inside"
+      ]
+    },
+    {
+      "id": "lvl_sim_009",
+      "tags": [
+        "tag_065",
+        "tag_255",
+        "tag_034",
+        "tag_269",
+        "tag_confirm_formally",
+        "tag_212"
+      ]
+    },
+    {
+      "id": "lvl_sim_010",
+      "tags": [
+        "tag_281",
+        "tag_conclude_gone",
+        "tag_093",
+        "tag_286",
+        "tag_233",
+        "tag_283"
+      ]
+    },
+    {
+      "id": "lvl_sim_011",
+      "tags": [
+        "tag_124",
+        "tag_remember_abundance",
+        "tag_029",
+        "tag_171",
+        "tag_225",
+        "tag_242"
+      ]
+    },
+    {
+      "id": "lvl_sim_012",
+      "tags": [
+        "tag_157",
+        "tag_approach_house",
+        "tag_237",
+        "tag_101",
+        "tag_024",
+        "tag_135"
+      ]
+    },
+    {
+      "id": "lvl_sim_013",
+      "tags": [
+        "tag_014",
+        "tag_236",
+        "tag_252",
+        "tag_244",
+        "tag_060",
+        "tag_235"
+      ]
+    },
+    {
+      "id": "lvl_sim_014",
+      "tags": [
+        "tag_198",
+        "tag_ask_way",
+        "tag_297",
+        "tag_332",
+        "tag_220",
+        "tag_reassure_fine"
+      ]
+    },
+    {
+      "id": "lvl_sim_015",
+      "tags": [
+        "tag_030",
+        "tag_238",
+        "tag_279",
+        "tag_149",
+        "tag_280",
+        "tag_get_working"
+      ]
+    },
+    {
+      "id": "lvl_sim_016",
+      "tags": [
+        "tag_074",
+        "tag_324",
+        "tag_282",
+        "tag_114",
+        "tag_conclude_gone",
+        "tag_213"
+      ]
+    },
+    {
+      "id": "lvl_sim_017",
+      "tags": [
+        "tag_003",
+        "tag_027",
+        "tag_307",
+        "tag_009",
+        "tag_315",
+        "tag_279"
+      ]
+    },
+    {
+      "id": "lvl_sim_018",
+      "tags": [
+        "tag_087",
+        "tag_174",
+        "tag_215",
+        "tag_076",
+        "tag_186",
+        "tag_approach_house"
+      ]
+    },
+    {
+      "id": "lvl_sim_019",
+      "tags": [
+        "tag_228",
+        "tag_reassure_fine",
+        "tag_255",
+        "tag_092",
+        "tag_233",
+        "tag_133"
+      ]
+    },
+    {
+      "id": "lvl_sim_020",
+      "tags": [
+        "tag_272",
+        "tag_021",
+        "tag_238",
+        "tag_164",
+        "tag_092",
+        "tag_303"
+      ]
+    },
+    {
+      "id": "lvl_sim_021",
+      "tags": [
+        "tag_198",
+        "tag_048",
+        "tag_047",
+        "tag_154",
+        "tag_135",
+        "tag_051"
+      ]
+    },
+    {
+      "id": "lvl_sim_022",
+      "tags": [
+        "tag_142",
+        "tag_199",
+        "tag_201",
+        "tag_178",
+        "tag_092",
+        "tag_206"
+      ]
+    },
+    {
+      "id": "lvl_sim_023",
+      "tags": [
+        "tag_048",
+        "tag_043",
+        "tag_222",
+        "tag_101",
+        "tag_100",
+        "tag_ask_inside"
+      ]
+    },
+    {
+      "id": "lvl_sim_024",
+      "tags": [
+        "tag_273",
+        "tag_027",
+        "tag_301",
+        "tag_conclude_gone",
+        "tag_255",
+        "tag_185"
+      ]
+    },
+    {
+      "id": "lvl_sim_025",
+      "tags": [
+        "tag_086",
+        "tag_108",
+        "tag_229",
+        "tag_185",
+        "tag_271",
+        "tag_174"
+      ]
+    },
+    {
+      "id": "lvl_sim_026",
+      "tags": [
+        "tag_281",
+        "tag_081",
+        "tag_305",
+        "tag_064",
+        "tag_ask_inside",
+        "tag_110"
+      ]
+    },
+    {
+      "id": "lvl_sim_027",
+      "tags": [
+        "tag_333",
+        "tag_020",
+        "tag_271",
+        "tag_332",
+        "tag_admit_struggle",
+        "tag_277"
+      ]
+    },
+    {
+      "id": "lvl_sim_028",
+      "tags": [
+        "tag_027",
+        "tag_275",
+        "tag_188",
+        "tag_229",
+        "tag_301",
+        "tag_310"
+      ]
+    },
+    {
+      "id": "lvl_sim_029",
+      "tags": [
+        "tag_066",
+        "tag_212",
+        "tag_326",
+        "tag_329",
+        "tag_185",
+        "tag_179"
+      ]
+    },
+    {
+      "id": "lvl_sim_030",
+      "tags": [
+        "tag_251",
+        "tag_148",
+        "tag_165",
+        "tag_248",
+        "tag_257",
+        "tag_211"
+      ]
+    },
+    {
+      "id": "lvl_sim_031",
+      "tags": [
+        "tag_193",
+        "tag_114",
+        "tag_account_absence",
+        "tag_008",
+        "tag_099",
+        "tag_231"
+      ]
+    },
+    {
+      "id": "lvl_sim_032",
+      "tags": [
+        "tag_109",
+        "tag_103",
+        "tag_322",
+        "tag_241",
+        "tag_167",
+        "tag_124"
+      ]
+    },
+    {
+      "id": "lvl_sim_033",
+      "tags": [
+        "tag_052",
+        "tag_273",
+        "tag_339",
+        "tag_106",
+        "tag_240",
+        "tag_134"
+      ]
+    },
+    {
+      "id": "lvl_sim_034",
+      "tags": [
+        "tag_004",
+        "tag_144",
+        "tag_175",
+        "tag_300",
+        "tag_145",
+        "tag_138"
+      ]
+    },
+    {
+      "id": "lvl_sim_035",
+      "tags": [
+        "tag_138",
+        "tag_145",
+        "tag_125",
+        "tag_149",
+        "tag_063",
+        null
+      ]
+    },
+    {
+      "id": "lvl_sim_036",
+      "tags": [
+        "tag_account_absence",
+        "tag_260",
+        "tag_094",
+        "tag_103",
+        "tag_264",
+        "tag_187"
+      ]
+    },
+    {
+      "id": "lvl_sim_037",
+      "tags": [
+        "tag_184",
+        "tag_244",
+        "tag_what_matters",
+        "tag_266",
+        "tag_109",
+        "tag_210"
+      ]
+    },
+    {
+      "id": "lvl_sim_038",
+      "tags": [
+        "tag_314",
+        "tag_298",
+        "tag_090",
+        "tag_276",
+        "tag_093",
+        "tag_171"
+      ]
+    },
+    {
+      "id": "lvl_sim_039",
+      "tags": [
+        "tag_235",
+        "tag_reassure_fine",
+        "tag_236",
+        "tag_302",
+        "tag_confirm_formally",
+        "tag_232"
+      ]
+    },
+    {
+      "id": "lvl_sim_040",
+      "tags": [
+        "tag_311",
+        "tag_128",
+        "tag_conclude_gone",
+        "tag_029",
+        "tag_318",
+        "tag_147"
+      ]
+    },
+    {
+      "id": "lvl_sim_041",
+      "tags": [
+        "tag_254",
+        "tag_278",
+        "tag_009",
+        "tag_183",
+        "tag_312",
+        "tag_177"
+      ]
+    },
+    {
+      "id": "lvl_sim_042",
+      "tags": [
+        "tag_074",
+        "tag_247",
+        "tag_008",
+        "tag_067",
+        "tag_069",
+        "tag_confirm_formally"
+      ]
+    },
+    {
+      "id": "lvl_sim_043",
+      "tags": [
+        "tag_approach_house",
+        "tag_229",
+        "tag_cite_rule",
+        "tag_296",
+        "tag_admit_struggle",
+        "tag_323"
+      ]
+    },
+    {
+      "id": "lvl_sim_044",
+      "tags": [
+        "tag_086",
+        "tag_226",
+        "tag_102",
+        "tag_ask_way",
+        "tag_confirm_formally",
+        "tag_329"
+      ]
+    },
+    {
+      "id": "lvl_sim_045",
+      "tags": [
+        "tag_084",
+        "tag_078",
+        "tag_034",
+        "tag_050",
+        "tag_219",
+        "tag_offer_eyes"
+      ]
+    },
+    {
+      "id": "lvl_sim_046",
+      "tags": [
+        "tag_account_absence",
+        "tag_136",
+        "tag_220",
+        "tag_041",
+        "tag_027",
+        "tag_163"
+      ]
+    },
+    {
+      "id": "lvl_sim_047",
+      "tags": [
+        "tag_007",
+        "tag_320",
+        "tag_268",
+        "tag_165",
+        "tag_158",
+        "tag_072"
+      ]
+    },
+    {
+      "id": "lvl_sim_048",
+      "tags": [
+        "tag_063",
+        "tag_085",
+        "tag_313",
+        "tag_147",
+        "tag_069",
+        "tag_113"
+      ]
+    },
+    {
+      "id": "lvl_sim_049",
+      "tags": [
+        "tag_214",
+        "tag_110",
+        "tag_what_matters",
+        "tag_217",
+        "tag_151",
+        "tag_073"
+      ]
+    },
+    {
+      "id": "lvl_sim_050",
+      "tags": [
+        "tag_262",
+        "tag_136",
+        "tag_312",
+        "tag_297",
+        "tag_196",
+        "tag_336"
+      ]
+    },
+    {
+      "id": "lvl_sim_051",
+      "tags": [
+        "tag_177",
+        "tag_remember_abundance",
+        "tag_191",
+        "tag_187",
+        "tag_052",
+        "tag_079"
+      ]
+    },
+    {
+      "id": "lvl_sim_052",
+      "tags": [
+        "tag_268",
+        "tag_204",
+        "tag_270",
+        "tag_008",
+        "tag_325",
+        "tag_066"
+      ]
+    },
+    {
+      "id": "lvl_sim_053",
+      "tags": [
+        "tag_188",
+        "tag_293",
+        "tag_006",
+        "tag_244",
+        "tag_319",
+        "tag_offer_eyes"
+      ]
+    },
+    {
+      "id": "lvl_sim_054",
+      "tags": [
+        "tag_220",
+        "tag_214",
+        "tag_299",
+        "tag_238",
+        "tag_059",
+        "tag_334"
+      ]
+    },
+    {
+      "id": "lvl_sim_055",
+      "tags": [
+        "tag_224",
+        "tag_334",
+        "tag_055",
+        "tag_167",
+        "tag_130",
+        "tag_234"
+      ]
+    },
+    {
+      "id": "lvl_sim_056",
+      "tags": [
+        "tag_164",
+        "tag_get_working",
+        "tag_328",
+        "tag_remember_abundance",
+        "tag_263",
+        "tag_reassure_fine"
+      ]
+    },
+    {
+      "id": "lvl_sim_057",
+      "tags": [
+        "tag_244",
+        "tag_240",
+        "tag_292",
+        "tag_264",
+        "tag_remember_abundance",
+        "tag_055"
+      ]
+    },
+    {
+      "id": "lvl_sim_058",
+      "tags": [
+        "tag_327",
+        "tag_138",
+        "tag_128",
+        "tag_252",
+        "tag_226",
+        "tag_237"
+      ]
+    },
+    {
+      "id": "lvl_sim_059",
+      "tags": [
+        "tag_318",
+        "tag_002",
+        "tag_006",
+        "tag_234",
+        "tag_confirm_formally",
+        "tag_ask_way"
+      ]
+    },
+    {
+      "id": "lvl_sim_060",
+      "tags": [
+        "tag_028",
+        "tag_326",
+        "tag_075",
+        "tag_334",
+        "tag_147",
+        "tag_318"
+      ]
+    },
+    {
+      "id": "lvl_sim_061",
+      "tags": [
+        "tag_090",
+        "tag_036",
+        "tag_111",
+        "tag_admit_struggle",
+        "tag_080",
+        "tag_312"
+      ]
+    },
+    {
+      "id": "lvl_sim_062",
+      "tags": [
+        "tag_254",
+        "tag_287",
+        "tag_272",
+        "tag_238",
+        "tag_admit_struggle",
+        "tag_remember_abundance"
+      ]
+    },
+    {
+      "id": "lvl_sim_063",
+      "tags": [
+        "tag_press_decision",
+        "tag_183",
+        "tag_338",
+        "tag_235",
+        "tag_045",
+        "tag_remember_abundance"
+      ]
+    },
+    {
+      "id": "lvl_sim_064",
+      "tags": [
+        "tag_141",
+        "tag_334",
+        "tag_246",
+        "tag_034",
+        "tag_060",
+        "tag_remember_abundance"
+      ]
+    },
+    {
+      "id": "lvl_sim_065",
+      "tags": [
+        "tag_319",
+        "tag_077",
+        "tag_290",
+        "tag_ask_inside",
+        "tag_058",
+        "tag_047"
+      ]
+    },
+    {
+      "id": "lvl_sim_066",
+      "tags": [
+        "tag_082",
+        "tag_313",
+        "tag_087",
+        "tag_210",
+        "tag_ask_way",
+        "tag_256"
+      ]
+    },
+    {
+      "id": "lvl_sim_067",
+      "tags": [
+        "tag_292",
+        "tag_051",
+        "tag_152",
+        "tag_076",
+        "tag_303",
+        "tag_get_working"
+      ]
+    },
+    {
+      "id": "lvl_sim_068",
+      "tags": [
+        "tag_271",
+        "tag_299",
+        "tag_081",
+        "tag_130",
+        "tag_012",
+        "tag_246"
+      ]
+    },
+    {
+      "id": "lvl_sim_069",
+      "tags": [
+        "tag_005",
+        "tag_230",
+        "tag_255",
+        "tag_007",
+        "tag_062",
+        "tag_234"
+      ]
+    },
+    {
+      "id": "lvl_sim_070",
+      "tags": [
+        "tag_025",
+        "tag_283",
+        "tag_314",
+        "tag_180",
+        "tag_268",
+        "tag_023"
+      ]
+    },
+    {
+      "id": "lvl_sim_071",
+      "tags": [
+        "tag_027",
+        "tag_278",
+        "tag_153",
+        "tag_185",
+        "tag_206",
+        "tag_109"
+      ]
+    },
+    {
+      "id": "lvl_sim_072",
+      "tags": [
+        "tag_085",
+        "tag_290",
+        "tag_205",
+        "tag_reassure_fine",
+        "tag_225",
+        "tag_223"
+      ]
+    },
+    {
+      "id": "lvl_sim_073",
+      "tags": [
+        "tag_178",
+        "tag_186",
+        "tag_242",
+        "tag_084",
+        "tag_232",
+        "tag_015"
+      ]
+    },
+    {
+      "id": "lvl_sim_074",
+      "tags": [
+        "tag_177",
+        "tag_what_matters",
+        "tag_cite_rule",
+        "tag_ask_way",
+        "tag_080",
+        "tag_056"
+      ]
+    },
+    {
+      "id": "lvl_sim_075",
+      "tags": [
+        "tag_conclude_gone",
+        "tag_186",
+        "tag_146",
+        "tag_319",
+        "tag_321",
+        "tag_085"
+      ]
+    },
+    {
+      "id": "lvl_sim_076",
+      "tags": [
+        "tag_234",
+        "tag_169",
+        "tag_038",
+        "tag_075",
+        "tag_269",
+        "tag_024"
+      ]
+    },
+    {
+      "id": "lvl_sim_077",
+      "tags": [
+        "tag_128",
+        "tag_press_decision",
+        null,
+        "tag_177",
+        "tag_082",
+        "tag_182"
+      ]
+    },
+    {
+      "id": "lvl_sim_078",
+      "tags": [
+        "tag_100",
+        "tag_280",
+        "tag_058",
+        "tag_196",
+        "tag_286",
+        "tag_108"
+      ]
+    },
+    {
+      "id": "lvl_sim_079",
+      "tags": [
+        "tag_208",
+        "tag_219",
+        "tag_037",
+        "tag_104",
+        "tag_106",
+        "tag_094"
+      ]
+    },
+    {
+      "id": "lvl_sim_080",
+      "tags": [
+        "tag_151",
+        "tag_030",
+        "tag_051",
+        "tag_091",
+        "tag_191",
+        "tag_ask_way"
+      ]
+    },
+    {
+      "id": "lvl_sim_081",
+      "tags": [
+        "tag_306",
+        "tag_offer_eyes",
+        "tag_226",
+        "tag_ask_inside",
+        "tag_reassure_fine",
+        "tag_318"
+      ]
+    },
+    {
+      "id": "lvl_sim_082",
+      "tags": [
+        "tag_221",
+        "tag_217",
+        "tag_205",
+        "tag_072",
+        "tag_262",
+        "tag_293"
+      ]
+    },
+    {
+      "id": "lvl_sim_083",
+      "tags": [
+        "tag_270",
+        "tag_112",
+        "tag_228",
+        "tag_219",
+        "tag_307",
+        "tag_145"
+      ]
+    },
+    {
+      "id": "lvl_sim_084",
+      "tags": [
+        "tag_010",
+        "tag_089",
+        "tag_102",
+        "tag_offer_eyes",
+        "tag_039",
+        "tag_016"
+      ]
+    },
+    {
+      "id": "lvl_sim_085",
+      "tags": [
+        "tag_281",
+        "tag_210",
+        "tag_303",
+        "tag_press_decision",
+        "tag_162",
+        "tag_208"
+      ]
+    },
+    {
+      "id": "lvl_sim_086",
+      "tags": [
+        "tag_223",
+        "tag_270",
+        "tag_246",
+        "tag_179",
+        "tag_310",
+        "tag_305"
+      ]
+    },
+    {
+      "id": "lvl_sim_087",
+      "tags": [
+        "tag_approach_house",
+        "tag_276",
+        "tag_052",
+        "tag_269",
+        "tag_016",
+        "tag_266"
+      ]
+    },
+    {
+      "id": "lvl_sim_088",
+      "tags": [
+        "tag_087",
+        "tag_211",
+        "tag_257",
+        "tag_account_absence",
+        "tag_reassure_fine",
+        "tag_127"
+      ]
+    },
+    {
+      "id": "lvl_sim_089",
+      "tags": [
+        "tag_128",
+        "tag_262",
+        "tag_045",
+        "tag_261",
+        "tag_057",
+        "tag_131"
+      ]
+    },
+    {
+      "id": "lvl_sim_090",
+      "tags": [
+        "tag_274",
+        "tag_184",
+        "tag_261",
+        "tag_278",
+        "tag_298",
+        "tag_073"
+      ]
+    },
+    {
+      "id": "lvl_sim_091",
+      "tags": [
+        "tag_cite_rule",
+        "tag_193",
+        "tag_338",
+        "tag_126",
+        "tag_226",
+        "tag_059"
+      ]
+    },
+    {
+      "id": "lvl_sim_092",
+      "tags": [
+        "tag_074",
+        "tag_230",
+        "tag_236",
+        "tag_238",
+        "tag_021",
+        "tag_remember_abundance"
+      ]
+    },
+    {
+      "id": "lvl_sim_093",
+      "tags": [
+        "tag_conclude_gone",
+        "tag_167",
+        "tag_account_absence",
+        "tag_280",
+        "tag_281",
+        "tag_200"
+      ]
+    },
+    {
+      "id": "lvl_sim_094",
+      "tags": [
+        "tag_139",
+        "tag_reassure_fine",
+        "tag_339",
+        "tag_024",
+        "tag_316",
+        "tag_account_absence"
+      ]
+    },
+    {
+      "id": "lvl_sim_095",
+      "tags": [
+        "tag_152",
+        "tag_218",
+        "tag_get_working",
+        "tag_196",
+        "tag_149",
+        "tag_072"
+      ]
+    },
+    {
+      "id": "lvl_sim_096",
+      "tags": [
+        "tag_210",
+        "tag_296",
+        "tag_confirm_formally",
+        "tag_127",
+        "tag_030",
+        "tag_118"
+      ]
+    },
+    {
+      "id": "lvl_sim_097",
+      "tags": [
+        "tag_confirm_formally",
+        "tag_195",
+        "tag_104",
+        "tag_323",
+        "tag_088",
+        "tag_get_working"
+      ]
+    },
+    {
+      "id": "lvl_sim_098",
+      "tags": [
+        "tag_006",
+        "tag_154",
+        "tag_090",
+        "tag_030",
+        "tag_240",
+        "tag_236"
+      ]
+    },
+    {
+      "id": "lvl_sim_099",
+      "tags": [
+        "tag_333",
+        null,
+        "tag_013",
+        "tag_122",
+        "tag_143",
+        "tag_ask_inside"
+      ]
+    },
+    {
+      "id": "lvl_sim_100",
+      "tags": [
+        "tag_032",
+        null,
+        "tag_029",
+        "tag_005",
+        "tag_131",
+        "tag_097"
+      ]
+    },
+    {
+      "id": "lvl_sim_101",
+      "tags": [
+        "tag_109",
+        "tag_offer_eyes",
+        "tag_admit_struggle",
+        "tag_168",
+        "tag_255",
+        "tag_136"
+      ]
+    },
+    {
+      "id": "lvl_sim_102",
+      "tags": [
+        "tag_157",
+        "tag_223",
+        "tag_234",
+        "tag_225",
+        "tag_283",
+        "tag_022"
+      ]
+    },
+    {
+      "id": "lvl_sim_103",
+      "tags": [
+        "tag_029",
+        "tag_312",
+        "tag_155",
+        "tag_054",
+        null,
+        "tag_279"
+      ]
+    },
+    {
+      "id": "lvl_sim_104",
+      "tags": [
+        "tag_004",
+        "tag_280",
+        "tag_170",
+        "tag_176",
+        "tag_287",
+        "tag_230"
+      ]
+    },
+    {
+      "id": "lvl_sim_105",
+      "tags": [
+        "tag_257",
+        "tag_255",
+        "tag_111",
+        "tag_116",
+        "tag_289",
+        "tag_172"
+      ]
+    },
+    {
+      "id": "lvl_sim_106",
+      "tags": [
+        "tag_275",
+        "tag_073",
+        "tag_172",
+        "tag_260",
+        "tag_014",
+        "tag_151"
+      ]
+    },
+    {
+      "id": "lvl_sim_107",
+      "tags": [
+        "tag_110",
+        "tag_332",
+        "tag_067",
+        "tag_322",
+        "tag_235",
+        "tag_249"
+      ]
+    },
+    {
+      "id": "lvl_sim_108",
+      "tags": [
+        "tag_143",
+        "tag_144",
+        "tag_312",
+        "tag_270",
+        "tag_311",
+        "tag_020"
+      ]
+    },
+    {
+      "id": "lvl_sim_109",
+      "tags": [
+        "tag_account_absence",
+        "tag_181",
+        "tag_331",
+        "tag_269",
+        "tag_084",
+        "tag_admit_struggle"
+      ]
+    },
+    {
+      "id": "lvl_sim_110",
+      "tags": [
+        "tag_271",
+        "tag_298",
+        "tag_remember_abundance",
+        "tag_177",
+        "tag_239",
+        "tag_203"
+      ]
+    },
+    {
+      "id": "lvl_sim_111",
+      "tags": [
+        "tag_077",
+        "tag_034",
+        "tag_283",
+        "tag_get_working",
+        "tag_121",
+        "tag_259"
+      ]
+    },
+    {
+      "id": "lvl_sim_112",
+      "tags": [
+        "tag_195",
+        "tag_282",
+        "tag_060",
+        "tag_284",
+        "tag_219",
+        "tag_015"
+      ]
+    },
+    {
+      "id": "lvl_sim_113",
+      "tags": [
+        "tag_conclude_gone",
+        "tag_press_decision",
+        "tag_ask_way",
+        "tag_043",
+        "tag_221",
+        "tag_150"
+      ]
+    },
+    {
+      "id": "lvl_sim_114",
+      "tags": [
+        "tag_292",
+        "tag_048",
+        "tag_189",
+        "tag_031",
+        "tag_216",
+        "tag_054"
+      ]
+    },
+    {
+      "id": "lvl_sim_115",
+      "tags": [
+        "tag_334",
+        "tag_188",
+        "tag_100",
+        "tag_016",
+        "tag_what_matters",
+        "tag_022"
+      ]
+    },
+    {
+      "id": "lvl_sim_116",
+      "tags": [
+        "tag_071",
+        "tag_154",
+        "tag_approach_house",
+        "tag_256",
+        "tag_022",
+        "tag_087"
+      ]
+    },
+    {
+      "id": "lvl_sim_117",
+      "tags": [
+        "tag_145",
+        "tag_270",
+        "tag_009",
+        "tag_156",
+        "tag_313",
+        "tag_095"
+      ]
+    },
+    {
+      "id": "lvl_sim_118",
+      "tags": [
+        "tag_134",
+        "tag_010",
+        "tag_254",
+        "tag_015",
+        "tag_112",
+        "tag_135"
+      ]
+    },
+    {
+      "id": "lvl_sim_119",
+      "tags": [
+        "tag_213",
+        "tag_260",
+        "tag_208",
+        "tag_080",
+        "tag_134",
+        "tag_admit_struggle"
+      ]
+    },
+    {
+      "id": "lvl_sim_120",
+      "tags": [
+        "tag_161",
+        "tag_043",
+        "tag_229",
+        "tag_201",
+        "tag_159",
+        "tag_083"
+      ]
+    },
+    {
+      "id": "lvl_sim_121",
+      "tags": [
+        "tag_reassure_fine",
+        "tag_conclude_gone",
+        "tag_085",
+        "tag_157",
+        "tag_067",
+        "tag_043"
+      ]
+    },
+    {
+      "id": "lvl_sim_122",
+      "tags": [
+        "tag_092",
+        "tag_171",
+        "tag_get_working",
+        "tag_098",
+        "tag_234",
+        "tag_106"
+      ]
+    },
+    {
+      "id": "lvl_sim_123",
+      "tags": [
+        "tag_021",
+        "tag_242",
+        "tag_304",
+        "tag_offer_eyes",
+        "tag_203",
+        "tag_026"
+      ]
+    },
+    {
+      "id": "lvl_sim_124",
+      "tags": [
+        "tag_175",
+        "tag_303",
+        "tag_146",
+        "tag_203",
+        "tag_offer_eyes",
+        "tag_admit_struggle"
+      ]
+    },
+    {
+      "id": "lvl_sim_125",
+      "tags": [
+        "tag_293",
+        "tag_291",
+        "tag_035",
+        "tag_157",
+        "tag_194",
+        "tag_051"
+      ]
+    },
+    {
+      "id": "lvl_sim_126",
+      "tags": [
+        "tag_123",
+        "tag_ask_inside",
+        "tag_299",
+        "tag_113",
+        "tag_press_decision",
+        "tag_095"
+      ]
+    },
+    {
+      "id": "lvl_sim_127",
+      "tags": [
+        "tag_276",
+        "tag_300",
+        "tag_292",
+        "tag_061",
+        "tag_047",
+        "tag_257"
+      ]
+    },
+    {
+      "id": "lvl_sim_128",
+      "tags": [
+        "tag_258",
+        "tag_053",
+        "tag_approach_house",
+        "tag_283",
+        "tag_268",
+        "tag_what_matters"
+      ]
+    },
+    {
+      "id": "lvl_sim_129",
+      "tags": [
+        "tag_reassure_fine",
+        "tag_account_absence",
+        "tag_what_matters",
+        "tag_admit_struggle",
+        "tag_102",
+        "tag_246"
+      ]
+    },
+    {
+      "id": "lvl_sim_130",
+      "tags": [
+        "tag_111",
+        "tag_ask_inside",
+        "tag_316",
+        "tag_096",
+        "tag_129",
+        "tag_136"
+      ]
+    },
+    {
+      "id": "lvl_sim_131",
+      "tags": [
+        "tag_104",
+        "tag_318",
+        "tag_076",
+        "tag_017",
+        "tag_271",
+        "tag_280"
+      ]
+    },
+    {
+      "id": "lvl_sim_132",
+      "tags": [
+        "tag_038",
+        "tag_193",
+        "tag_312",
+        "tag_096",
+        "tag_245",
+        "tag_190"
+      ]
+    },
+    {
+      "id": "lvl_sim_133",
+      "tags": [
+        "tag_159",
+        "tag_111",
+        "tag_269",
+        "tag_032",
+        "tag_257",
+        "tag_114"
+      ]
+    },
+    {
+      "id": "lvl_sim_134",
+      "tags": [
+        "tag_press_decision",
+        "tag_332",
+        "tag_get_working",
+        "tag_236",
+        "tag_169",
+        "tag_194"
+      ]
+    },
+    {
+      "id": "lvl_sim_135",
+      "tags": [
+        "tag_079",
+        "tag_127",
+        "tag_182",
+        "tag_184",
+        "tag_072",
+        "tag_156"
+      ]
+    },
+    {
+      "id": "lvl_sim_136",
+      "tags": [
+        "tag_264",
+        "tag_134",
+        "tag_178",
+        "tag_297",
+        "tag_137",
+        "tag_conclude_gone"
+      ]
+    },
+    {
+      "id": "lvl_sim_137",
+      "tags": [
+        "tag_269",
+        "tag_272",
+        "tag_142",
+        "tag_249",
+        "tag_211",
+        "tag_237"
+      ]
+    },
+    {
+      "id": "lvl_sim_138",
+      "tags": [
+        "tag_020",
+        "tag_306",
+        "tag_211",
+        "tag_075",
+        "tag_259",
+        "tag_119"
+      ]
+    },
+    {
+      "id": "lvl_sim_139",
+      "tags": [
+        "tag_003",
+        "tag_255",
+        "tag_offer_eyes",
+        "tag_188",
+        "tag_251",
+        "tag_005"
+      ]
+    },
+    {
+      "id": "lvl_sim_140",
+      "tags": [
+        "tag_022",
+        "tag_263",
+        "tag_202",
+        "tag_011",
+        "tag_310",
+        "tag_053"
+      ]
+    },
+    {
+      "id": "lvl_sim_141",
+      "tags": [
+        "tag_105",
+        "tag_163",
+        "tag_311",
+        "tag_000",
+        "tag_approach_house",
+        "tag_139"
+      ]
+    },
+    {
+      "id": "lvl_sim_142",
+      "tags": [
+        "tag_226",
+        "tag_ask_way",
+        "tag_confirm_formally",
+        "tag_323",
+        "tag_212",
+        "tag_205"
+      ]
+    },
+    {
+      "id": "lvl_sim_143",
+      "tags": [
+        "tag_270",
+        "tag_152",
+        "tag_066",
+        "tag_313",
+        "tag_013",
+        "tag_130"
+      ]
+    },
+    {
+      "id": "lvl_sim_144",
+      "tags": [
+        "tag_what_matters",
+        "tag_270",
+        "tag_090",
+        "tag_013",
+        "tag_154",
+        "tag_019"
+      ]
+    },
+    {
+      "id": "lvl_sim_145",
+      "tags": [
+        "tag_099",
+        "tag_140",
+        "tag_126",
+        "tag_ask_inside",
+        "tag_232",
+        "tag_336"
+      ]
+    },
+    {
+      "id": "lvl_sim_146",
+      "tags": [
+        "tag_151",
+        "tag_press_decision",
+        "tag_232",
+        "tag_010",
+        "tag_172",
+        "tag_265"
+      ]
+    },
+    {
+      "id": "lvl_sim_147",
+      "tags": [
+        "tag_303",
+        "tag_222",
+        "tag_221",
+        "tag_327",
+        "tag_270",
+        "tag_029"
+      ]
+    },
+    {
+      "id": "lvl_sim_148",
+      "tags": [
+        "tag_186",
+        "tag_319",
+        "tag_265",
+        "tag_033",
+        "tag_291",
+        "tag_258"
+      ]
+    },
+    {
+      "id": "lvl_sim_149",
+      "tags": [
+        "tag_ask_inside",
+        "tag_042",
+        "tag_251",
+        "tag_247",
+        "tag_178",
+        "tag_037"
+      ]
+    },
+    {
+      "id": "lvl_sim_150",
+      "tags": [
+        "tag_122",
+        "tag_press_decision",
+        "tag_237",
+        "tag_169",
+        "tag_what_matters",
+        "tag_113"
+      ]
+    },
+    {
+      "id": "lvl_sim_151",
+      "tags": [
+        "tag_admit_struggle",
+        "tag_311",
+        "tag_284",
+        "tag_conclude_gone",
+        "tag_077",
+        "tag_090"
+      ]
+    },
+    {
+      "id": "lvl_sim_152",
+      "tags": [
+        "tag_118",
+        "tag_041",
+        "tag_ask_way",
+        "tag_303",
+        "tag_approach_house",
+        "tag_confirm_formally"
+      ]
+    },
+    {
+      "id": "lvl_sim_153",
+      "tags": [
+        "tag_326",
+        "tag_091",
+        "tag_031",
+        "tag_082",
+        "tag_122",
+        "tag_271"
+      ]
+    },
+    {
+      "id": "lvl_sim_154",
+      "tags": [
+        "tag_322",
+        "tag_022",
+        "tag_056",
+        "tag_318",
+        "tag_194",
+        "tag_get_working"
+      ]
+    },
+    {
+      "id": "lvl_sim_155",
+      "tags": [
+        "tag_116",
+        "tag_156",
+        "tag_192",
+        "tag_ask_way",
+        "tag_072",
+        "tag_034"
+      ]
+    },
+    {
+      "id": "lvl_sim_156",
+      "tags": [
+        "tag_cite_rule",
+        "tag_148",
+        "tag_124",
+        "tag_122",
+        "tag_092",
+        "tag_confirm_formally"
+      ]
+    },
+    {
+      "id": "lvl_sim_157",
+      "tags": [
+        "tag_229",
+        "tag_019",
+        "tag_128",
+        "tag_175",
+        "tag_cite_rule",
+        "tag_182"
+      ]
+    },
+    {
+      "id": "lvl_sim_158",
+      "tags": [
+        "tag_300",
+        "tag_083",
+        "tag_282",
+        "tag_022",
+        "tag_296",
+        "tag_090"
+      ]
+    },
+    {
+      "id": "lvl_sim_159",
+      "tags": [
+        "tag_approach_house",
+        "tag_086",
+        "tag_171",
+        "tag_193",
+        "tag_189",
+        "tag_260"
+      ]
+    },
+    {
+      "id": "lvl_sim_160",
+      "tags": [
+        "tag_291",
+        "tag_199",
+        "tag_093",
+        "tag_198",
+        "tag_076",
+        "tag_042"
+      ]
+    },
+    {
+      "id": "lvl_sim_161",
+      "tags": [
+        "tag_183",
+        "tag_058",
+        "tag_242",
+        "tag_account_absence",
+        "tag_117",
+        "tag_331"
+      ]
+    },
+    {
+      "id": "lvl_sim_162",
+      "tags": [
+        "tag_249",
+        "tag_016",
+        "tag_321",
+        "tag_244",
+        "tag_280",
+        "tag_165"
+      ]
+    },
+    {
+      "id": "lvl_sim_163",
+      "tags": [
+        "tag_194",
+        "tag_144",
+        "tag_322",
+        "tag_201",
+        "tag_115",
+        "tag_305"
+      ]
+    },
+    {
+      "id": "lvl_sim_164",
+      "tags": [
+        "tag_251",
+        "tag_press_decision",
+        "tag_110",
+        "tag_139",
+        "tag_211",
+        "tag_290"
+      ]
+    },
+    {
+      "id": "lvl_sim_165",
+      "tags": [
+        "tag_099",
+        "tag_072",
+        "tag_298",
+        "tag_211",
+        "tag_337",
+        "tag_051"
+      ]
+    },
+    {
+      "id": "lvl_sim_166",
+      "tags": [
+        "tag_offer_eyes",
+        "tag_204",
+        "tag_194",
+        "tag_104",
+        "tag_159",
+        "tag_092"
+      ]
+    },
+    {
+      "id": "lvl_sim_167",
+      "tags": [
+        "tag_193",
+        "tag_026",
+        "tag_205",
+        "tag_102",
+        "tag_093",
+        "tag_148"
+      ]
+    },
+    {
+      "id": "lvl_sim_168",
+      "tags": [
+        "tag_248",
+        "tag_225",
+        "tag_156",
+        "tag_096",
+        "tag_162",
+        "tag_122"
+      ]
+    },
+    {
+      "id": "lvl_sim_169",
+      "tags": [
+        "tag_025",
+        "tag_193",
+        "tag_097",
+        "tag_218",
+        "tag_245",
+        "tag_263"
+      ]
+    }
+  ],
+  "situationTags": [
+    {
+      "id": "tag_account_absence",
+      "name": "account for a long absence",
+      "vocab": [
+        "424-8.",
+        "409-14."
+      ]
+    },
+    {
+      "id": "tag_offer_eyes",
+      "name": "offer to look closely",
+      "vocab": [
+        "433-16.",
+        "405-19."
+      ]
+    },
+    {
+      "id": "tag_conclude_gone",
+      "name": "conclude someone is not coming",
+      "vocab": [
+        "412-19.",
+        "439-2."
+      ]
+    },
+    {
+      "id": "tag_reassure_fine",
+      "name": "reassure that it is fine",
+      "vocab": [
+        "402-15.",
+        "446-12."
+      ]
+    },
+    {
+      "id": "tag_ask_inside",
+      "name": "ask what is inside",
+      "vocab": [
+        "405-10.",
+        "433-19."
+      ]
+    },
+    {
+      "id": "tag_admit_struggle",
+      "name": "admit you cannot manage",
+      "vocab": [
+        "405-2.",
+        "431-19."
+      ]
+    },
+    {
+      "id": "tag_get_working",
+      "name": "get down to work",
+      "vocab": [
+        "405-6.",
+        "409-18."
+      ]
+    },
+    {
+      "id": "tag_ask_way",
+      "name": "ask the way",
+      "vocab": [
+        "431-9.",
+        "424-7."
+      ]
+    },
+    {
+      "id": "tag_press_decision",
+      "name": "press someone to decide",
+      "vocab": [
+        "433-15.",
+        "446-2."
+      ]
+    },
+    {
+      "id": "tag_approach_house",
+      "name": "approach a household",
+      "vocab": [
+        "446-16.",
+        "435-3."
+      ]
+    },
+    {
+      "id": "tag_cite_rule",
+      "name": "cite a rule against",
+      "vocab": [
+        "448-16.",
+        "448-14."
+      ]
+    },
+    {
+      "id": "tag_confirm_formally",
+      "name": "confirm formally and wrap up",
+      "vocab": [
+        "405-14.",
+        "405-8."
+      ]
+    },
+    {
+      "id": "tag_remember_abundance",
+      "name": "say what must be remembered",
+      "vocab": [
+        "415-10.",
+        "439-17."
+      ]
+    },
+    {
+      "id": "tag_what_matters",
+      "name": "say what someone cares about",
+      "vocab": [
+        "412-12.",
+        "433-2."
+      ]
+    }
+  ],
+  "dueVocab": [
+    "402-15.",
+    "405-10.",
+    "405-2.",
+    "405-6.",
+    "409-14.",
+    "412-12.",
+    "412-19.",
+    "424-7.",
+    "424-8.",
+    "431-19.",
+    "431-9.",
+    "433-15.",
+    "433-16.",
+    "433-19.",
+    "439-2.",
+    "446-16.",
+    "446-2.",
+    "448-14."
+  ],
+  "newVocab": [
+    "433-2.",
+    "415-10.",
+    "439-17.",
+    "405-14.",
+    "405-8.",
+    "446-12.",
+    "409-18.",
+    "435-3.",
+    "405-19.",
+    "402-9."
+  ],
+  "today": 20774
+}
