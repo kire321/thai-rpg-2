@@ -46,9 +46,19 @@
       // Register service worker with cache-busting to force update on new deploys.
       // NATIVE: skipped — Capacitor WebView has no SW; offline comes from the
       // APK bundle + the OTA file layer (index.html bootloader → /_ota/ or stock).
-      var isNative = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
-      if (!isNative && 'serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
+      //
+      // 2026-12-24 (b2v17 hotfix): the isNative check MUST run inside the
+      // 'load' handler, not at parse time. The Capacitor bridge JS is injected
+      // asynchronously on fast local loads, so window.Capacitor can still be
+      // undefined when this head script parses. A parse-time check raced,
+      // registered a SW inside the APK WebView, and that registration PERSISTS
+      // in the app profile — the stray SW then served cached shells from the
+      // old cache, i.e. the exact stale-content disease the PWA had, reborn
+      // inside the APK. Any stray registration is also mopped up at app boot
+      // (Store.initNativeStateLayer).
+      window.addEventListener('load', () => {
+        var isNative = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+        if (isNative || !('serviceWorker' in navigator)) return;
           const swUrl = 'sw.js?v=' + new Date().toISOString().slice(0,10);
           navigator.serviceWorker.register(swUrl, { updateViaCache: 'none' })
             .then((registration) => {
@@ -68,8 +78,7 @@
             .catch((error) => {
               console.error('[PWA] Service Worker registration failed:', error);
             });
-        });
-      }
+      });
     </script>
   </head>
   <body>

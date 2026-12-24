@@ -887,6 +887,21 @@ export class Store extends Component<{}, StoreState> {
     } finally {
       this.nativeStateReady = true;
     }
+    // Mop up any stray service worker registered in the WebView profile.
+    // Before 2026-12-24 app.html evaluated isNative at parse time, which
+    // raced the Capacitor bridge injection and could register the PWA
+    // service worker INSIDE the APK. Registrations persist in the app
+    // profile and would serve cached shells — the stale-content disease
+    // inside the APK. app.html now checks at 'load' (race-free); this
+    // unregister converges any device that already caught a stray (takes
+    // effect from the next navigation). On a healthy device it's a no-op.
+    try {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations()
+          .then((regs) => { for (const r of regs) { r.unregister(); } })
+          .catch(() => {});
+      }
+    } catch { /* never blocks boot */ }
     // OTA state machine: mark this boot confirmed when running from a staged
     // bundle, then the throttled boot-time update check.
     confirmOtaBoot();
