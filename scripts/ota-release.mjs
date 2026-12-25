@@ -202,11 +202,14 @@ const upload = async (name, buf) => {
   if (!resp.ok) throw new Error(`asset upload ${name} -> ${resp.status}: ${(await resp.text()).slice(0, 200)}`);
 };
 
-await upload('manifest.json', Buffer.from(JSON.stringify(manifest)));
-console.log('uploaded manifest.json');
+// Upload the manifest LAST: publishing it first lets a client see a manifest
+// whose assets are still uploading (downloads 404 -> failed install). Only
+// point clients at the new manifest once every bundle file exists on GitHub.
 for (const [name, buf] of contents) {
-  if (name === 'manifest.json') continue; // already uploaded above
+  if (name === 'manifest.json') continue; // uploaded last
   await upload(name, buf);
 }
+await upload('manifest.json', Buffer.from(JSON.stringify(manifest)));
+console.log('uploaded manifest.json (last)');
 console.log(`uploaded ${contents.size} bundle files`);
 console.log(`DONE. App will fetch https://github.com/${REPO}/releases/download/${TAG}/manifest.json`);
