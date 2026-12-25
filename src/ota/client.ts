@@ -133,54 +133,153 @@ async function downloadJson(url: string): Promise<any> {
   return resp.data;
 }
 
-// Check for (and optionally install) a web-layer update.
-// manual=true comes from the Settings button; silent otherwise.
-export async function checkForOtaUpdate(manual: boolean): Promise<OtaResult> {
-  if (!Capacitor.isNativePlatform()) return { kind: 'skipped', reason: 'not-native' };
+// --- Live progress + single-flight lock (2026-12-25) ---
+// A check downloads 200+ files and takes tens of seconds. Before this, taps
+// on "Check for updates" gave NO feedback and stacked parallel downloads
+// that shared ota/next and clobbered each other (and the boot-time auto-check
+// collided with manual taps the same way). Now: one install at a time, shared
+// live progress readable by the UI, and parallel file downloads.
+export interface OtaProgress {
+  phase: 'idle' | 'checking' | 'downloading' | 'installing' | 'done' | 'error';
+  done: number;
+  total: number;
+  message?: string;
+}
 
+let otaProgress: OtaProgress = { phase: 'idle', done: 0, total: 0 };
+let inFlightOta: Promise<OtaResult> | null = null;
+
+function emitProgress(p: OtaProgress): void {
+  otaProgress = p;
+  try {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('ota-progress', { detail: p }));
+    }
+  } catch { /* UI notification is best-effort */ }
+}
+
+export function getOtaProgress(): OtaProgress {
+  return otaProgress;
+}
+
+// Check for (and optionally install) a web-layer update.
+// Single-flight: if an install is already running (e.g. the boot-time auto
+// check), returns immediately with { kind: 'skipped', reason: 'in-progress' };
+// the caller watches getOtaProgress()/events instead of starting a rival.
+export function checkForOtaUpdate(manual: boolean): Promise<OtaResult> {
+  if (!Capacitor.isNativePlatform()) return Promise.resolve({ kind: 'skipped', reason: 'not-native' });
+  if (inFlightOta) {
+    if (manual) {
+      emitProgress(otaProgress);
+      return Promise.resolve({ kind: 'skipped', reason: 'in-progress' });
+    }
+    return inFlightOta;
+  }
+  const p = runOtaUpdate(manual).finally(() => { inFlightOta = null; });
+  inFlightOta = p;
+  return p;
+}
+
+async function runOtaUpdate(manual: boolean): Promise<OtaResult> {
+  emitProgress({ phase: 'checking', done: 0, total: 0 });
   let manifest: any;
   try {
     manifest = await downloadJson(MANIFEST_URL);
   } catch (e: any) {
-    return manual ? { kind: 'error', message: `Update check failed: ${e?.message || e}` } : { kind: 'skipped', reason: 'fetch-failed' };
+    const message = `Update check failed: ${e?.message || e}`;
+    localStorage.setItem('ota-last-error', message);
+    emitProgress({ phase: 'error', done: 0, total: 0, message });
+    return manual ? { kind: 'error', message } : { kind: 'skipped', reason: 'fetch-failed' };
   }
 
   if (!manifest?.version || !Array.isArray(manifest.files) || !manifest.signature) {
-    return { kind: 'error', message: 'Update check failed: bad manifest' };
+    const message = 'Update check failed: bad manifest';
+    localStorage.setItem('ota-last-error', message);
+    emitProgress({ phase: 'error', done: 0, total: 0, message });
+    return { kind: 'error', message };
   }
 
   if (compareVersions(manifest.version, CURRENT_VERSION) <= 0) {
+    emitProgress({ phase: 'idle', done: 0, total: 0 });
     return manual ? { kind: 'up-to-date' } : { kind: 'skipped', reason: 'up-to-date' };
   }
 
   const rejected: string[] = JSON.parse(localStorage.getItem('ota-rejected') || '[]');
   if (rejected.includes(manifest.version)) {
     console.warn('[OTA] skipping previously-rolled-back version', manifest.version);
+    emitProgress({ phase: 'idle', done: 0, total: 0 });
     return { kind: 'skipped', reason: 'rejected' };
   }
 
   if (!(await verifyManifest(manifest))) {
-    return { kind: 'error', message: 'Update rejected: signature mismatch' };
+    const message = 'Update rejected: signature mismatch';
+    localStorage.setItem('ota-last-error', message);
+    emitProgress({ phase: 'error', done: 0, total: 0, message });
+    return { kind: 'error', message };
   }
 
   try {
     const { Filesystem, Directory, Encoding } = await import('@capacitor/filesystem');
+    // Already staged? (e.g. the boot-time auto-check finished seconds ago and
+    // this is a manual tap before restart.) Don't re-download 241 files — the
+    // caller's reload will boot straight into ota/current.
+    try {
+      const v = await Filesystem.readFile({ path: 'ota/current/version.txt', directory: Directory.Data, encoding: Encoding.UTF8 });
+      if (String(v.data).trim() === manifest.version) {
+        emitProgress({ phase: 'done', done: manifest.files.length, total: manifest.files.length, message: 'Update already staged — restarting…' });
+        return { kind: 'installed', version: manifest.version };
+      }
+    } catch { /* nothing staged */ }
+    const total = manifest.files.length;
+    emitProgress({ phase: 'installing', done: 0, total, message: `Preparing v${manifest.version}` });
     await fsRemove(Filesystem, 'ota/next');
-    // v9 mkdir throws when the dir already exists — stale staging dirs are
-    // fine to write into, so ignore.
     await Filesystem.mkdir({ path: 'ota/next', directory: Directory.Data, recursive: true }).catch(() => {});
 
+    // Pre-create every parent directory BEFORE parallel writes so two workers
+    // never race to mkdir the same folder (v9 mkdir throws when it exists).
+    const dirs = new Set<string>();
     for (const file of manifest.files) {
       if (!/^[\w.\-/]+$/.test(file.path)) throw new Error(`bad path in manifest: ${file.path}`);
-      // GitHub asset names are flat (no '/'); the manifest's `asset` is the
-      // upload/download name, `path` is the real on-disk layout (cms/levels/…).
-      const asset = file.asset || file.path;
-      const buf = await downloadArrayBuffer(`${RELEASE_BASE}/${asset}`);
-      if ((await sha256Hex(buf)) !== file.sha256) throw new Error(`hash mismatch for ${file.path}`);
-      await Filesystem.writeFile({ path: `ota/next/${file.path}`, data: toBase64(buf), directory: Directory.Data, recursive: true });
+      const parts = String(file.path).split('/');
+      for (let i = 1; i < parts.length; i++) {
+        dirs.add('ota/next/' + parts.slice(0, i).join('/'));
+      }
+    }
+    for (const d of dirs) {
+      await Filesystem.mkdir({ path: d, directory: Directory.Data, recursive: true }).catch(() => {});
     }
 
+    // Parallel downloads with a small worker pool: 241 sequential HTTP
+    // round-trips turned a 10-second download into minutes of silence.
+    emitProgress({ phase: 'downloading', done: 0, total, message: `Downloading v${manifest.version}` });
+    const files: any[] = manifest.files;
+    let nextIndex = 0;
+    let doneCount = 0;
+    const CONCURRENCY = 8;
+    const worker = async () => {
+      while (nextIndex < files.length) {
+        const i = nextIndex++;
+        const file = files[i];
+        // GitHub asset names are flat (no '/'); `asset` is the download name.
+        const asset = file.asset || file.path;
+        const url = `${RELEASE_BASE}/${asset}`;
+        let buf: ArrayBuffer | null = null;
+        try {
+          buf = await downloadArrayBuffer(url);
+        } catch (e) {
+          // One retry covers transient mobile-network resets on release CDN.
+          buf = await downloadArrayBuffer(url);
+        }
+        if ((await sha256Hex(buf)) !== file.sha256) throw new Error(`hash mismatch for ${file.path}`);
+        await Filesystem.writeFile({ path: `ota/next/${file.path}`, data: toBase64(buf), directory: Directory.Data, recursive: true });
+        doneCount++;
+        emitProgress({ phase: 'downloading', done: doneCount, total, message: `Downloading update — ${doneCount}/${total} files` });
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(CONCURRENCY, files.length || 1) }, () => worker()));
+
     await Filesystem.writeFile({ path: 'ota/next/version.txt', data: manifest.version, directory: Directory.Data, encoding: Encoding.UTF8, recursive: true });
+    emitProgress({ phase: 'installing', done: doneCount, total, message: 'Installing…' });
 
     // Swap: drop the live update, promote staging. Any failure before the
     // rename leaves `current` untouched (or absent -> stock app).
@@ -188,9 +287,6 @@ export async function checkForOtaUpdate(manual: boolean): Promise<OtaResult> {
     try {
       await Filesystem.rename({ from: 'ota/next', to: 'ota/current', directory: Directory.Data });
     } catch (e) {
-      // rename unavailable: fall back to a file-by-file copy (v9 Filesystem
-      // has no recursive copy). The manifest lists every file, so nothing
-      // needs directory enumeration.
       console.warn('[OTA] rename failed, copying files:', e);
       for (const file of manifest.files) {
         const read = await Filesystem.readFile({ path: `ota/next/${file.path}`, directory: Directory.Data });
@@ -201,10 +297,14 @@ export async function checkForOtaUpdate(manual: boolean): Promise<OtaResult> {
     await fsRemove(Filesystem, 'ota/attempted.json');
     await fsRemove(Filesystem, 'ota/confirmed.json');
     localStorage.setItem('ota-last-check', String(Date.now()));
+    emitProgress({ phase: 'done', done: total, total, message: `Update ${manifest.version} ready` });
     console.log('[OTA] installed update', manifest.version);
     return { kind: 'installed', version: manifest.version };
   } catch (e: any) {
-    return { kind: 'error', message: `Update install failed: ${e?.message || e}` };
+    const message = `Update install failed: ${e?.message || e}`;
+    localStorage.setItem('ota-last-error', message);
+    emitProgress({ phase: 'error', done: 0, total: 0, message });
+    return { kind: 'error', message };
   }
 }
 
@@ -217,6 +317,15 @@ export async function otaBootCheck(): Promise<string | null> {
   localStorage.setItem('ota-last-check', String(Date.now()));
   const result = await checkForOtaUpdate(false);
   if (result.kind === 'installed') {
+    // The toast says "restarting…" — actually do it (once), after a beat so
+    // the user can read it. Previously the app kept running the OLD code and
+    // the next manual check re-downloaded the same update again.
+    setTimeout(() => {
+      try {
+        if (location.pathname.startsWith('/_ota/')) return;
+        window.location.href = '/';
+      } catch { /* ignore */ }
+    }, 1800);
     return `Thai RPG 2 updated to ${result.version} — restarting…`;
   }
   if (result.kind === 'error') {

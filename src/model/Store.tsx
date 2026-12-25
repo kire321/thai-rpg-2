@@ -578,11 +578,22 @@ const prodEnv: Env = {
       try {
         localStorage.setItem('thai-rpg-2-checking-updates', 'true');
         const r = await checkForOtaUpdate(true);
+        if (r.kind === 'skipped' && r.reason === 'in-progress') {
+          // Another download (auto-check or a previous tap) is already
+          // running. Do NOT reload — reloading kills the in-page download.
+          // The drawer's live progress bar shows status; tell the user.
+          localStorage.removeItem('thai-rpg-2-checking-updates');
+          localStorage.setItem('thai-rpg-2-update-result', 'in-progress');
+          // Surface immediately via the same mount-toast path without reload:
+          window.dispatchEvent(new CustomEvent('ota-toast', { detail: 'Update already downloading — see progress below.' }));
+          return;
+        }
         if (r.kind === 'installed') localStorage.setItem('thai-rpg-2-update-result', 'updated');
         else if (r.kind === 'error') localStorage.setItem('thai-rpg-2-update-result', 'error');
         else localStorage.setItem('thai-rpg-2-update-result', 'no-update');
-      } catch (e) {
+      } catch (e: any) {
         localStorage.setItem('thai-rpg-2-update-result', 'error');
+        localStorage.setItem('ota-last-error', e?.message || String(e));
       }
       window.location.href = '/';
       return;
@@ -774,6 +785,7 @@ export class Store extends Component<{}, StoreState> {
     window.addEventListener('online', async () => swLog('net-online', await captureStorageSnapshot()));
     window.addEventListener('offline', async () => swLog('net-offline', await captureStorageSnapshot()));
     document.addEventListener('visibilitychange', this.handleVisibilityForImages);
+    window.addEventListener('ota-toast', this.handleOtaToast);
 
     // Ground-truth diagnostics: which SW cache is actually running + refine
     // the update toast with it. "Updated" means nothing if the active cache
@@ -789,8 +801,12 @@ export class Store extends Component<{}, StoreState> {
           this.setState({ toast: `Updated — running ${cache}. New content is live.` });
         } else if (result === 'no-update') {
           this.setState({ toast: `No update found — still running ${cache}.` });
+        } else if (result === 'in-progress') {
+          // already surfaced via ota-toast before any reload
         } else {
-          this.setState({ toast: `Update check (${result}) — running ${cache}.` });
+          const detail = localStorage.getItem('ota-last-error') || '';
+          if (detail) localStorage.removeItem('ota-last-error');
+          this.setState({ toast: `Update check failed${detail ? ': ' + detail : ''} — running ${cache}.` });
         }
       }
     });
@@ -1601,6 +1617,11 @@ export class Store extends Component<{}, StoreState> {
   // online moment instead of waiting for the user to notice.
   private swHealInFlight = false;
   private pendingUpdateResult?: string;
+  private handleOtaToast = (ev: Event) => {
+    const msg = (ev as CustomEvent).detail;
+    if (typeof msg === 'string' && msg) this.setState({ toast: msg });
+  };
+
   private checkSWRegistration = async () => {
     try {
       // NATIVE: never register or heal a service worker. The OTA channel

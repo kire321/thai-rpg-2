@@ -1,5 +1,5 @@
 // View.tsx - React components for Thai RPG PWA
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import {
   Settings, RefreshCw, Download, Upload, X,
   Plus, Minus, Trash2, AlertTriangle,
@@ -9,6 +9,7 @@ import {
 import type { ViewProps } from '../types';
 import { ContentBrowser } from './ContentBrowser';
 import { ART_VERSION } from '../artVersion';
+import { getOtaProgress } from '../ota/client';
 
 // All content is bundled: pictures live under ./cms relative to the app.
 const CMS_BASE = 'cms';
@@ -453,6 +454,35 @@ interface SettingsDrawerProps {
 }
 
 
+// Live OTA download progress inside Settings (native only). Polls the OTA
+// client's module-level progress object so parallel background downloads and
+// manual taps show ONE shared bar instead of silent waiting.
+const OtaProgressBar = () => {
+  const [p, setP] = useState(() => getOtaProgress());
+  useEffect(() => {
+    const t = setInterval(() => setP(getOtaProgress()), 400);
+    return () => clearInterval(t);
+  }, []);
+  if (!p || p.phase === 'idle') return null;
+  const pct = p.total > 0 ? Math.min(100, Math.round((p.done / p.total) * 100)) : null;
+  const label =
+    p.phase === 'checking' ? 'Checking for update…' :
+    p.phase === 'downloading' ? `Downloading update… ${p.done}/${p.total} files${pct !== null ? ` (${pct}%)` : ''}` :
+    p.phase === 'installing' ? 'Installing update…' :
+    p.phase === 'done' ? 'Update ready — restarting…' : (p.message || 'Update failed');
+  const barColor = p.phase === 'error' ? 'bg-red-500' : p.phase === 'done' ? 'bg-green-500' : 'bg-blue-500';
+  return (
+    <div className="px-1 pb-2 -mt-1">
+      <div className="text-xs text-slate-600 dark:text-slate-300 mb-1">{label}</div>
+      {pct !== null && p.phase !== 'error' && (
+        <div className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+          <div className={`h-full ${barColor} transition-all`} style={{ width: `${pct}%` }} />
+        </div>
+      )}
+    </div>
+  );
+};
+
 const SettingsDrawer = ({ isOpen, dateshift, onClose, onSwipeDown, onCheckForUpdates, onExportState, onImportState, onIncrementDateshift, onDecrementDateshift, onTapResetState, mostOverdueCardInfo, nextEpisodeInfo, contentBrowser, onOpenContentBrowser, onCloseContentBrowser }: SettingsDrawerProps) => {
   const [diagnosticsOpen, setDiagnosticsOpen] = React.useState(false);
   const [dragOffset, setDragOffset] = React.useState(0);
@@ -544,6 +574,7 @@ const SettingsDrawer = ({ isOpen, dateshift, onClose, onSwipeDown, onCheckForUpd
           <button onClick={onCheckForUpdates} className="w-full flex items-center gap-3 px-4 py-3 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 rounded-lg text-left">
             <RefreshCw className="w-5 h-5 text-blue-600 dark:text-blue-400" /><span className="text-slate-900 dark:text-white">Check for updates</span>
           </button>
+          <OtaProgressBar />
           <button onClick={onExportState} className="w-full flex items-center gap-3 px-4 py-3 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 rounded-lg text-left">
             <Download className="w-5 h-5 text-green-600 dark:text-green-400" /><span className="text-slate-900 dark:text-white">Export state</span>
           </button>
