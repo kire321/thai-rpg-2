@@ -1,0 +1,718 @@
+{
+ "id": "lvl_036",
+ "title": "the ring shot that missed",
+ "location": "place_condo_tower",
+ "episodeId": null,
+ "frc": "char_kwang",
+ "cast": [
+  "char_kwang",
+  "char_note"
+ ],
+ "reward": "obj_word_notebook",
+ "opening": [
+  {
+   "character": null,
+   "place": "place_condo_tower",
+   "dialogue": "The Parkland Lite lobby keeps its clock in the directory: floor numbers rewritten in marker where tenants moved, labels peeling at the corners. Kwang has photographed every visitor holding the door open to read it."
+  },
+  {
+   "character": "char_kwang",
+   "place": "place_condo_tower",
+   "dialogue": "Kwang found the listing — a ring light left on the lost-and-found shelf, day three of thirty. He has a pitch, a frame, a floor number. He has never once looked up from the viewfinder to see what the light is actually lighting."
+  },
+  {
+   "character": "char_note",
+   "place": "place_condo_tower",
+   "dialogue": "Note is on the lobby bench with a cracked phone and a queue board he keeps tapping for messages that do not come. The tower Wi-Fi bar jumps one notch when he walks past the router. He nods at it and says nothing."
+  },
+  {
+   "character": "char_kwang",
+   "place": "place_condo_tower",
+   "dialogue": "Kwang tells everyone the shot is almost ready. He says it to the peeling labels, to the laundry chute, to you. But when the ring light is not in his hand, his fingers still find the shutter button, as though the frame itself were the thing that could be delivered."
+  }
+ ],
+ "turns": [
+  {
+   "id": "frc_turn_1",
+   "tag": "tag_win_rank",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "Kwang props the brand look-book open on the prayer-step and thumbs a smudged page corner flat.",
+    "He squats lower, turning the book toward Lek and tapping the lucky numbers column."
+   ],
+   "dialogue": "My bike needs new stickers, look-book's gone soft at the spine — and I drew the shrine numbers twice, same pair both times. Saw you at the gate, so: what did the draw give you?",
+   "uses": "obj_brand_board",
+   "target": {
+    "type": "character",
+    "id": "char_lek"
+   }
+  },
+  {
+   "id": "frc_turn_2",
+   "tag": "tag_market_plan_v2",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "Kwang wedges the call sheet under his elbow while stretching one arm to check the light across the soi.",
+    "He folds the sheet to the day's column, reading the times out loud for Note."
+   ],
+   "dialogue": "The call sheet says the market plan had a slot at six and somewhere by the second page it turned into Yai Pim's dog and a party that ran till two — I tried to call you. You heard about the dog?",
+   "uses": "obj_call_sheet",
+   "target": {
+    "type": "character",
+    "id": "char_note"
+   }
+  },
+  {
+   "id": "frc_turn_3",
+   "tag": "tag_copy_shop_counter_v2",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "Kwang lays the look-book flat on the counter, shifts the directory down the counter edge so it sits square beside the register, and wipes a thumb over a curling label.",
+    "He peels a corner back down, presses it, and checks the floor numbers rewritten in marker."
+   ],
+   "dialogue": "This look-book has A-04 printed until someone blacked it and wrote a new floor over the top — and the directory's doing the same thing, labels curling on the corner by the lift. Every visitor holds the door up reading it. I pressed one back down; you owe me a stamp.",
+   "uses": "obj_brand_board",
+   "target": {
+    "type": "object",
+    "id": "obj_peeling_directory"
+   }
+  },
+  {
+   "id": "frc_turn_4",
+   "tag": "tag_motorbike_taxi_v2",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "Kwang lifts the funeral gimbal off his shoulder and sets it down against the wall, then props the directory up where the doorway won't knock it flat.",
+    "He shifts the directory to the holder by the lift, holding the door with his knee as he goes."
+   ],
+   "dialogue": "The driver's phone went off mid-ride, and it was about a friend nobody could reach — I kept the gimbal balanced anyway. Now the directory's weather in this lobby: I move it corner to corner before it curls, and it curls anyway.",
+   "uses": "obj_gimbal",
+   "target": {
+    "type": "object",
+    "id": "obj_peeling_directory"
+   }
+  },
+  {
+   "id": "frc_turn_5",
+   "tag": "tag_last_rai_party_v2",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "Kwang opens the look-book and braces the spine against his hip, holding it level between them.",
+    "He lifts the page toward his own face to check the margin notes, then turns it back around to Kwang."
+   ],
+   "dialogue": "Last party and the driver's phone didn't stop until we were past the soi sign — someone's breakup riding in the back seat with us. Now look, I've got the look-book right here, but the frame's yours. What's on it that I'm missing?",
+   "uses": "obj_brand_board",
+   "target": {
+    "type": "character",
+    "id": "char_kwang"
+   }
+  },
+  {
+   "id": "frc_turn_6",
+   "tag": "tag_motorbike_taxi",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "Kwang raises a hand at the soi entrance, phone in the other, and unzips the look-book for the driver to look at.",
+    "He points at the soi sign, then the corner, and folds the page over his thumb."
+   ],
+   "dialogue": "Motorbike taxi — Parkland Lite by the temple corner, do you know it? Page in the look-book says the drop is the lobby; I've got a bag of prints and no idea which floor they're for yet.",
+   "uses": "obj_brand_board",
+   "target": {
+    "type": "character",
+    "id": "char_note"
+   }
+  },
+  {
+   "id": "frc_turn_7",
+   "tag": "tag_condo_neighbour_v2",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "Kwang lowers the funeral gimbal to the ground beside the lobby plant and wipes dust off the paddle with his sleeve.",
+    "He holds his phone out, screen forward, showing the missed calls and a warning he cannot finish."
+   ],
+   "dialogue": "The neighbour's complaint went from the stairwell to a phone call by eleven — and then that call turned into a warning about somebody's relationship. I heard it all through my own line; the signal here drops by the lift.",
+   "uses": "obj_gimbal",
+   "target": {
+    "type": "character",
+    "id": "char_note"
+   }
+  },
+  {
+   "id": "frc_turn_8",
+   "tag": "tag_somtam_order",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "Kwang slides the call sheet under his arm and steadies the directory against the cart's corner, pushing its base square with his shoe.",
+    "He holds the door flap open with the directory while pointing at the som tam menu."
+   ],
+   "dialogue": "Som tam and sticky rice — and keep the paper off your fingers, the call sheet's on top. That directory's been riding the air currents in this lobby all day; I keep setting it back by the change machine and it travels.",
+   "uses": "obj_call_sheet",
+   "target": {
+    "type": "object",
+    "id": "obj_peeling_directory"
+   }
+  },
+  {
+   "id": "frc_turn_9",
+   "tag": "tag_wat_merit",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "Kwang crouches at the temple wall, sets the funeral gimbal down against the brick, and waits beside it while the monk finishes counting the morning's envelopes."
+   ],
+   "dialogue": "I brought the gimbal I borrowed for the funeral last month. Here it is, whole. My mother used to say that was the only thing in the soi that gave me a steady hand.",
+   "uses": "obj_gimbal",
+   "target": {
+    "type": "object",
+    "id": "obj_ring_light"
+   }
+  },
+  {
+   "id": "frc_turn_10",
+   "tag": "tag_lost_soi_v2",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "Kwang rides to the copy shop and lifts the funeral gimbal onto the counter, where Lek is reading a form aloud to a woman who cannot see the small print."
+   ],
+   "dialogue": "I got turned around twice on the way here. This is the gimbal — the one that flagged when I walked past the soi's last funeral. Tell me it's worth a bus fare and I'll believe you.",
+   "uses": "obj_gimbal",
+   "target": {
+    "type": "character",
+    "id": "char_lek"
+   }
+  },
+  {
+   "id": "frc_turn_11",
+   "tag": "tag_somtam_order_v2",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "Kwang leans on the som tam cart with the call sheet rolled in one fist while Note, between cart turns, talks about the chili level and the shot he wants for the shop's wall."
+   ],
+   "dialogue": "The call sheet says the som tam photo has to be done before noon or the light goes flat. You want me to move the bowl closer to the window, or shoot it from the cooler, or what — just say it.",
+   "uses": "obj_call_sheet",
+   "target": {
+    "type": "character",
+    "id": "char_note"
+   }
+  },
+  {
+   "id": "frc_turn_12",
+   "tag": "tag_clinic_injury_v2",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "Kwang shoulders the clinic door open with the brand look-book under his arm, then stops in the lobby to press the peeling labels back onto the directory before anyone coming through can slip underneath."
+   ],
+   "dialogue": "Every visitor holds this door and reads a name that's already gone. I'll press the corner down while I'm here — the directory belongs by the gate on the way out, no need to leave it loose in the corridor.",
+   "uses": "obj_brand_board",
+   "target": {
+    "type": "object",
+    "id": "obj_peeling_directory"
+   }
+  },
+  {
+   "id": "frc_turn_13",
+   "tag": "tag_win_rank_v2",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "Kwang buys a cup of som tam from the win rank crowd, trades a call sheet with one of them for the shop's photo list, and nods toward the out-tray counter as he eats."
+   ],
+   "dialogue": "If one of you wins, the call sheet goes in the out-tray counter like any other slip, and I'll shoot the shop before you spend it. Fair?",
+   "uses": "obj_call_sheet",
+   "target": {
+    "type": "container",
+    "id": "ctn_036_a"
+   }
+  },
+  {
+   "id": "frc_turn_14",
+   "tag": "tag_relationship_drama",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "Kwang waits outside the copy shop while the friend finishes her story, the call sheet folded small in his palm, and watches to see if Lek comes out to read her letter aloud."
+   ],
+   "dialogue": "Don't tell me the whole thing twice. Just stand where Lek can see you from the desk, and I'll keep the call sheet ready so she reads it out in front of you, not behind your back.",
+   "uses": "obj_call_sheet",
+   "target": {
+    "type": "character",
+    "id": "char_lek"
+   }
+  },
+  {
+   "id": "frc_turn_15",
+   "tag": "tag_phone_call_trouble_v2",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "Kwang jogs into the condo gate holding the brand look-book, listening to the argument spilling out of two phones, then kneels to slide the look-book onto the lost-and-found shelf under the gate light."
+   ],
+   "dialogue": "Both of you dropped the call and both of you blame the tower. The look-book goes on the lost-and-found shelf — let the front desk hand it back when you've cooled down, not me.",
+   "uses": "obj_brand_board",
+   "target": {
+    "type": "container",
+    "id": "ctn_036_b"
+   }
+  },
+  {
+   "id": "frc_turn_16",
+   "tag": "tag_lost_soi",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "Kwang sets the funeral gimbal beside the ring light at the lobby bench and asks the stranger where the light came from, so he can ask the right name about it."
+   ],
+   "dialogue": "I'm new to this corner of the soi. That gimbal and that ring light were in the same box I was carrying, so tell me whose they are before I go knocking on the wrong door.",
+   "uses": "obj_gimbal",
+   "target": {
+    "type": "object",
+    "id": "obj_ring_light"
+   }
+  },
+  {
+   "id": "frc_turn_17",
+   "tag": "tag_drunk_return",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "Kwang props the funeral gimbal on the out-tray counter, steadies it with one hand, and tilts the frame level before he speaks."
+   ],
+   "dialogue": "I have the gimbal here and I am not driving. Put me in the corner with the out-tray and let me sleep it off standing up; I have been paid to hold this thing upright all night.",
+   "uses": "obj_gimbal",
+   "target": {
+    "type": "container",
+    "id": "ctn_036_a"
+   }
+  },
+  {
+   "id": "frc_turn_18",
+   "tag": "tag_hunger_stomach",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "Kwang sets the brand look-book against the counter, opens it to a dog-eared page, and holds the page open toward Note."
+   ],
+   "dialogue": "My stomach is growling and the fridge has nothing in it. Look at this page with me, Note; I want the thing on it on a plate, not a picture of it, and I will pay for the delivery.",
+   "uses": "obj_brand_board",
+   "target": {
+    "type": "character",
+    "id": "char_note"
+   }
+  },
+  {
+   "id": "frc_turn_19",
+   "tag": "tag_laundromat_queue_v2",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "Kwang brings the funeral gimbal down from his shoulder and rests it on the lost-and-found shelf, nudging the shelf's loose items aside to make a flat spot."
+   ],
+   "dialogue": "The queue for the machines is half a som tam order long and the street is arguing about it. Hold this shelf's place; if a gimbal turns up here tonight, it looks like mine, so mind the label.",
+   "uses": "obj_gimbal",
+   "target": {
+    "type": "container",
+    "id": "ctn_036_b"
+   }
+  },
+  {
+   "id": "frc_turn_20",
+   "tag": "tag_overflow_31",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "Kwang crouches behind the ring light, turns its taped cord over, and angles the light toward the wall so the cord does not yank at the socket."
+   ],
+   "dialogue": "Three errands and one bracket to hang. I have the call sheet folded in my pocket and this ring light on the tripod; you sweep the shelf while I get the lamp facing the right way.",
+   "uses": "obj_call_sheet",
+   "target": {
+    "type": "object",
+    "id": "obj_ring_light"
+   }
+  },
+  {
+   "id": "frc_turn_21",
+   "tag": "tag_phone_call_trouble",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "Kwang taps the brand look-book against his palm, then closes it and sets it on the counter beside Lek's elbow."
+   ],
+   "dialogue": "The call drops and the other side never answers; I have heard that song too many times. Look through this look-book with me, Lek, and tell me if a face like yours is in it, or if I am calling the wrong number.",
+   "uses": "obj_brand_board",
+   "target": {
+    "type": "character",
+    "id": "char_lek"
+   }
+  },
+  {
+   "id": "frc_turn_22",
+   "tag": "tag_home_truth",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "Kwang holds the funeral gimbal up between himself and Kwang, framing him in the viewfinder, and speaks without lowering it."
+   ],
+   "dialogue": "Someone at your table is hiding the truth and the plates are still moving. I am holding the funeral gimbal steady on you, Kwang; tell me what the frame shows before I have to print it for the family.",
+   "uses": "obj_gimbal",
+   "target": {
+    "type": "character",
+    "id": "char_kwang"
+   }
+  },
+  {
+   "id": "frc_turn_23",
+   "tag": "tag_shop_watch_v2",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "Kwang stretches the strip of peeled labels flat against the directory's edge and smooths it down with his thumb."
+   ],
+   "dialogue": "Watching the shop turned into a debt argument and a bet on the draw. I am keeping the directory straight on this wall; all day the labels have been peeking up at the door and I keep pressing them flat before anyone reads the wrong floor.",
+   "uses": "obj_call_sheet",
+   "target": {
+    "type": "object",
+    "id": "obj_peeling_directory"
+   }
+  },
+  {
+   "id": "frc_turn_24",
+   "tag": "tag_clinic_injury",
+   "speaker": "char_kwang",
+   "stage_directions": [
+    "Kwang flips the brand look-book shut and braces his wrapped ankle against the clinic bench, holding the book out to Note like proof."
+   ],
+   "dialogue": "I twisted it on the stair and the nurse says no riding for three days. Keep this look-book for me, Note; it does not fit in a sling and I cannot keep it dry with an ankle like this.",
+   "uses": "obj_brand_board",
+   "target": {
+    "type": "character",
+    "id": "char_note"
+   }
+  }
+ ],
+ "finale": [
+  {
+   "character": null,
+   "place": "place_condo_tower",
+   "dialogue": "The ring light stays lit in the directory's peeling face, and Kwang's frame still misses the floor number rewritten in marker. Note pockets the stamp-drawer keys while his cracked phone shows one dead bar. The tower records none of it. The light shines on the old labels and the lobby keeps handing its doors to whoever reads them."
+  }
+ ],
+ "turnResults": {
+  "frc_turn_1": {
+   "speaker": "char_kwang",
+   "line": "He turns the the brand look-book over in front of Lek, keeping his attention on him."
+  },
+  "frc_turn_2": {
+   "speaker": "char_kwang",
+   "line": "He puts the the call sheet to the task in front of Note, and the job moves a notch."
+  },
+  "frc_turn_3": {
+   "speaker": "char_kwang",
+   "line": "The directory with peeling labels ends up beside Note, and the night bends around it.",
+   "moveItems": {
+    "obj_peeling_directory": "char_note"
+   }
+  },
+  "frc_turn_4": {
+   "speaker": "char_kwang",
+   "line": "The directory with peeling labels ends up beside the lost-and-found shelf, and the night bends around it.",
+   "moveItems": {
+    "obj_peeling_directory": "ctn_036_b"
+   }
+  },
+  "frc_turn_5": {
+   "speaker": "char_kwang",
+   "line": "He puts the the brand look-book to the task in front of Kwang, and the job moves a notch."
+  },
+  "frc_turn_6": {
+   "speaker": "char_kwang",
+   "line": "He puts the the brand look-book to the task in front of Note, and the job moves a notch."
+  },
+  "frc_turn_7": {
+   "speaker": "char_kwang",
+   "line": "He puts the the funeral gimbal to the task in front of Note, and the job moves a notch."
+  },
+  "frc_turn_8": {
+   "speaker": "char_kwang",
+   "line": "The directory with peeling labels ends up beside Note, and the night bends around it.",
+   "moveItems": {
+    "obj_peeling_directory": "char_note"
+   }
+  },
+  "frc_turn_9": {
+   "speaker": "char_kwang",
+   "line": "He sets the the funeral gimbal to work right in front of the the ring light."
+  },
+  "frc_turn_10": {
+   "speaker": "char_kwang",
+   "line": "He turns the the funeral gimbal over in front of Lek, keeping his attention on him."
+  },
+  "frc_turn_11": {
+   "speaker": "char_kwang",
+   "line": "He puts the the call sheet to the task in front of Note, and the job moves a notch."
+  },
+  "frc_turn_12": {
+   "speaker": "char_kwang",
+   "line": "The directory with peeling labels ends up beside the lost-and-found shelf, and the night bends around it.",
+   "moveItems": {
+    "obj_peeling_directory": "ctn_036_b"
+   }
+  },
+  "frc_turn_13": {
+   "speaker": "char_kwang",
+   "line": "With the the call sheet in hand, him steps to the the out-tray counter."
+  },
+  "frc_turn_14": {
+   "speaker": "char_kwang",
+   "line": "He turns the the call sheet over in front of Lek, keeping his attention on him."
+  },
+  "frc_turn_15": {
+   "speaker": "char_kwang",
+   "line": "With the the brand look-book in hand, him steps to the the lost-and-found shelf."
+  },
+  "frc_turn_16": {
+   "speaker": "char_kwang",
+   "line": "He sets the the funeral gimbal to work right in front of the the ring light."
+  },
+  "frc_turn_17": {
+   "speaker": "char_kwang",
+   "line": "With the the funeral gimbal in hand, him steps to the the out-tray counter."
+  },
+  "frc_turn_18": {
+   "speaker": "char_kwang",
+   "line": "He puts the the brand look-book to the task in front of Note, and the job moves a notch."
+  },
+  "frc_turn_19": {
+   "speaker": "char_kwang",
+   "line": "With the the funeral gimbal in hand, him steps to the the lost-and-found shelf."
+  },
+  "frc_turn_20": {
+   "speaker": "char_kwang",
+   "line": "He sets the the call sheet to work right in front of the the ring light."
+  },
+  "frc_turn_21": {
+   "speaker": "char_kwang",
+   "line": "He turns the the brand look-book over in front of Lek, keeping his attention on him."
+  },
+  "frc_turn_22": {
+   "speaker": "char_kwang",
+   "line": "He puts the the funeral gimbal to the task in front of Kwang, and the job moves a notch."
+  },
+  "frc_turn_23": {
+   "speaker": "char_kwang",
+   "line": "The directory with peeling labels ends up beside Note, and the night bends around it.",
+   "moveItems": {
+    "obj_peeling_directory": "char_note"
+   }
+  },
+  "frc_turn_24": {
+   "speaker": "char_kwang",
+   "line": "He puts the the brand look-book to the task in front of Note, and the job moves a notch."
+  }
+ },
+ "lekInventory": [
+  "obj_chalk_board",
+  "obj_score_report",
+  "obj_stamp_keys"
+ ],
+ "sceneObjects": [
+  "obj_peeling_directory",
+  "obj_permit_photo",
+  "obj_ring_light"
+ ],
+ "quest": {
+  "statement": "Kwang wants the abandoned equipment on the lost-and-found shelf photographed in thirty days before the building clears it. The deadline is chalked on the lobby board, and the directory says the tower has other plans.",
+  "stages": [
+   {
+    "id": "lvl_036_a",
+    "objective": "Clear the queue board's chalk from the shelf and tag the ring light for pickup.",
+    "item": "obj_chalk_board",
+    "target": "ctn_036_b",
+    "gateTurns": false,
+    "clues": [
+     "The queue board leans by the change machine: numbers in a child's hand, half erased by a sleeve, a chalk stub tied to its frame.",
+     "The lost-and-found shelf waits behind the lobby bench, a wire rack labeled in marker by the tower's old hand, where the last tenant's boxes are stacked."
+    ],
+    "actions": {
+     "give": "You hand the queue board's chalk stub to the building's clearing shelf, letting the last queue number wipe clean before the tag goes on the ring light.",
+     "keep": "You keep the queue board chalked and tie a tag to the ring light, noting the shelf's claim on it.",
+     "work": "You rub the board's chalk into the shelf's dust, mark the ring light with a number, and stand it among the boxes for the building's pickup."
+    },
+    "speaker": "char_kwang",
+    "line": "You carry the queue board to the lost-and-found shelf behind the lobby bench. Its child's chalk wipes clean under your sleeve as you set the board down. The shelf now numbers the ring light as day three of thirty, its bent tripod headlisted in the tower's hand.",
+    "bubble": "Queue cleared, light tagged for the shelf.",
+    "afterLine": "The shelf has numbered the ring light. Its queue chalk is gone and the tower's tag is in its place.",
+    "world": {
+     "addToLek": [
+      "obj_ring_light"
+     ],
+     "setObjectDesc": {
+      "obj_ring_light": "A collapsible ring light on a bent tripod, its white LEDs dimmed with dust, the power cord wrapped in electrical tape at the join. Tonight it is in Lek's hands, passed over in plain sight."
+     }
+    }
+   },
+   {
+    "id": "lvl_036_b",
+    "objective": "Place the ring light in Kwang's hands before his sunset frame.",
+    "item": "obj_ring_light",
+    "target": "char_kwang",
+    "gateTurns": false,
+    "clues": [
+     "The ring light sits on the shelf with its white LEDs dusty and its cord taped; the bent tripod tilts left but still holds a circle.",
+     "Kwang is the man in the green jacket on the lobby bench, aiming a viewfinder at the directory and complaining the sun is already wrong."
+    ],
+    "actions": {
+     "give": "You hold the ring light out to Kwang and he takes it without lowering the camera, already looking for a socket.",
+     "keep": "You keep the ring light with you and show Kwang its tripod mark, asking whether the shelf should hold it instead.",
+     "work": "You set the ring light down at Kwang's elbow, plug it into the lobby socket, and watch him frame the directory with its white circle."
+    },
+    "speaker": "char_kwang",
+    "line": "You lift the ring light off the lost-and-found shelf and bring it to Kwang on the lobby bench. He takes it with both hands, tilts the bent tripod until the circle finds the directory's peeling labels. The LEDs come on dusty white, and he asks you to move left while he frames the shot.",
+    "bubble": "Ring light is in Kwang's hands.",
+    "afterLine": "Kwang has the ring light lit and aimed at the directory. The shelf is empty of it and the cord holds the socket.",
+    "world": {
+     "removeFromLek": [
+      "obj_ring_light"
+     ],
+     "giveCharObject": {
+      "char_kwang": "obj_ring_light"
+     },
+     "setObjectDesc": {
+      "obj_ring_light": "A collapsible ring light on a bent tripod, its white LEDs dimmed with dust, the power cord wrapped in electrical tape at the join. Tonight Kwang holds it."
+     }
+    }
+   },
+   {
+    "id": "lvl_036_c",
+    "objective": "Get the stamp-drawer keys into Note's hand while the tower's shot holds.",
+    "item": "obj_stamp_keys",
+    "target": "char_note",
+    "gateTurns": false,
+    "clues": [
+     "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape twice.",
+     "Note is the boy on the lobby bench who fixes phones and taps the queue board; his own Wi-Fi bar is a dead one."
+    ],
+    "actions": {
+     "give": "You hand the stamp-drawer keys to Note, who weighs them and then slides them into his jacket without comment.",
+     "keep": "You keep the keys in your palm and tell Note the wire ring has been bent twice, waiting for him to ask.",
+     "work": "You lay the keys on Note's cracked phone, forcing his hand to close around them while the lobby's directory peels on."
+    },
+    "speaker": "char_note",
+    "line": "You bring the stamp-drawer keys to Note on the lobby bench. He turns the wire ring once, then holds up the cracked phone so you can see the dead bar. 'I fix the signal,' he says, 'I don't own the drawer,' but the keys stay in his hand while he waits for a message that does not come.",
+    "bubble": "Note holds the keys to the stamp drawer.",
+    "afterLine": "Note has the stamp-drawer keys in his jacket. The drawer at Khun Sanga's shop is still shut, waiting for its stamps.",
+    "world": {
+     "addToLek": [
+      "obj_word_notebook"
+     ],
+     "setObjectDesc": {
+      "obj_word_notebook": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank. It came to Lek's hands tonight, earned on the night's last thread."
+     }
+    }
+   }
+  ]
+ },
+ "frcGoal": {
+  "who": "char_kwang",
+  "objective": "Kwang wants the lobby's peeling labels caught in one lit frame before the tower clears its shelf.",
+  "needsStages": [
+   "lvl_036_a",
+   "lvl_036_b"
+  ],
+  "turn": "frc_turn_17",
+  "rewardObject": "obj_gimbal",
+  "line": "Kwang does not need the ring light to keep; he needs its circle to hold the directory steady long enough for a photograph. If he gets the tag, the frame, and the keys in three different hands, the tower will see only a lobby — and he will still have missed the number that matters.",
+  "rewardBubble": "One frame, one dead label."
+ },
+ "objects": {
+  "obj_mattress_ad": {
+   "name": "the mattress ad printout",
+   "description": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket.",
+   "picture": "/img/obj_mattress_ad.jpg"
+  },
+  "obj_brand_board": {
+   "name": "the brand look-book",
+   "description": "A pocket look-book of approved warm light, approved smiles, and approved dust. Kwang's thumb rests on the swatch marked authentic.",
+   "picture": null
+  },
+  "obj_permit_photo": {
+   "name": "the permit photo",
+   "description": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard.",
+   "picture": "/img/obj_permit_photo.jpg"
+  },
+  "obj_gimbal": {
+   "name": "the funeral gimbal",
+   "description": "A handheld gimbal with a phone clamp, one arm taped where it was dropped at a funeral livestream, the motor still whining softly when switched on.",
+   "picture": "/img/obj_gimbal.jpg"
+  },
+  "obj_ring_light": {
+   "name": "the ring light",
+   "description": "A collapsible ring light on a bent tripod, its white LEDs dimmed with dust, the power cord wrapped in electrical tape at the join.",
+   "picture": "/img/obj_ring_light.jpg"
+  },
+  "obj_qr_sign": {
+   "name": "the QR sign",
+   "description": "Laminated card, corners curled from the heat, payment code printed over a photo of a rack of clothes.",
+   "picture": "/img/obj_qr_sign.jpg"
+  },
+  "obj_word_notebook": {
+   "name": "the word notebook",
+   "description": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank.",
+   "picture": "/img/obj_word_notebook.jpg"
+  },
+  "obj_peeling_directory": {
+   "name": "the directory with peeling labels",
+   "description": "The lobby's resident directory, its name labels peeling at the corners, half the floor numbers rewritten in marker. Every visitor holds the door up reading it.",
+   "picture": "/img/obj_peeling_directory.jpg",
+   "penalty": true,
+   "penaltyLine": "The directory with peeling labels is with {holder} tonight, and working around it runs 1 point harder while it sits there — never impossible. {frc} shifts it around on their turns, and the lobby fills with people reading a list that no longer lists them."
+  },
+  "obj_call_sheet": {
+   "name": "the call sheet",
+   "description": "A folded call sheet with columns for shot, prop, and minute. Kwang keeps the rows square; the column for who is standing outside the frame is blank.",
+   "picture": null
+  },
+  "obj_chalk_board": {
+   "name": "the queue board",
+   "description": "A small chalkboard propped by the change machine, the queue numbers written in a child's hand and half-erased by a sleeve.",
+   "picture": "/img/obj_chalk_board.jpg"
+  },
+  "obj_score_report": {
+   "name": "the laminated score report",
+   "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+   "picture": "/img/obj_score_report.jpg"
+  },
+  "obj_stamp_keys": {
+   "name": "the stamp-drawer keys",
+   "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+   "picture": "/img/obj_stamp_keys.jpg"
+  }
+ },
+ "containers": [
+  {
+   "id": "ctn_036_a",
+   "name": "the out-tray counter",
+   "description": "A counter tray of finished jobs — copies warm from the machine, envelopes squared, receipts clipped. What the shop has already answered.",
+   "objectIds": [
+    "obj_peeling_directory",
+    "obj_permit_photo"
+   ],
+   "picture": "/img/ctn_out_tray.jpg"
+  },
+  {
+   "id": "ctn_036_b",
+   "name": "the lost-and-found shelf",
+   "description": "A wire shelf three baskets deep — everything the machines and the customers gave back: buttons, receipts, a child's hairclip.",
+   "objectIds": [
+    "obj_ring_light"
+   ],
+   "picture": "/img/ctn_lost_found.jpg"
+  }
+ ],
+ "misfit": "char_kwang",
+ "readings": {
+  "objectId": "obj_ring_light",
+  "lek": "The ring light is a lamp you could file: its cord taped, its tripod bent, loose on the shelf. Put it where a frame can see it and someone will claim it by the tag.",
+  "frc": "A ring of light is the first thing a photograph needs and the last thing anyone sees. I point it at the directory's peeling numbers so the tenant who reads them can walk away; the frame keeps what the light touched, and the light is gone.",
+  "frcWho": "char_kwang"
+ },
+ "charInventory": {
+  "char_kwang": [
+   "obj_gimbal",
+   "obj_call_sheet",
+   "obj_brand_board"
+  ],
+  "char_note": [
+   "obj_qr_sign",
+   "obj_word_notebook",
+   "obj_mattress_ad"
+  ]
+ }
+}

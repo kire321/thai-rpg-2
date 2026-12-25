@@ -911,8 +911,11 @@ const QuestLogCard: React.FC<{ quest: any }> = ({ quest }) => {
       <p className="text-sm text-slate-800 dark:text-slate-100 leading-relaxed mt-0.5">{quest.statement}</p>
       <div className="mt-2 space-y-1">
         {(quest.stages || []).map((s: any) => (
-          <p key={s.id} className={`text-xs leading-relaxed ${s.done ? 'line-through text-slate-400 dark:text-slate-500' : s.current ? 'text-slate-900 dark:text-white font-medium' : 'text-slate-400 dark:text-slate-500'}`}>
-            {s.done ? '✓ ' : s.current ? '▸ ' : '· '}{s.objective}
+          <p key={s.id} className={`text-xs leading-relaxed ${s.done ? 'text-slate-600 dark:text-slate-300' : s.current ? 'text-slate-900 dark:text-white font-medium' : 'text-slate-400 dark:text-slate-500'}`}>
+            {s.done ? '✓ ' : s.current ? '▸ ' : '· '}
+            {s.done ? (s.memory || 'settled — the night has moved on')
+              : s.current ? 'the night’s open thread — clues below'
+              : 'not yet discovered'}
             {s.current && s.gateTurns && <span className="block pl-3 text-slate-500 dark:text-slate-400 font-normal">(its moment comes when the rounds are done — {quest.rounds.taken}/{quest.rounds.total})</span>}
           </p>
         ))}
@@ -944,9 +947,12 @@ const QuestLogCard: React.FC<{ quest: any }> = ({ quest }) => {
 // the one-liner always names the live thread.
 const B2QuestLog: React.FC<{ quest: any }> = ({ quest }) => {
   const [open, setOpen] = React.useState(false);
-  const current = (quest.stages || []).find((s: any) => s.current);
+  // WIP from a concurrent session (P5 logbook): `current` is not consumed yet.
+  // Underscore keeps noUnusedLocals quiet WITHOUT deleting the in-progress work.
+  const _current = (quest.stages || []).find((s: any) => s.current);
+  void _current; // WIP placeholder read (concurrent session's P5 logbook work)
   const clues = quest.clues || [];
-  const latest = clues.length ? clues[clues.length - 1] : (current && current.objective) || quest.statement;
+  const latest = clues.length ? clues[clues.length - 1] : quest.statement;
   return (
     <div className="mb-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-300 dark:border-amber-800 rounded-xl overflow-hidden">
       <button onClick={() => setOpen(!open)} aria-expanded={open}
@@ -1114,12 +1120,27 @@ const B2Scene: React.FC<{
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{move.footer.name}</p>
             <div className="flex flex-wrap gap-1 mt-1.5">
-              {move.footer.objects.length === 0 && <span className="text-[10px] italic text-slate-400">pockets empty</span>}
+              {move.footer.objects.length === 0 && !(move.footer.powerUps && move.footer.powerUps.length) && <span className="text-[10px] italic text-slate-400">pockets empty</span>}
               {move.footer.objects.map((o: any) => (
                 <B2Badge key={o.id} o={o} selectable selected={move.selectedItem === o.id} disabled={!!disabled}
                   highlighted={hlIds.includes(o.id)}
                   onTap={() => getHandler('onSelectInventoryCard')(o.id)}
                   onInspect={() => getHandler('onLevelExpandCard')(o.id)} />
+              ))}
+              {/* Beta 3: power-ups shown in Lek's inventory, grayed out and non-selectable. */}
+              {Array.isArray(move.footer.powerUps) && move.footer.powerUps.map((pu: any) => (
+                <span
+                  key={pu.id}
+                  data-testid={`inventory-powerup-${pu.id}`}
+                  data-powerup-inventory="true"
+                  data-powerup-count={pu.count}
+                  aria-disabled="true"
+                  title={`${pu.name} — power-up: usable from the action drawer, not selectable for actions`}
+                  className="inline-flex items-center gap-1 rounded-md border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 pl-1.5 pr-1.5 py-0.5 text-[10px] text-slate-400 dark:text-slate-500 opacity-55 grayscale cursor-not-allowed select-none"
+                >
+                  <span className="max-w-[7rem] truncate">{pu.name}</span>
+                  <span className="text-[9px] font-semibold leading-none">+1</span>
+                </span>
               ))}
             </div>
           </div>
@@ -1160,6 +1181,9 @@ const B2ModifierTable: React.FC<{ breakdown: any }> = ({ breakdown }) => {
         <span className="w-7 flex justify-end shrink-0"><B2BreakdownChip value={breakdown.median} /></span>
         <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">median modifier</span>
       </div>
+      {breakdown.beta3 && (
+        <p className="text-[10px] text-slate-400 mt-1 leading-snug">A power-up adds +1 chance to its stance alone — it is not part of the median modifier.</p>
+      )}
     </div>
   );
 };
@@ -1194,7 +1218,9 @@ const B2ChoicesDrawer: React.FC<{
                   className="flex-1 min-w-0 text-left bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 hover:border-indigo-500 transition-colors">
                   <span className="flex items-center justify-between gap-1.5">
                     <span className="text-sm text-slate-800 dark:text-slate-100">{o.label}</span>
-                    {o.difficulty != null && (
+                    {o.chance != null ? (
+                      <span data-testid={`chance-badge-${i}`} title="chances — higher is easier" className="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">{o.chance}</span>
+                    ) : o.difficulty != null && (
                       <span className="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300" title="difficulty — lower is easier">{o.difficulty}</span>
                     )}
                   </span>
@@ -1204,10 +1230,16 @@ const B2ChoicesDrawer: React.FC<{
                   onClick={() => getHandler('onLevelChooseAction')(i, true)}
                   disabled={!canUse}
                   data-testid={`powerup-button-${i}`}
-                  title={canUse ? `Use 1 ${pu.name} (+1 bonus: difficulty drops by 1)` : `No ${pu.name} left — win a quest to earn more`}
+                  title={o.chance != null
+                    ? (canUse ? `Use 1 ${pu.name} (+1 bonus: chances increase by 1)` : `No ${pu.name} left — win a quest to earn more`)
+                    : (canUse ? `Use 1 ${pu.name} (+1 bonus: difficulty drops by 1)` : `No ${pu.name} left — win a quest to earn more`)}
                   className="shrink-0 w-24 text-center rounded-xl border p-2 transition-colors flex flex-col items-center justify-center gap-0.5 enabled:bg-amber-50 enabled:border-amber-300 enabled:text-amber-900 enabled:hover:border-amber-500 dark:enabled:bg-amber-950/40 dark:enabled:border-amber-700 dark:enabled:text-amber-200 disabled:bg-slate-100 disabled:border-slate-200 disabled:text-slate-400 dark:disabled:bg-slate-800 dark:disabled:border-slate-700 dark:disabled:text-slate-500 disabled:opacity-60 disabled:cursor-not-allowed">
                   <span className="text-[11px] font-bold leading-tight">{canUse ? pu.label : pu.name}</span>
-                  <span className="text-[10px] font-semibold leading-tight">−1 diff{pu.difficulty != null ? ` (${pu.difficulty})` : ''}</span>
+                  {o.chance != null ? (
+                    <span data-testid={`powerup-effect-${i}`} className="text-[10px] font-semibold leading-tight">+1 chance{pu.chance != null ? ` (${pu.chance})` : ''}</span>
+                  ) : (
+                    <span className="text-[10px] font-semibold leading-tight">−1 diff{pu.difficulty != null ? ` (${pu.difficulty})` : ''}</span>
+                  )}
                 </button>
               </div>
             );
@@ -1539,10 +1571,10 @@ const ViewInner: React.FC<ViewProps> = (props) => {
               {/* 2026-12-13 user report: an unexplained line-art monument SVG
                   sat here since v1 — removed; the mural welcome art stays. */}
               <div className="grid grid-cols-2 gap-3 mb-3">
-                <button onClick={getHandler('onStartEpisode')} className="px-4 py-3 bg-amber-600 hover:bg-amber-700 text-white font-semibold rounded-xl transition-colors">Beta 1<span className="block text-xs font-normal opacity-80 mt-1">proven build — fallback</span></button>
-                <button onClick={getHandler('onStartBeta2Episode')} className="px-4 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl transition-colors">Beta 2<span className="block text-xs font-normal opacity-80 mt-1">new phase — scaffold</span></button>
+                <button onClick={getHandler('onStartBeta3Episode')} className="px-4 py-3 bg-amber-600 hover:bg-amber-700 text-white font-semibold rounded-xl transition-colors">Beta 3<span className="block text-xs font-normal opacity-80 mt-1">chances — quiz before result</span></button>
+                <button onClick={getHandler('onStartBeta2Episode')} className="px-4 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl transition-colors">Beta 2<span className="block text-xs font-normal opacity-80 mt-1">previous beta — unchanged</span></button>
               </div>
-              <p className="text-xs text-slate-500 mb-2">Progress syncs both ways — a card reviewed in either beta is scheduled correctly in the other.</p>
+              <p className="text-xs text-slate-500 mb-2">Progress syncs both ways — a card reviewed in Beta 3 or Beta 2 is scheduled correctly in the other.</p>
               <p className="text-sm text-slate-500 mt-2">{leftCount} cards ready to learn</p>
             </div>
           </div>

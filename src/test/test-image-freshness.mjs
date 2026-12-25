@@ -121,7 +121,7 @@ const waitFor = async (fn, desc, timeout = 120000) => {
 const waitForApp = () => page.waitForFunction(() => {
   const txt = document.body.innerText;
   if (/loading|กำลังโหลด/i.test(txt)) return false;
-  return txt.includes('Start Episode') || txt.includes('Beta 1')
+  return txt.includes('Start Episode') || txt.includes('Beta 3')
     || [...document.querySelectorAll('button')].some((b) => b.textContent.includes('Next'));
 }, null, { timeout: 90000 });
 // Bytes the page would receive for a URL, through the SW (cache-first path).

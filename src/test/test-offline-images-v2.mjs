@@ -85,7 +85,7 @@ const waitFor = async (fn, desc, timeout = 90000) => {
 const waitForApp = () => page.waitForFunction(() => {
   const txt = document.body.innerText;
   if (/loading|กำลังโหลด/i.test(txt)) return false;
-  return txt.includes('Beta 1')
+  return txt.includes('Beta 3')
     || [...document.querySelectorAll('button')].some((b) => b.textContent.includes('Next'));
 }, null, { timeout: 90000 });
 const imgState = () => page.evaluate(() => {
@@ -112,7 +112,7 @@ const stepEpisode = async () => {
 try {
   console.log('STEP 1: online load with 2 images same-origin-blocked (transient failure)');
   await page.goto(BASE + '/', { waitUntil: 'load', timeout: 60000 });
-  await page.waitForSelector('button:has-text("Beta 1")', { timeout: 90000 });
+  await page.waitForSelector('button:has-text("Beta 3")', { timeout: 90000 });
   await page.reload({ waitUntil: 'load' }); // shell cached through SW (needed to boot offline later)
   await waitForApp();
   // Ensure passes are sequential through the SW (small first pass, then the
@@ -153,7 +153,7 @@ try {
   check('no retry-pending placeholder on welcome screen offline', !welcome.placeholder);
 
   console.log('STEP 5: play an episode offline — every image must render from cache');
-  const start = await page.$('button:has-text("Beta 1")');
+  const start = await page.$('button:has-text("Beta 3")');
   if (start) { await start.click(); await page.waitForTimeout(2000); }
   const broken = new Set();
   let placeholders = 0, taps = 0, sawImage = false;

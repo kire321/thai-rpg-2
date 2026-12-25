@@ -1,0 +1,724 @@
+{
+ "id": "lvl_062",
+ "title": "the extension cord hum",
+ "location": "place_construction_camp",
+ "episodeId": null,
+ "frc": "char_ko_naing",
+ "cast": [
+  "char_bank",
+  "char_ko_naing"
+ ],
+ "reward": "obj_letter_washed",
+ "opening": [
+  {
+   "character": null,
+   "place": "place_construction_camp",
+   "dialogue": "At dusk the camp behind the hoarding runs on one orange extension cord patched with black tape. It hums when a third phone or kettle gets plugged in, and the whole row of rooms waits to see who gets unplugged first."
+  },
+  {
+   "character": "char_bank",
+   "place": "place_construction_camp",
+   "dialogue": "Bank arrives with three noodle boxes strapped to his green jacket and says the camp's meals are on him until midnight if the charge holds. He checks his phone, not the boxes, and the screen's low battery bar tells him the night is already a hole in the week."
+  },
+  {
+   "character": "char_ko_naing",
+   "place": "place_construction_camp",
+   "dialogue": "Ko Naing, the win driver, says the camp's permit is a matter of paper and weight: the province written too hard on a photo makes the file official. He weighs the extension cord on his palm and says it will carry whatever the camp needs, as long as the paperwork is heavier than the hum."
+  },
+  {
+   "character": null,
+   "place": "place_construction_camp",
+   "dialogue": "A braided charging cable with three owners' initials passes hand to hand along the row of rooms, and nobody plugs it in yet. Ko Naing holds it up and reads the marker initials like a man reading a ledger: he believes paper and names will hold the charge."
+  }
+ ],
+ "turns": [
+  {
+   "id": "frc_turn_1",
+   "tag": "tag_last_rai_party",
+   "speaker": "char_ko_naing",
+   "stage_directions": [
+    "Ko Naing runs his thumb over six handwritten names as the camp's generator sputters, wood fire smoke curling into the hoarding gap."
+   ],
+   "dialogue": "Okay, okay, six names for the bus, count with me. The fare box on the post eats it right after the song. Party's one hour, that box is forever.",
+   "uses": "obj_bus_ticket",
+   "target": {
+    "type": "container",
+    "id": "ctn_062_b"
+   }
+  },
+  {
+   "id": "frc_turn_2",
+   "tag": "tag_copy_shop_counter",
+   "speaker": "char_ko_naing",
+   "stage_directions": [
+    "Ko Naing flips the stack of ten-baht coins twice, corners worn round, while the photocopier. grinds out the rider's permit enlargement."
+   ],
+   "dialogue": "That's twenty baht, coins already counted warm from my pocket. Now where's my phone supposed to sit while the copier warms up? The phone mount on the counter's got a crack that won't hold a rider's.",
+   "uses": "obj_coin_stack",
+   "target": {
+    "type": "object",
+    "id": "obj_phone_mount"
+   }
+  },
+  {
+   "id": "frc_turn_3",
+   "tag": "tag_relationship_drama_v2",
+   "speaker": "char_ko_naing",
+   "stage_directions": [
+    "Ko Naing holds the ticket stub to the light at the gate while the neighbour's speaker thumps through the wall and the couple argues louder."
+   ],
+   "dialogue": "Let the breakup wait one minute, the speaker's already eating my stub. The fare box on the post is humming by the gate. Put the fare in, then you two can finish yelling in the quiet.",
+   "uses": "obj_bus_ticket",
+   "target": {
+    "type": "container",
+    "id": "ctn_062_b"
+   }
+  },
+  {
+   "id": "frc_turn_4",
+   "tag": "tag_win_rank",
+   "speaker": "char_ko_naing",
+   "stage_directions": [
+    "Ko Naing pinches the circle envelope's corner, watching the lottery board's numbers, then turns to the rider who lost the draw."
+   ],
+   "dialogue": "Your number lost, Bank, that's two draws running. This envelope is still full because I can't read what's written inside. You're the one with bags, tell me if it's worth the fold.",
+   "uses": "obj_share_envelope",
+   "target": {
+    "type": "character",
+    "id": "char_bank"
+   }
+  },
+  {
+   "id": "frc_turn_5",
+   "tag": "tag_market_plan_v2",
+   "speaker": "char_ko_naing",
+   "stage_directions": [
+    "Ko Naing waves off the dog story, flattens the ticket stub against the post, and points at the fare box as the loud party rolls past."
+   ],
+   "dialogue": "Dog's fine, dog's fine. Party can wait. The fare box on the post can't wait. Hold this stub flat and tell me whose number goes in first before the music gets louder.",
+   "uses": "obj_bus_ticket",
+   "target": {
+    "type": "container",
+    "id": "ctn_062_b"
+   }
+  },
+  {
+   "id": "frc_turn_6",
+   "tag": "tag_copy_shop_counter_v2",
+   "speaker": "char_ko_naing",
+   "stage_directions": [
+    "Ko Naing squeezes the ticket stub into his palm, the neighbour's complaint still ringing, and tries to get a word in about the draw."
+   ],
+   "dialogue": "Complaint, complaint, everyone's got a louder complaint. Can we talk numbers before the copier shuts? The fare box on the post wants a slot, and this stub's going soft from my hand.",
+   "uses": "obj_bus_ticket",
+   "target": {
+    "type": "container",
+    "id": "ctn_062_b"
+   }
+  },
+  {
+   "id": "frc_turn_7",
+   "tag": "tag_motorbike_taxi_v2",
+   "speaker": "char_ko_naing",
+   "stage_directions": [
+    "Ko Naing slides the circle envelope into his jacket pocket on the moving taxi, phone buzzing about a missing friend as rain needles the hoarding."
+   ],
+   "dialogue": "I hear the missing friend, I do. But I've got an envelope of coins riding on my lap. Run me to Lek's shop; the fare's in here and I'm not holding it open to the rain.",
+   "uses": "obj_share_envelope",
+   "target": {
+    "type": "character",
+    "id": "char_lek"
+   }
+  },
+  {
+   "id": "frc_turn_8",
+   "tag": "tag_last_rai_party_v2",
+   "speaker": "char_ko_naing",
+   "stage_directions": [
+    "Ko Naing presses the ten-baht stack into Bus's shaking hand as the party's last song dies and a friend cries about a breakup by the fare box"
+   ],
+   "dialogue": "Song's done, generator's done. Take the ten-baht stack, Bank, count it before the walk. And the breakup's not a fare; that stays outside the box.",
+   "uses": "obj_coin_stack",
+   "target": {
+    "type": "character",
+    "id": "char_bank"
+   }
+  },
+  {
+   "id": "frc_turn_9",
+   "tag": "tag_motorbike_taxi",
+   "speaker": "char_ko_naing",
+   "stage_directions": [
+    "Ko Naing flags a motorbike taxi at the soi entrance with the circle envelope held up like a small flag, then leans in to give the destination."
+   ],
+   "dialogue": "Camp construction, behind the hoarding — second gate. Envelope's already in my hand, so just take me there before the wind turns it into confetti.",
+   "uses": "obj_share_envelope",
+   "target": {
+    "type": "object",
+    "id": "obj_letter_washed"
+   }
+  },
+  {
+   "id": "frc_turn_10",
+   "tag": "tag_condo_neighbour_v2",
+   "speaker": "char_ko_naing",
+   "stage_directions": [
+    "He waves the circle envelope at Bank, who is standing stiff beside his bike, the neighbour's complaint still loud in the yard."
+   ],
+   "dialogue": "Bank, I heard the call too. Whatever you said to that neighbour, say it again slower — the envelope can sit in your pocket while you fix it.",
+   "uses": "obj_share_envelope",
+   "target": {
+    "type": "character",
+    "id": "char_bank"
+   }
+  },
+  {
+   "id": "frc_turn_11",
+   "tag": "tag_somtam_order",
+   "speaker": "char_ko_naing",
+   "stage_directions": [
+    "Ko Naing orders som tam and sticky rice from the cart, counting the ten-baht coins into his palm before handing them over."
+   ],
+   "dialogue": "One som tam, one sticky rice — and yes, I counted the coins twice. Lek, if you're eating, sit down; the cart doesn't charge extra for the company.",
+   "uses": "obj_coin_stack",
+   "target": {
+    "type": "character",
+    "id": "char_lek"
+   }
+  },
+  {
+   "id": "frc_turn_12",
+   "tag": "tag_wat_merit",
+   "speaker": "char_ko_naing",
+   "stage_directions": [
+    "At the wat he drops a folded bus ticket stub toward the fare box on the post, then asks the monk about the shape of his week."
+   ],
+   "dialogue": "Luang phi, I brought what I had in my pocket. Tell me straight — does merit pile up like stock, or does it just breathe out and go?",
+   "uses": "obj_bus_ticket",
+   "target": {
+    "type": "container",
+    "id": "ctn_062_b"
+   }
+  },
+  {
+   "id": "frc_turn_13",
+   "tag": "tag_lost_soi_v2",
+   "speaker": "char_ko_naing",
+   "stage_directions": [
+    "He is midway through the soi, lost, and the humming extension cord is in his way; he hauls it over to the far socket and wedges it behind the post."
+   ],
+   "dialogue": "Every time I stand here this cord hums louder. I'm moving it to the far post — let it be someone else's weather tonight.",
+   "uses": "obj_coin_stack",
+   "target": {
+    "type": "object",
+    "id": "obj_humming_cord"
+   }
+  },
+  {
+   "id": "frc_turn_14",
+   "tag": "tag_somtam_order_v2",
+   "speaker": "char_ko_naing",
+   "stage_directions": [
+    "Ko Naing pays the cart with ten-baht coins and asks to see the som tam photo on the vendor's phone while the order gets packed."
+   ],
+   "dialogue": "Coins as counted, khun. Show me that photo of the som tam first — I want to see if it looks as sharp as I'm going to make it.",
+   "uses": "obj_coin_stack",
+   "target": {
+    "type": "character",
+    "id": "char_ko_naing"
+   }
+  },
+  {
+   "id": "frc_turn_15",
+   "tag": "tag_clinic_injury_v2",
+   "speaker": "char_ko_naing",
+   "stage_directions": [
+    "At the clinic he sets the bus ticket stub down on the counter and starts telling Lek about the dream that woke him at four."
+   ],
+   "dialogue": "The card says I'm fine, but I woke at four with my hands shaking. Lek, if you're here, stay a minute — I lost my pen somewhere between the gate and this chair.",
+   "uses": "obj_bus_ticket",
+   "target": {
+    "type": "character",
+    "id": "char_lek"
+   }
+  },
+  {
+   "id": "frc_turn_16",
+   "tag": "tag_win_rank_v2",
+   "speaker": "char_ko_naing",
+   "stage_directions": [
+    "Ko Naing works the win-rank crowd, circle envelope open on his knee, trading lottery gossip while the som tam snack break goes around."
+   ],
+   "dialogue": "Same numbers again, same long faces — and the som tam's getting cold while everybody argues about winning. Pass the envelope, I'll hold the cash.",
+   "uses": "obj_share_envelope",
+   "target": {
+    "type": "character",
+    "id": "char_ko_naing"
+   }
+  },
+  {
+   "id": "frc_turn_17",
+   "tag": "tag_relationship_drama",
+   "speaker": "char_ko_naing",
+   "stage_directions": [
+    "Ko Naing slides the site shelf drawer open and lays the envelope flat, held down with a brick so the wind off the hoarding won't take it."
+   ],
+   "dialogue": "Sit down, Bank, the brick'll hold it. The rice is still warm in the tin — tell me slow, from the gate, to the kicking, to now. I'm not counting your night, I'm just listening.",
+   "uses": "obj_share_envelope",
+   "target": {
+    "type": "container",
+    "id": "ctn_062_a"
+   }
+  },
+  {
+   "id": "frc_turn_18",
+   "tag": "tag_phone_call_trouble_v2",
+   "speaker": "char_ko_naing",
+   "stage_directions": [
+    "Ko Naing unplugs two phones from the orange cord, nudges the taped joint off the wet sand, and drapes it over the scaffold rail so the hum drops."
+   ],
+   "dialogue": "There — the cord's under the rail now, out of the puddle, humming again at nothing. She hung up on the gate talk, so talk to me instead, and put the stub in my shirt pocket where you can see it.",
+   "uses": "obj_bus_ticket",
+   "target": {
+    "type": "object",
+    "id": "obj_humming_cord"
+   }
+  },
+  {
+   "id": "frc_turn_19",
+   "tag": "tag_lost_soi",
+   "speaker": "char_ko_naing",
+   "stage_directions": [
+    "Ko Naing hauls the humming cord round the ladder foot, kicks the loose connector clear of the leaning steel, and lets it settle under the lamp."
+   ],
+   "dialogue": "No street names out here, that's the whole trouble with this soi. Follow the hoarding till it turns at the crane — I shifted the cord so you won't step in it. The envelope you're carrying, that's the thing I want to hear about.",
+   "uses": "obj_share_envelope",
+   "target": {
+    "type": "object",
+    "id": "obj_humming_cord"
+   }
+  },
+  {
+   "id": "frc_turn_20",
+   "tag": "tag_drunk_return",
+   "speaker": "char_ko_naing",
+   "stage_directions": [
+    "Ko Naing lifts the cord's end off the crate, lays it on the plank by the mixer, and sets the stack of coins beside it for the win driver."
+   ],
+   "dialogue": "You're not driving, so your bike stays put and your coins stay mine to count. The cord's moved off the crate, so mind your feet. Win's coming at six, sit by the mixer and keep talking.",
+   "uses": "obj_coin_stack",
+   "target": {
+    "type": "object",
+    "id": "obj_humming_cord"
+   }
+  },
+  {
+   "id": "frc_turn_21",
+   "tag": "tag_hunger_stomach",
+   "speaker": "char_ko_naing",
+   "stage_directions": [
+    "Ko Naing shifts the humming cord behind the cement bags, then slides the envelope onto the shelf where the smell of fried egg and rice reaches the rail."
+   ],
+   "dialogue": "Mid-afternoon and the station feeds us at four, so don't raid anything till the lid comes off. The cord's behind the bags now — it hums less back there. That envelope, slide it to the shelf while I crack the eggs.",
+   "uses": "obj_share_envelope",
+   "target": {
+    "type": "object",
+    "id": "obj_humming_cord"
+   }
+  },
+  {
+   "id": "frc_turn_22",
+   "tag": "tag_laundromat_queue_v2",
+   "speaker": "char_ko_naing",
+   "stage_directions": [
+    "Ko Naing kneels to straighten the phone mount clamped on the bike's handlebar, strap in one hand, and sets the envelope in the basket below it."
+   ],
+   "dialogue": "You want the mount squared before the queue moves, fine, hold still. I'll take the envelope off your hands tonight anyway and read it at the shop. Nobody writes this much for one som tam order.",
+   "uses": "obj_share_envelope",
+   "target": {
+    "type": "object",
+    "id": "obj_phone_mount"
+   }
+  },
+  {
+   "id": "frc_turn_23",
+   "tag": "tag_overflow_31",
+   "speaker": "char_ko_naing",
+   "stage_directions": [
+    "Ko Naing pushes the coins into a neat stack at the elbow of the shelf and drops the envelope behind them, then checks the cord's tape."
+   ],
+   "dialogue": "One job at a time: coins stacked here, cord taped there, and the shelf cleared of everything but what I can read tonight. If your stomach's grumbling at three, you're standing by the kettle and waiting.",
+   "uses": "obj_coin_stack",
+   "target": {
+    "type": "container",
+    "id": "ctn_062_a"
+   }
+  },
+  {
+   "id": "frc_turn_24",
+   "tag": "tag_phone_call_trouble",
+   "speaker": "char_ko_naing",
+   "stage_directions": [
+    "Ko Naing lays the bus ticket stub beside the envelope on the shelf and pats the taped joint of the cord where it runs under the steel."
+   ],
+   "dialogue": "That's the fourth drop tonight, not the first, so don't tell me it was the signal. Leave the ticket and the envelope on the shelf — I'll read both when the cord stops humming at me and the camp goes dark.",
+   "uses": "obj_bus_ticket",
+   "target": {
+    "type": "container",
+    "id": "ctn_062_a"
+   }
+  }
+ ],
+ "finale": [
+  {
+   "character": null,
+   "place": "place_construction_camp",
+   "dialogue": "The extension cord hums its third load as Bank's noodle boxes warm and Ko Naing's paper envelope stays folded shut. The braided cable is never plugged in; Ko Naing says the initials hold the charge. The camp's permit rides out on Bank's bike, and the keys sit in the fare box with the coins."
+  }
+ ],
+ "turnResults": {
+  "frc_turn_1": {
+   "speaker": "char_ko_naing",
+   "line": "With the the bus ticket stub in hand, him steps to the the fare box on the post."
+  },
+  "frc_turn_2": {
+   "speaker": "char_ko_naing",
+   "line": "He sets the the stack of ten-baht coins to work right in front of the the phone mount."
+  },
+  "frc_turn_3": {
+   "speaker": "char_ko_naing",
+   "line": "With the the bus ticket stub in hand, him steps to the the fare box on the post."
+  },
+  "frc_turn_4": {
+   "speaker": "char_ko_naing",
+   "line": "He puts the the circle envelope to the task in front of Bank, and the job moves a notch."
+  },
+  "frc_turn_5": {
+   "speaker": "char_ko_naing",
+   "line": "With the the bus ticket stub in hand, him steps to the the fare box on the post."
+  },
+  "frc_turn_6": {
+   "speaker": "char_ko_naing",
+   "line": "With the the bus ticket stub in hand, him steps to the the fare box on the post."
+  },
+  "frc_turn_7": {
+   "speaker": "char_ko_naing",
+   "line": "He turns the the circle envelope over in front of Lek, keeping his attention on him."
+  },
+  "frc_turn_8": {
+   "speaker": "char_ko_naing",
+   "line": "He puts the the stack of ten-baht coins to the task in front of Bank, and the job moves a notch."
+  },
+  "frc_turn_9": {
+   "speaker": "char_ko_naing",
+   "line": "He sets the the circle envelope to work right in front of the the washed letter."
+  },
+  "frc_turn_10": {
+   "speaker": "char_ko_naing",
+   "line": "He puts the the circle envelope to the task in front of Bank, and the job moves a notch."
+  },
+  "frc_turn_11": {
+   "speaker": "char_ko_naing",
+   "line": "He turns the the stack of ten-baht coins over in front of Lek, keeping his attention on him."
+  },
+  "frc_turn_12": {
+   "speaker": "char_ko_naing",
+   "line": "With the the bus ticket stub in hand, him steps to the the fare box on the post."
+  },
+  "frc_turn_13": {
+   "speaker": "char_ko_naing",
+   "line": "The humming extension cord ends up beside Ko Naing, and the night bends around it.",
+   "moveItems": {
+    "obj_humming_cord": "char_ko_naing"
+   }
+  },
+  "frc_turn_14": {
+   "speaker": "char_ko_naing",
+   "line": "He puts the the stack of ten-baht coins to the task in front of Ko Naing, and the job moves a notch."
+  },
+  "frc_turn_15": {
+   "speaker": "char_ko_naing",
+   "line": "He turns the the bus ticket stub over in front of Lek, keeping his attention on him."
+  },
+  "frc_turn_16": {
+   "speaker": "char_ko_naing",
+   "line": "He puts the the circle envelope to the task in front of Ko Naing, and the job moves a notch."
+  },
+  "frc_turn_17": {
+   "speaker": "char_ko_naing",
+   "line": "With the the circle envelope in hand, him steps to the the site shelf."
+  },
+  "frc_turn_18": {
+   "speaker": "char_ko_naing",
+   "line": "The humming extension cord ends up beside Bank, and the night bends around it.",
+   "moveItems": {
+    "obj_humming_cord": "char_bank"
+   }
+  },
+  "frc_turn_19": {
+   "speaker": "char_ko_naing",
+   "line": "The humming extension cord ends up beside the fare box on the post, and the night bends around it.",
+   "moveItems": {
+    "obj_humming_cord": "ctn_062_b"
+   }
+  },
+  "frc_turn_20": {
+   "speaker": "char_ko_naing",
+   "line": "The humming extension cord ends up beside the fare box on the post, and the night bends around it.",
+   "moveItems": {
+    "obj_humming_cord": "ctn_062_b"
+   }
+  },
+  "frc_turn_21": {
+   "speaker": "char_ko_naing",
+   "line": "The humming extension cord ends up beside the fare box on the post, and the night bends around it.",
+   "moveItems": {
+    "obj_humming_cord": "ctn_062_b"
+   }
+  },
+  "frc_turn_22": {
+   "speaker": "char_ko_naing",
+   "line": "He sets the the circle envelope to work right in front of the the phone mount."
+  },
+  "frc_turn_23": {
+   "speaker": "char_ko_naing",
+   "line": "With the the stack of ten-baht coins in hand, him steps to the the site shelf."
+  },
+  "frc_turn_24": {
+   "speaker": "char_ko_naing",
+   "line": "With the the bus ticket stub in hand, him steps to the the site shelf."
+  }
+ },
+ "lekInventory": [
+  "obj_permit_photo",
+  "obj_score_report",
+  "obj_stamp_keys"
+ ],
+ "sceneObjects": [
+  "obj_humming_cord",
+  "obj_phone_mount",
+  "obj_gimbal",
+  "obj_green_jacket",
+  "obj_letter_washed"
+ ],
+ "quest": {
+  "statement": "The camp behind the hoarding needs its paperwork settled before the inspector comes at dawn, and a driver who trusts paper to carry a charge is deciding how the night's current gets counted.",
+  "stages": [
+   {
+    "id": "lvl_062_a",
+    "objective": "settle the camp's permit photo with the rider who carries it out",
+    "item": "obj_permit_photo",
+    "target": "char_bank",
+    "gateTurns": false,
+    "clues": [
+     "A passport photo stapled to a construction permit, the province written in a hand that pressed too hard and tore the paper slightly at the edge.",
+     "Bank, the food-delivery rider in the green jacket, is at the camp with three noodle boxes strapped to his bike and a phone at low battery."
+    ],
+    "actions": {
+     "give": "Lek hands the permit photo to Bank.",
+     "keep": "Lek keeps the permit photo in the biscuit tin with the camp's other papers.",
+     "work": "Lek reads the province aloud from the permit photo and copies it into the camp ledger."
+    },
+    "speaker": "char_bank",
+    "line": "Lek holds the permit photo under the hoarding's work light and reads the province aloud, pressing too hard with the pen, while Bank sets his noodle boxes on the bench and listens. Bank signs the delivery slip and says the permit will ride out with the morning meals if the province matches the hand that wrote it.",
+    "bubble": "the province is written too hard",
+    "afterLine": "The permit photo has left the biscuit tin and is with Bank, who has loaded it beside the noodle boxes on his bike.",
+    "world": {
+     "addToLek": [
+      "obj_usb_cable"
+     ],
+     "setObjectDesc": {
+      "obj_usb_cable": "A braided charging cable with a frayed cuff and three owners' initials in marker. Note can coax a charge out of it that a shop charger refuses. Tonight it is in Lek's hands, passed over in plain sight."
+     }
+    }
+   },
+   {
+    "id": "lvl_062_b",
+    "objective": "return the shared cable to the driver who thinks names hold charge",
+    "item": "obj_usb_cable",
+    "target": "char_ko_naing",
+    "gateTurns": false,
+    "clues": [
+     "A braided charging cable with a frayed cuff and three owners' initials in marker, passed hand to hand along the camp's room row.",
+     "Ko Naing, the win driver, is weighing the extension cord on his palm and talking about paperwork being heavier than the hum."
+    ],
+    "actions": {
+     "give": "Lek gives the braided charging cable to Ko Naing.",
+     "keep": "Lek keeps the braided cable in the biscuit tin.",
+     "work": "Lek tests the braided cable's frayed cuff against the extension cord's socket."
+    },
+    "speaker": "char_ko_naing",
+    "line": "Lek finds the braided charging cable on the bench where it was passed along and brings it to Ko Naing at the post. Ko Naing reads the three initials in marker, says a cable with owners' names can be trusted to hold a charge, and tucks it into the paper envelope where he keeps the camp's weight slips.",
+    "bubble": "three names are on it",
+    "afterLine": "The braided charging cable is folded into Ko Naing's paper envelope of weight slips, and its frayed cuff is not plugged in.",
+    "world": {
+     "removeFromLek": [
+      "obj_usb_cable"
+     ],
+     "giveCharObject": {
+      "char_ko_naing": "obj_usb_cable"
+     },
+     "setObjectDesc": {
+      "obj_usb_cable": "A braided charging cable with a frayed cuff and three owners' initials in marker. Note can coax a charge out of it that a shop charger refuses. Tonight Ko Naing holds it."
+     }
+    }
+   },
+   {
+    "id": "lvl_062_c",
+    "objective": "settle the camp's keys at the fare box on the post",
+    "item": "obj_stamp_keys",
+    "target": "ctn_062_b",
+    "gateTurns": false,
+    "clues": [
+     "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's copy shop; the wire is bent back into shape.",
+     "The fare box on the post by the camp gate, where the win drivers drop coins before their morning runs."
+    ],
+    "actions": {
+     "give": "Lek drops the stamp-drawer keys into the fare box on the post.",
+     "keep": "Lek keeps the stamp-drawer keys on the wire ring in the biscuit tin.",
+     "work": "Lek tests the brass keys against the fare box lock before dropping them in."
+    },
+    "speaker": "char_ko_naing",
+    "line": "Lek crosses the camp to the fare box on the post and drops the two brass keys through the slot. The keys hit the coins with a flat sound, and Ko Naing watches from the bench, still holding his paper envelope, as the wire ring catches on the box's lip and the keys settle among the fares.",
+    "bubble": "keys fall flat on coins",
+    "afterLine": "The stamp-drawer keys are inside the fare box on the post, resting on the camp's coins.",
+    "world": {
+     "addToLek": [
+      "obj_letter_washed"
+     ],
+     "setObjectDesc": {
+      "obj_letter_washed": "Letter run through a machine, address blurred to a grey ghost, stamp still legible. It came to Lek's hands tonight, earned on the night's last thread."
+     }
+    }
+   }
+  ]
+ },
+ "frcGoal": {
+  "who": "char_ko_naing",
+  "objective": "get the camp's papers weighed and signed before the inspector arrives",
+  "needsStages": [
+   "lvl_062_a",
+   "lvl_062_b"
+  ],
+  "turn": "frc_turn_16",
+  "rewardObject": "obj_share_envelope",
+  "line": "Ko Naing wants the permit photo to leave with the food rider before dawn, the braided cable filed in his envelope of weight slips, and the keys dropped in the fare box. He believes the inspector will weigh the paper, not the hum, and a camp that has signatures is a camp that can stay.",
+  "rewardBubble": "paper is heavier than the hum"
+ },
+ "objects": {
+  "obj_gimbal": {
+   "name": "the funeral gimbal",
+   "description": "A handheld gimbal with a phone clamp, one arm taped where it was dropped at a funeral livestream, the motor still whining softly when switched on.",
+   "picture": "/img/obj_gimbal.jpg"
+  },
+  "obj_mattress_ad": {
+   "name": "the mattress ad printout",
+   "description": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket.",
+   "picture": "/img/obj_mattress_ad.jpg"
+  },
+  "obj_phone_mount": {
+   "name": "the phone mount",
+   "description": "Handlebar phone mount, clamp stiff with road dust, holding a cracked phone that still shows the camp-gate broker's number.",
+   "picture": "/img/obj_phone_mount.jpg"
+  },
+  "obj_green_jacket": {
+   "name": "the green rider jacket",
+   "description": "A green delivery jacket hung on the hoarding wire, reflective stripe peeling at the shoulder, the name of no company on the back.",
+   "picture": "/img/obj_green_jacket.jpg"
+  },
+  "obj_letter_washed": {
+   "name": "the washed letter",
+   "description": "Letter run through a machine, address blurred to a grey ghost, stamp still legible.",
+   "picture": "/img/obj_letter_washed.jpg"
+  },
+  "obj_chalk_board": {
+   "name": "the queue board",
+   "description": "A small chalkboard propped by the change machine, the queue numbers written in a child's hand and half-erased by a sleeve.",
+   "picture": "/img/obj_chalk_board.jpg"
+  },
+  "obj_usb_cable": {
+   "name": "the braided charging cable",
+   "description": "A braided charging cable with a frayed cuff and three owners' initials in marker. Note can coax a charge out of it that a shop charger refuses.",
+   "picture": null
+  },
+  "obj_humming_cord": {
+   "name": "the humming extension cord",
+   "description": "An orange extension cord, patched twice with tape, that hums when more than two things draw on it. Every phone, kettle, and radio in the camp wants its first socket.",
+   "picture": "/img/obj_humming_cord.jpg",
+   "penalty": true,
+   "penaltyLine": "The humming extension cord is with {holder} tonight, and working around it runs 1 point harder while it sits there — never impossible. {frc} shifts it around on their turns, and the whole camp hums a note lower until it moves."
+  },
+  "obj_share_envelope": {
+   "name": "the circle envelope",
+   "description": "Brown paper envelope with the share circle's payout inside, counted twice, short by one member's share, kept under Mae Tim's counter.",
+   "picture": "/img/obj_share_envelope.jpg"
+  },
+  "obj_coin_stack": {
+   "name": "the stack of ten-baht coins",
+   "description": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading.",
+   "picture": "/img/obj_coin_stack.jpg"
+  },
+  "obj_bus_ticket": {
+   "name": "the bus ticket stub",
+   "description": "A folded bus ticket stub to Ko Naing's home province, kept soft from handling. The date on it has been postponed twice.",
+   "picture": null
+  },
+  "obj_permit_photo": {
+   "name": "the permit photo",
+   "description": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard.",
+   "picture": "/img/obj_permit_photo.jpg"
+  },
+  "obj_score_report": {
+   "name": "the laminated score report",
+   "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+   "picture": "/img/obj_score_report.jpg"
+  },
+  "obj_stamp_keys": {
+   "name": "the stamp-drawer keys",
+   "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+   "picture": "/img/obj_stamp_keys.jpg"
+  }
+ },
+ "containers": [
+  {
+   "id": "ctn_062_a",
+   "name": "the site shelf",
+   "description": "A plank shelf on two paint cans — hard hats, a tape measure, gloves stiff with plaster, and what the shift set down.",
+   "objectIds": [
+    "obj_humming_cord",
+    "obj_phone_mount",
+    "obj_gimbal"
+   ],
+   "picture": "/img/ctn_site_shelf.jpg"
+  },
+  {
+   "id": "ctn_062_b",
+   "name": "the fare box on the post",
+   "description": "A biscuit tin nailed to the post, the day's coins pressed flat under a rubber band. Gloves and water bottles crowd its lip.",
+   "objectIds": [
+    "obj_green_jacket",
+    "obj_letter_washed"
+   ],
+   "picture": "/img/ctn_fare_box.jpg"
+  }
+ ],
+ "misfit": "char_ko_naing",
+ "readings": {
+  "objectId": "obj_usb_cable",
+  "lek": "The braided cable is a paper trail: three names in marker that say whose charge went where, and you read the names before you trust the current.",
+  "frc": "A cable with three owners' initials is a weight slip; it holds a charge because paper holds a man to the thing he signed.",
+  "frcWho": "char_ko_naing"
+ },
+ "charInventory": {
+  "char_ko_naing": [
+   "obj_share_envelope",
+   "obj_coin_stack",
+   "obj_bus_ticket"
+  ],
+  "char_bank": [
+   "obj_usb_cable",
+   "obj_chalk_board",
+   "obj_mattress_ad"
+  ]
+ }
+}

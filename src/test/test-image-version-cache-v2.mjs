@@ -163,7 +163,7 @@ const waitFor = async (fn, desc, timeout = 120000) => {
 const waitForApp = () => page.waitForFunction(() => {
   const txt = document.body.innerText;
   if (/loading|กำลังโหลด/i.test(txt)) return false;
-  return txt.includes('Beta 1')
+  return txt.includes('Beta 3')
     || [...document.querySelectorAll('button')].some((b) => b.textContent.includes('Next'));
 }, null, { timeout: 90000 });
 const loadApp = async () => { await page.goto(BASE + '/', { waitUntil: 'load', timeout: 60000 }); await waitForApp(); };

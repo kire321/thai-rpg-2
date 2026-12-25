@@ -68,7 +68,7 @@ page.on('pageerror', (e) => console.log('   [pageerror]', String(e).slice(0, 200
 
 try {
   await page.goto(BASE + '/', { waitUntil: 'load', timeout: 60000 });
-  await page.waitForSelector('button:has-text("Beta 1")', { timeout: 90000 });
+  await page.waitForSelector('button:has-text("Beta 3")', { timeout: 90000 });
 
   // Wait for the ensure pass to report. With the levels race fixed there is
   // exactly ONE full-set pass ("Ensuring 78... complete"); the old two-pass

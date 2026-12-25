@@ -28,5 +28,6 @@ export function getItemLocations(state: State): Record<string, string>;
 export function getItemLocation(state: State, itemId: string): string | null;
 export function levelObjects(state: State): Record<string, any>;
 export function beta2ActionInfo(state: State, scene: string, item: string): any;
+export function isB2Family(state: State): boolean;
 export function startLevelState(state: State, episode: any): State;
 export function drawPowerUpCount(rng?: () => number): number;

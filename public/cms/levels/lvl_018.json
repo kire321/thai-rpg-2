@@ -1,0 +1,721 @@
+{
+ "id": "lvl_018",
+ "title": "two planting moons",
+ "location": "place_last_rai",
+ "episodeId": null,
+ "frc": "char_bank",
+ "cast": [
+  "char_je_fah",
+  "char_bank"
+ ],
+ "reward": "obj_mortar",
+ "opening": [
+  {
+   "character": "char_bank",
+   "place": "place_last_rai",
+   "dialogue": "Bank's bike is propped against the wat fence, engine still ticking. A delivery bag of returns sits on the tank. He checks his phone: four orders waited past close, one cancellation, a hush of no-signal at the bend. He eats nothing."
+  },
+  {
+   "character": "char_je_fah",
+   "place": "place_last_rai",
+   "dialogue": "Je Fah walks the boundary with her merit ledger open. The rain has flattened the ruts; the seed bed is still bare. She counts what she can give and what she must keep, and the two columns come out equal only at night."
+  },
+  {
+   "character": "char_bank",
+   "place": "place_last_rai",
+   "dialogue": "The queue board by the change machine lists numbers in a child's hand, half rubbed off by a sleeve. Bank looks at it and sees only what has already arrived. A blank space on the board is not a customer; it is a hole in the week."
+  }
+ ],
+ "turns": [
+  {
+   "id": "frc_turn_1",
+   "tag": "tag_last_rai_party",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "Bank sets the tea-stall glass on the plank table and slides the damp seed packet under his phone mount, out of the party's reach.",
+    "He hands the glass to the departing worker and nods at the table where the packet now sits square to the edge."
+   ],
+   "dialogue": "I moved the seed packet off the bench before the party gets near it. You take the glass, I'll take the packet home under my jacket. It's soft enough to tear.",
+   "uses": "obj_tea_glass",
+   "target": {
+    "type": "object",
+    "id": "obj_unplanted_seeds"
+   }
+  },
+  {
+   "id": "frc_turn_2",
+   "tag": "tag_copy_shop_counter",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "Bank lays the green rider jacket on the copy counter and points at the sleeve seam where the ink rubbed off.",
+    "He asks for two reprints of the route sheet and watches the clerk feed the paper."
+   ],
+   "dialogue": "Two copies of this route sheet, and can you enlarge the table at the bottom? The seam on my jacket took the ink. I need it readable before the shift.",
+   "uses": "obj_green_jacket",
+   "target": {
+    "type": "container",
+    "id": "ctn_018_a"
+   }
+  },
+  {
+   "id": "frc_turn_3",
+   "tag": "tag_relationship_drama_v2",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "Bank picks up the seed packet from the party table and presses a thumb over the folded opening.",
+    "He steps out past the neighbour's speaker and slips the packet flat under the tea-stall glass on the ledge."
+   ],
+   "dialogue": "Everyone's shouting about the party noise — I just need this packet to stop sitting in the damp. I'm putting it under the glass here till the noise dies down.",
+   "uses": "obj_tea_glass",
+   "target": {
+    "type": "object",
+    "id": "obj_unplanted_seeds"
+   }
+  },
+  {
+   "id": "frc_turn_4",
+   "tag": "tag_win_rank",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "Bank pulls the seed packet off the shrine bench, folds the open corner tighter, and wedges it behind his phone mount.",
+    "He writes the losing number on his hand and reads the packet's faded label again."
+   ],
+   "dialogue": "Same number as last month, still not drawn. This packet has sat through two moons and I'm the one carrying it around like a talisman. Let's try once more.",
+   "uses": "obj_phone_mount",
+   "target": {
+    "type": "object",
+    "id": "obj_unplanted_seeds"
+   }
+  },
+  {
+   "id": "frc_turn_5",
+   "tag": "tag_market_plan_v2",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "Bank wipes down the stall shelf with the green rider jacket bunched in his hand, then sets it aside.",
+    "He leans toward Je Fah across the mango crates and jerks a thumb toward the dog barking two doors down."
+   ],
+   "dialogue": "Je Fah, that dog's been going since the party started. You want me to walk a plate over there before the noise catches up with this stall?",
+   "uses": "obj_green_jacket",
+   "target": {
+    "type": "character",
+    "id": "char_je_fah"
+   }
+  },
+  {
+   "id": "frc_turn_6",
+   "tag": "tag_copy_shop_counter_v2",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "Bank holds the tea-stall glass steady on the copy counter and counts coins out beside it.",
+    "He sets the glass down in front of Bank and points at the receipt line for the reprints."
+   ],
+   "dialogue": "The neighbour says my bike blocks the lane every night. I say it moves at six. You want to write that down on the receipt for me, so somebody besides me recalls it.",
+   "uses": "obj_tea_glass",
+   "target": {
+    "type": "character",
+    "id": "char_bank"
+   }
+  },
+  {
+   "id": "frc_turn_7",
+   "tag": "tag_motorbike_taxi_v2",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "Bank mounts the phone in its mount on the handlebar and pulls the ride to the curb outside the motorbike taxi stand.",
+    "He thumbs the call to Lek and keeps the engine idling while the voice on the line goes thin."
+   ],
+   "dialogue": "Lek? You said you'd call an hour ago. I'm on the taxi stand holding this phone up to my ear and it's cutting out. The friend is still missing — keep talking.",
+   "uses": "obj_phone_mount",
+   "target": {
+    "type": "character",
+    "id": "char_lek"
+   }
+  },
+  {
+   "id": "frc_turn_8",
+   "tag": "tag_last_rai_party_v2",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "Bank slides off the bike, pulls the green rider jacket over the seat, and holds the last mango plate out to Je Fah.",
+    "He nods back toward the party still going and the breakup still unfinished on the step."
+   ],
+   "dialogue": "Je Fah, one last plate from the party — you take it. The ride home is the quiet part, and that breakup on the step is the noisy part. I'll come back for the seed packet.",
+   "uses": "obj_green_jacket",
+   "target": {
+    "type": "character",
+    "id": "char_je_fah"
+   }
+  },
+  {
+   "id": "frc_turn_9",
+   "tag": "tag_motorbike_taxi",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "Bank waves down a motorbike taxi at the soi entrance, one hand on the tea-stall glass he borrowed to carry.",
+    "He calls the destination over the engine noise and points down the road toward the last rai."
+   ],
+   "dialogue": "Last rai, past the water tank. I'm carrying this glass to the shed table, so keep it steady — I don't want to explain a crack to anybody. How much to the field gate?",
+   "uses": "obj_tea_glass",
+   "target": {
+    "type": "container",
+    "id": "ctn_018_a"
+   }
+  },
+  {
+   "id": "frc_turn_10",
+   "tag": "tag_condo_neighbour_v2",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "Bank props his phone in the mount on the handlebar and takes the neighbour's call standing over the bike.",
+    "He listens, then holds the phone away from his ear and looks toward Lek's shop down the soi."
+   ],
+   "dialogue": "Yes, I heard you the first time. Look, I'm on the bike, I'll come by the shop and we can sort it face to face — don't call Lek about it before I get there, that's all I'm asking.",
+   "uses": "obj_phone_mount",
+   "target": {
+    "type": "character",
+    "id": "char_lek"
+   }
+  },
+  {
+   "id": "frc_turn_11",
+   "tag": "tag_somtam_order",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "Bank leans on the counter at the corner cart, jacket still zipped, and orders between two delivery pings.",
+    "He taps the laminated score report in his pocket while the vendor pounds the papaya."
+   ],
+   "dialogue": "Two som tam, one sticky rice, mild — no, make it medium, I've got a long night. And if the kid who left this score report comes back for it, tell him it's with me, I'll drop it at the shop.",
+   "uses": "obj_green_jacket",
+   "target": {
+    "type": "object",
+    "id": "obj_score_report"
+   }
+  },
+  {
+   "id": "frc_turn_12",
+   "tag": "tag_wat_merit",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "Bank sets the tea-stall glass down by the merit table and puts his hands together toward the monk.",
+    "He asks his question quietly, glancing at Je Fah arranging offerings at the far end."
+   ],
+   "dialogue": "Luang phi, I make merit every week and I still feel like I'm behind on something. Je Fah says give until the count is right — but whose count? I just want to know if showing up late still counts.",
+   "uses": "obj_tea_glass",
+   "target": {
+    "type": "character",
+    "id": "char_je_fah"
+   }
+  },
+  {
+   "id": "frc_turn_13",
+   "tag": "tag_lost_soi_v2",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "Bank stops the bike at the copy shop with the tea-stall glass balanced on the seat, asking directions.",
+    "He haggles the bus fare with the driver while pointing at the field shed's plank table down the lane."
+   ],
+   "dialogue": "I'm lost — I know this soi, I just don't know this end of it. Is the field shed past the copy shop or before it? And don't charge me bus fare for a wrong turn, I'll walk it if I have to.",
+   "uses": "obj_tea_glass",
+   "target": {
+    "type": "container",
+    "id": "ctn_018_a"
+   }
+  },
+  {
+   "id": "frc_turn_14",
+   "tag": "tag_somtam_order_v2",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "Bank waits for his som tam order and slides into small talk with the vendor about the chili level.",
+    "He pulls out the laminated score report to show the vendor's kid's marks and poses for a photo."
+   ],
+   "dialogue": "Medium is brave for me, honestly. Here — my cousin's score report, laminated and everything, he wants a photo with it. Take one of me holding it, he'll never believe I came by.",
+   "uses": "obj_green_jacket",
+   "target": {
+    "type": "object",
+    "id": "obj_score_report"
+   }
+  },
+  {
+   "id": "frc_turn_15",
+   "tag": "tag_clinic_injury_v2",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "Bank sits in the clinic waiting chair with the tea-stall glass on his knee, talking to the nurse about his route.",
+    "He pats his jacket for a pen that isn't there and describes a dream he had on the bike."
+   ],
+   "dialogue": "It's the wrist, from gripping the bars all night. I dreamed I was delivering to a house that kept moving — anyway, I had a pen for the form, I swear I did. Did I leave it here last time?",
+   "uses": "obj_tea_glass",
+   "target": {
+    "type": "container",
+    "id": "ctn_018_a"
+   }
+  },
+  {
+   "id": "frc_turn_16",
+   "tag": "tag_win_rank_v2",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "Bank stands at the edge of the win-rank crowd with his phone in the mount, trading lottery numbers between bites.",
+    "He nods toward Lek's shop and mentions the score report he's carrying."
+   ],
+   "dialogue": "Same three digits I always play, my mother's birthday. Hey — Lek's still at the shop? I've got his cousin's score report on me, I'll swing by after this. What's your number this week?",
+   "uses": "obj_phone_mount",
+   "target": {
+    "type": "character",
+    "id": "char_lek"
+   }
+  },
+  {
+   "id": "frc_turn_17",
+   "tag": "tag_relationship_drama",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "Folds a tea-stall glass into his jacket pocket, keeps one hand on the warm rim while listening to the breakup talk.",
+    "Drifts from the listener's side to the counter side, setting the glass down between them like a boundary stone."
+   ],
+   "dialogue": "So the jealousy is at home and the friend is out here telling it to me and a cold glass. Fine. I'm holding the glass, not the story. You keep talking, I'll keep it from sweating on the wrapper.",
+   "uses": "obj_tea_glass",
+   "target": {
+    "type": "container",
+    "id": "ctn_018_a"
+   }
+  },
+  {
+   "id": "frc_turn_18",
+   "tag": "tag_phone_call_trouble_v2",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "Turns the tea-stall glass so the wet ring faces the gate, wiping it with his sleeve, speaking low enough that the gate camera misses it.",
+    "Holds the glass up at the condo gate, catching the sodium light, and keeps a steady gaze on the guard's window."
+   ],
+   "dialogue": "The call drops right at the gate and now it's a jealousy thing on the intercom, so nobody's coming down and the food's going cold in my box. I'm holding the glass from the stall like it's a warrant. Open up or I drink it myself.",
+   "uses": "obj_tea_glass",
+   "target": {
+    "type": "container",
+    "id": "ctn_018_a"
+   }
+  },
+  {
+   "id": "frc_turn_19",
+   "tag": "tag_lost_soi",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "Takes the phone mount off the bike handlebar and turns it over, showing the empty cradle to the stranger while shaking his head at the soi's bends.",
+    "Pockets the phone mount, points down the crooked lane toward the last rai, and waits for the stranger to correct him."
+   ],
+   "dialogue": "You've got the mount on your bars and I've got the mount in my hand and neither of us knows which lane goes to the last rai. The soi back there's a knot of wires. Tell me the name of the man who bought the field, not the color of his roof.",
+   "uses": "obj_phone_mount",
+   "target": {
+    "type": "object",
+    "id": "obj_unplanted_seeds"
+   }
+  },
+  {
+   "id": "frc_turn_20",
+   "tag": "tag_drunk_return",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "Slips the green rider jacket off his shoulders and lays it across the back seat like a blanket over a drunk friend.",
+    "Zips the green rider jacket up to his chin, then pulls it off again to fold it under the man's head."
+   ],
+   "dialogue": "You can't ride, and I'm not leaving my bike on its side for nobody. Put your head on the green jacket, it smells of sixty meals and a battery. I'll call the laundromat man, he owes me a quiet hour and he's got the sofa.",
+   "uses": "obj_green_jacket",
+   "target": {
+    "type": "object",
+    "id": "obj_biscuit_tin"
+   }
+  },
+  {
+   "id": "frc_turn_21",
+   "tag": "tag_hunger_stomach",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "Pulls the phone mount from the handlebar and uses its arm to prop the fridge door open, scanning the shelves.",
+    "Sets the phone mount on the fridge top and counts the shelf items aloud while his stomach turns over."
+   ],
+   "dialogue": "Three o'clock and the stomach's louder than the bike. I'm working the fridge with the mount in my hand and every shelf is somebody else's meal. Lek, you're home early, move aside, I'm taking the cold rice and leaving the good tomatoes alone.",
+   "uses": "obj_phone_mount",
+   "target": {
+    "type": "character",
+    "id": "char_lek"
+   }
+  },
+  {
+   "id": "frc_turn_22",
+   "tag": "tag_laundromat_queue_v2",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "Balances the phone mount on the change machine while he moves the seed packet to the queue's front pocket.",
+    "Tucks the phone mount in his teeth and lifts the damp seed packet like something fragile, setting it where the next launderer will trip over it."
+   ],
+   "dialogue": "The queue's mixed with a som tam order and talk about whose turn, and this seed packet's soft as a wet envelope, so I'm putting it right there on the change machine where the whole line has to see it. Not my field, not my seeds, but the rai's been waiting two moons and I'm tired of carrying it.",
+   "uses": "obj_phone_mount",
+   "target": {
+    "type": "object",
+    "id": "obj_unplanted_seeds"
+   }
+  },
+  {
+   "id": "frc_turn_23",
+   "tag": "tag_overflow_31",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "Holds the green jacket in front of his chest like a ledger, going over the tangled errands one by one with his fingers.",
+    "Drapes the green jacket over one shoulder and pulls the list from the pocket, reading out each task and where it lands."
+   ],
+   "dialogue": "The errands tangle: a parcel, a bill, a lock to open, a form to file. All today. I've got the jacket on and the list in my teeth, and I'm asking, does the shed's plank table take the stacks or does Lek's tin? Say the word and I'm moving.",
+   "uses": "obj_green_jacket",
+   "target": {
+    "type": "container",
+    "id": "ctn_018_a"
+   }
+  },
+  {
+   "id": "frc_turn_24",
+   "tag": "tag_phone_call_trouble",
+   "speaker": "char_bank",
+   "stage_directions": [
+    "Holds the tea-stall glass to his ear as if it were the phone, then sets it ringing on the counter when the call drops.",
+    "Clinks the tea-stall glass against the counter rail and keeps his eyes on the screen, redialing with his thumb."
+   ],
+   "dialogue": "It rang twice and then nothing, and now I'm standing here with a glass sweating on my hand and the line dead in my ear. I know you can hear this because the soi's small and the stall girl hears everything. Pick up or I come up those stairs.",
+   "uses": "obj_tea_glass",
+   "target": {
+    "type": "container",
+    "id": "ctn_018_a"
+   }
+  }
+ ],
+ "finale": [
+  {
+   "character": null,
+   "place": "place_last_rai",
+   "dialogue": "Evening. The seed packet is still folded shut on the plank table, the stamp's ink drying beside it. The queue board lies flat by the change machine, wiped to bare slate. Bank's bike ticks by the fence. He looks at his phone once and puts it face down. No one plants the rai tonight."
+  }
+ ],
+ "turnResults": {
+  "frc_turn_1": {
+   "speaker": "char_bank",
+   "line": "The unplanted seed packet ends up beside Bank, and the night bends around it.",
+   "moveItems": {
+    "obj_unplanted_seeds": "char_bank"
+   }
+  },
+  "frc_turn_2": {
+   "speaker": "char_bank",
+   "line": "With the the green rider jacket in hand, him steps to the the field shed's plank table."
+  },
+  "frc_turn_3": {
+   "speaker": "char_bank",
+   "line": "The unplanted seed packet ends up beside the field shed's plank table, and the night bends around it.",
+   "moveItems": {
+    "obj_unplanted_seeds": "ctn_018_a"
+   }
+  },
+  "frc_turn_4": {
+   "speaker": "char_bank",
+   "line": "The unplanted seed packet ends up beside Je Fah, and the night bends around it.",
+   "moveItems": {
+    "obj_unplanted_seeds": "char_je_fah"
+   }
+  },
+  "frc_turn_5": {
+   "speaker": "char_bank",
+   "line": "He puts the the green rider jacket to the task in front of Je Fah, and the job moves a notch."
+  },
+  "frc_turn_6": {
+   "speaker": "char_bank",
+   "line": "He puts the the tea-stall glass to the task in front of Bank, and the job moves a notch."
+  },
+  "frc_turn_7": {
+   "speaker": "char_bank",
+   "line": "He turns the the phone mount over in front of Lek, keeping his attention on him."
+  },
+  "frc_turn_8": {
+   "speaker": "char_bank",
+   "line": "He puts the the green rider jacket to the task in front of Je Fah, and the job moves a notch."
+  },
+  "frc_turn_9": {
+   "speaker": "char_bank",
+   "line": "With the the tea-stall glass in hand, him steps to the the field shed's plank table."
+  },
+  "frc_turn_10": {
+   "speaker": "char_bank",
+   "line": "He turns the the phone mount over in front of Lek, keeping his attention on him."
+  },
+  "frc_turn_11": {
+   "speaker": "char_bank",
+   "line": "He sets the the green rider jacket to work right in front of the the laminated score report."
+  },
+  "frc_turn_12": {
+   "speaker": "char_bank",
+   "line": "He puts the the tea-stall glass to the task in front of Je Fah, and the job moves a notch."
+  },
+  "frc_turn_13": {
+   "speaker": "char_bank",
+   "line": "With the the tea-stall glass in hand, him steps to the the field shed's plank table."
+  },
+  "frc_turn_14": {
+   "speaker": "char_bank",
+   "line": "He sets the the green rider jacket to work right in front of the the laminated score report."
+  },
+  "frc_turn_15": {
+   "speaker": "char_bank",
+   "line": "With the the tea-stall glass in hand, him steps to the the field shed's plank table."
+  },
+  "frc_turn_16": {
+   "speaker": "char_bank",
+   "line": "He turns the the phone mount over in front of Lek, keeping his attention on him."
+  },
+  "frc_turn_17": {
+   "speaker": "char_bank",
+   "line": "With the the tea-stall glass in hand, him steps to the the field shed's plank table."
+  },
+  "frc_turn_18": {
+   "speaker": "char_bank",
+   "line": "With the the tea-stall glass in hand, him steps to the the field shed's plank table."
+  },
+  "frc_turn_19": {
+   "speaker": "char_bank",
+   "line": "The unplanted seed packet ends up beside Bank, and the night bends around it.",
+   "moveItems": {
+    "obj_unplanted_seeds": "char_bank"
+   }
+  },
+  "frc_turn_20": {
+   "speaker": "char_bank",
+   "line": "He sets the the green rider jacket to work right in front of the the biscuit tin of ledgers."
+  },
+  "frc_turn_21": {
+   "speaker": "char_bank",
+   "line": "He turns the the phone mount over in front of Lek, keeping his attention on him."
+  },
+  "frc_turn_22": {
+   "speaker": "char_bank",
+   "line": "The unplanted seed packet ends up beside the field shed's plank table, and the night bends around it.",
+   "moveItems": {
+    "obj_unplanted_seeds": "ctn_018_a"
+   }
+  },
+  "frc_turn_23": {
+   "speaker": "char_bank",
+   "line": "With the the green rider jacket in hand, him steps to the the field shed's plank table."
+  },
+  "frc_turn_24": {
+   "speaker": "char_bank",
+   "line": "With the the tea-stall glass in hand, him steps to the the field shed's plank table."
+  }
+ },
+ "lekInventory": [
+  "obj_letter_washed",
+  "obj_score_report",
+  "obj_stamp_keys"
+ ],
+ "sceneObjects": [
+  "obj_unplanted_seeds",
+  "obj_score_report",
+  "obj_biscuit_tin"
+ ],
+ "quest": {
+  "statement": "The mango tree at the last rai has not been planted for two moons. The soi needs the seed and the seed packet opened — and the delivery rider wants a week with no hole in it.",
+  "stages": [
+   {
+    "id": "lvl_018_a",
+    "objective": "A water-damaged letter changes hands in the grocery and a merit ledger is turned back to the morning.",
+    "item": "obj_letter_washed",
+    "target": "char_je_fah",
+    "gateTurns": false,
+    "clues": [
+     "A letter that went through a machine at the copy shop: address blurred to a grey ghost, stamp still legible.",
+     "The grocery stall by the market, where the woman who counts merit keeps her ledger under the counter."
+    ],
+    "actions": {
+     "give": "Hand over the washed letter so the blurred address can be read aloud and the legible stamp noted.",
+     "keep": "Keep your own copy of the letter, folded into the biscuit tin for later proof.",
+     "work": "Read the letter aloud against the ledger and check the stamp's postmark against the sowing dates."
+    },
+    "speaker": "char_je_fah",
+    "line": "The grocery smells of stockfish and rain. Je Fah turns the washed letter over twice, holds it to the bulb, reads the grey ghost of the address. Then she opens the merit ledger, writes the day's weight, and leaves the page for the morning count, the letter squared to the edge of the table.",
+    "bubble": "The address is gone but the stamp remains.",
+    "afterLine": "The letter is filed with the grocery's paperwork; the vault of the merit ledger is open to today.",
+    "world": {
+     "addToLek": [
+      "obj_chalk_board"
+     ],
+     "setObjectDesc": {
+      "obj_chalk_board": "A small chalkboard propped by the change machine, the queue numbers written in a child's hand and half-erased by a sleeve. Tonight it is in Lek's hands, passed over in plain sight."
+     }
+    }
+   },
+   {
+    "id": "lvl_018_b",
+    "objective": "The queue board is read aloud at the change machine for the last time, and a rider's morning is given a price.",
+    "item": "obj_chalk_board",
+    "target": "char_bank",
+    "gateTurns": false,
+    "clues": [
+     "The small chalkboard propped by the change machine, its numbers written in a child's hand and rubbed pale by a sleeve.",
+     "The green-jacketed food rider who delivers sixty meals a day and eats once, standing, beside his own uneaten route."
+    ],
+    "actions": {
+     "give": "Show the queue board to the rider and read the numbers aloud so he can see what has arrived.",
+     "keep": "Copy the queue board's numbers into the biscuit tin before it is carried back across the soi.",
+     "work": "Rub the board down to bare slate after the numbers are spoken, so the queue begins again from blank."
+    },
+    "speaker": "char_bank",
+    "line": "The change machine hums by the laundry. Bank is there with his phone on charge and his uniform crisp. You hold the queue board up and read the numbers; he answers with the day's tally — four late orders, one cancellation, the hush of no-signal. The board is set down against the machine, wiped to bare slate.",
+    "bubble": "Carried by hand, not by delivery.",
+    "afterLine": "The queue board has moved from the change machine to the rider; its numbers have been read aloud and wiped down.",
+    "world": {
+     "removeFromLek": [
+      "obj_chalk_board"
+     ],
+     "giveCharObject": {
+      "char_bank": "obj_chalk_board"
+     },
+     "setObjectDesc": {
+      "obj_chalk_board": "A small chalkboard propped by the change machine, the queue numbers written in a child's hand and half-erased by a sleeve. Tonight Bank holds it."
+     }
+    }
+   },
+   {
+    "id": "lvl_018_c",
+    "objective": "Two brass keys open the stamp drawer in the copy shop, and the blurred address is pressed into the field shed's plank table.",
+    "item": "obj_stamp_keys",
+    "target": "ctn_018_a",
+    "gateTurns": false,
+    "clues": [
+     "Two brass keys on a wire ring, worn smooth, for the stamp drawer at the copy-and-documents shop.",
+     "The field shed's plank table, where the seed packet and the day's tools are laid out under the lamp."
+    ],
+    "actions": {
+     "give": "Unlock the stamp drawer with the brass keys and lift the stamp that matches the blurred letter's still-legible mark.",
+     "keep": "Put the wire ring of keys and the stamp back into the drawer before the shop closes.",
+     "work": "Press the stamp's image onto the field shed's plank table beside the seed packet, so the address is fixed for the record."
+    },
+    "speaker": "char_bank",
+    "line": "Khun Sanga's shop smells of toner. The brass keys turn in the stamp drawer; the stamp is lifted, dabbed, pressed beside the open seed packet on the field shed's plank table. The address that went through the machine as a grey ghost comes back as a line of ink, and the packet is folded shut on the damp.",
+    "bubble": "The stamp is set beside the seed packet.",
+    "afterLine": "The stamp drawer is locked again; the packet and the pressed impression rest together on the plank table.",
+    "world": {
+     "addToLek": [
+      "obj_mortar"
+     ],
+     "setObjectDesc": {
+      "obj_mortar": "Heavy granite mortar, chipped at the rim, used at the som tam cart to pound the day's first chilies before the soi wakes. It came to Lek's hands tonight, earned on the night's last thread."
+     }
+    }
+   }
+  ]
+ },
+ "frcGoal": {
+  "who": "char_bank",
+  "objective": "A week to be counted without a hole in it, at any cost of sleep.",
+  "needsStages": [
+   "lvl_018_a",
+   "lvl_018_b"
+  ],
+  "turn": "frc_turn_17",
+  "rewardObject": "obj_phone_mount",
+  "line": "Bank keeps the day's tally like a maintenance schedule: bike, battery, body, and the orders that arrived on time. A blank on the board is a blank in the week, and he will fill it with deliveries before he fills his own plate. He eats standing up, at midnight, beside the meal he has not eaten.",
+  "rewardBubble": "The week has no hole."
+ },
+ "objects": {
+  "obj_mortar": {
+   "name": "the granite mortar",
+   "description": "Heavy granite mortar, chipped at the rim, used at the som tam cart to pound the day's first chilies before the soi wakes.",
+   "picture": "/img/obj_mortar.jpg"
+  },
+  "obj_deed_bag": {
+   "name": "the deed in the rice bag",
+   "description": "A rice bag folded twice and tied with string, the deed inside soft at the creases from being carried to the camp and back.",
+   "picture": "/img/obj_deed_bag.jpg"
+  },
+  "obj_biscuit_tin": {
+   "name": "the biscuit tin of ledgers",
+   "description": "A square biscuit tin with a dented lid and three vendors' books inside, each page ruled by a different hand, the tin's corners soft with handling.",
+   "picture": "/img/obj_biscuit_tin.jpg"
+  },
+  "obj_stock_tags": {
+   "name": "the bundle of stock tags",
+   "description": "A rubber-banded bundle of handwritten price tags, each with a baht figure on one side and a cost on the back that Je Fah never reads aloud.",
+   "picture": null
+  },
+  "obj_chalk_board": {
+   "name": "the queue board",
+   "description": "A small chalkboard propped by the change machine, the queue numbers written in a child's hand and half-erased by a sleeve.",
+   "picture": "/img/obj_chalk_board.jpg"
+  },
+  "obj_letter_washed": {
+   "name": "the washed letter",
+   "description": "Letter run through a machine, address blurred to a grey ghost, stamp still legible.",
+   "picture": "/img/obj_letter_washed.jpg"
+  },
+  "obj_score_report": {
+   "name": "the laminated score report",
+   "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+   "picture": "/img/obj_score_report.jpg"
+  },
+  "obj_unplanted_seeds": {
+   "name": "the unplanted seed packet",
+   "description": "A paper packet of morning glory seed, opened once and folded shut again, soft with damp. It has sat through two planting moons; the rai waits on it.",
+   "picture": "/img/obj_unplanted_seeds.jpg",
+   "penalty": true,
+   "penaltyLine": "The unplanted seed packet is with {holder} tonight, and working around it runs 1 point harder while it sits there — never impossible. {frc} shifts it around on their turns, and the field leans toward wherever it lands."
+  },
+  "obj_phone_mount": {
+   "name": "the phone mount",
+   "description": "Handlebar phone mount, clamp stiff with road dust, holding a cracked phone that still shows the camp-gate broker's number.",
+   "picture": "/img/obj_phone_mount.jpg"
+  },
+  "obj_green_jacket": {
+   "name": "the green rider jacket",
+   "description": "A green delivery jacket hung on the hoarding wire, reflective stripe peeling at the shoulder, the name of no company on the back.",
+   "picture": "/img/obj_green_jacket.jpg"
+  },
+  "obj_tea_glass": {
+   "name": "the tea-stall glass",
+   "description": "A small glass with a chip at the rim, the sweet tea gone amber and still, a ring of it dried on the outside where a hand held it.",
+   "picture": "/img/obj_tea_glass.jpg"
+  },
+  "obj_stamp_keys": {
+   "name": "the stamp-drawer keys",
+   "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+   "picture": "/img/obj_stamp_keys.jpg"
+  }
+ },
+ "containers": [
+  {
+   "id": "ctn_018_a",
+   "name": "the field shed's plank table",
+   "description": "A plank door on two concrete blocks — seed packets, the string line, and what the day's work set down.",
+   "objectIds": [
+    "obj_unplanted_seeds",
+    "obj_score_report",
+    "obj_biscuit_tin"
+   ],
+   "picture": "/img/ctn_plank_table.jpg"
+  }
+ ],
+ "misfit": "char_bank",
+ "readings": {
+  "objectId": "obj_chalk_board",
+  "lek": "The queue board is a ledger of arrivals. It answers one question — who has come — and everything written on it is a claim on the week. Read it aloud, copy it into the tin, and the ones who stood off the board are the hole you cannot price.",
+  "frc": "Numbers in a child's hand, half erased by a sleeve — the queue is a promise the morning makes to itself. I read it at midnight by the change machine, between orders, and if a line goes blank it means the day was not empty.",
+  "frcWho": "char_bank"
+ },
+ "charInventory": {
+  "char_bank": [
+   "obj_phone_mount",
+   "obj_green_jacket",
+   "obj_tea_glass"
+  ],
+  "char_je_fah": [
+   "obj_chalk_board",
+   "obj_stock_tags",
+   "obj_mortar"
+  ]
+ }
+}

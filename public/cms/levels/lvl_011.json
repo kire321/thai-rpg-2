@@ -1,0 +1,707 @@
+{
+ "id": "lvl_011",
+ "title": "the approved warm light",
+ "location": "place_condo_tower",
+ "episodeId": null,
+ "frc": "char_note",
+ "cast": [
+  "char_kwang",
+  "char_note"
+ ],
+ "reward": "obj_word_notebook",
+ "opening": [
+  {
+   "character": null,
+   "place": "place_condo_tower",
+   "dialogue": "The Parkland Lite lobby holds a directory, a guard's dead radio, and a look-book Kwang photographed for the developer. Every visitor holds the door up reading the directory. Kwang holds the door up waiting for the light in the lobby to turn to the approved warm one."
+  },
+  {
+   "character": "char_note",
+   "place": "place_condo_tower",
+   "dialogue": "Note crouches behind the reception desk with the sixth floor's dead bar on his screen. \"The directory says the construction office moved to the annex,\" he says, \"but the marker keeps rewriting which annex.\" He angles the phone toward Kwang, who does not look up from the swatch."
+  },
+  {
+   "character": null,
+   "place": "place_condo_tower",
+   "dialogue": "Kwang's thumb rests on the swatch marked approved dust. He has been holding the directory door so long the guard has fetched his stool, from which he tells people the peek hole is the truth and the paper a guess. Kwang checks the lobby light against the swatch and finds the lobby wanting."
+  },
+  {
+   "character": "char_note",
+   "place": "place_condo_tower",
+   "dialogue": "Note plugs the guard's radio into the wall socket and counts the bars the way he counts stairs. \"Lek's coming with a photo,\" he says. \"Nobody in that photo is laughing for a light meter.\" Kwang hears someone mention a photo and lifts the look-book to the lobby's broken fluorescent."
+  }
+ ],
+ "turns": [
+  {
+   "id": "frc_turn_1",
+   "tag": "tag_shop_watch",
+   "speaker": "char_note",
+   "stage_directions": [
+    "Note sets the microSD card flat on the counter and taps it twice with one finger."
+   ],
+   "dialogue": "Khun Kwang, can you watch my desk ten minutes? This card holds the condo's shot list and I don't trust the lobby with it. If anyone asks for Note, write them down. I'll be back before the lift finishes its round.",
+   "uses": "obj_memory_card",
+   "target": {
+    "type": "character",
+    "id": "char_kwang"
+   }
+  },
+  {
+   "id": "frc_turn_2",
+   "tag": "tag_market_plan",
+   "speaker": "char_note",
+   "stage_directions": [
+    "Note stirs the incense packet by its corner, keeping it upright beside the out-tray."
+   ],
+   "dialogue": "Tomorrow morning I'll walk with you to the market for the offering flowers and the frangipani. This packet goes first in my basket, before the ice and the noodles. Be outside your gate at six, not six-thirty; the good vendor packs up early.",
+   "uses": "obj_incense_pack",
+   "target": {
+    "type": "container",
+    "id": "ctn_011_a"
+   }
+  },
+  {
+   "id": "frc_turn_3",
+   "tag": "tag_condo_neighbour",
+   "speaker": "char_note",
+   "stage_directions": [
+    "Note pins the microSD card under his thumb and edges the out-tray counter aside to make room."
+   ],
+   "dialogue": "Lek, the copier humming under me is wearing on my nerves. This card has the old menu photos, unbranded, and they look nothing like the poster at the front. Easy on the toner: use the tray, not the whole machine.",
+   "uses": "obj_memory_card",
+   "target": {
+    "type": "container",
+    "id": "ctn_011_a"
+   }
+  },
+  {
+   "id": "frc_turn_4",
+   "tag": "tag_last_rai_party",
+   "speaker": "char_note",
+   "stage_directions": [
+    "Note slides the braided charging cable off his shoulder and coils it near Kwang's bag on the charred bench."
+   ],
+   "dialogue": "Khun Kwang, the camp boys are leaving tomorrow night, one of them anyway, and they're doing a send-off by the water tank. Bring your camera and the good flash. This cable is for the amp the boys borrowed from the market; the loudspeaker eats it, the speaker does, the amp doesn't.",
+   "uses": "obj_usb_cable",
+   "target": {
+    "type": "character",
+    "id": "char_kwang"
+   }
+  },
+  {
+   "id": "frc_turn_5",
+   "tag": "tag_copy_shop_counter",
+   "speaker": "char_note",
+   "stage_directions": [
+    "Note lays the incense packet beside the out-tray and squares its edges with the counter lip."
+   ],
+   "dialogue": "Three copies of the permit photo, and enlarge the province line so the ink reads crisp. These proofs go in the out-tray; the originals don't leave my hand. Don't trim the border, the stamp has to show whole.",
+   "uses": "obj_incense_pack",
+   "target": {
+    "type": "container",
+    "id": "ctn_011_a"
+   }
+  },
+  {
+   "id": "frc_turn_6",
+   "tag": "tag_relationship_drama_v2",
+   "speaker": "char_note",
+   "stage_directions": [
+    "Note holds the microSD card edge-on, reading the label, half-turned from Kwang."
+   ],
+   "dialogue": "The whole soi can hear you two, and the neighbour's complaint about the noise came to my desk first. Put the card with the wedding proofs in the blue box, no more transfers tonight. Whatever is happening between you, it won't be settled at this counter.",
+   "uses": "obj_memory_card",
+   "target": {
+    "type": "character",
+    "id": "char_kwang"
+   }
+  },
+  {
+   "id": "frc_turn_7",
+   "tag": "tag_win_rank",
+   "speaker": "char_note",
+   "stage_directions": [
+    "Note peels a curling label on the lobby directory, smoothing it back down where the floor numbers were rewritten."
+   ],
+   "dialogue": "The draw numbers went to the disabled man's nephew again, so I'm moving this directory where the renters actually read it. Half these floors are marker now, someone keeps rewriting them. Watch your feet, the corner of the glass is loose from the heat.",
+   "uses": "obj_usb_cable",
+   "target": {
+    "type": "object",
+    "id": "obj_peeling_directory"
+   }
+  },
+  {
+   "id": "frc_turn_8",
+   "tag": "tag_market_plan_v2",
+   "speaker": "char_note",
+   "stage_directions": [
+    "Note props the incense packet on the counter and taps the notebook page for the market list."
+   ],
+   "dialogue": "The morning market plan is off, Lek. The neighbour's dog got loose and the party at Number 4 went until two, so the vendor stalls open late. Bring the card anyway, the reunion photos will need enlarging. Keep the packet dry, the rain got into mine.",
+   "uses": "obj_incense_pack",
+   "target": {
+    "type": "character",
+    "id": "char_lek"
+   }
+  },
+  {
+   "id": "frc_turn_9",
+   "tag": "tag_copy_shop_counter_v2",
+   "speaker": "char_note",
+   "stage_directions": [
+    "Lay the microSD card flat on the counter beside the out-tray and nudge it toward the permit photo with one finger."
+   ],
+   "dialogue": "Neighbour's still on about the smoke from the ground floor. Says nobody answers the office phone. Then she starts on the lottery numbers, and the card was in her case, so I brought it down.",
+   "uses": "obj_memory_card",
+   "target": {
+    "type": "object",
+    "id": "obj_permit_photo"
+   }
+  },
+  {
+   "id": "frc_turn_10",
+   "tag": "tag_motorbike_taxi_v2",
+   "speaker": "char_note",
+   "stage_directions": [
+    "Pocket the braided charging cable, tap the receipt pad twice, and turn the ride talk to the desk clerk."
+   ],
+   "dialogue": "This cable's been through three phones tonight. Where's Lek — the copy shop? His light's on. If he's up, he'll have one cord that still fits. I don't have time to ride around looking.",
+   "uses": "obj_usb_cable",
+   "target": {
+    "type": "character",
+    "id": "char_lek"
+   }
+  },
+  {
+   "id": "frc_turn_11",
+   "tag": "tag_last_rai_party_v2",
+   "speaker": "char_note",
+   "stage_directions": [
+    "Set the incense packet on the low wall by the car park gate and check for the photographer before the ride pulls off."
+   ],
+   "dialogue": "Indoors for hours now, all that gear, and he still won't come down. Somebody's ex is calling him at two in the morning. I'll leave the incense here — the smoke might pull him out.",
+   "uses": "obj_incense_pack",
+   "target": {
+    "type": "character",
+    "id": "char_kwang"
+   }
+  },
+  {
+   "id": "frc_turn_12",
+   "tag": "tag_motorbike_taxi",
+   "speaker": "char_note",
+   "stage_directions": [
+    "Raise two fingers at the soi entrance, name the destination, and slide the microSD card into the card slot."
+   ],
+   "dialogue": "Condo tower at the end, the one with the rice pot outside the gate. Here's the card, put it in the phone. Text me the room number before you turn round, not after.",
+   "uses": "obj_memory_card",
+   "target": {
+    "type": "character",
+    "id": "char_note"
+   }
+  },
+  {
+   "id": "frc_turn_13",
+   "tag": "tag_condo_neighbour_v2",
+   "speaker": "char_note",
+   "stage_directions": [
+    "Hold the lobby door with your shoulder and smooth the directory's peeling corner while the neighbour's call turns into a warning."
+   ],
+   "dialogue": "The labels have peeled again — half these floors are just marker pen now. Nobody holds the door for anyone reading it. The neighbour says the girl needs to hear it straight. She won't.",
+   "uses": "obj_memory_card",
+   "target": {
+    "type": "object",
+    "id": "obj_peeling_directory"
+   }
+  },
+  {
+   "id": "frc_turn_14",
+   "tag": "tag_somtam_order",
+   "speaker": "char_note",
+   "stage_directions": [
+    "Lay the incense packet flat on the out-tray counter and leave the paper edge untucked for the cart to read."
+   ],
+   "dialogue": "Som tam and sticky rice, and put the incense packet with it, it's for the merit table tomorrow. Nothing on the card — the card machine's out again. Cash is fine, I'll count it out.",
+   "uses": "obj_incense_pack",
+   "target": {
+    "type": "container",
+    "id": "ctn_011_a"
+   }
+  },
+  {
+   "id": "frc_turn_15",
+   "tag": "tag_wat_merit",
+   "speaker": "char_note",
+   "stage_directions": [
+    "Plant the microSD card's corner into the directory ledge and square the peeling label so the lobby reads it as leave-offerings."
+   ],
+   "dialogue": "The monk didn't answer the life question. He just counted the coins and looked past me at the sky. This card goes on the ledge with the directory; leave it there and the floor number stops arguing with the label.",
+   "uses": "obj_memory_card",
+   "target": {
+    "type": "object",
+    "id": "obj_peeling_directory"
+   }
+  },
+  {
+   "id": "frc_turn_16",
+   "tag": "tag_lost_soi_v2",
+   "speaker": "char_note",
+   "stage_directions": [
+    "Set the braided charging cable on the out-tray counter and lift one finger for bus fare while the shop's back room stirs."
+   ],
+   "dialogue": "I came in the wrong gate and lost ten minutes. The copy shop's the only thing open and the counter is where the documents land. What do I owe you for the ride back — the cable is in the tray. Count it.",
+   "uses": "obj_usb_cable",
+   "target": {
+    "type": "container",
+    "id": "ctn_011_a"
+   }
+  },
+  {
+   "id": "frc_turn_17",
+   "tag": "tag_somtam_order_v2",
+   "speaker": "char_note",
+   "stage_directions": [
+    "Note sets the braided charging cable on the directory shelf, then tilts the peeling label board back upright so the lobby door can swing shut."
+   ],
+   "dialogue": "Every time someone orders som tam medium-spicy, the small talk goes to whether the photo came out. I'm charging my phone off the lobby shelf and moving this directory out of the doorway so visitors can actually read a floor number.",
+   "uses": "obj_usb_cable",
+   "target": {
+    "type": "object",
+    "id": "obj_peeling_directory"
+   }
+  },
+  {
+   "id": "frc_turn_18",
+   "tag": "tag_clinic_injury_v2",
+   "speaker": "char_note",
+   "stage_directions": [
+    "He props the directory against the wall and wedges the microSD card into the lobby card reader while recounting the clinic visit."
+   ],
+   "dialogue": "The nurse asked about my bad dream and then my missing pen, and I said both are somewhere in this building. I brought the SD card down to pull the clinic photos, and I'm sliding it into the reader by the out-tray counter.",
+   "uses": "obj_memory_card",
+   "target": {
+    "type": "container",
+    "id": "ctn_011_a"
+   }
+  },
+  {
+   "id": "frc_turn_19",
+   "tag": "tag_win_rank_v2",
+   "speaker": "char_note",
+   "stage_directions": [
+    "He lifts the directory off its loose bracket and walks it toward Kwang's end of the lobby, holding the braided cable coiled in his other hand."
+   ],
+   "dialogue": "The win rank crowd traded lottery numbers while they ate som tam straight off a newspaper. I'm carrying the directory down to Kwang because he's the one with the scores saved on his memory card.",
+   "uses": "obj_usb_cable",
+   "target": {
+    "type": "character",
+    "id": "char_kwang"
+   }
+  },
+  {
+   "id": "frc_turn_20",
+   "tag": "tag_relationship_drama",
+   "speaker": "char_note",
+   "stage_directions": [
+    "He slides the incense packet out of his shirt pocket and, crouched by the brand look-book on the lobby bench, straightens its bent corner."
+   ],
+   "dialogue": "A friend told me about the breakup and the jealousy at home, and then asked me to light incense at the merit table. I'm kneeling here by the brand look-book and fixing the corner I creased carrying it inside.",
+   "uses": "obj_incense_pack",
+   "target": {
+    "type": "object",
+    "id": "obj_brand_board"
+   }
+  },
+  {
+   "id": "frc_turn_21",
+   "tag": "tag_phone_call_trouble_v2",
+   "speaker": "char_note",
+   "stage_directions": [
+    "He unplugs the braided cable, loops it once, and drops it beside the out-tray counter while he re-dials the dropped call."
+   ],
+   "dialogue": "The call dropped at the condo gate and she called back jealous, said I was hiding something. I'm unplugging this cable and putting it down on the out-tray counter, and then I'll try her again once.",
+   "uses": "obj_usb_cable",
+   "target": {
+    "type": "container",
+    "id": "ctn_011_a"
+   }
+  },
+  {
+   "id": "frc_turn_22",
+   "tag": "tag_lost_soi",
+   "speaker": "char_note",
+   "stage_directions": [
+    "He wedges the braided charging cable between the directory's broken shelf clip and the wall, propping the peeling label board so a stranger can read it."
+   ],
+   "dialogue": "I'm lost in this soi and my phone is dead, so I asked a stranger for directions and a name. He propped the directory up for me with this braided cable, and I'm making sure the peeled labels stay facing the door.",
+   "uses": "obj_usb_cable",
+   "target": {
+    "type": "object",
+    "id": "obj_peeling_directory"
+   }
+  },
+  {
+   "id": "frc_turn_23",
+   "tag": "tag_drunk_return",
+   "speaker": "char_note",
+   "stage_directions": [
+    "He shoulders the directory out of the way of the lobby door and puffs the incense packet, lighting one stick off the tiled step before dealing with the drunk."
+   ],
+   "dialogue": "Too drunk to drive home, and the lobby door keeps hitting the directory. I'm shifting this peeling thing over by the wall again and lighting one stick of incense from the packet on the step while I wait.",
+   "uses": "obj_incense_pack",
+   "target": {
+    "type": "object",
+    "id": "obj_peeling_directory"
+   }
+  },
+  {
+   "id": "frc_turn_24",
+   "tag": "tag_hunger_stomach",
+   "speaker": "char_note",
+   "stage_directions": [
+    "He slides the microSD card into the old camera Kwang left on the lobby bench and pulls up the afternoon hunger photos."
+   ],
+   "dialogue": "My stomach growled mid-afternoon and I raided the fridge, then remembered Kwang's camera was still here. I'm putting this microSD card into it and showing him the photos of the leftovers I made after the raid.",
+   "uses": "obj_memory_card",
+   "target": {
+    "type": "character",
+    "id": "char_kwang"
+   }
+  }
+ ],
+ "finale": [
+  {
+   "character": null,
+   "place": "place_condo_tower",
+   "dialogue": "By evening the out-tray has emptied into the handover file and Kwang's photos hang in the lobby folder: warm light, clean smiles, the approved dust. He frames the directory one last time, and the peeling labels show the annex where the camp is, the tower where the camp is not. He adjusts the light and the photo comes out as the building it was promised to be."
+  }
+ ],
+ "turnResults": {
+  "frc_turn_1": {
+   "speaker": "char_note",
+   "line": "He puts the the microSD card to the task in front of Kwang, and the job moves a notch."
+  },
+  "frc_turn_2": {
+   "speaker": "char_note",
+   "line": "With the the incense packet in hand, him steps to the the out-tray counter."
+  },
+  "frc_turn_3": {
+   "speaker": "char_note",
+   "line": "With the the microSD card in hand, him steps to the the out-tray counter."
+  },
+  "frc_turn_4": {
+   "speaker": "char_note",
+   "line": "He puts the the braided charging cable to the task in front of Kwang, and the job moves a notch."
+  },
+  "frc_turn_5": {
+   "speaker": "char_note",
+   "line": "With the the incense packet in hand, him steps to the the out-tray counter."
+  },
+  "frc_turn_6": {
+   "speaker": "char_note",
+   "line": "He puts the the microSD card to the task in front of Kwang, and the job moves a notch."
+  },
+  "frc_turn_7": {
+   "speaker": "char_note",
+   "line": "The directory with peeling labels ends up beside Note, and the night bends around it.",
+   "moveItems": {
+    "obj_peeling_directory": "char_note"
+   }
+  },
+  "frc_turn_8": {
+   "speaker": "char_note",
+   "line": "He turns the the incense packet over in front of Lek, keeping his attention on him."
+  },
+  "frc_turn_9": {
+   "speaker": "char_note",
+   "line": "He sets the the microSD card to work right in front of the the permit photo."
+  },
+  "frc_turn_10": {
+   "speaker": "char_note",
+   "line": "He turns the the braided charging cable over in front of Lek, keeping his attention on him."
+  },
+  "frc_turn_11": {
+   "speaker": "char_note",
+   "line": "He puts the the incense packet to the task in front of Kwang, and the job moves a notch."
+  },
+  "frc_turn_12": {
+   "speaker": "char_note",
+   "line": "He puts the the microSD card to the task in front of Note, and the job moves a notch."
+  },
+  "frc_turn_13": {
+   "speaker": "char_note",
+   "line": "He sets the the microSD card to work right in front of the the directory with peeling labels."
+  },
+  "frc_turn_14": {
+   "speaker": "char_note",
+   "line": "With the the incense packet in hand, him steps to the the out-tray counter."
+  },
+  "frc_turn_15": {
+   "speaker": "char_note",
+   "line": "The directory with peeling labels ends up beside the out-tray counter, and the night bends around it.",
+   "moveItems": {
+    "obj_peeling_directory": "ctn_011_a"
+   }
+  },
+  "frc_turn_16": {
+   "speaker": "char_note",
+   "line": "With the the braided charging cable in hand, him steps to the the out-tray counter."
+  },
+  "frc_turn_17": {
+   "speaker": "char_note",
+   "line": "The directory with peeling labels ends up beside Kwang, and the night bends around it.",
+   "moveItems": {
+    "obj_peeling_directory": "char_kwang"
+   }
+  },
+  "frc_turn_18": {
+   "speaker": "char_note",
+   "line": "With the the microSD card in hand, him steps to the the out-tray counter."
+  },
+  "frc_turn_19": {
+   "speaker": "char_note",
+   "line": "He puts the the braided charging cable to the task in front of Kwang, and the job moves a notch."
+  },
+  "frc_turn_20": {
+   "speaker": "char_note",
+   "line": "He sets the the incense packet to work right in front of the the brand look-book."
+  },
+  "frc_turn_21": {
+   "speaker": "char_note",
+   "line": "With the the braided charging cable in hand, him steps to the the out-tray counter."
+  },
+  "frc_turn_22": {
+   "speaker": "char_note",
+   "line": "The directory with peeling labels ends up beside Kwang, and the night bends around it.",
+   "moveItems": {
+    "obj_peeling_directory": "char_kwang"
+   }
+  },
+  "frc_turn_23": {
+   "speaker": "char_note",
+   "line": "The directory with peeling labels ends up beside Kwang, and the night bends around it.",
+   "moveItems": {
+    "obj_peeling_directory": "char_kwang"
+   }
+  },
+  "frc_turn_24": {
+   "speaker": "char_note",
+   "line": "He puts the the microSD card to the task in front of Kwang, and the job moves a notch."
+  }
+ },
+ "lekInventory": [
+  "obj_permit_photo",
+  "obj_score_report",
+  "obj_stamp_keys"
+ ],
+ "sceneObjects": [
+  "obj_brand_board",
+  "obj_peeling_directory",
+  "obj_permit_photo"
+ ],
+ "quest": {
+  "statement": "The Parkland Lite keeps losing tenants to the construction noise and the directory that no longer matches the floors. The developer wants a clean set of documents and a clean look before the Friday handover, and someone has to settle what the lobby is supposed to look like.",
+  "stages": [
+   {
+    "id": "lvl_011_a",
+    "objective": "Get the camp permit photo into the building's records before the handover.",
+    "item": "obj_permit_photo",
+    "target": "ctn_011_a",
+    "gateTurns": false,
+    "clues": [
+     "A passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard through the paper.",
+     "The out-tray counter beside the reception desk, where finished papers leave the lobby and nobody remembers them."
+    ],
+    "actions": {
+     "give": "Hand the permit photo to the guard at the desk and wait for him to find the tray.",
+     "keep": "Keep the permit photo in your shirt pocket and let the lobby fill with people asking about the annex.",
+     "work": "Ask the desk for the out-tray and set the permit photo where the building's finished papers go."
+    },
+    "speaker": "char_note",
+    "line": "You set the permit photo on the out-tray counter. The guard turns the stapled corner, presses his thumb on the camp's province, and reads the heavy handwriting in a voice that has not read aloud in years. The tray already holds a dozen unclaimed papers; the photo joins the pile of things the lobby has signed off on.",
+    "bubble": "The tray takes it, the building forgets it.",
+    "afterLine": "The permit photo sits on the out-tray counter. The construction office's lease is now filed in the lobby's records, but no one has told Kwang the camp's road is the one outside his window.",
+    "world": {
+     "addToLek": [
+      "obj_brand_board"
+     ],
+     "setObjectDesc": {
+      "obj_brand_board": "A pocket look-book of approved warm light, approved smiles, and approved dust. Kwang's thumb rests on the swatch marked authentic. Tonight it is in Lek's hands, passed over in plain sight."
+     }
+    }
+   },
+   {
+    "id": "lvl_011_b",
+    "objective": "Return the approved look-book to Kwang and let the lobby's light be measured against it.",
+    "item": "obj_brand_board",
+    "target": "char_kwang",
+    "gateTurns": false,
+    "clues": [
+     "A pocket look-book of approved warm light, approved smiles, and approved dust; Kwang's thumb has worn a groove on the swatch.",
+     "Kwang, standing on the guard's stool with the directory door open, photographing the lobby's fluorescent against the ceiling."
+    ],
+    "actions": {
+     "give": "Put the look-book back into Kwang's hands and let him open it to the approved light swatch.",
+     "keep": "Hold the look-book while Kwang photographs around you, and let him frame the lobby without it.",
+     "work": "Lay the look-book open on the reception desk beside the directory and let Kwang find it there."
+    },
+    "speaker": "char_kwang",
+    "line": "You put the look-book back into Kwang's hands. He opens it to the warm swatch without looking, holds it against the lobby light, and starts talking about exposure. The guard's stool creaks under him. The directory door swings shut behind the look-book, and for a moment the lobby is the color the developer approved.",
+    "bubble": "The lobby clicks into the swatch.",
+    "afterLine": "Kwang holds the look-book open at the approved swatch, and the lobby's fluorescent is now set to match it. The look-book's back page is folded where the thumb has been all week.",
+    "world": {
+     "removeFromLek": [
+      "obj_brand_board"
+     ],
+     "giveCharObject": {
+      "char_kwang": "obj_brand_board"
+     },
+     "setObjectDesc": {
+      "obj_brand_board": "A pocket look-book of approved warm light, approved smiles, and approved dust. Kwang's thumb rests on the swatch marked authentic. Tonight Kwang holds it."
+     }
+    }
+   },
+   {
+    "id": "lvl_011_c",
+    "objective": "Get the stamp-drawer keys to Note so the building handover can be signed off cleanly.",
+    "item": "obj_stamp_keys",
+    "target": "char_note",
+    "gateTurns": false,
+    "clues": [
+     "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's copy shop; the wire has been bent back into shape more than once.",
+     "Note, kneeling at the wall socket behind the reception desk with the dead radio, half his phone screen lighting the wiring."
+    ],
+    "actions": {
+     "give": "Give the keys to Note at the wall socket and watch him figure out what they open.",
+     "keep": "Keep the keys in your hand while Note finishes the radio and let him reach for them himself.",
+     "work": "Drop the keys beside Note's phone on the floor and let him pick them up between radio bars."
+    },
+    "speaker": "char_note",
+    "line": "You put the keys down by Note's phone. He takes them without stopping his work on the dead radio, turns the wire ring over twice, and says the stamp drawer is at the copy shop, not the lobby. Then he looks at the out-tray, the look-book, and the keys in his hand, and reaches for the directory with his free arm.",
+    "bubble": "Note holds the keys and the lobby's paperwork fits.",
+    "afterLine": "Note has the stamp-drawer keys in his pocket and the lobby's receipts match the handover list. The construction camp's noise continues from the annex, one floor down from where the directory says it should be.",
+    "world": {
+     "addToLek": [
+      "obj_word_notebook"
+     ],
+     "setObjectDesc": {
+      "obj_word_notebook": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank. It came to Lek's hands tonight, earned on the night's last thread."
+     }
+    }
+   }
+  ]
+ },
+ "frcGoal": {
+  "who": "char_note",
+  "objective": "Get the lobby paperwork signed and the light set to the approved swatch before the handover.",
+  "needsStages": [
+   "lvl_011_a",
+   "lvl_011_b"
+  ],
+  "turn": "frc_turn_15",
+  "rewardObject": "obj_usb_cable",
+  "line": "Note wants the directory to stop moving, the guard's radio to hold its bars, and Kwang to point his camera at something that matches the swatch. He has one wall socket, two brass keys, and a lobby full of people asking which floor the annex is on.",
+  "rewardBubble": "The handover folder is one stamp short."
+ },
+ "objects": {
+  "obj_mattress_ad": {
+   "name": "the mattress ad printout",
+   "description": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket.",
+   "picture": "/img/obj_mattress_ad.jpg"
+  },
+  "obj_brand_board": {
+   "name": "the brand look-book",
+   "description": "A pocket look-book of approved warm light, approved smiles, and approved dust. Kwang's thumb rests on the swatch marked authentic.",
+   "picture": null
+  },
+  "obj_permit_photo": {
+   "name": "the permit photo",
+   "description": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard.",
+   "picture": "/img/obj_permit_photo.jpg"
+  },
+  "obj_gimbal": {
+   "name": "the funeral gimbal",
+   "description": "A handheld gimbal with a phone clamp, one arm taped where it was dropped at a funeral livestream, the motor still whining softly when switched on.",
+   "picture": "/img/obj_gimbal.jpg"
+  },
+  "obj_ring_light": {
+   "name": "the ring light",
+   "description": "A collapsible ring light on a bent tripod, its white LEDs dimmed with dust, the power cord wrapped in electrical tape at the join.",
+   "picture": "/img/obj_ring_light.jpg"
+  },
+  "obj_qr_sign": {
+   "name": "the QR sign",
+   "description": "Laminated card, corners curled from the heat, payment code printed over a photo of a rack of clothes.",
+   "picture": "/img/obj_qr_sign.jpg"
+  },
+  "obj_word_notebook": {
+   "name": "the word notebook",
+   "description": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank.",
+   "picture": "/img/obj_word_notebook.jpg"
+  },
+  "obj_peeling_directory": {
+   "name": "the directory with peeling labels",
+   "description": "The lobby's resident directory, its name labels peeling at the corners, half the floor numbers rewritten in marker. Every visitor holds the door up reading it.",
+   "picture": "/img/obj_peeling_directory.jpg",
+   "penalty": true,
+   "penaltyLine": "The directory with peeling labels is with {holder} tonight, and working around it runs 1 point harder while it sits there — never impossible. {frc} shifts it around on their turns, and the lobby fills with people reading a list that no longer lists them."
+  },
+  "obj_usb_cable": {
+   "name": "the braided charging cable",
+   "description": "A braided charging cable with a frayed cuff and three owners' initials in marker. Note can coax a charge out of it that a shop charger refuses.",
+   "picture": null
+  },
+  "obj_incense_pack": {
+   "name": "the incense packet",
+   "description": "A cellophane packet of temple incense from Novice Toy's wat, half used. Note carries it beside the phone cables like part of the same toolkit.",
+   "picture": null
+  },
+  "obj_memory_card": {
+   "name": "the microSD card",
+   "description": "A microSD card in a chipped plastic case, holding still frames nobody has backed up yet. Note labels the case with the date and who is missing from the shot.",
+   "picture": null
+  },
+  "obj_score_report": {
+   "name": "the laminated score report",
+   "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+   "picture": "/img/obj_score_report.jpg"
+  },
+  "obj_stamp_keys": {
+   "name": "the stamp-drawer keys",
+   "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+   "picture": "/img/obj_stamp_keys.jpg"
+  }
+ },
+ "containers": [
+  {
+   "id": "ctn_011_a",
+   "name": "the out-tray counter",
+   "description": "A counter tray of finished jobs — copies warm from the machine, envelopes squared, receipts clipped. What the shop has already answered.",
+   "objectIds": [
+    "obj_brand_board",
+    "obj_peeling_directory",
+    "obj_permit_photo"
+   ],
+   "picture": "/img/ctn_out_tray.jpg"
+  }
+ ],
+ "misfit": "char_kwang",
+ "readings": {
+  "objectId": "obj_brand_board",
+  "lek": "The look-book is a list of required readings — the caption under each frame is what the light must say, and every page asks the building to prove it.",
+  "frc": "The look-book is the light the building already runs on; the swatch just names what the lobby fluorescent has been doing all week.",
+  "frcWho": "char_note"
+ },
+ "charInventory": {
+  "char_note": [
+   "obj_usb_cable",
+   "obj_incense_pack",
+   "obj_memory_card"
+  ],
+  "char_kwang": [
+   "obj_mattress_ad",
+   "obj_word_notebook",
+   "obj_gimbal"
+  ]
+ }
+}

@@ -10,4 +10,4 @@
 // hardcoded references (narrator, containers) bypassed stamping entirely.
 // This constant is the manual, build-time half of that fix; the Store's
 // contentFingerprint is the automatic half for table-stamped pictures.
-export const ART_VERSION = '2026-12-15-a';
+export const ART_VERSION = '2026-12-24-b2v18';

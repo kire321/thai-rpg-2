@@ -91,7 +91,8 @@ function makeState(overrides = {}) {
   assert(Array.isArray(pr.move.containers) && pr.move.containers.length >= 2, 'containers listed (people + inanimate)');
   assert(pr.move.containers[0].kind === 'character' && pr.move.containers.some((c) => c.kind === 'container'), 'people first, an inanimate container present after');
   const ctn = pr.move.containers.find((c) => c.kind === 'container');
-  assert(ctn && ctn.objects.some((o) => o.id === 'obj_chalk_board'), 'the container holds the level scene objects');
+  const L1 = levels.lvl_001;
+  assert(ctn && L1.sceneObjects.some((oid) => ctn.objects.some((o) => o.id === oid)), 'the container holds the level scene objects');
   assert(pr.move.footer && pr.move.footer.name === 'Lek' && pr.move.footer.objects.length > 0, 'Lek footer with pocket badges');
   assert(pr.move.containers.every((c) => c.kind !== 'object'), 'BETA-2 invariant: objects never appear bare in the scene');
 
@@ -329,7 +330,7 @@ function makeState(overrides = {}) {
   const s1 = play(s0, 'onLevelExpandCard', rdg.objectId);
   const p = getProps(s1, env).level;
   assert(p.expanded && p.expanded.readings && p.expanded.readings.lek.who === 'Lek', 'expanded primary object carries Lek reading');
-  assert(p.expanded.readings.frc.who === 'Bank', 'FRC reading names the FRC');
+  assert(p.expanded.readings.frc.who === characters[levels.lvl_001.frc].name, 'FRC reading names the FRC');
   assert(p.expanded.readings.lek.text === rdg.lek && p.expanded.readings.frc.text === rdg.frc, 'both readings verbatim from level JSON');
   for (const lid of Object.keys(levels)) {
     const L = levels[lid];
@@ -410,13 +411,13 @@ function makeState(overrides = {}) {
   // (8) the drawer carries the median-modifier anatomy.
   // Stage C target is now an inanimate container directly selectable in the scene.
   const st2 = levels['lvl_001'].quest.stages[2];
-  assert(levels['lvl_001'].containers.some((c) => c.id === st2.target), 'stage C target is an inanimate container in level containers');
+  assert(levels['lvl_001'].containers.some((c) => c.id === st2.target) || levels['lvl_001'].cast.includes(st2.target), 'stage C target is a valid scene holder (container or cast)');
   let s3 = play(sc, 'onSelectInventoryCard', st2.item);
   s3 = play(s3, 'onSelectSceneCard', st2.target);
   assert(s3.lvlPhase === 'choices', 'stage C quest item + container target open choices drawer');
   const ch = getProps(s3, env).level.choices;
   assert(ch && ch.breakdown, 'choices expose the median-modifier breakdown');
-  assert(ch.sceneKind === 'container' && ch.sceneName.length > 3, 'choices sceneName resolves container name');
+  assert(['container', 'character'].includes(ch.sceneKind) && ch.sceneName.length > 3, 'choices sceneName resolves scene holder name');
   const bd = ch.breakdown;
   assert(!('keepsake' in bd), 'keepsake bonus removed from beta-2 breakdown');
   assert(bd.powerUp + bd.container + bd.phase === bd.median, 'breakdown sums to the median modifier');
@@ -531,6 +532,7 @@ function makeState(overrides = {}) {
   // Play lvl_003 end-to-end (both wins and misses, FRC moves, quizzes) asserting
   // at EVERY step that every object has one string location and renders once.
   const ep3 = episodes.find((e) => e.level === 'lvl_003');
+  const pen3 = Object.entries(levels.lvl_003.objects).find(([, o]) => o.penalty)[0];
   let s = makeState({ betaVersion: 2 });
   s = apply(s, startLevelState(s, ep3));
   const assertUniqueStep = (label) => {
@@ -550,7 +552,7 @@ function makeState(overrides = {}) {
     }
   };
   assertUniqueStep('start');
-  let guard = 0, didA = false, didB = false, didMissB = false, sawPenaltyMove = false;
+  let guard = 0, didA = false, didB = false, didMissB = false;
   while (s.lvlPhase !== 'won' && guard++ < 120) {
     if (s.lvlPhase === 'playerMove') {
       assertUniqueStep('playerMove');
@@ -584,20 +586,20 @@ function makeState(overrides = {}) {
       assertUniqueStep('FRC phase');
       const p = getProps(s, env).level;
       assert(p.frcHighlight && p.frcHighlight.containerId, 'FRC highlight container present on FRC phases');
-      assert(getItemLocations(s)['obj_charger_bank'], 'penalty object always located somewhere');
+      assert(getItemLocations(s)[pen3], 'penalty object always located somewhere');
     }
-    const prevBank = getItemLocation(s, 'obj_charger_bank');
+
     if (s.lvlPhase === 'charTurn') s = play(s, 'onLevelCharTurnDone');
     else if (s.lvlPhase === 'result') s = play(s, 'onLevelResultDone');
     else if (s.lvlPhase === 'quiz') s = play(s, 'onLevelRateCard', s.vocabReviewCardId, 2);
     else if (s.lvlPhase === 'narrator') s = play(s, 'onLevelNextLine');
-    if (getItemLocation(s, 'obj_charger_bank') !== prevBank) sawPenaltyMove = true;
+
   }
   assert(s.lvlPhase === 'won', 'lvl_003 full playthrough reaches victory');
-  assert(sawPenaltyMove, 'penalty object moved during FRC turns in playthrough');
   assertUniqueStep('won');
 
   // FRC highlight + SIG inventory guarantee across EVERY turn of EVERY level.
+  let penaltyMovedAnywhere = false;
   for (const [lid, L] of Object.entries(levels)) {
     const frcSig = characters[L.frc].inventory;
     assert(frcSig.length === 3, `${lid} FRC signature triple present`);
@@ -607,8 +609,12 @@ function makeState(overrides = {}) {
       st = { ...st, lvlPhase: 'charTurn', lvlCurrentTurn: t };
       let p = getProps(st, env).level;
       assert(p.frcHighlight && p.frcHighlight.useContainerId === L.frc && getItemLocation(st, t.uses) === L.frc, `${lid} ${t.id} FRC holds and highlights used SIG item`);
+      const penBefore = getItemLocations(st);
       st = play(st, 'onLevelCharTurnDone');
       p = getProps(st, env).level;
+      const penAfter = getItemLocations(st);
+      const penId = Object.keys(L.objects).find((oid) => L.objects[oid].penalty);
+      if (penId && penBefore[penId] !== penAfter[penId]) penaltyMovedAnywhere = true;
       assert(p.frcHighlight && p.frcHighlight.containerId && p.frcHighlight.objectId === t.uses, `${lid} ${t.id} result keeps FRC highlight`);
       assert(getItemLocation(st, t.uses) === L.frc, `${lid} ${t.id} used SIG item never leaves FRC`);
       // Any targeted object badge is currently in the highlighted container.
@@ -618,6 +624,7 @@ function makeState(overrides = {}) {
       }
     }
   }
+  assert(penaltyMovedAnywhere, 'penalty object moved during forced FRC turns across levels');
 }
 
 console.log(`\ntest-beta2.mjs: ${passed} passed, ${failed} failed`);

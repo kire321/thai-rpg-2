@@ -1,3 +1,7 @@
+// STALE as of b2v18 (2026-12-24): this suite plays the pre-generation hand-authored
+// levels with beta-1 flow assumptions and crashes on the generated set.
+// Superseded by validate_b2v18.mjs (content contract) + test-beta2.mjs (engine).
+// TODO: rewrite for generated content if still needed.
 // test-level.mjs — Pak Soi e2e user-journey tests for the D6 quest engine:
 // every bundled level has an explicit 3-stage quest log, escalating clues,
 // stance-based choices (any stance on the right pair advances), visible

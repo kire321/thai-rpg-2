@@ -1315,6 +1315,28 @@ const Handlers = {
     };
   },
 
+  // BETA-3 ENTRY POINT. Takes over Beta 1's old welcome slot. Shares all
+  // card progress (cardStats, againQueue, scheduler) and all beta-2 content
+  // with Beta 2 — one scheduler, three doors (Beta 3 + Beta 2 on screen).
+  onStartBeta3Episode: (state, env) => {
+    const nextEpisode = resolveStartableEpisode(state, env);
+    if (!nextEpisode) {
+      return { currentView: 'welcome', betaVersion: 3, debugMessage: 'No episodes found' };
+    }
+    if (nextEpisode.level) {
+      return { ...startLevelState({ ...state, betaVersion: 3 }, nextEpisode), betaVersion: 3 };
+    }
+    return {
+      currentView: 'episode',
+      currentEpisodeId: nextEpisode.id,
+      currentActIndex: 0,
+      currentLineIndex: 0,
+      actPhase: 'lines_before',
+      showingAnswer: false,
+      betaVersion: 3,
+    };
+  },
+
   onTapNextScenario: (state, env) => {
     // Record play count for current episode before skipping
     const episodePlays = { ...(state.episodePlays || {}) };
@@ -1820,14 +1842,20 @@ const LEK_STANCES = [
 // D6 cast visibility: levels declare `cast` (only the characters the story
 // needs); the hidden/added lists move characters in and out of the scene as
 // quest stages complete — visible arrivals/departures instead of flags.
+// Beta 3 shares Beta 2's container/single-location/power-up world model.
+// The two diverge ONLY in quiz timing (Beta 3 quizzes between the FRC's
+// action and its result) and how check numbers are displayed (chances).
+function isB2Family(state) {
+  return !!state && (state.betaVersion === 2 || state.betaVersion === 3);
+}
 function levelCastIds(state) {
   const L = getLevel(state);
   const chars = state.characters || {};
   let ids = (L && Array.isArray(L.cast) && L.cast.length)
     ? L.cast.filter((id) => chars[id] && id !== 'char_lek')
     : Object.keys(chars).filter((id) => id !== 'char_lek');
-  const hidden = new Set(state.betaVersion === 2 ? [] : (state.lvlSceneHidden || []));
-  const added = state.betaVersion === 2 ? [] : (state.lvlSceneAdded || []);
+  const hidden = new Set(isB2Family(state) ? [] : (state.lvlSceneHidden || []));
+  const added = isB2Family(state) ? [] : (state.lvlSceneAdded || []);
   ids = [...ids, ...added.filter((id) => chars[id] && !ids.includes(id))];
   return ids.filter((id) => !hidden.has(id));
 }
@@ -1849,7 +1877,7 @@ function sceneObjectIds(state) {
     .filter((id) => !hidden.has(id));
   const stages = (L.quest && L.quest.stages) || [];
   const final = stages[stages.length - 1];
-  if (final && final.gateTurns && state.betaVersion !== 2) {
+  if (final && final.gateTurns && !isB2Family(state)) {
     const gateOpen = (state.lvlTurnsTaken || 0) >= ((L.turns || []).length);
     const idx = ids.indexOf(final.target);
     if (!gateOpen && idx > -1) ids.splice(idx, 1);
@@ -2039,7 +2067,7 @@ function levelContainers(state) {
   const L = getLevel(state);
   if (!L) return [];
   const loc = getItemLocations(state);
-  const isB2 = state.betaVersion === 2;
+  const isB2 = isB2Family(state);
   const visible = new Set(sceneObjectIds(state));
   return (L.containers || []).map((c) => {
     const ids = isB2
@@ -2069,7 +2097,7 @@ function containerRecord(state, id) {
 // The single container currently holding objectId (from canonical location).
 function containerOfObject(state, objectId) {
   const L = getLevel(state) || {};
-  if (state.betaVersion === 2) {
+  if (isB2Family(state)) {
     const cid = getItemLocation(state, objectId);
     if (!cid) return null;
     const ctn = containerRecord(state, cid);
@@ -2081,7 +2109,7 @@ function containerOfObject(state, objectId) {
 
 // A character's carried objects: read straight from item locations in beta 2.
 function charCarriedIds(state, cid) {
-  if (state.betaVersion === 2) return getContentsIds(state, cid);
+  if (isB2Family(state)) return getContentsIds(state, cid);
   const base = baseCharInventory(state, cid);
   const additions = (state.lvlCharInvAdditions || {})[cid] || [];
   const removed = new Set(state.lvlCharInvRemoved || []);
@@ -2224,7 +2252,7 @@ function levelTurnResult(state, turn) {
 function turnResultEffects(state, turn) {
   const L = getLevel(state);
   const map = (L && L.turnResults) || {};
-  if (state.betaVersion === 2) {
+  if (isB2Family(state)) {
     const locations = { ...getItemLocations(state) };
     const valid = validContainerIds(state);
     const r2 = turn ? map[turn.id] : null;
@@ -2296,7 +2324,7 @@ function startLevelState(state, episode) {
   const L = getLevel({ ...state, currentEpisodeId: episode.id });
   const opening = L ? L.opening : [{ character: null, place: null, dialogue: 'The level content failed to load.' }];
   const baseInv = L ? (L.lekInventory || []) : [];
-  const draft = state.betaVersion === 2 ? computeInitialItemLocations({
+  const draft = isB2Family(state) ? computeInitialItemLocations({
     ...state,
     lvlItemLocations: null,
     lvlInventory: baseInv,
@@ -2317,7 +2345,7 @@ function startLevelState(state, episode) {
     lvlQuizTag: null,
     // Dealt pockets (exactly 3) plus persistent keepsakes won in earlier
     // episodes (the reward of one level is the preliminary object of another).
-    lvlInventory: L ? [...new Set(state.betaVersion === 2
+    lvlInventory: L ? [...new Set(isB2Family(state)
       ? (L.lekInventory || [])
       : [...(L.lekInventory || []), ...(state.lekKeepsakes || [])])] : [],
     // D6 quest state. The ONLY progress marker is the stage index; everything
@@ -2335,8 +2363,8 @@ function startLevelState(state, episode) {
     lvlFrcGoalGiven: false,
     lvlObjectDesc: {},
     lvlCharInvAdditions: {},
-    lvlCharInvRemoved: state.betaVersion === 2 ? [] : (state.lvlCharInvRemoved || []),
-    ...(state.betaVersion === 2 ? {
+    lvlCharInvRemoved: isB2Family(state) ? [] : (state.lvlCharInvRemoved || []),
+    ...(isB2Family(state) ? {
       lvlItemLocations: draft,
       lvlQuestStanceCounts: { give: 0, keep: 0, work: 0 },
       lvlPowerUpAwarded: false,
@@ -2555,13 +2583,22 @@ function getLevelChoices(state, scene, item) {
     label: fill((bespoke && bespoke[st.key]) || tplFor(st)),
     stance: st.name,
   }));
-  // BETA-2: the three displayed difficulties — three consecutive numbers.
-  if (state.betaVersion === 2) {
+  // BETA-2 / BETA-3: three stance modifiers on the same underlying check.
+  // Beta 2 displays difficulty (lower = easier); Beta 3 displays chances =
+  // 10 - difficulty (higher = easier), and power-ups as +1 chance on that one
+  // stance. Internal difficulties are untouched so probabilities never move.
+  if (isB2Family(state)) {
     const info = beta2ActionInfo(state, scene, item);
     const pu = powerUpList(state.lekPowerUps);
     options.forEach((o, i) => {
-      o.difficulty = info.difficulties[i];
-      o.powerUp = { ...pu[i], difficulty: info.difficulties[i] - 1, label: pu[i].count > 0 ? pu[i].label : pu[i].name };
+      if (state.betaVersion === 3) {
+        const chance = 10 - info.difficulties[i];
+        o.chance = chance;
+        o.powerUp = { ...pu[i], chance: chance + 1, bonus: 1, label: pu[i].count > 0 ? pu[i].label : pu[i].name };
+      } else {
+        o.difficulty = info.difficulties[i];
+        o.powerUp = { ...pu[i], difficulty: info.difficulties[i] - 1, label: pu[i].count > 0 ? pu[i].label : pu[i].name };
+      }
     });
   }
   return options;
@@ -2588,6 +2625,10 @@ function buildLevelProps(state, env) {
     stages: (q.stages || []).map((s, i) => ({
       id: s.id,
       objective: s.objective || '',
+      // 2026-12-24 tweak: the logbook shows what the player HAS (done-stage
+      // memories), never upcoming stage objectives — those read as a spoiler
+      // checklist and remove the clue-assembly mechanic.
+      memory: s.afterLine || s.bubble || '',
       done: i < stageIdx,
       current: i === stageIdx,
       gateTurns: !!s.gateTurns,
@@ -2650,7 +2691,7 @@ function buildLevelProps(state, env) {
   // that FRC and Lek are symmetric players. People are containers (badge rows
   // of what they carry); inanimate containers hold the scene objects; Lek
   // rides in a fixed footer, his pockets the only other selectable things.
-  if (state.betaVersion === 2 && ['playerMove', 'charTurn', 'result', 'choices'].includes(state.lvlPhase)) {
+  if (isB2Family(state) && ['playerMove', 'charTurn', 'result', 'choices'].includes(state.lvlPhase)) {
     // Badges read their single `location` from the canonical map; container
     // contents come from getContents() scanning all item records.
     const loc = getItemLocations(state);
@@ -2687,6 +2728,13 @@ function buildLevelProps(state, env) {
       objects: objectsIn('char_lek'),
     }, state);
     p.move.powerUps = powerUpList(state.lekPowerUps);
+    if (state.betaVersion === 3) {
+      // Grayed-out power-up badges for Lek's inventory footer. Kept out of
+      // objects/objectIds/locations so they can never be picked for actions.
+      p.move.footer.powerUps = powerUpList(state.lekPowerUps).map((x) => ({
+        id: x.id, name: x.label, count: x.count, stance: x.stance, bonus: 1, isPowerUp: true,
+      }));
+    }
     p.move.sceneCards = p.move.containers.map((c) => ({ id: c.id, kind: c.kind, name: c.name, picture: c.picture, description: c.description || '' }));
     p.move.inventoryCards = p.move.footer.objects.map((o) => ({ ...o, kind: 'object' }));
     p.move.keepsakeIds = [];
@@ -2705,8 +2753,8 @@ function buildLevelProps(state, env) {
       item: state.lvlSelectedItem,
       itemName: (objs[state.lvlSelectedItem] || {}).name,
       options: getLevelChoices(state, state.lvlSelectedScene, state.lvlSelectedItem),
-      breakdown: (state.betaVersion === 2 ? beta2ActionInfo(state, state.lvlSelectedScene, state.lvlSelectedItem).breakdown : null),
-      powerUps: state.betaVersion === 2 ? powerUpList(state.lekPowerUps) : [],
+      breakdown: (isB2Family(state) ? (state.betaVersion === 3 ? { ...beta2ActionInfo(state, state.lvlSelectedScene, state.lvlSelectedItem).breakdown, beta3: true } : beta2ActionInfo(state, state.lvlSelectedScene, state.lvlSelectedItem).breakdown) : null),
+      powerUps: isB2Family(state) ? powerUpList(state.lekPowerUps) : [],
     };
   }
   if (state.lvlPhase === 'result' && state.lvlResult) {
@@ -2721,7 +2769,7 @@ function buildLevelProps(state, env) {
       won: (state.lvlQuestStage || 0) >= stages.length && stages.length > 0,
       // 2026-12-15: the continue button names whose move comes NEXT.
       resultSource: state.lvlResultSource,
-      powerUpAward: state.betaVersion === 2 ? (state.lvlLastPowerUpAward || null) : null,
+      powerUpAward: isB2Family(state) ? (state.lvlLastPowerUpAward || null) : null,
     };
   }
   if (state.lvlPhase === 'won') {
@@ -2734,7 +2782,7 @@ function buildLevelProps(state, env) {
     const reward = (rewardId && objs[rewardId]) || null;
     const allObjs = allLevelObjects(state);
     const stances = state.lekStances || {};
-    if (state.betaVersion === 2) {
+    if (isB2Family(state)) {
       p.won = {
         headline: finalStage.bubble || null,
         reward: null,
@@ -2765,16 +2813,16 @@ function buildLevelProps(state, env) {
       // container will ever hold, while the row badges only show what is
       // visible now — the two must agree, so the same visibility gate
       // (sceneObjectIds) filters both.
-      const idsNow = state.betaVersion === 2 ? getContentsIds(state, ctnExp.id) : null;
+      const idsNow = isB2Family(state) ? getContentsIds(state, ctnExp.id) : null;
       const visibleNow = new Set(sceneObjectIds(state));
-      const listIds = state.betaVersion === 2 ? idsNow : (ctnExp.objectIds || []).filter((oid) => objs[oid] && visibleNow.has(oid));
+      const listIds = isB2Family(state) ? idsNow : (ctnExp.objectIds || []).filter((oid) => objs[oid] && visibleNow.has(oid));
       p.expanded = {
         name: ctnExp.name, picture: ctnExp.picture || null, description: ctnExp.description || '',
         isContainer: true,
-        hiddenCount: state.betaVersion === 2 ? 0 : (ctnExp.objectIds || []).filter((oid) => objs[oid] && !visibleNow.has(oid)).length,
+        hiddenCount: isB2Family(state) ? 0 : (ctnExp.objectIds || []).filter((oid) => objs[oid] && !visibleNow.has(oid)).length,
         inventory: listIds
           .filter((oid) => objs[oid])
-          .map((oid) => ({ id: oid, location: state.betaVersion === 2 ? getItemLocation(state, oid) : undefined, name: objs[oid].name, picture: objs[oid].picture, description: objs[oid].description || '' })),
+          .map((oid) => ({ id: oid, location: isB2Family(state) ? getItemLocation(state, oid) : undefined, name: objs[oid].name, picture: objs[oid].picture, description: objs[oid].description || '' })),
       };
     } else if (all[state.lvlExpanded]) {
       p.expanded = { name: all[state.lvlExpanded].name, picture: all[state.lvlExpanded].picture, description: all[state.lvlExpanded].description || '' };
@@ -2802,8 +2850,9 @@ function buildLevelProps(state, env) {
   // BETA-2 turn symmetry: the header states whose move it is, and the FRC's
   // move is highlighted in the scene exactly like the player's (same ring
   // colors) — the two are symmetric players.
-  if (state.betaVersion === 2) {
+  if (isB2Family(state)) {
     p.beta2 = true;
+    if (state.betaVersion === 3) p.beta3 = true;
     p.whoseTurn = (state.lvlPhase === 'charTurn' || state.lvlPhase === 'quiz' ||
       (state.lvlPhase === 'result' && state.lvlResultSource === 'frc')) ? 'frc' : 'lek';
     // The header names her, never the role: "Note's move", not "FRC's move".
@@ -2840,7 +2889,7 @@ function buildLevelProps(state, env) {
 // probabilistic pass. World effects are the visible record: objects move
 // between scene/pockets/characters, descriptions rewrite, the log ticks.
 function completeCurrentStage(state, stage, stageIdx, stages, L, upd) {
-  if (state.betaVersion === 2) {
+  if (isB2Family(state)) {
     const world = stage.world || {};
     const locations = { ...getItemLocations(state) };
     const valid = validContainerIds(state);
@@ -3096,15 +3145,18 @@ Object.assign(Handlers, {
     if (state.currentView !== 'level' || state.lvlPhase !== 'playerMove') return {};
     const lvlSelectedScene = state.lvlSelectedScene === id ? null : id;
     // BETA-2: selecting the second half of the pair opens the drawer at once.
-    if (state.betaVersion === 2 && lvlSelectedScene && state.lvlSelectedItem) {
+    if (isB2Family(state) && lvlSelectedScene && state.lvlSelectedItem) {
       return { lvlSelectedScene, lvlPhase: 'choices' };
     }
     return { lvlSelectedScene };
   },
   onSelectInventoryCard: (state, env, id) => {
     if (state.currentView !== 'level' || state.lvlPhase !== 'playerMove') return {};
+    // Beta 3 shows power-ups in Lek's footer inventory grayed out — even a
+    // stray programmatic call must never select one for an action.
+    if (state.betaVersion === 3 && POWER_UP_OBJECTS.some((pu) => pu.id === id)) return {};
     const lvlSelectedItem = state.lvlSelectedItem === id ? null : id;
-    if (state.betaVersion === 2 && state.lvlSelectedScene && lvlSelectedItem) {
+    if (isB2Family(state) && state.lvlSelectedScene && lvlSelectedItem) {
       return { lvlSelectedItem, lvlPhase: 'choices' };
     }
     return { lvlSelectedItem };
@@ -3135,7 +3187,7 @@ Object.assign(Handlers, {
     if (state.currentView !== 'level') return {};
     // BETA-2: closing the drawer deselects — at most one half stays selected,
     // so the player can immediately re-pair.
-    if (state.betaVersion === 2) {
+    if (isB2Family(state)) {
       return { lvlPhase: 'playerMove', lvlSelectedScene: null, lvlSelectedItem: null };
     }
     return { lvlPhase: 'playerMove' };
@@ -3162,7 +3214,7 @@ Object.assign(Handlers, {
     const stance = LEK_STANCES[stanceIdx].key;
     const lekStances = { ...(state.lekStances || {}), [stance]: ((state.lekStances || {})[stance] || 0) + 1 };
 
-    if (state.betaVersion === 2) {
+    if (isB2Family(state)) {
       // Power-up button: requires a copy of that stance's object. If none,
       // do nothing at all (button is disabled in UI; guard here too).
       const puCounts = { give: 0, keep: 0, work: 0, ...(state.lekPowerUps || {}) };
@@ -3210,24 +3262,50 @@ Object.assign(Handlers, {
       // 2026-12-21 item 3: the penalty object never blocks and never requires
       // waiting. It adds difficulty where it sits; the FRC's scripted moves
       // shift it among stage targets, making one task harder and another easier.
+      // 2026-12-24 tweak: the narration is content-driven (per-location penalty
+      // objects carry their own `penaltyLine` template with {holder}/{frc}
+      // slots); the engine falls back to a generic truthful line.
       if (info.penaltyIds && info.penaltyIds.length) {
         const holderName = (chars[scene] || {}).name || (containerRecord(state, scene) || {}).name || 'the soi';
         const frcWho = (L.frc && chars[L.frc]) ? chars[L.frc].name : 'the other player';
+        const penRec = objs[info.penaltyIds[0]] || {};
+        const tpl = penRec.penaltyLine
+          || `${penRec.name ? penRec.name.charAt(0).toUpperCase() + penRec.name.slice(1) : 'The distracting thing'} is with ${holderName} tonight, and working around it runs 1 point harder while it sits there — never impossible. ${frcWho} shifts it around on their turns, so its −1 lands on different tasks from round to round. Try again, or try another stance.`;
         return {
           ...upd, lvlPhase: 'result',
           lvlResult: {
             speaker: null,
-            line: `The buzzing charger bank is with ${holderName}, and its hum throws the timing off — work there runs 1 point harder while it sits there, never impossible. ${frcWho} moves it around on their turns, so its −1 lands on different tasks from round to round. Try again, or try another stance.`,
+            line: tpl.replace('{holder}', holderName).replace('{frc}', frcWho),
             bubble: '',
           },
           lvlResultSource: 'lek',
         };
       }
-      return {
-        ...upd, lvlPhase: 'result',
-        lvlResult: { speaker: null, line: 'Nothing comes of it. The soi holds its breath and lets the moment pass.', bubble: '' },
-        lvlResultSource: 'lek',
-      };
+      // 2026-12-24 tweak: a failed roll now delivers the escalating clue tier
+      // for the CURRENT stage (beta-1 parity): the first miss names the world
+      // target, further misses name the inventory item. The clue is spoken in
+      // the result line AND kept in the logbook, so the quest pair is ASSEMBLED
+      // from gathered clues instead of read off the quest summary.
+      {
+        const st = info.stage;
+        const n = state.lvlStageAttempts || 0;
+        const tier = Math.min(n, 1); // 0 -> item clue, 1+ -> target clue (beta-1 convention)
+        const clue = st ? ((st.clues || [])[tier] || st.objective) : null;
+        if (clue) {
+          const clues = [...(state.lvlQuestClues || [])];
+          if (!clues.includes(clue)) clues.push(clue);
+          return {
+            ...upd, lvlStageAttempts: n + 1, lvlQuestClues: clues, lvlPhase: 'result',
+            lvlResult: { speaker: chars[scene] ? scene : null, line: clue, bubble: '' },
+            lvlResultSource: 'lek',
+          };
+        }
+        return {
+          ...upd, lvlPhase: 'result',
+          lvlResult: { speaker: null, line: 'Nothing comes of it. The soi holds its breath and lets the moment pass.', bubble: '' },
+          lvlResultSource: 'lek',
+        };
+      }
     }
 
     const upd = { lvlSelectedScene: null, lvlSelectedItem: null, lekStances };
@@ -3310,4 +3388,4 @@ Object.assign(Handlers, {
   onLevelHome: (state, env) => Handlers.onLevelLeave(state, env),
 });
 
-export { POWER_UP_OBJECTS, drawPowerUpCount, getContents, getItemLocations, getItemLocation, getLevel, levelObjects, beta2ActionInfo, getProps, Handlers, sm2Schedule, generateCards, shuffleArray, mergeStats, getMostOverdueCardInfo, getNextEpisodeInfo, formatDueDate, getCardDueDate, getNextEpisode, getQuizCardForTag, countDueCardsInEpisode, normalizeLine, getActTags, getVirtualAct, getVirtualActCount, getTotalVirtualActs, getActAtIndex, daysSinceEpochLocal, chooseLevelTurn, pickLevelQuizCard, getLevelChoices, episodeTags, turnTagUrgency, tagHasDueCard, tagHasNewCard, startLevelState };
+export { POWER_UP_OBJECTS, drawPowerUpCount, isB2Family, getContents, getItemLocations, getItemLocation, getLevel, levelObjects, beta2ActionInfo, getProps, Handlers, sm2Schedule, generateCards, shuffleArray, mergeStats, getMostOverdueCardInfo, getNextEpisodeInfo, formatDueDate, getCardDueDate, getNextEpisode, getQuizCardForTag, countDueCardsInEpisode, normalizeLine, getActTags, getVirtualAct, getVirtualActCount, getTotalVirtualActs, getActAtIndex, daysSinceEpochLocal, chooseLevelTurn, pickLevelQuizCard, getLevelChoices, episodeTags, turnTagUrgency, tagHasDueCard, tagHasNewCard, startLevelState };

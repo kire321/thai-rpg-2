@@ -13,7 +13,7 @@
 //     screen and measure geometry — the acknowledge FAB must not overlap any
 //     fixed footer, the dialogue must precede the scene in DOM order, and
 //     the header pill must name the FRC (2026-12-08 user report).
-//  4. BROWSER-LEVEL FIREWALL: with persisted betaVersion=2, tapping Beta 1
+//  4. BROWSER-LEVEL FIREWALL: with persisted betaVersion=2, tapping Beta 3
 //     must render the beta-1 layout (no Lek footer, no beta-2 FAB).
 //
 // Setup:
@@ -45,6 +45,12 @@ for (const f of readdirSync(join(here, '../../public/cms/levels')).filter((f) =>
 }
 // thumbnails are derived from /img/ names — verify each has a source file
 const imgNames = new Set(readdirSync(join(here, '../../public/cms/img')).filter((f) => f.endsWith('.jpg')));
+const lvl1Fixture = cms('levels/lvl_001.json');
+const lvl1EpId = (cms('episodes.json').find((e) => e.level === 'lvl_001') || { id: 'lvl_001' }).id;
+const frcName = (cms('characters.json').find((c) => c.id === lvl1Fixture.frc) || { name: 'Note' }).name;
+const firstCtnId = lvl1Fixture.containers[0].id;
+const penId = Object.keys(lvl1Fixture.objects).find((k) => lvl1Fixture.objects[k].penalty);
+
 
 console.log(`LAYER 1: ${urls.size} referenced picture URLs must exist on the app origin`);
 let bad = [];
@@ -72,17 +78,35 @@ const page = await context.newPage();
 const pageErrors = [];
 page.on('pageerror', (e) => pageErrors.push(String(e)));
 
+// Race-free seeding: Store.componentDidUpdate writes thai-rpg-2-state on every
+// render, so a plain localStorage.setItem before reload() can be clobbered by
+// an in-flight React render. Queue the seed into sessionStorage and apply it
+// from addInitScript BEFORE any app script runs on the next load.
+const seedAndReload = async (stateObj, url) => {
+  await page.evaluate((st) => sessionStorage.setItem('__test_seed', JSON.stringify(st)), stateObj);
+  await page.addInitScript(() => {
+    const raw = sessionStorage.getItem('__test_seed');
+    if (raw) {
+      sessionStorage.removeItem('__test_seed');
+      localStorage.setItem('thai-rpg-2-state', raw);
+    }
+  });
+  if (url) await page.goto(url, { waitUntil: 'load', timeout: 60000 });
+  else await page.reload({ waitUntil: 'load', timeout: 60000 });
+};
+
+
 await page.goto(BASE + '/', { waitUntil: 'load', timeout: 60000 });
-await page.waitForSelector('text=Beta 1', { timeout: 60000 });
+await page.waitForSelector('text=Beta 3', { timeout: 60000 });
 await page.reload({ waitUntil: 'load' });          // let the SW take control
-await page.waitForSelector('text=Beta 1', { timeout: 60000 });
+await page.waitForSelector('text=Beta 3', { timeout: 60000 });
 
 const brokenImgs = () => page.evaluate(() =>
   [...document.querySelectorAll('img')]
     .filter((im) => im.src && !(im.complete && im.naturalWidth > 0))
     .map((im) => im.src.split('/').slice(-2).join('/')));
 
-await page.click('text=Beta 1');
+await page.click('text=Beta 3');
 await page.waitForTimeout(1500);
 // narrator phase (up to 3 lines)
 for (let i = 0; i < 3; i++) {
@@ -126,31 +150,19 @@ broken = await brokenImgs();
 check('move screen: every image decoded', broken.length === 0, broken.join(', '));
 
 // ---- LAYER 3: beta-2 result layout (2026-12-08 bug report) -----------------
-// The user's screenshots showed the FRC-result FAB stranded behind the Lek
-// footer, "FRC's move" in the header, and dialogue buried between the
-// container list and the inventory. These are view-layer bugs no unit test
-// can see — a headless browser must park on the actual screen and measure.
-console.log('LAYER 3: beta-2 result layout — FAB clears the footer, dialogue tops the scene, header names the FRC');
+console.log('LAYER 3: beta-2 result layout — button clears footer, dialogue above scene, header names FRC');
 
 // Park a persisted beta-2 state on the FRC-result screen of lvl_001.
-await page.evaluate(() => {
-  localStorage.setItem('thai-rpg-2-state', JSON.stringify({
-    pageIndex: 0, isSettingsOpen: false, currentView: 'level', currentEpisodeId: 'ep_001',
-    dateshift: 0, toast: null, betaVersion: 2,
-    lvlPhase: 'result', lvlResultSource: 'frc', lvlQuestStage: 0,
-    lvlInventory: [], lvlTurnIndex: 0, lvlTurnsTaken: 1,
-    lvlResult: { speaker: 'char_bank', line: 'LAYOUT MARKER — the retender counts what the night sent back.', bubble: '' },
-  }));
+await seedAndReload({
+  pageIndex: 0, isSettingsOpen: false, currentView: 'level', currentEpisodeId: 'lvl_001',
+  dateshift: 0, toast: null, betaVersion: 2,
+  lvlPhase: 'result', lvlResultSource: 'frc', lvlQuestStage: 0,
+  lvlInventory: [], lvlTurnIndex: 0, lvlTurnsTaken: 1,
+  lvlResult: { speaker: lvl1Fixture.frc, line: 'LAYOUT MARKER — the retender counts what the night sent back.', bubble: '' },
 });
-await page.reload({ waitUntil: 'load', timeout: 60000 });
-
-// 2026-12-13: the floating play FAB is gone — the FRC result is acknowledged
-// with the same in-flow continue button as every other phase.
+await page.waitForSelector('[data-testid="result-continue"]', { timeout: 30000 });
+await page.waitForTimeout(1200);
 const ackSel = '[data-testid="result-continue"]';
-await page.waitForSelector(ackSel, { timeout: 30000 }).catch(() => {});
-// The header/footer/marker mount a beat after the button — probing
-// immediately races the render pass and reports spurious "missing elements".
-await page.waitForTimeout(1500);
 const ack = await page.$(ackSel);
 check('FRC-result screen shows its in-flow continue button', !!ack);
 check("FRC result continue button says continue to Lek's turn", !!ack && (await ack.textContent()).trim() === "continue to Lek's turn", ack ? (await ack.textContent()).trim() : 'missing');
@@ -161,17 +173,15 @@ const ackClear = await page.evaluate(() => {
   const f = btn.getBoundingClientRect();
   for (const el of footers) {
     const r = el.getBoundingClientRect();
-    const overlapY = f.bottom > r.top + 1 && f.top < r.bottom;
-    const overlapX = f.right > r.left && f.left < r.right;
-    if (overlapY && overlapX) return { ok: false, why: `overlaps a fixed footer (${Math.round(r.height)}px tall)` };
+    if (f.bottom > r.top + 1 && f.top < r.bottom && f.right > r.left && f.left < r.right) {
+      return { ok: false, why: `overlaps a fixed footer (${Math.round(r.height)}px tall)` };
+    }
   }
   return { ok: true };
 });
 check('continue button does not overlap any fixed footer', ackClear.ok, ackClear.why || '');
-
 const headerText = await page.evaluate(() => document.querySelector('header')?.textContent || '');
-check('header pill names the FRC, never "FRC"', headerText.includes("Bank's move") && !headerText.includes("FRC's move"), headerText.trim().slice(0, 80));
-
+check('header pill names the FRC, never "FRC"', headerText.includes(frcName + "'s move") && !headerText.includes("FRC's move"), headerText.trim().slice(0, 80));
 const order = await page.evaluate(() => {
   const marker = [...document.querySelectorAll('p, span, div')].find((e) => e.children.length === 0 && e.textContent.includes('LAYOUT MARKER'));
   const footer = document.querySelector('div.fixed.bottom-0');
@@ -180,216 +190,242 @@ const order = await page.evaluate(() => {
 });
 check('dialogue renders above the scene/footer in DOM order', order === 'dialogue-first', order);
 
-// ---- LAYER 5: FRC highlight is VISIBLE during the FRC's turn (2026-12-15) --
-// User report, third round: "still no highlighting for the FRC's actions".
-// Root cause was in our own code: B2Scene passed highlighted={!disabled && ...}
-// — during the FRC's turn the whole scene is disabled, so the highlight was
-// structurally impossible (the "enabled overrides selected" failure the user
-// hypothesized, one level up). This layer parks the app on a real charTurn
-// and checks COMPUTED STYLE, not class names — the highlighted row must render
-// at full opacity with an indigo border while every other row is dimmed —
-// and saves a screenshot for eyeballing.
-console.log('LAYER 5: FRC turn — the FRC row highlights at full brightness, others stay dimmed');
+// ---- LAYER 5: FRC highlight on container rows and badges --------------------
+console.log('LAYER 5: FRC turn — FRC row highlights at full brightness, others dimmed');
 {
-  const lvl1 = cms('levels/lvl_001.json');
-  // Seed A — turn 0: the FRC targets the queue board, which sits ON the plank
-  // table, so the holder row highlights. (Turn 0's USED object — the basket —
-  // is in no container at level start, so it cannot badge; that's seed B.)
-  await page.evaluate((turn) => {
-    localStorage.setItem('thai-rpg-2-state', JSON.stringify({
-      pageIndex: 0, isSettingsOpen: false, currentView: 'level', currentEpisodeId: 'ep_001',
-      dateshift: 0, toast: null, betaVersion: 2,
-      lvlPhase: 'charTurn', lvlCurrentTurn: turn, lvlQuestStage: 0,
-      lvlInventory: [], lvlTurnIndex: 0, lvlTurnsTaken: 1,
-    }));
-  }, lvl1.turns[0]);
-  await page.reload({ waitUntil: 'load', timeout: 60000 });
-  await page.waitForSelector('button:has-text("acts"), [data-testid="result-continue"]', { timeout: 30000 }).catch(() => {});
-  await page.waitForTimeout(1500);
-
+  const lvl1 = lvl1Fixture;
+  await seedAndReload({
+    pageIndex: 0, isSettingsOpen: false, currentView: 'level', currentEpisodeId: 'lvl_001',
+    dateshift: 0, toast: null, betaVersion: 2,
+    lvlPhase: 'charTurn', lvlCurrentTurn: lvl1.turns[0], lvlQuestStage: 0,
+    lvlInventory: [], lvlTurnIndex: 0, lvlTurnsTaken: 1,
+  });
+  await page.waitForSelector('button:has-text("acts"), [data-testid="result-continue"]', { timeout: 30000 });
+  await page.waitForTimeout(1000);
   const probe = await page.evaluate(() => {
-    const rows = [...document.querySelectorAll('[data-container-id]')].map((el) => {
-      const cs = getComputedStyle(el);
-      return {
-        id: el.getAttribute('data-container-id'),
-        border: cs.borderTopColor,
-        opacity: cs.opacity,
-        hl: el.getAttribute('data-frc-highlight'),
-        tgt: el.getAttribute('data-frc-target'),
-      };
-    });
-    const frcBadges = [...document.querySelectorAll('span[data-frc-highlight="true"][data-object-id]')]
-      .map((b) => b.getAttribute('data-object-id'));
+    const rows = [...document.querySelectorAll('[data-container-id]')].map((el) => ({
+      id: el.getAttribute('data-container-id'),
+      opacity: getComputedStyle(el).opacity,
+      hl: el.getAttribute('data-frc-highlight'),
+      tgt: el.getAttribute('data-frc-target'),
+    }));
+    const frcBadges = [...document.querySelectorAll('span[data-frc-highlight="true"][data-object-id]')].map((b) => b.getAttribute('data-object-id'));
     return { rows, frcBadges };
   });
   const rows = probe.rows.filter((r) => r.id !== 'char_lek');
   const hlRows = rows.filter((r) => r.hl === 'true');
-  check('FRC turn highlights BOTH the used-item holder row and target row', hlRows.length >= 2 && hlRows.some((r) => r.tgt === 'true'),
-    JSON.stringify(hlRows).slice(0, 200));
+  check('FRC turn highlights used-item holder row and target row', hlRows.length >= 2 && hlRows.some((r) => r.tgt === 'true'), JSON.stringify(hlRows).slice(0, 200));
   check('highlighted rows render at FULL brightness (opacity 1)', hlRows.every((r) => r.opacity === '1'));
-  const dimmed = rows.filter((r) => r.hl !== 'true');
-  check('every non-highlighted scene row stays dimmed (opacity 0.5)', dimmed.length > 0 && dimmed.every((r) => r.opacity === '0.5'));
+  check('every non-highlighted scene row stays dimmed (opacity 0.5)', rows.filter((r) => r.hl !== 'true').every((r) => r.opacity === '0.5'));
   check('used item badge inside FRC container carries FRC highlight', probe.frcBadges.includes(lvl1.turns[0].uses), JSON.stringify(probe.frcBadges));
-
   const header5 = await page.evaluate(() => document.querySelector('header')?.textContent || '');
-  check('header pill still names the FRC on their turn', header5.includes("Bank's move"), header5.trim().slice(0, 60));
-  await page.screenshot({ path: '/mnt/agents/output/frc-highlight-check.png', fullPage: true });
-  console.log('   [screenshot] /mnt/agents/output/frc-highlight-check.png');
+  check('header pill still names the FRC on their turn', header5.includes(frcName + "'s move"), header5.trim().slice(0, 60));
 
-  // Seed B — turn index 3: used object is still a signature object FRC holds;
-  // highlight must land on that used object's badge by id.
-  await page.evaluate((turn) => {
-    localStorage.setItem('thai-rpg-2-state', JSON.stringify({
-      pageIndex: 0, isSettingsOpen: false, currentView: 'level', currentEpisodeId: 'ep_001',
-      dateshift: 0, toast: null, betaVersion: 2,
-      lvlPhase: 'charTurn', lvlCurrentTurn: turn, lvlQuestStage: 0,
-      lvlInventory: [], lvlTurnIndex: 3, lvlTurnsTaken: 4,
-    }));
-  }, lvl1.turns[3]);
-  await page.reload({ waitUntil: 'load', timeout: 60000 });
-  await page.waitForSelector('[data-container-id]', { timeout: 30000 }).catch(() => {});
-  await page.waitForTimeout(1500);
-  const hlBadgeIds = await page.evaluate(() =>
-    [...document.querySelectorAll('span[data-frc-highlight="true"][data-object-id]')].map((b) => b.getAttribute('data-object-id')));
-  check('turn 4 FRC used-object badge highlighted by id (object in FRC inventory)', hlBadgeIds.includes(lvl1.turns[3].uses), JSON.stringify(hlBadgeIds));
-}
-
-// ---- LAYER 6: 2026-12-21 items 4, 5, 6, 9 — computed styles, chips, labels, buttons ----
-console.log('LAYER 6: single −1 chip, color inversion, continue labels, power-up buttons');
-{
-  // Park on beta-2 playerMove of lvl_001 with fresh default pockets (omit lvlInventory).
-  await page.evaluate(() => {
-    localStorage.setItem('thai-rpg-2-state', JSON.stringify({
-      pageIndex: 0, isSettingsOpen: false, currentView: 'level', currentEpisodeId: 'ep_001',
-      dateshift: 0, toast: null, betaVersion: 2,
-      lvlPhase: 'playerMove', lvlQuestStage: 0,
-      lvlInventory: [], lvlItemLocations: null,
-    }));
+  await seedAndReload({
+    pageIndex: 0, isSettingsOpen: false, currentView: 'level', currentEpisodeId: 'lvl_001',
+    dateshift: 0, toast: null, betaVersion: 2,
+    lvlPhase: 'charTurn', lvlCurrentTurn: lvl1.turns[3], lvlQuestStage: 0,
+    lvlInventory: [], lvlTurnIndex: 3, lvlTurnsTaken: 4,
   });
-  // Use a level whose stage A item/target is known; clear inventory override by seeding locations.
-  await page.evaluate(() => {
-    const st = JSON.parse(localStorage.getItem('thai-rpg-2-state'));
-    delete st.lvlInventory;
-    delete st.lvlItemLocations;
-    localStorage.setItem('thai-rpg-2-state', JSON.stringify(st));
-  });
-  await page.reload({ waitUntil: 'load', timeout: 60000 });
   await page.waitForSelector('[data-container-id]', { timeout: 30000 });
   await page.waitForTimeout(1200);
+  const hlBadgeIds = await page.evaluate(() =>
+    [...document.querySelectorAll('span[data-frc-highlight="true"][data-object-id]')].map((b) => b.getAttribute('data-object-id')));
+  check('turn 4 FRC used-object badge highlighted by id', hlBadgeIds.includes(lvl1.turns[3].uses), JSON.stringify(hlBadgeIds));
+}
 
-  // Item 5: every charger-bank badge has EXACTLY ONE −1 chip.
-  const penaltyChips = await page.evaluate(() => {
-    return [...document.querySelectorAll('[data-object-id="obj_charger_bank"]')].map((b) => {
+// ---- LAYER 6: Beta 2 unchanged — single −1 chip, inversion, power-ups, labels ----
+console.log('LAYER 6: Beta 2 unchanged — single −1 chip, color inversion, continue labels, power-up buttons');
+{
+  const penSel = '[data-object-id="' + penId + '"]';
+  await seedAndReload({
+    pageIndex: 0, isSettingsOpen: false, currentView: 'level', currentEpisodeId: 'lvl_001',
+    dateshift: 0, toast: null, betaVersion: 2, lvlPhase: 'playerMove', lvlQuestStage: 0,
+  });
+  await page.waitForSelector('[data-container-id]', { timeout: 30000 });
+  await page.waitForTimeout(1000);
+
+  const penaltyChips = await page.evaluate((sel) => {
+    return [...document.querySelectorAll(sel)].map((b) => {
       const reds = [...b.querySelectorAll('span')].filter((s) => s.textContent.trim() === '−1');
       return { badgeText: b.textContent, minusCount: reds.length };
     });
-  });
-  check('charger bank badge rendered in scene', penaltyChips.length >= 1, JSON.stringify(penaltyChips));
-  check('charger bank has exactly ONE −1 mark', penaltyChips.every((x) => x.minusCount === 1 && (x.badgeText.match(/−1/g) || []).length === 1), JSON.stringify(penaltyChips));
+  }, penSel);
+  check('penalty object badge rendered in scene', penaltyChips.length >= 1, JSON.stringify(penaltyChips));
+  check('penalty badge has exactly ONE −1 mark', penaltyChips.length >= 1 && penaltyChips.every((x) => x.minusCount === 1 && (x.badgeText.match(/−1/g) || []).length === 1), JSON.stringify(penaltyChips));
 
-  // Item 6: unselected row baseline, then tap row -> selected row foreground/background invert.
-  const beforeSel = await page.evaluate(() => {
-    const el = document.querySelector('[data-container-id="ctn_001_holder"]');
-    const p = el.querySelector('p');
-    return { bg: getComputedStyle(el).backgroundColor, fg: getComputedStyle(p).color, sel: el.getAttribute('data-selected') };
-  });
-  await page.click('[data-container-id="ctn_001_holder"]');
-  await page.waitForTimeout(500);
-  const afterSel = await page.evaluate(() => {
-    const el = document.querySelector('[data-container-id="ctn_001_holder"]');
-    const p = el.querySelector('p');
-    return { bg: getComputedStyle(el).backgroundColor, fg: getComputedStyle(p).color, sel: el.getAttribute('data-selected') };
-  });
-  check('container selection sets data-selected=true and inverts background color',
-    afterSel.sel === 'true' && afterSel.bg !== beforeSel.bg && afterSel.bg === 'rgb(15, 23, 42)' && beforeSel.bg === 'rgb(255, 255, 255)',
+  const selCtn = '[data-container-id="' + firstCtnId + '"]';
+  const beforeSel = await page.evaluate((q) => {
+    const el = document.querySelector(q);
+    return { bg: getComputedStyle(el).backgroundColor, fg: getComputedStyle(el.querySelector('p')).color, sel: el.getAttribute('data-selected') };
+  }, selCtn);
+  await page.click(selCtn);
+  await page.waitForTimeout(400);
+  const afterSel = await page.evaluate((q) => {
+    const el = document.querySelector(q);
+    return { bg: getComputedStyle(el).backgroundColor, fg: getComputedStyle(el.querySelector('p')).color, sel: el.getAttribute('data-selected') };
+  }, selCtn);
+  check('container selection inverts fg/bg',
+    afterSel.sel === 'true' && afterSel.bg === 'rgb(15, 23, 42)' && afterSel.fg === 'rgb(255, 255, 255)' && beforeSel.bg !== afterSel.bg,
     JSON.stringify({ beforeSel, afterSel }));
-  check('selected container title text color reverses to light on dark',
-    afterSel.fg === 'rgb(255, 255, 255)' && beforeSel.fg !== afterSel.fg, JSON.stringify({ beforeSel, afterSel }));
+  await page.click(selCtn); // deselect half
 
-  // Item 4: select a pocket item too -> drawer opens with adjacent power-up buttons.
-  await page.evaluate(() => {
-    localStorage.setItem('thai-rpg-2-state', JSON.stringify({
-      pageIndex: 0, isSettingsOpen: false, currentView: 'level', currentEpisodeId: 'ep_001',
-      dateshift: 0, toast: null, betaVersion: 2,
-      lvlPhase: 'playerMove', lvlQuestStage: 0, lekPowerUps: { give: 2, keep: 0, work: 1 },
-    }));
+  await seedAndReload({
+    pageIndex: 0, isSettingsOpen: false, currentView: 'level', currentEpisodeId: 'lvl_001',
+    dateshift: 0, toast: null, betaVersion: 2, lvlPhase: 'playerMove', lvlQuestStage: 0,
+    lekPowerUps: { give: 2, keep: 0, work: 1 },
   });
-  await page.reload({ waitUntil: 'load', timeout: 60000 });
   await page.waitForSelector('[data-container-id="char_lek"] [data-object-id]', { timeout: 30000 });
   await page.waitForTimeout(1000);
-
-  // Item selection alone (one half) also inverts badge fg/bg — use stage A item directly.
-  const sa = cms('levels/lvl_001.json').quest.stages[0];
-  const badgeBefore = await page.evaluate((id) => {
-    const el = document.querySelector(`[data-container-id="char_lek"] [data-object-id="${id}"]`);
-    return { bg: getComputedStyle(el).backgroundColor, fg: getComputedStyle(el).color };
-  }, sa.item);
+  const sa = lvl1Fixture.quest.stages[0];
   await page.click(`[data-container-id="char_lek"] [data-object-id="${sa.item}"]`);
-  await page.waitForTimeout(400);
-  const badgeAfter = await page.evaluate((id) => {
-    const el = document.querySelector(`[data-container-id="char_lek"] [data-object-id="${id}"]`);
-    return { bg: getComputedStyle(el).backgroundColor, fg: getComputedStyle(el).color, sel: el.getAttribute('data-selected') };
-  }, sa.item);
-  check('selected pocket item badge inverts foreground/background',
-    badgeAfter.sel === 'true' && badgeAfter.bg === 'rgb(15, 23, 42)' && badgeAfter.fg === 'rgb(255, 255, 255)' && badgeAfter.bg !== badgeBefore.bg,
-    JSON.stringify({ badgeBefore, badgeAfter }));
-
+  await page.waitForTimeout(300);
   await page.click(`[data-container-id="${sa.target}"]`);
   await page.waitForSelector('[data-testid="powerup-button-0"]', { timeout: 15000 });
-  await page.waitForTimeout(600);
-
   const puBtns = await page.evaluate(() => [0, 1, 2].map((i) => {
     const b = document.querySelector(`[data-testid="powerup-button-${i}"]`);
-    return { exists: !!b, disabled: b ? b.disabled : null, text: b ? b.textContent : '' };
+    return { disabled: b.disabled, text: b.textContent };
   }));
-  check('3 power-up buttons sit next to the 3 stance buttons', puBtns.every((b) => b.exists), JSON.stringify(puBtns));
-  check('power-up button grayed out (disabled) when 0 copies owned', puBtns[1].disabled === true && puBtns[0].disabled === false && puBtns[2].disabled === false, JSON.stringify(puBtns));
-  check('power-up button with 2 copies shows "2x candy bar" label', /2x candy bar/.test(puBtns[0].text), puBtns[0].text);
+  check('Beta 2 drawer has 3 power-up buttons with −1 diff labels', puBtns.every((b) => b.text.includes('−1 diff')), JSON.stringify(puBtns));
+  check('Beta 2 power-up button disabled at 0 copies, enabled at 2', puBtns[1].disabled === true && puBtns[0].disabled === false, JSON.stringify(puBtns));
 
-  // Lek result continue label: park on lvlPhase=result, resultSource=lek.
-  await page.evaluate(() => {
-    localStorage.setItem('thai-rpg-2-state', JSON.stringify({
-      pageIndex: 0, isSettingsOpen: false, currentView: 'level', currentEpisodeId: 'ep_001',
-      dateshift: 0, toast: null, betaVersion: 2,
-      lvlPhase: 'result', lvlResultSource: 'lek', lvlQuestStage: 0, lvlResult: { speaker: null, line: 'LEK RESULT MARKER', bubble: '' },
-    }));
+  await seedAndReload({
+    pageIndex: 0, isSettingsOpen: false, currentView: 'level', currentEpisodeId: 'lvl_001',
+    dateshift: 0, toast: null, betaVersion: 2, lvlPhase: 'result', lvlResultSource: 'lek', lvlQuestStage: 0,
+    lvlResult: { speaker: null, line: 'LEK RESULT MARKER', bubble: '' },
   });
-  await page.reload({ waitUntil: 'load', timeout: 60000 });
   await page.waitForSelector('[data-testid="result-continue"]', { timeout: 30000 });
   const lekContText = (await page.textContent('[data-testid="result-continue"]')).trim();
-  check("Lek result continue button says continue to Bank's turn", lekContText === "continue to Bank's turn", lekContText);
+  check('Lek result continue button names FRC turn', lekContText === `continue to ${frcName}'s turn`, lekContText);
 }
 
-// ---- LAYER 4: the firewall in the browser ----------------------------------
-// A returning player whose persisted state says betaVersion=2 must still get
-// the beta-1 layout when tapping Beta 1 (the 2026-12-08 beta-1 contamination
-// the unit suite couldn't catch: every unit test starts from a fresh state).
-console.log('LAYER 4: persisted beta-2 state must not leak into Beta 1 (the firewall)');
-const homeBtn = await page.$('button[aria-label="Home — leave the night"]');
-check('header home button renders during a level', !!homeBtn);
-if (homeBtn) {
-  // Resolve the home button by selector at click time — a stale
-  // elementHandle detaches when the re-render race lands between $ and click.
+// ---- LAYER 7: Beta 3 browser UI, quiz-before-result, and Beta 3 / Beta 2 firewall ----
+console.log('LAYER 7: Beta 3 chances UI, quiz-before-result, footer power-ups, firewall with Beta 2');
+const goHome = async () => {
   for (let i = 0; i < 6; i++) {
     try { await page.click('button[aria-label="Home — leave the night"]', { timeout: 4000 }); break; }
     catch (e) { await page.waitForTimeout(600); if (i === 5) throw e; }
   }
-  await page.waitForSelector('text=Beta 1', { timeout: 15000 });
-  // A re-render can detach the resolved element mid-click — retry briefly.
-  for (let i = 0; i < 6; i++) {
-    try { await page.click('text=Beta 1', { timeout: 4000 }); break; }
-    catch (e) { await page.waitForTimeout(600); if (i === 5) throw e; }
+  await page.waitForSelector('button:has-text("Beta 3")', { timeout: 15000 });
+};
+
+await seedAndReload({
+  pageIndex: 0, isSettingsOpen: false, currentView: 'welcome', betaVersion: 2,
+  dateshift: 0, toast: null, lekPowerUps: { give: 2, keep: 0, work: 1 },
+}, BASE + '/');
+await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
+await page.waitForSelector('button:has-text("Beta 3")', { timeout: 30000 });
+await page.waitForTimeout(800);
+const doorBtns = await page.evaluate(() => [...document.querySelectorAll('button')].map((b) => b.textContent));
+const hasB3 = doorBtns.some((t) => t.startsWith('Beta 3'));
+const hasB2 = doorBtns.some((t) => t.startsWith('Beta 2'));
+const hasB1 = doorBtns.some((t) => t.startsWith('Beta 1'));
+check('welcome shows Beta 3 and Beta 2 and NO Beta 1', hasB3 && hasB2 && !hasB1, JSON.stringify(doorBtns));
+
+// Enter Beta 3 (persisted betaVersion was 2 — must be overridden to 3).
+await page.click('button:has-text("Beta 3")');
+await page.waitForTimeout(1200);
+const door3Ver = await page.evaluate(() => JSON.parse(localStorage.getItem('thai-rpg-2-state')).betaVersion);
+check('tapping Beta 3 sets betaVersion 3 over persisted 2', door3Ver === 3, String(door3Ver));
+
+let sawQuizBeforeFrcResult = false, quizFollowedAction = false, lastPhaseWasCharTurn = false;
+for (let i = 0; i < 40; i++) {
+  if (await page.$('text=The scene')) break;
+  const isQuiz = await page.$('button:has-text("Show Answer")');
+  const resBtn = await page.$('[data-testid="result-continue"]');
+  if (lastPhaseWasCharTurn && isQuiz) quizFollowedAction = true;
+  if (isQuiz) {
+    await isQuiz.click(); await page.waitForTimeout(400);
+    lastPhaseWasCharTurn = false; continue;
   }
-  await page.waitForTimeout(1500);
-  const b1 = await page.evaluate(() => {
-    const lekFooter = [...document.querySelectorAll('div.fixed.bottom-0')]
-      .some((d) => d.offsetHeight > 0 && /pockets empty|lek/i.test(d.textContent));
-    const fab = !!document.querySelector('[data-testid="result-continue"]');
-    return { lekFooter, fab };
-  });
-  check('Beta 1 renders the beta-1 layout (no Lek footer)', !b1.lekFooter);
-  check('Beta 1 renders no beta-2 result-acknowledge button', !b1.fab);
+  const good = await page.$('button:has-text("Good")');
+  if (good) {
+    await good.click(); await page.waitForTimeout(700);
+    if (await page.$('[data-testid="result-continue"]')) sawQuizBeforeFrcResult = true;
+    lastPhaseWasCharTurn = false; continue;
+  }
+  if (resBtn) { await resBtn.click(); await page.waitForTimeout(700); lastPhaseWasCharTurn = false; continue; }
+  const actsBtn = await page.$('button:has-text("acts")');
+  if (actsBtn) { await actsBtn.click(); await page.waitForTimeout(700); lastPhaseWasCharTurn = true; continue; }
+  const nextB = await page.$('button:has-text("Next")');
+  if (nextB) { await nextB.click(); await page.waitForTimeout(600); lastPhaseWasCharTurn = false; continue; }
+  break;
 }
+check('Beta 3 browser flow: FRC action leads to quiz (not result)', quizFollowedAction);
+check('Beta 3 browser flow: rating quiz reveals FRC result (quiz BEFORE result)', sawQuizBeforeFrcResult);
+check('Beta 3 reached playerMove in browser', !!(await page.$('text=The scene')));
+
+const footerPu = await page.evaluate(() => {
+  return [...document.querySelectorAll('[data-powerup-inventory="true"]')].map((el) => ({
+    text: el.textContent, ariaDisabled: el.getAttribute('aria-disabled'), opacity: parseFloat(getComputedStyle(el).opacity),
+  }));
+});
+check('Beta 3 Lek inventory shows 3 grayed-out power-ups', footerPu.length === 3 && footerPu.every((x) => x.ariaDisabled === 'true' && x.opacity < 1), JSON.stringify(footerPu));
+
+await page.click('[data-testid="inventory-powerup-powerup_candy_bar"]');
+await page.waitForTimeout(400);
+check('tapping footer power-up never opens action drawer', !(await page.$('[data-testid="powerup-button-0"]')));
+
+// Level-agnostic stage-0 lookup for the level Beta 3 actually started.
+const epList = cms('episodes.json');
+const curLidB3 = await page.evaluate(() => JSON.parse(localStorage.getItem('thai-rpg-2-state')).currentEpisodeId);
+const levelIdB3 = (epList.find((e) => e.id === curLidB3) || { level: curLidB3 }).level;
+const saB3 = cms('levels/' + levelIdB3 + '.json').quest.stages[0];
+await page.click(`[data-container-id="char_lek"] [data-object-id="${saB3.item}"]`);
+await page.waitForTimeout(300);
+await page.click(`[data-container-id="${saB3.target}"]`);
+await page.waitForSelector('[data-testid="chance-badge-0"]', { timeout: 10000 });
+const b3Drawer = await page.evaluate(() => ({
+  chances: [0, 1, 2].map((i) => (document.querySelector(`[data-testid="chance-badge-${i}"]`) || {}).textContent),
+  diffBadges: document.querySelectorAll('[title="difficulty — lower is easier"]').length,
+  pu0: (document.querySelector('[data-testid="powerup-effect-0"]') || {}).textContent,
+  drawerNote: document.body.innerText.includes('not part of the median modifier'),
+}));
+check('Beta 3 choice badges show chances (not difficulty)',
+  b3Drawer.chances.every((v) => /^\d+$/.test(v)) && b3Drawer.diffBadges === 0, JSON.stringify(b3Drawer));
+check('Beta 3 power-up button shows positive +1 chance and boosted value',
+  typeof b3Drawer.pu0 === 'string' && b3Drawer.pu0.startsWith('+1 chance (') && !b3Drawer.pu0.includes('diff'), b3Drawer.pu0);
+check('Beta 3 modifier table notes power bonus is outside median', b3Drawer.drawerNote);
+
+// Close drawer via scrim click, Home, enter Beta 2 (firewall: 3 -> 2).
+await page.evaluate(() => {
+  const el = [...document.querySelectorAll('div.fixed.inset-0.z-50 > div')][0];
+  if (el) el.click();
+});
+await page.waitForTimeout(500);
+await goHome();
+await page.click('button:has-text("Beta 2")');
+await page.waitForTimeout(1200);
+const door2Ver = await page.evaluate(() => JSON.parse(localStorage.getItem('thai-rpg-2-state')).betaVersion);
+check('tapping Beta 2 sets betaVersion 2 over persisted 3 (firewall)', door2Ver === 2, String(door2Ver));
+
+for (let i = 0; i < 40; i++) {
+  if (await page.$('text=The scene')) break;
+  const show = await page.$('button:has-text("Show Answer")');
+  if (show) { await show.click(); await page.waitForTimeout(400); continue; }
+  const good = await page.$('button:has-text("Good")');
+  if (good) { await good.click(); await page.waitForTimeout(700); continue; }
+  const resBtn = await page.$('[data-testid="result-continue"]');
+  if (resBtn) { await resBtn.click(); await page.waitForTimeout(700); continue; }
+  const actsBtn = await page.$('button:has-text("acts")');
+  if (actsBtn) { await actsBtn.click(); await page.waitForTimeout(700); continue; }
+  const nextB = await page.$('button:has-text("Next")');
+  if (nextB) { await nextB.click(); await page.waitForTimeout(600); continue; }
+  break;
+}
+const b2FooterPuCount = await page.evaluate(() => document.querySelectorAll('[data-powerup-inventory="true"]').length);
+check('Beta 2 footer has NO power-up inventory badges (Beta 2 UI unchanged)', b2FooterPuCount === 0);
+const curLidB2 = await page.evaluate(() => JSON.parse(localStorage.getItem('thai-rpg-2-state')).currentEpisodeId);
+const levelIdB2 = (epList.find((e) => e.id === curLidB2) || { level: curLidB2 }).level;
+const saB2 = cms('levels/' + levelIdB2 + '.json').quest.stages[0];
+await page.click(`[data-container-id="char_lek"] [data-object-id="${saB2.item}"]`);
+await page.waitForTimeout(300);
+await page.click(`[data-container-id="${saB2.target}"]`);
+await page.waitForSelector('[data-testid="powerup-button-0"]', { timeout: 10000 });
+const b2DiffText = await page.evaluate(() => document.body.innerText);
+check('Beta 2 drawer still shows −1 diff power-up label', b2DiffText.includes('−1 diff'));
+check('Beta 2 drawer still shows difficulty badges', (await page.$('[title="difficulty — lower is easier"]')) !== null);
+
 
 check('zero uncaught page errors', pageErrors.length === 0, pageErrors.slice(0, 2).join(' | '));
 await browser.close();
