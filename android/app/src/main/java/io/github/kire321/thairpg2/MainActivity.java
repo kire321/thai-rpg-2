@@ -14,5 +14,10 @@ public class MainActivity extends BridgeActivity {
         // /_ota/ (see OtaWebViewClient). Everything else falls through to the
         // stock Capacitor asset loader.
         bridge.setWebViewClient(new OtaWebViewClient(bridge));
+        // 2026-12-25: enables Chrome DevTools inspection on device builds so
+        // OTA/persistence behaviour can be verified directly (JS console,
+        // localStorage, files) instead of blind UI probing. Remove or gate
+        // behind a debug flag before wide distribution.
+        android.webkit.WebView.setWebContentsDebuggingEnabled(true);
     }
 }
