@@ -2,8 +2,8 @@
 // BUILD_VERSION: 2026-11-12-01 — D2: turn-based demo level bundled at /cms (single-URL content), level engine in controller, new brand — 'today' flips at LOCAL midnight (daysSinceEpochLocal); header counters refresh on foreground return;
 // version-tolerant image cache serving (ignoreSearch fallback);
 // exact-version CACHE_URLS refresh; no churn on unchanged content (fingerprint-gated version bumps in Store)
-const CACHE_NAME = 'lek2-2026-12-25-paksoi-b3v1';
-const CONTENT_CACHE_NAME = 'lek2-2026-12-25-paksoi-b3v1';
+const CACHE_NAME = 'lek2-2026-12-25-paksoi-b3v2';
+const CONTENT_CACHE_NAME = 'lek2-2026-12-25-paksoi-b3v2';
 
 // Assets to cache on install. Each is cached INDIVIDUALLY so one failure
 // doesn't block the others. Missing files are skipped gracefully.
