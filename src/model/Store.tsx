@@ -1603,6 +1603,15 @@ export class Store extends Component<{}, StoreState> {
   private pendingUpdateResult?: string;
   private checkSWRegistration = async () => {
     try {
+      // NATIVE: never register or heal a service worker. The OTA channel
+      // (files/ota/current + OtaWebViewClient) replaces the SW offline cache
+      // on Android. The healer also matched `scope.includes('/thai-rpg-2/')`,
+      // which never matches https://localhost/, so on native it re-registered
+      // sw.js on EVERY boot — right after initNativeStateLayer unregistered it.
+      // A SW controlling https://localhost/ then intercepts /_ota/ navigation
+      // and its fetch() bypasses OtaWebViewClient -> 404 -> rollback loop
+      // (diagnosed on device 2026-12-25: ota-rejected:["2026.12.24.8"]).
+      if (isNativeBackend()) return;
       if (typeof navigator === 'undefined' || !navigator.serviceWorker?.getRegistrations) return;
       const regs = await navigator.serviceWorker.getRegistrations();
       const ours = regs.filter((r) => r.scope.includes('/thai-rpg-2/'));
