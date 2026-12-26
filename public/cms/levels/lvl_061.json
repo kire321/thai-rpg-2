@@ -1,716 +1,716 @@
 {
- "id": "lvl_061",
- "title": "the stapler has a mouth",
- "location": "place_copy_shop",
- "episodeId": null,
- "frc": "char_note",
- "cast": [
-  "char_note",
-  "char_kwang"
- ],
- "reward": "obj_permit_photo",
- "opening": [
-  {
-   "character": "char_note",
-   "place": "place_copy_shop",
-   "dialogue": "I got a line that's been dead two weeks, and a woman at the market who wants me to retype a mattress ad and call it a lease. The staple's jammed open on the counter and nobody's touched it. I can fix a line. This is paper work."
-  },
-  {
-   "character": null,
-   "place": "place_copy_shop",
-   "dialogue": "The stapler sits at the front of the counter with its jaw stuck open like it's listening. Every document that needs binding gets set in front of it anyway. Mae Tim says it binds in the old way, by holding whatever's put there. Khun Sanga says his next order can't go out until the ad is proofed."
-  },
-  {
-   "character": "char_kwang",
-   "place": "place_copy_shop",
-   "dialogue": "Kwang's camera is already out. He tilts the stapler's mouth toward the light and says the rust is good, the interruption is good, the shot wants the gap in it. He does not pick the bent staple out. He frames the gap and steps back to admire it."
-  }
- ],
- "turns": [
-  {
-   "id": "frc_turn_1",
-   "tag": "tag_condo_neighbour_v2",
-   "speaker": "char_note",
-   "stage_directions": [
-    "Note wedges the jammed stapler against the counter edge, sliding it a hand's width off the forms while the phone call goes on in his ear."
-   ],
-   "dialogue": "Sorry, khun — the stapler is against my ear and the neighbour is on the line. I moved it off the receipts again; it keeps drifting back like rain off the awning.",
-   "uses": "obj_incense_pack",
-   "target": {
-    "type": "object",
-    "id": "obj_jammed_stapler"
-   }
-  },
-  {
-   "id": "frc_turn_2",
-   "tag": "tag_somtam_order",
-   "speaker": "char_note",
-   "stage_directions": [
-    "Note texts the cart while holding the incense packet from the counter, thumb resting on the blister, waiting for the som tam order to confirm."
-   ],
-   "dialogue": "Som tam, sticky rice, two — yes. I'm holding a packet of incense in my off hand and the ledgers' tin is right here in front of me, so the order can wait one second.",
-   "uses": "obj_incense_pack",
-   "target": {
-    "type": "object",
-    "id": "obj_biscuit_tin"
-   }
-  },
-  {
-   "id": "frc_turn_3",
-   "tag": "tag_wat_merit",
-   "speaker": "char_note",
-   "stage_directions": [
-    "Note picks the jammed stapler up by its base and carries it to the merit-table side of the counter, setting it beside the microSD card."
-   ],
-   "dialogue": "The stapler's back over here on the merit side — it's heavy as a temple brick today, so the monk can have the corner if you move the cards.",
-   "uses": "obj_memory_card",
-   "target": {
-    "type": "object",
-    "id": "obj_jammed_stapler"
-   }
-  },
-  {
-   "id": "frc_turn_4",
-   "tag": "tag_lost_soi_v2",
-   "speaker": "char_note",
-   "stage_directions": [
-    "Note holds the braided charging cable open and looks up from the biscuit-tin ledgers toward the soi entrance for the lost neighbour."
-   ],
-   "dialogue": "I've got the cable in my hand and the ledgers open on the tin. If you're lost, the copy shop is the one with the bus fare paper taped to the door.",
-   "uses": "obj_usb_cable",
-   "target": {
-    "type": "object",
-    "id": "obj_biscuit_tin"
-   }
-  },
-  {
-   "id": "frc_turn_5",
-   "tag": "tag_somtam_order_v2",
-   "speaker": "char_note",
-   "stage_directions": [
-    "Note aims the microSD card at Kwang across the counter, tilting it like a lens while the som tam order slips into the photo request."
-   ],
-   "dialogue": "Spicy, then — and it's Kwang at the counter with the camera, so I'm holding up the card and asking if we can do the photo before the order goes cold.",
-   "uses": "obj_memory_card",
-   "target": {
-    "type": "character",
-    "id": "char_kwang"
-   }
-  },
-  {
-   "id": "frc_turn_6",
-   "tag": "tag_clinic_injury_v2",
-   "speaker": "char_note",
-   "stage_directions": [
-    "Note sets the microSD card down on the counter between them and leans toward the desk phone where Note's own line is waiting."
-   ],
-   "dialogue": "The dream about the missing pen, sure — I'm putting the card down and the desk phone is by your elbow, so we can talk while that line stands up.",
-   "uses": "obj_memory_card",
-   "target": {
-    "type": "character",
-    "id": "char_note"
-   }
-  },
-  {
-   "id": "frc_turn_7",
-   "tag": "tag_win_rank_v2",
-   "speaker": "char_note",
-   "stage_directions": [
-    "Note uncoils the braided charging cable and sets it beside the sales brand look-book, waiting for the win-rank crowd to finish their gossip."
-   ],
-   "dialogue": "Take the snack break over the look-book, but the charging cable is lying on top of it now, so whoever needs a charge can move the book aside.",
-   "uses": "obj_usb_cable",
-   "target": {
-    "type": "object",
-    "id": "obj_brand_board"
-   }
-  },
-  {
-   "id": "frc_turn_8",
-   "tag": "tag_relationship_drama",
-   "speaker": "char_note",
-   "stage_directions": [
-    "Note pushes the jammed stapler to the far edge of the counter by the door, setting it down with a thump while a friend confides."
-   ],
-   "dialogue": "The stapler is by the door now, like everything else that drifts in with the night. Go on — breakup, jealousy, whatever it is, the counter is clear.",
-   "uses": "obj_incense_pack",
-   "target": {
-    "type": "object",
-    "id": "obj_jammed_stapler"
-   }
-  },
-  {
-   "id": "frc_turn_9",
-   "tag": "tag_phone_call_trouble_v2",
-   "speaker": "char_note",
-   "stage_directions": [
-    "Note holds the creased mattress printout flat on the desk edge and taps the beach photo facing up, not the ad.",
-    "He angles the paper toward Kwang at the condo gate so the phone argument lands on the printed price."
-   ],
-   "dialogue": "The call dropped again, and now we're shouting at the gate over a mattress. I'm holding the ad up like a flag — tell me which number on this paper I should believe, because the shooting star you keep talking about isn't on it.",
-   "uses": "obj_mattress_ad",
-   "target": {
-    "type": "character",
-    "id": "char_kwang"
-   }
-  },
-  {
-   "id": "frc_turn_10",
-   "tag": "tag_lost_soi",
-   "speaker": "char_note",
-   "stage_directions": [
-    "Note kneels on the soi curb and points down the lane with the braided cable plugged into nothing, using it as a plumb line.",
-    "He asks the stranger for the brand look-book by name and jabs the cable toward the shop's awning."
-   ],
-   "dialogue": "I'm turned around — I've walked past this laundry twice. Which way did the brand look-book go, the one with the blue cover? I've got this charging cable to trade if you point, and I'll stop asking people where I am.",
-   "uses": "obj_usb_cable",
-   "target": {
-    "type": "object",
-    "id": "obj_brand_board"
-   }
-  },
-  {
-   "id": "frc_turn_11",
-   "tag": "tag_drunk_return",
-   "speaker": "char_note",
-   "stage_directions": [
-    "Note presses the incense packet into Note's own hand and makes him sit on the steps with it against the phone speaker.",
-    "He steadies the phone on the stair rail so the line stays up while the packet burns low and unhurried."
-   ],
-   "dialogue": "I shouldn't be on the bike, so I'm sitting here until the buzz wears down. Hold this incense and let it burn a bit while the line stays up — if the call keeps, we keep.",
-   "uses": "obj_incense_pack",
-   "target": {
-    "type": "character",
-    "id": "char_note"
-   }
-  },
-  {
-   "id": "frc_turn_12",
-   "tag": "tag_hunger_stomach",
-   "speaker": "char_note",
-   "stage_directions": [
-    "Note thumbs the microSD card out of its sleeve and slides it across the desk toward Lek, stomach audible.",
-    "He props the phone against the card on the counter so the screen shows the fridge photo to Lek."
-   ],
-   "dialogue": "My stomach's been growling since the afternoon and I've raided the fridge twice. Lek, look at this photo on the card — is it the drawer with the leftovers or not? I'm not opening every container in the soi.",
-   "uses": "obj_memory_card",
-   "target": {
-    "type": "character",
-    "id": "char_lek"
-   }
-  },
-  {
-   "id": "frc_turn_13",
-   "tag": "tag_laundromat_queue_v2",
-   "speaker": "char_note",
-   "stage_directions": [
-    "Note drapes the braided cable over the cart's side table and threads one end under its lip like a brake cord.",
-    "He shifts the table's wobble off the cable and lets the som tam queue shuffle around the cart."
-   ],
-   "dialogue": "Hold the side table still — the legs are steady enough if I hook the cable under the lip. The som tam order and the laundry baskets can pass on either side; I'm only trying to keep this table from tipping on the queue.",
-   "uses": "obj_usb_cable",
-   "target": {
-    "type": "container",
-    "id": "ctn_061_b"
-   }
-  },
-  {
-   "id": "frc_turn_14",
-   "tag": "tag_overflow_31",
-   "speaker": "char_note",
-   "stage_directions": [
-    "Note lifts the jammed stapler off the tray and carries it two-handed across the soi to the cart's counter.",
-    "He sets it down at the card terminal, its open mouth facing the queue, and works a folded receipt under its jaw to show the jam."
-   ],
-   "dialogue": "Every errand in the soi ended up in one basket and now the stapler's moved onto the cart to sit with the change. Its mouth is still stuck on that bent staple. Nobody has picked it out; I'm not the one who's going to.",
-   "uses": "obj_incense_pack",
-   "target": {
-    "type": "object",
-    "id": "obj_jammed_stapler"
-   }
-  },
-  {
-   "id": "frc_turn_15",
-   "tag": "tag_phone_call_trouble",
-   "speaker": "char_note",
-   "stage_directions": [
-    "Note drops the microSD card beside the stapler on the tray and turns the stapler's open mouth away from Kwang's elbow.",
-    "He presses one finger on the stapler's arm, testing the stuck staple, while the missed call ticks on the phone."
-   ],
-   "dialogue": "The call dropped and I'm standing at the tray with the card still in my hand. If I miss one more call, whatever the stapler's holding stays holding. Move it off this corner — the bent staple catches the card.",
-   "uses": "obj_memory_card",
-   "target": {
-    "type": "object",
-    "id": "obj_jammed_stapler"
-   }
-  },
-  {
-   "id": "frc_turn_16",
-   "tag": "tag_home_truth",
-   "speaker": "char_note",
-   "stage_directions": [
-    "Note lays the braided cable across the dinner table and loops its ends around the phone so the line stays up for the whole argument.",
-    "He pushes the charging end toward Note's own seat, keeping both parents' hands occupied before the accusation can land."
-   ],
-   "dialogue": "Someone at this table hid something, and it's coming out over cold rice. I'm putting this cable down the middle — plug in, say what you mean. Nobody leaves the table with the line dead.",
-   "uses": "obj_usb_cable",
-   "target": {
-    "type": "character",
-    "id": "char_note"
-   }
-  },
-  {
-   "id": "frc_turn_17",
-   "tag": "tag_shop_watch_v2",
-   "speaker": "char_note",
-   "stage_directions": [
-    "Note sets the braided charging cable on the counter beside Kwang, looping it into a neat coil, then taps the shop's lottery slip under the stapler."
-   ],
-   "dialogue": "Cable's charged, I ran the draw in my head while you argued. Put the wager on the slip and when the numbers land, whichever way, the shop unpaid is on the slip too.",
-   "uses": "obj_usb_cable",
-   "target": {
-    "type": "character",
-    "id": "char_kwang"
-   }
-  },
-  {
-   "id": "frc_turn_18",
-   "tag": "tag_clinic_injury",
-   "speaker": "char_note",
-   "stage_directions": [
-    "Note crouches by the clinic bench, wrapping the ankle one-handed while the microSD card stays tucked in his shirt pocket, then lifts the jammed stapler onto the chair."
-   ],
-   "dialogue": "Sit, keep it up on the bench. The nurse said the roll, the card in my pocket's got the clinic photos if you want the screen checked before you leave.",
-   "uses": "obj_memory_card",
-   "target": {
-    "type": "object",
-    "id": "obj_jammed_stapler"
-   }
-  },
-  {
-   "id": "frc_turn_19",
-   "tag": "tag_family_visit",
-   "speaker": "char_note",
-   "stage_directions": [
-    "Note stands in the doorway of the crowded living room, holding the braided charging cable up like a prop to greet the late arrivals, then sets the phones to charge on the cart's side table."
-   ],
-   "dialogue": "Nobody move, you're all late. Phone cables — hand them over. The cart's table has three outlets and a power strip, so sit and charge and I'll run the rundown of who arrived when.",
-   "uses": "obj_usb_cable",
-   "target": {
-    "type": "container",
-    "id": "ctn_061_b"
-   }
-  },
-  {
-   "id": "frc_turn_20",
-   "tag": "tag_laundromat_queue",
-   "speaker": "char_note",
-   "stage_directions": [
-    "Note balances a basket on his hip at the laundromat, the incense packet tucked under one arm, and leans to set the packet on the cart's side table to hold his place."
-   ],
-   "dialogue": "Packet of incense on the table, that's my spot, don't let anyone take it. Machine eight's got a rinse cycle left and I'm not losing my basket's turn on a Tuesday.",
-   "uses": "obj_incense_pack",
-   "target": {
-    "type": "container",
-    "id": "ctn_061_b"
-   }
-  },
-  {
-   "id": "frc_turn_21",
-   "tag": "tag_overflow_32",
-   "speaker": "char_note",
-   "stage_directions": [
-    "Note folds the braided charging cable into his jacket pocket and stacks the out-tray counter with the shop's loose errand slips, each one numbered."
-   ],
-   "dialogue": "The cable's in my pocket, the errands are on the slip. Three drops, one pickup, and the copy counter all before dark — I'll take the first one myself, the rest I'm sorting right here on the counter.",
-   "uses": "obj_usb_cable",
-   "target": {
-    "type": "container",
-    "id": "ctn_061_a"
-   }
-  },
-  {
-   "id": "frc_turn_22",
-   "tag": "tag_shop_watch",
-   "speaker": "char_note",
-   "stage_directions": [
-    "Note backs out of the shop with the braided charging cable slung over his shoulder, nodding toward the cart's side table as he points at the neighbour."
-   ],
-   "dialogue": "Five minutes, that's all. Phone's charging on the cart's table so I can hear it ring from the street. Don't let the boy touch the stapler either, it bites.",
-   "uses": "obj_usb_cable",
-   "target": {
-    "type": "container",
-    "id": "ctn_061_b"
-   }
-  },
-  {
-   "id": "frc_turn_23",
-   "tag": "tag_market_plan",
-   "speaker": "char_note",
-   "stage_directions": [
-    "Note knots the incense packet at the corner with a market list folded inside, then shifts the stapler to Kwang's side of the shelf so it stops blocking the package."
-   ],
-   "dialogue": "Market list is in the packet, no, the stapler's on your shelf now, not mine. The old woman wants morning market, don't go off without me and don't turn the list over.",
-   "uses": "obj_incense_pack",
-   "target": {
-    "type": "object",
-    "id": "obj_jammed_stapler"
-   }
-  },
-  {
-   "id": "frc_turn_24",
-   "tag": "tag_condo_neighbour",
-   "speaker": "char_note",
-   "stage_directions": [
-    "Note opens the door mid-knock, holding the microSD card between two fingers, and sets the card on the cart's side table without looking at the neighbour."
-   ],
-   "dialogue": "The noise is the fan, not me. The card's here, the argument's here, and the table's where we leave things until it's sorted. Talk softer or the whole landing hears.",
-   "uses": "obj_memory_card",
-   "target": {
-    "type": "container",
-    "id": "ctn_061_b"
-   }
-  }
- ],
- "finale": [
-  {
-   "character": null,
-   "place": "place_copy_shop",
-   "dialogue": "The stapler sits shut on the counter with the claim inside its teeth. Kwang has stopped shooting and sits watching it hold. Note's handset has a bar on it now, and he's reading a page aloud to an empty desk. The mattress ad is still on the cart's side table, under Ko Naing's coin, which has not moved."
-  }
- ],
- "turnResults": {
-  "frc_turn_1": {
-   "speaker": "char_note",
-   "line": "The jammed stapler ends up beside Note, and the night bends around it.",
-   "moveItems": {
-    "obj_jammed_stapler": "char_note"
-   }
-  },
-  "frc_turn_2": {
-   "speaker": "char_note",
-   "line": "He sets the the incense packet to work right in front of the the biscuit tin of ledgers."
-  },
-  "frc_turn_3": {
-   "speaker": "char_note",
-   "line": "The jammed stapler ends up beside the cart's side table, and the night bends around it.",
-   "moveItems": {
-    "obj_jammed_stapler": "ctn_061_b"
-   }
-  },
-  "frc_turn_4": {
-   "speaker": "char_note",
-   "line": "He sets the the braided charging cable to work right in front of the the biscuit tin of ledgers."
-  },
-  "frc_turn_5": {
-   "speaker": "char_note",
-   "line": "He puts the the microSD card to the task in front of Kwang, and the job moves a notch."
-  },
-  "frc_turn_6": {
-   "speaker": "char_note",
-   "line": "He puts the the microSD card to the task in front of Note, and the job moves a notch."
-  },
-  "frc_turn_7": {
-   "speaker": "char_note",
-   "line": "He sets the the braided charging cable to work right in front of the the brand look-book."
-  },
-  "frc_turn_8": {
-   "speaker": "char_note",
-   "line": "He sets the the incense packet to work right in front of the the jammed stapler."
-  },
-  "frc_turn_9": {
-   "speaker": "char_note",
-   "line": "He puts the the mattress ad printout to the task in front of Kwang, and the job moves a notch."
-  },
-  "frc_turn_10": {
-   "speaker": "char_note",
-   "line": "He sets the the braided charging cable to work right in front of the the brand look-book."
-  },
-  "frc_turn_11": {
-   "speaker": "char_note",
-   "line": "He puts the the incense packet to the task in front of Note, and the job moves a notch."
-  },
-  "frc_turn_12": {
-   "speaker": "char_note",
-   "line": "He turns the the microSD card over in front of Lek, keeping his attention on him."
-  },
-  "frc_turn_13": {
-   "speaker": "char_note",
-   "line": "With the the braided charging cable in hand, him steps to the the cart's side table."
-  },
-  "frc_turn_14": {
-   "speaker": "char_note",
-   "line": "He sets the the incense packet to work right in front of the the jammed stapler."
-  },
-  "frc_turn_15": {
-   "speaker": "char_note",
-   "line": "The jammed stapler ends up beside the out-tray counter, and the night bends around it.",
-   "moveItems": {
-    "obj_jammed_stapler": "ctn_061_a"
-   }
-  },
-  "frc_turn_16": {
-   "speaker": "char_note",
-   "line": "He puts the the braided charging cable to the task in front of Note, and the job moves a notch."
-  },
-  "frc_turn_17": {
-   "speaker": "char_note",
-   "line": "He puts the the braided charging cable to the task in front of Kwang, and the job moves a notch."
-  },
-  "frc_turn_18": {
-   "speaker": "char_note",
-   "line": "The jammed stapler ends up beside the out-tray counter, and the night bends around it.",
-   "moveItems": {
-    "obj_jammed_stapler": "ctn_061_a"
-   }
-  },
-  "frc_turn_19": {
-   "speaker": "char_note",
-   "line": "With the the braided charging cable in hand, him steps to the the cart's side table."
-  },
-  "frc_turn_20": {
-   "speaker": "char_note",
-   "line": "With the the incense packet in hand, him steps to the the cart's side table."
-  },
-  "frc_turn_21": {
-   "speaker": "char_note",
-   "line": "With the the braided charging cable in hand, him steps to the the out-tray counter."
-  },
-  "frc_turn_22": {
-   "speaker": "char_note",
-   "line": "With the the braided charging cable in hand, him steps to the the cart's side table."
-  },
-  "frc_turn_23": {
-   "speaker": "char_note",
-   "line": "The jammed stapler ends up beside the cart's side table, and the night bends around it.",
-   "moveItems": {
-    "obj_jammed_stapler": "ctn_061_b"
-   }
-  },
-  "frc_turn_24": {
-   "speaker": "char_note",
-   "line": "With the the microSD card in hand, him steps to the the cart's side table."
-  }
- },
- "lekInventory": [
-  "obj_word_notebook",
-  "obj_score_report",
-  "obj_stamp_keys"
- ],
- "sceneObjects": [
-  "obj_jammed_stapler",
-  "obj_brand_board",
-  "obj_biscuit_tin",
-  "obj_stamp_keys"
- ],
- "quest": {
-  "statement": "A fresh printout is stuck at the shop because Khun Sanga won't send anything out unproofed, and an unbound stack is one order held up at the counter. The FRC wants proof of what's on the paper before the counter closes tonight, and the road to it has been hard to keep clear.",
-  "stages": [
-   {
-    "id": "lvl_061_a",
-    "objective": "Settle what Note hears and who he says it to, at the desk.",
-    "item": "obj_word_notebook",
-    "target": "char_note",
-    "gateTurns": false,
-    "clues": [
-     "The squared-paper notebook with the taped spine, filled in Lek's small hand with other people's words, held at the desk.",
-     "Note, behind the help desk, phone in one hand and a dead line he's been nursing all evening."
-    ],
-    "actions": {
-     "give": "hand Note the notebook",
-     "keep": "keep the notebook on the desk",
-     "work": "read a page aloud to Note"
-    },
-    "speaker": "char_note",
-    "line": "Lek sets the notebook at Note's elbow on the help desk. Note has been holding a dead handset like it might wake; he opens the notebook without being asked, runs his finger down an older page, and says the line's problem was never the phone, it was the words. He asks which page is meant for tonight; Lek turns to it, and Note reads it back aloud.",
-    "bubble": "these are not my words, they're yours",
-    "afterLine": "Note has read the page back, and the page in his hands is Lek's notebook of other people's words.",
-    "world": {
-     "addToLek": [
-      "obj_mattress_ad"
-     ],
-     "setObjectDesc": {
-      "obj_mattress_ad": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket. Tonight it is in Lek's hands, passed over in plain sight."
-     }
-    }
-   },
-   {
-    "id": "lvl_061_b",
-    "objective": "The creased printout comes to rest where the cart's till already keeps its paper.",
-    "item": "obj_mattress_ad",
-    "target": "ctn_061_b",
-    "gateTurns": false,
-    "clues": [
-     "The glossy mattress-ad printout, folded small enough for a pocket, a beach photograph on its back.",
-     "The cart's side table, its surface cleared for paper because that is where every sheet is laid down."
-    ],
-    "actions": {
-     "give": "lay the printout on the cart's side table",
-     "keep": "pin the printout to the cart",
-     "work": "fold the printout along its old crease"
-    },
-    "speaker": "char_note",
-    "line": "Lek carries the creased printout toward the cart. Ko Naing doesn't look at the ad; he looks at the weight of the hand that holds it, then at the side table where the taxi numbers and the kerb permits are already lying flat. Lek lays the printout there, and Ko Naing sets a coin on its corner. The paper holds the corner down instead of the coin; the wind takes the coin instead.",
-    "bubble": "there, on the side table",
-    "afterLine": "The mattress ad lies on the cart's side table beside the permits, holding its corner down.",
-    "world": {
-     "removeFromLek": [
-      "obj_mattress_ad"
-     ],
-     "giveCharObject": {
-      "ctn_061_b": "obj_mattress_ad"
-     },
-     "setObjectDesc": {
-      "obj_mattress_ad": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket. Tonight the cart's side table holds it."
-     }
-    }
-   },
-   {
-    "id": "lvl_061_c",
-    "objective": "Kwang finds what the drawer kept shut, and the stapler binds what the frame left in view.",
-    "item": "obj_stamp_keys",
-    "target": "char_kwang",
-    "gateTurns": false,
-    "clues": [
-     "The stamp-drawer keys, two brass keys on a wire ring worn smooth, the wire warped back into shape more than once.",
-     "Kwang, still at the counter with his camera raised, shooting the jammed stapler's open mouth."
-    ],
-    "actions": {
-     "give": "put the keys in Kwang's hand",
-     "keep": "leave the keys on the stapler",
-     "work": "turn the keys in the stamp drawer lock"
-    },
-    "speaker": "char_kwang",
-    "line": "Lek brings the keys to Kwang at the counter. Kwang takes them and turns the drawer lock, and his own claim forms, the original lease for his mother's stall, lie creased on top. He photographs the page flat, and the stapler's open mouth clamps shut over it while he is still framing the shot. He lowers the camera and sits down.",
-    "bubble": "the drawer's open now",
-    "afterLine": "The stamp drawer stands unlocked, Kwang's claim is in his hand, and the stapler holds the stack.",
-    "world": {
-     "addToLek": [
-      "obj_permit_photo"
-     ],
-     "setObjectDesc": {
-      "obj_permit_photo": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard. It came to Lek's hands tonight, earned on the night's last thread."
-     }
-    }
-   }
-  ]
- },
- "frcGoal": {
-  "who": "char_note",
-  "objective": "Note wants the shop to close with every page read out loud.",
-  "needsStages": [
-   "lvl_061_a",
-   "lvl_061_b"
+  "id": "lvl_061",
+  "title": "the stapler has a mouth",
+  "location": "place_copy_shop",
+  "episodeId": null,
+  "frc": "char_note",
+  "cast": [
+    "char_note",
+    "char_kwang"
   ],
-  "turn": "frc_turn_15",
-  "rewardObject": "obj_usb_cable",
-  "line": "The phone line was the easy part. I can make a signal stand up; I've done it all night. What I can't do is make the counter close on a page nobody has read out loud, so the words would still be sitting in the drawer with the door bolted. I want the stack bound and the words said before the last customer signs.",
-  "rewardBubble": "line's up, pages are read"
- },
- "objects": {
-  "obj_score_report": {
-   "name": "the laminated score report",
-   "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
-   "picture": "/img/obj_score_report.jpg"
+  "reward": "obj_permit_photo",
+  "opening": [
+    {
+      "character": "char_note",
+      "place": "place_copy_shop",
+      "dialogue": "I got a line that's been dead two weeks, and a woman at the market who wants me to retype a mattress ad and call it a lease. The staple's jammed open on the counter and nobody's touched it. I can fix a line. This is paper work."
+    },
+    {
+      "character": null,
+      "place": "place_copy_shop",
+      "dialogue": "The stapler sits at the front of the counter with its jaw stuck open like it's listening. Every document that needs binding gets set in front of it anyway. Mae Tim says it binds in the old way, by holding whatever's put there. Khun Sanga says his next order can't go out until the ad is proofed."
+    },
+    {
+      "character": "char_kwang",
+      "place": "place_copy_shop",
+      "dialogue": "Kwang's camera is already out. She tilts the stapler's mouth toward the light and says the rust is good, the interruption is good, the shot wants the gap in it. She does not pick the bent staple out. She frames the gap and steps back to admire it."
+    }
+  ],
+  "turns": [
+    {
+      "id": "frc_turn_1",
+      "tag": "tag_condo_neighbour_v2",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note wedges the jammed stapler against the counter edge, sliding it a hand's width off the forms while the phone call goes on in his ear."
+      ],
+      "dialogue": "Sorry, khun — the stapler is against my ear and the neighbour is on the line. I moved it off the receipts again; it keeps drifting back like rain off the awning.",
+      "uses": "obj_incense_pack",
+      "target": {
+        "type": "object",
+        "id": "obj_jammed_stapler"
+      }
+    },
+    {
+      "id": "frc_turn_2",
+      "tag": "tag_somtam_order",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note texts the cart while holding the incense packet from the counter, thumb resting on the blister, waiting for the som tam order to confirm."
+      ],
+      "dialogue": "Som tam, sticky rice, two — yes. I'm holding a packet of incense in my off hand and the ledgers' tin is right here in front of me, so the order can wait one second.",
+      "uses": "obj_incense_pack",
+      "target": {
+        "type": "object",
+        "id": "obj_biscuit_tin"
+      }
+    },
+    {
+      "id": "frc_turn_3",
+      "tag": "tag_wat_merit",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note picks the jammed stapler up by its base and carries it to the merit-table side of the counter, setting it beside the microSD card."
+      ],
+      "dialogue": "The stapler's back over here on the merit side — it's heavy as a temple brick today, so the monk can have the corner if you move the cards.",
+      "uses": "obj_memory_card",
+      "target": {
+        "type": "object",
+        "id": "obj_jammed_stapler"
+      }
+    },
+    {
+      "id": "frc_turn_4",
+      "tag": "tag_lost_soi_v2",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note holds the braided charging cable open and looks up from the biscuit-tin ledgers toward the soi entrance for the lost neighbour."
+      ],
+      "dialogue": "I've got the cable in my hand and the ledgers open on the tin. If you're lost, the copy shop is the one with the bus fare paper taped to the door.",
+      "uses": "obj_usb_cable",
+      "target": {
+        "type": "object",
+        "id": "obj_biscuit_tin"
+      }
+    },
+    {
+      "id": "frc_turn_5",
+      "tag": "tag_somtam_order_v2",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note aims the microSD card at Kwang across the counter, tilting it like a lens while the som tam order slips into the photo request."
+      ],
+      "dialogue": "Spicy, then — and it's Kwang at the counter with the camera, so I'm holding up the card and asking if we can do the photo before the order goes cold.",
+      "uses": "obj_memory_card",
+      "target": {
+        "type": "character",
+        "id": "char_kwang"
+      }
+    },
+    {
+      "id": "frc_turn_6",
+      "tag": "tag_clinic_injury_v2",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note sets the microSD card down on the counter between them and leans toward the desk phone where Note's own line is waiting."
+      ],
+      "dialogue": "The dream about the missing pen, sure — I'm putting the card down and the desk phone is by your elbow, so we can talk while that line stands up.",
+      "uses": "obj_memory_card",
+      "target": {
+        "type": "character",
+        "id": "char_note"
+      }
+    },
+    {
+      "id": "frc_turn_7",
+      "tag": "tag_win_rank_v2",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note uncoils the braided charging cable and sets it beside the sales brand look-book, waiting for the win-rank crowd to finish their gossip."
+      ],
+      "dialogue": "Take the snack break over the look-book, but the charging cable is lying on top of it now, so whoever needs a charge can move the book aside.",
+      "uses": "obj_usb_cable",
+      "target": {
+        "type": "object",
+        "id": "obj_brand_board"
+      }
+    },
+    {
+      "id": "frc_turn_8",
+      "tag": "tag_relationship_drama",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note pushes the jammed stapler to the far edge of the counter by the door, setting it down with a thump while a friend confides."
+      ],
+      "dialogue": "The stapler is by the door now, like everything else that drifts in with the night. Go on — breakup, jealousy, whatever it is, the counter is clear.",
+      "uses": "obj_incense_pack",
+      "target": {
+        "type": "object",
+        "id": "obj_jammed_stapler"
+      }
+    },
+    {
+      "id": "frc_turn_9",
+      "tag": "tag_phone_call_trouble_v2",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note holds the creased mattress printout flat on the desk edge and taps the beach photo facing up, not the ad.",
+        "He angles the paper toward Kwang at the condo gate so the phone argument lands on the printed price."
+      ],
+      "dialogue": "The call dropped again, and now we're shouting at the gate over a mattress. I'm holding the ad up like a flag — tell me which number on this paper I should believe, because the shooting star you keep talking about isn't on it.",
+      "uses": "obj_mattress_ad",
+      "target": {
+        "type": "character",
+        "id": "char_kwang"
+      }
+    },
+    {
+      "id": "frc_turn_10",
+      "tag": "tag_lost_soi",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note kneels on the soi curb and points down the lane with the braided cable plugged into nothing, using it as a plumb line.",
+        "He asks the stranger for the brand look-book by name and jabs the cable toward the shop's awning."
+      ],
+      "dialogue": "I'm turned around — I've walked past this laundry twice. Which way did the brand look-book go, the one with the blue cover? I've got this charging cable to trade if you point, and I'll stop asking people where I am.",
+      "uses": "obj_usb_cable",
+      "target": {
+        "type": "object",
+        "id": "obj_brand_board"
+      }
+    },
+    {
+      "id": "frc_turn_11",
+      "tag": "tag_drunk_return",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note presses the incense packet into Note's own hand and makes him sit on the steps with it against the phone speaker.",
+        "He steadies the phone on the stair rail so the line stays up while the packet burns low and unhurried."
+      ],
+      "dialogue": "I shouldn't be on the bike, so I'm sitting here until the buzz wears down. Hold this incense and let it burn a bit while the line stays up — if the call keeps, we keep.",
+      "uses": "obj_incense_pack",
+      "target": {
+        "type": "character",
+        "id": "char_note"
+      }
+    },
+    {
+      "id": "frc_turn_12",
+      "tag": "tag_hunger_stomach",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note thumbs the microSD card out of its sleeve and slides it across the desk toward Lek, stomach audible.",
+        "He props the phone against the card on the counter so the screen shows the fridge photo to Lek."
+      ],
+      "dialogue": "My stomach's been growling since the afternoon and I've raided the fridge twice. Lek, look at this photo on the card — is it the drawer with the leftovers or not? I'm not opening every container in the soi.",
+      "uses": "obj_memory_card",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "frc_turn_13",
+      "tag": "tag_laundromat_queue_v2",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note drapes the braided cable over the cart's side table and threads one end under its lip like a brake cord.",
+        "He shifts the table's wobble off the cable and lets the som tam queue shuffle around the cart."
+      ],
+      "dialogue": "Hold the side table still — the legs are steady enough if I hook the cable under the lip. The som tam order and the laundry baskets can pass on either side; I'm only trying to keep this table from tipping on the queue.",
+      "uses": "obj_usb_cable",
+      "target": {
+        "type": "container",
+        "id": "ctn_061_b"
+      }
+    },
+    {
+      "id": "frc_turn_14",
+      "tag": "tag_overflow_31",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note lifts the jammed stapler off the tray and carries it two-handed across the soi to the cart's counter.",
+        "He sets it down at the card terminal, its open mouth facing the queue, and works a folded receipt under its jaw to show the jam."
+      ],
+      "dialogue": "Every errand in the soi ended up in one basket and now the stapler's moved onto the cart to sit with the change. Its mouth is still stuck on that bent staple. Nobody has picked it out; I'm not the one who's going to.",
+      "uses": "obj_incense_pack",
+      "target": {
+        "type": "object",
+        "id": "obj_jammed_stapler"
+      }
+    },
+    {
+      "id": "frc_turn_15",
+      "tag": "tag_phone_call_trouble",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note drops the microSD card beside the stapler on the tray and turns the stapler's open mouth away from Kwang's elbow.",
+        "He presses one finger on the stapler's arm, testing the stuck staple, while the missed call ticks on the phone."
+      ],
+      "dialogue": "The call dropped and I'm standing at the tray with the card still in my hand. If I miss one more call, whatever the stapler's holding stays holding. Move it off this corner — the bent staple catches the card.",
+      "uses": "obj_memory_card",
+      "target": {
+        "type": "object",
+        "id": "obj_jammed_stapler"
+      }
+    },
+    {
+      "id": "frc_turn_16",
+      "tag": "tag_home_truth",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note lays the braided cable across the dinner table and loops its ends around the phone so the line stays up for the whole argument.",
+        "He pushes the charging end toward Note's own seat, keeping both parents' hands occupied before the accusation can land."
+      ],
+      "dialogue": "Someone at this table hid something, and it's coming out over cold rice. I'm putting this cable down the middle — plug in, say what you mean. Nobody leaves the table with the line dead.",
+      "uses": "obj_usb_cable",
+      "target": {
+        "type": "character",
+        "id": "char_note"
+      }
+    },
+    {
+      "id": "frc_turn_17",
+      "tag": "tag_shop_watch_v2",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note sets the braided charging cable on the counter beside Kwang, looping it into a neat coil, then taps the shop's lottery slip under the stapler."
+      ],
+      "dialogue": "Cable's charged, I ran the draw in my head while you argued. Put the wager on the slip and when the numbers land, whichever way, the shop unpaid is on the slip too.",
+      "uses": "obj_usb_cable",
+      "target": {
+        "type": "character",
+        "id": "char_kwang"
+      }
+    },
+    {
+      "id": "frc_turn_18",
+      "tag": "tag_clinic_injury",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note crouches by the clinic bench, wrapping the ankle one-handed while the microSD card stays tucked in his shirt pocket, then lifts the jammed stapler onto the chair."
+      ],
+      "dialogue": "Sit, keep it up on the bench. The nurse said the roll, the card in my pocket's got the clinic photos if you want the screen checked before you leave.",
+      "uses": "obj_memory_card",
+      "target": {
+        "type": "object",
+        "id": "obj_jammed_stapler"
+      }
+    },
+    {
+      "id": "frc_turn_19",
+      "tag": "tag_family_visit",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note stands in the doorway of the crowded living room, holding the braided charging cable up like a prop to greet the late arrivals, then sets the phones to charge on the cart's side table."
+      ],
+      "dialogue": "Nobody move, you're all late. Phone cables — hand them over. The cart's table has three outlets and a power strip, so sit and charge and I'll run the rundown of who arrived when.",
+      "uses": "obj_usb_cable",
+      "target": {
+        "type": "container",
+        "id": "ctn_061_b"
+      }
+    },
+    {
+      "id": "frc_turn_20",
+      "tag": "tag_laundromat_queue",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note balances a basket on his hip at the laundromat, the incense packet tucked under one arm, and leans to set the packet on the cart's side table to hold his place."
+      ],
+      "dialogue": "Packet of incense on the table, that's my spot, don't let anyone take it. Machine eight's got a rinse cycle left and I'm not losing my basket's turn on a Tuesday.",
+      "uses": "obj_incense_pack",
+      "target": {
+        "type": "container",
+        "id": "ctn_061_b"
+      }
+    },
+    {
+      "id": "frc_turn_21",
+      "tag": "tag_overflow_32",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note folds the braided charging cable into his jacket pocket and stacks the out-tray counter with the shop's loose errand slips, each one numbered."
+      ],
+      "dialogue": "The cable's in my pocket, the errands are on the slip. Three drops, one pickup, and the copy counter all before dark — I'll take the first one myself, the rest I'm sorting right here on the counter.",
+      "uses": "obj_usb_cable",
+      "target": {
+        "type": "container",
+        "id": "ctn_061_a"
+      }
+    },
+    {
+      "id": "frc_turn_22",
+      "tag": "tag_shop_watch",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note backs out of the shop with the braided charging cable slung over his shoulder, nodding toward the cart's side table as he points at the neighbour."
+      ],
+      "dialogue": "Five minutes, that's all. Phone's charging on the cart's table so I can hear it ring from the street. Don't let the boy touch the stapler either, it bites.",
+      "uses": "obj_usb_cable",
+      "target": {
+        "type": "container",
+        "id": "ctn_061_b"
+      }
+    },
+    {
+      "id": "frc_turn_23",
+      "tag": "tag_market_plan",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note knots the incense packet at the corner with a market list folded inside, then shifts the stapler to Kwang's side of the shelf so it stops blocking the package."
+      ],
+      "dialogue": "Market list is in the packet, no, the stapler's on your shelf now, not mine. The old woman wants morning market, don't go off without me and don't turn the list over.",
+      "uses": "obj_incense_pack",
+      "target": {
+        "type": "object",
+        "id": "obj_jammed_stapler"
+      }
+    },
+    {
+      "id": "frc_turn_24",
+      "tag": "tag_condo_neighbour",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note opens the door mid-knock, holding the microSD card between two fingers, and sets the card on the cart's side table without looking at the neighbour."
+      ],
+      "dialogue": "The noise is the fan, not me. The card's here, the argument's here, and the table's where we leave things until it's sorted. Talk softer or the whole landing hears.",
+      "uses": "obj_memory_card",
+      "target": {
+        "type": "container",
+        "id": "ctn_061_b"
+      }
+    }
+  ],
+  "finale": [
+    {
+      "character": null,
+      "place": "place_copy_shop",
+      "dialogue": "The stapler sits shut on the counter with the claim inside its teeth. Kwang has stopped shooting and sits watching it hold. Note's handset has a bar on it now, and he's reading a page aloud to an empty desk. The mattress ad is still on the cart's side table, under Ko Naing's coin, which has not moved."
+    }
+  ],
+  "turnResults": {
+    "frc_turn_1": {
+      "speaker": "char_note",
+      "line": "The jammed stapler ends up beside Note, and the night bends around it.",
+      "moveItems": {
+        "obj_jammed_stapler": "char_note"
+      }
+    },
+    "frc_turn_2": {
+      "speaker": "char_note",
+      "line": "Note turns the incense packet over near the biscuit tin of ledgers, testing the angle."
+    },
+    "frc_turn_3": {
+      "speaker": "char_note",
+      "line": "The jammed stapler ends up beside the cart's side table, and the night bends around it.",
+      "moveItems": {
+        "obj_jammed_stapler": "ctn_061_b"
+      }
+    },
+    "frc_turn_4": {
+      "speaker": "char_note",
+      "line": "Holding the braided charging cable steady, Note steps toward the biscuit tin of ledgers."
+    },
+    "frc_turn_5": {
+      "speaker": "char_note",
+      "line": "Note works the microSD card carefully near Kwang."
+    },
+    "frc_turn_6": {
+      "speaker": "char_note",
+      "line": "Note puts the microSD card to work in front of Note, and his attention stays on the job."
+    },
+    "frc_turn_7": {
+      "speaker": "char_note",
+      "line": "With the braided charging cable in hand, Note moves beside the brand look-book."
+    },
+    "frc_turn_8": {
+      "speaker": "char_note",
+      "line": "Note turns the incense packet over near the jammed stapler, testing the angle."
+    },
+    "frc_turn_9": {
+      "speaker": "char_note",
+      "line": "Note sets the mattress ad printout down beside Kwang and watches what shifts."
+    },
+    "frc_turn_10": {
+      "speaker": "char_note",
+      "line": "Holding the braided charging cable steady, Note steps toward the brand look-book."
+    },
+    "frc_turn_11": {
+      "speaker": "char_note",
+      "line": "Note works the incense packet carefully near Note."
+    },
+    "frc_turn_12": {
+      "speaker": "char_note",
+      "line": "Note puts the microSD card to work in front of Lek, and his attention stays on the job."
+    },
+    "frc_turn_13": {
+      "speaker": "char_note",
+      "line": "With the braided charging cable in hand, Note moves beside the cart's side table."
+    },
+    "frc_turn_14": {
+      "speaker": "char_note",
+      "line": "Note turns the incense packet over near the jammed stapler, testing the angle."
+    },
+    "frc_turn_15": {
+      "speaker": "char_note",
+      "line": "The jammed stapler ends up beside the out-tray counter, and the night bends around it.",
+      "moveItems": {
+        "obj_jammed_stapler": "ctn_061_a"
+      }
+    },
+    "frc_turn_16": {
+      "speaker": "char_note",
+      "line": "Holding the braided charging cable steady, Note steps toward Note."
+    },
+    "frc_turn_17": {
+      "speaker": "char_note",
+      "line": "Note works the braided charging cable carefully near Kwang."
+    },
+    "frc_turn_18": {
+      "speaker": "char_note",
+      "line": "The jammed stapler ends up beside the out-tray counter, and the night bends around it.",
+      "moveItems": {
+        "obj_jammed_stapler": "ctn_061_a"
+      }
+    },
+    "frc_turn_19": {
+      "speaker": "char_note",
+      "line": "With the braided charging cable in hand, Note moves beside the cart's side table."
+    },
+    "frc_turn_20": {
+      "speaker": "char_note",
+      "line": "Note turns the incense packet over near the cart's side table, testing the angle."
+    },
+    "frc_turn_21": {
+      "speaker": "char_note",
+      "line": "Note sets the braided charging cable down beside the out-tray counter and watches what shifts."
+    },
+    "frc_turn_22": {
+      "speaker": "char_note",
+      "line": "Holding the braided charging cable steady, Note steps toward the cart's side table."
+    },
+    "frc_turn_23": {
+      "speaker": "char_note",
+      "line": "The jammed stapler ends up beside the cart's side table, and the night bends around it.",
+      "moveItems": {
+        "obj_jammed_stapler": "ctn_061_b"
+      }
+    },
+    "frc_turn_24": {
+      "speaker": "char_note",
+      "line": "Note puts the microSD card to work in front of the cart's side table, and his attention stays on the job."
+    }
   },
-  "obj_stamp_keys": {
-   "name": "the stamp-drawer keys",
-   "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
-   "picture": "/img/obj_stamp_keys.jpg"
-  },
-  "obj_biscuit_tin": {
-   "name": "the biscuit tin of ledgers",
-   "description": "A square biscuit tin with a dented lid and three vendors' books inside, each page ruled by a different hand, the tin's corners soft with handling.",
-   "picture": "/img/obj_biscuit_tin.jpg"
-  },
-  "obj_call_sheet": {
-   "name": "the call sheet",
-   "description": "A folded call sheet with columns for shot, prop, and minute. Kwang keeps the rows square; the column for who is standing outside the frame is blank.",
-   "picture": null
-  },
-  "obj_permit_photo": {
-   "name": "the permit photo",
-   "description": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard.",
-   "picture": "/img/obj_permit_photo.jpg"
-  },
-  "obj_mattress_ad": {
-   "name": "the mattress ad printout",
-   "description": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket.",
-   "picture": "/img/obj_mattress_ad.jpg"
-  },
-  "obj_brand_board": {
-   "name": "the brand look-book",
-   "description": "A pocket look-book of approved warm light, approved smiles, and approved dust. Kwang's thumb rests on the swatch marked authentic.",
-   "picture": null
-  },
-  "obj_jammed_stapler": {
-   "name": "the jammed stapler",
-   "description": "A heavy office stapler, half-rusted, its mouth stuck open on a bent staple nobody has picked out. Every document that needs binding ends up in front of it.",
-   "picture": "/img/obj_jammed_stapler.jpg",
-   "penalty": true,
-   "penaltyLine": "The jammed stapler is with {holder} tonight, and working around it runs 1 point harder while it sits there — never impossible. {frc} shifts it around on their turns, and the paperwork piles up around it like water around a stone."
-  },
-  "obj_usb_cable": {
-   "name": "the braided charging cable",
-   "description": "A braided charging cable with a frayed cuff and three owners' initials in marker. Note can coax a charge out of it that a shop charger refuses.",
-   "picture": null
-  },
-  "obj_incense_pack": {
-   "name": "the incense packet",
-   "description": "A cellophane packet of temple incense from Novice Toy's wat, half used. Note carries it beside the phone cables like part of the same toolkit.",
-   "picture": null
-  },
-  "obj_memory_card": {
-   "name": "the microSD card",
-   "description": "A microSD card in a chipped plastic case, holding still frames nobody has backed up yet. Note labels the case with the date and who is missing from the shot.",
-   "picture": null
-  },
-  "obj_word_notebook": {
-   "name": "the word notebook",
-   "description": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank.",
-   "picture": "/img/obj_word_notebook.jpg"
-  }
- },
- "containers": [
-  {
-   "id": "ctn_061_a",
-   "name": "the out-tray counter",
-   "description": "A counter tray of finished jobs — copies warm from the machine, envelopes squared, receipts clipped. What the shop has already answered.",
-   "objectIds": [
+  "lekInventory": [
+    "obj_word_notebook",
+    "obj_score_report",
+    "obj_stamp_keys"
+  ],
+  "sceneObjects": [
     "obj_jammed_stapler",
     "obj_brand_board",
-    "obj_biscuit_tin"
-   ],
-   "picture": "/img/ctn_out_tray.jpg"
-  },
-  {
-   "id": "ctn_061_b",
-   "name": "the cart's side table",
-   "description": "A folding table lashed to the cart's flank — the mortar's rest, the change cup, and whatever gets set down mid-rush.",
-   "objectIds": [
+    "obj_biscuit_tin",
     "obj_stamp_keys"
-   ],
-   "picture": "/img/ctn_side_table.jpg"
-  }
- ],
- "misfit": "char_kwang",
- "readings": {
-  "objectId": "obj_mattress_ad",
-  "lek": "A printout is a page you read aloud before the counter closes: what the ad says to the eye, what it says to the hand that will sign it, read out loud to the room so both sides hear the same words. The word is the proof.",
-  "frc": "The ad folds to fit a pocket, then sits on the cart's side table under a coin, exactly where every permit is kept flat. Paper that holds a corner down has done its work. I use it the way the soi uses every sheet that survives the wind.",
-  "frcWho": "char_note"
- },
- "charInventory": {
-  "char_note": [
-   "obj_usb_cable",
-   "obj_incense_pack",
-   "obj_memory_card",
-   "obj_mattress_ad"
   ],
-  "char_kwang": [
-   "obj_permit_photo",
-   "obj_score_report",
-   "obj_call_sheet"
-  ]
- }
+  "quest": {
+    "statement": "A fresh printout is stuck at the shop because Khun Sanga won't send anything out unproofed, and an unbound stack is one order held up at the counter. The FRC wants proof of what's on the paper before the counter closes tonight, and the road to it has been hard to keep clear.",
+    "stages": [
+      {
+        "id": "lvl_061_a",
+        "objective": "Settle what Note hears and who he says it to, at the desk.",
+        "item": "obj_word_notebook",
+        "target": "char_note",
+        "gateTurns": false,
+        "clues": [
+          "I need the squared-paper notebook with the spine taped twice, filled with other people's words in small handwriting, and a few pages left blank.",
+          "Bring it to me — I'm the one who's been writing down what I hear, and I want to know who I'm saying it to."
+        ],
+        "actions": {
+          "give": "hand Note the notebook",
+          "keep": "keep the notebook on the desk",
+          "work": "read a page aloud to Note"
+        },
+        "speaker": "char_note",
+        "line": "Lek sets the notebook at Note's elbow on the help desk. Note has been holding a dead handset like it might wake; he opens the notebook without being asked, runs his finger down an older page, and says the line's problem was never the phone, it was the words. He asks which page is meant for tonight; Lek turns to it, and Note reads it back aloud.",
+        "bubble": "these are not my words, they're yours",
+        "afterLine": "Note has read the page back, and the page in his hands is Lek's notebook of other people's words.",
+        "world": {
+          "addToLek": [
+            "obj_mattress_ad"
+          ],
+          "setObjectDesc": {
+            "obj_mattress_ad": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket. Tonight it is in Lek's hands, passed over in plain sight."
+          }
+        }
+      },
+      {
+        "id": "lvl_061_b",
+        "objective": "The creased printout comes to rest where the cart's till already keeps its paper.",
+        "item": "obj_mattress_ad",
+        "target": "ctn_061_b",
+        "gateTurns": false,
+        "clues": [
+          "The mattress has a price now, so I need the creased glossy printout of the mattress ad, the beach photograph on the back.",
+          "Set it on the cart's side table, where the mortar rests and the change cup sits."
+        ],
+        "actions": {
+          "give": "lay the printout on the cart's side table",
+          "keep": "pin the printout to the cart",
+          "work": "fold the printout along its old crease"
+        },
+        "speaker": "char_note",
+        "line": "Lek carries the creased printout toward the cart. Ko Naing doesn't look at the ad; he looks at the weight of the hand that holds it, then at the side table where the taxi numbers and the kerb permits are already lying flat. Lek lays the printout there, and Ko Naing sets a coin on its corner. The paper holds the corner down instead of the coin; the wind takes the coin instead.",
+        "bubble": "there, on the side table",
+        "afterLine": "The mattress ad lies on the cart's side table beside the permits, holding its corner down.",
+        "world": {
+          "removeFromLek": [
+            "obj_mattress_ad"
+          ],
+          "giveCharObject": {
+            "ctn_061_b": "obj_mattress_ad"
+          },
+          "setObjectDesc": {
+            "obj_mattress_ad": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket. Tonight the cart's side table holds it."
+          }
+        }
+      },
+      {
+        "id": "lvl_061_c",
+        "objective": "Kwang finds what the drawer kept shut, and the stapler binds what the frame left in view.",
+        "item": "obj_stamp_keys",
+        "target": "char_kwang",
+        "gateTurns": false,
+        "clues": [
+          "What I need is the two brass keys on the wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop.",
+          "Bring them straight to me — the drawer's open now, and I need to see what it kept shut."
+        ],
+        "actions": {
+          "give": "put the keys in Kwang's hand",
+          "keep": "leave the keys on the stapler",
+          "work": "turn the keys in the stamp drawer lock"
+        },
+        "speaker": "char_kwang",
+        "line": "Lek brings the keys to Kwang at the counter. Kwang takes them and turns the drawer lock, and her own claim forms, the original lease for her mother's stall, lie creased on top. She photographs the page flat, and the stapler's open mouth clamps shut over it while she is still framing the shot. She lowers the camera and sits down.",
+        "bubble": "the drawer's open now",
+        "afterLine": "The stamp drawer stands unlocked, Kwang's claim is in her hand, and the stapler holds the stack.",
+        "world": {
+          "addToLek": [
+            "obj_permit_photo"
+          ],
+          "setObjectDesc": {
+            "obj_permit_photo": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard. It came to Lek's hands tonight, earned on the night's last thread."
+          }
+        }
+      }
+    ]
+  },
+  "frcGoal": {
+    "who": "char_note",
+    "objective": "Note wants the shop to close with every page read out loud.",
+    "needsStages": [
+      "lvl_061_a",
+      "lvl_061_b"
+    ],
+    "turn": "frc_turn_15",
+    "rewardObject": "obj_usb_cable",
+    "line": "The phone line was the easy part. I can make a signal stand up; I've done it all night. What I can't do is make the counter close on a page nobody has read out loud, so the words would still be sitting in the drawer with the door bolted. I want the stack bound and the words said before the last customer signs.",
+    "rewardBubble": "line's up, pages are read"
+  },
+  "objects": {
+    "obj_score_report": {
+      "name": "the laminated score report",
+      "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+      "picture": "/img/obj_score_report.jpg"
+    },
+    "obj_stamp_keys": {
+      "name": "the stamp-drawer keys",
+      "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+      "picture": "/img/obj_stamp_keys.jpg"
+    },
+    "obj_biscuit_tin": {
+      "name": "the biscuit tin of ledgers",
+      "description": "A square biscuit tin with a dented lid and three vendors' books inside, each page ruled by a different hand, the tin's corners soft with handling.",
+      "picture": "/img/obj_biscuit_tin.jpg"
+    },
+    "obj_call_sheet": {
+      "name": "the call sheet",
+      "description": "A folded call sheet with columns for shot, prop, and minute. Kwang keeps the rows square; the column for who is standing outside the frame is blank.",
+      "picture": "/img/obj_call_sheet.jpg"
+    },
+    "obj_permit_photo": {
+      "name": "the permit photo",
+      "description": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard.",
+      "picture": "/img/obj_permit_photo.jpg"
+    },
+    "obj_mattress_ad": {
+      "name": "the mattress ad printout",
+      "description": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket.",
+      "picture": "/img/obj_mattress_ad.jpg"
+    },
+    "obj_brand_board": {
+      "name": "the brand look-book",
+      "description": "A pocket look-book of approved warm light, approved smiles, and approved dust. Kwang's thumb rests on the swatch marked authentic.",
+      "picture": "/img/obj_brand_board.jpg"
+    },
+    "obj_jammed_stapler": {
+      "name": "the jammed stapler",
+      "description": "A heavy office stapler, half-rusted, its mouth stuck open on a bent staple nobody has picked out. Every document that needs binding ends up in front of it.",
+      "picture": "/img/obj_jammed_stapler.jpg",
+      "penalty": true,
+      "penaltyLine": "The jammed stapler is with {holder} tonight, and working around it runs 1 point harder while it sits there — never impossible. {frc} shifts it around on their turns, and the paperwork piles up around it like water around a stone."
+    },
+    "obj_usb_cable": {
+      "name": "the braided charging cable",
+      "description": "A braided charging cable with a frayed cuff and three owners' initials in marker. Note can coax a charge out of it that a shop charger refuses.",
+      "picture": "/img/obj_usb_cable.jpg"
+    },
+    "obj_incense_pack": {
+      "name": "the incense packet",
+      "description": "A cellophane packet of temple incense from Novice Toy's wat, half used. Note carries it beside the phone cables like part of the same toolkit.",
+      "picture": "/img/obj_incense_pack.jpg"
+    },
+    "obj_memory_card": {
+      "name": "the microSD card",
+      "description": "A microSD card in a chipped plastic case, holding still frames nobody has backed up yet. Note labels the case with the date and who is missing from the shot.",
+      "picture": "/img/obj_memory_card.jpg"
+    },
+    "obj_word_notebook": {
+      "name": "the word notebook",
+      "description": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank.",
+      "picture": "/img/obj_word_notebook.jpg"
+    }
+  },
+  "containers": [
+    {
+      "id": "ctn_061_a",
+      "name": "the out-tray counter",
+      "description": "A counter tray of finished jobs — copies warm from the machine, envelopes squared, receipts clipped. What the shop has already answered.",
+      "objectIds": [
+        "obj_jammed_stapler",
+        "obj_brand_board",
+        "obj_biscuit_tin"
+      ],
+      "picture": "/img/ctn_out_tray.jpg"
+    },
+    {
+      "id": "ctn_061_b",
+      "name": "the cart's side table",
+      "description": "A folding table lashed to the cart's flank — the mortar's rest, the change cup, and whatever gets set down mid-rush.",
+      "objectIds": [
+        "obj_stamp_keys"
+      ],
+      "picture": "/img/ctn_side_table.jpg"
+    }
+  ],
+  "misfit": "char_kwang",
+  "readings": {
+    "objectId": "obj_mattress_ad",
+    "lek": "A printout is a page you read aloud before the counter closes: what the ad says to the eye, what it says to the hand that will sign it, read out loud to the room so both sides hear the same words. The word is the proof.",
+    "frc": "The ad folds to fit a pocket, then sits on the cart's side table under a coin, exactly where every permit is kept flat. Paper that holds a corner down has done its work. I use it the way the soi uses every sheet that survives the wind.",
+    "frcWho": "char_note"
+  },
+  "charInventory": {
+    "char_note": [
+      "obj_usb_cable",
+      "obj_incense_pack",
+      "obj_memory_card",
+      "obj_mattress_ad"
+    ],
+    "char_kwang": [
+      "obj_permit_photo",
+      "obj_score_report",
+      "obj_call_sheet"
+    ]
+  }
 }

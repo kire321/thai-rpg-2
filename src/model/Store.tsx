@@ -7,6 +7,7 @@ import { ART_VERSION } from '../artVersion';
 import { View } from '../view/View';
 import type { Time, Env } from '../types';
 import { isNativeBackend, loadStateNative, saveStateNative, loadStateBrowser } from './persistence';
+import { speakThai } from './tts';
 import { checkForOtaUpdate, confirmOtaBoot, otaBootCheck } from '../ota/client';
 import { exportTextFile } from './share-export';
 
@@ -646,13 +647,7 @@ const prodEnv: Env = {
     window.location.href = window.location.pathname + '?fresh=' + Date.now();
   },
   speakThai: (text: string) => {
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'th-TH';
-      utterance.rate = 0.8;
-      window.speechSynthesis.speak(utterance);
-    }
+    speakThai(text);
   },
 };
 
@@ -1796,9 +1791,18 @@ export class Store extends Component<{}, StoreState> {
   // 2026-12-24 (Capacitor migration): localStorage on BOTH platforms (keeps
   // the PWA path and all its diagnostics intact), PLUS the durable
   // app-private file on native (gated until initNativeStateLayer resolves).
+  private lastBrowserSavedJson: string | null = null;
+  private handlerCache: Record<string, (...args: any[]) => any> = {};
+
   private persistStateJson(json: string) {
     try {
-      localStorage.setItem('thai-rpg-2-state', json);
+      // Skip synchronous localStorage writes when the serialized state has
+      // not changed since our last write (componentDidUpdate fires on every
+      // render, including pure re-renders / drawer animations).
+      if (this.lastBrowserSavedJson !== json) {
+        localStorage.setItem('thai-rpg-2-state', json);
+        this.lastBrowserSavedJson = json;
+      }
     } catch (e: any) {
       console.error('[Store] localStorage save failed:', e?.message || e);
     }
@@ -1829,7 +1833,8 @@ export class Store extends Component<{}, StoreState> {
   }
 
   getHandler = (event: string) => {
-    return (...args: any[]) => {
+    if (this.handlerCache[event]) return this.handlerCache[event];
+    const fn = (...args: any[]) => {
       // 'Check for New Content' must re-fetch ALL CMS tables (tags, episodes,
       // vocab, ...). The sync controller handler can only rebuild vocab
       // cards, so tag->card links stayed stale until the next app restart
@@ -1847,6 +1852,8 @@ export class Store extends Component<{}, StoreState> {
         return {};
       });
     };
+    this.handlerCache[event] = fn;
+    return fn;
   };
 
   render() {

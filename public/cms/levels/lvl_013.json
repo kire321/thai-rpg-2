@@ -1,692 +1,692 @@
 {
- "id": "lvl_013",
- "title": "the tin that ate the month",
- "location": "place_copy_shop",
- "episodeId": null,
- "frc": "char_kwang",
- "cast": [
-  "char_note",
-  "char_kwang"
- ],
- "reward": "obj_mattress_ad",
- "opening": [
-  {
-   "character": null,
-   "place": "place_copy_shop",
-   "dialogue": "The copy shop at the bend of the soi keeps its own weather: toner dust, hot paper, and the jammed stapler that every finished document must pass. This week Kwang is shooting the whole soi for a grant, and he has decided the biscuit tin is the picture. Nobody has told Note."
-  },
-  {
-   "character": "char_kwang",
-   "place": "place_copy_shop",
-   "dialogue": "Kwang sets his light on the counter and squints through the viewfinder at the biscuit tin. 'This is the front page,' he says. 'Three vendors, three books, one tin. I need the tin in the out-tray by Friday or the grant goes to the wat's flood photos.'"
-  },
-  {
-   "character": "char_note",
-   "place": "place_copy_shop",
-   "dialogue": "Note has his phone in one hand and a customer's router in the other, and he is telling someone their line will be up in twenty minutes. The shop's own line has been dead since Tuesday. He has not noticed, or he has decided it does not count."
-  },
-  {
-   "character": null,
-   "place": "place_copy_shop",
-   "dialogue": "By the door the jammed stapler sits open like a trap nobody springs. Three vendors come in with loose pages, see the bent staple, and stack their pages on the counter instead. Kwang photographs the stack. Note walks past it twice to plug in his charger."
-  }
- ],
- "turns": [
-  {
-   "id": "frc_turn_1",
-   "tag": "tag_lost_soi_v2",
-   "speaker": "char_kwang",
-   "stage_directions": [
-    "Kwang unfurls the call sheet on the counter and taps a blurred address row, keeping his lens cap dangling."
-   ],
-   "dialogue": "Coming down the soi past the clinic I lost my bearings. The copy shop gave me the map back — what's the fare to the main road?",
-   "uses": "obj_call_sheet",
-   "target": {
-    "type": "character",
-    "id": "char_lek"
-   }
-  },
-  {
-   "id": "frc_turn_2",
-   "tag": "tag_somtam_order_v2",
-   "speaker": "char_kwang",
-   "stage_directions": [
-    "Kwang sets the call sheet flat beside the out-tray pile while he lifts the lid on the som tam chatter."
-   ],
-   "dialogue": "Easy on the chili, but I'm on assignment — can I photograph your bowl before the out-tray swallows it?",
-   "uses": "obj_call_sheet",
-   "target": {
-    "type": "container",
-    "id": "ctn_013_a"
-   }
-  },
-  {
-   "id": "frc_turn_3",
-   "tag": "tag_clinic_injury_v2",
-   "speaker": "char_kwang",
-   "stage_directions": [
-    "Kwang flips the brand look-book open on the clinic bench, scrawling the missing pen into the margin."
-   ],
-   "dialogue": "Bad dream last night, then my pen walked off. Show me a page — I'll write the work chat in the margin.",
-   "uses": "obj_brand_board",
-   "target": {
-    "type": "character",
-    "id": "char_lek"
-   }
-  },
-  {
-   "id": "frc_turn_4",
-   "tag": "tag_win_rank_v2",
-   "speaker": "char_kwang",
-   "stage_directions": [
-    "Kwang thumbs the funeral gimbal's grip as the ranks gossip, nudging a som tam dish toward Kwang's own lap."
-   ],
-   "dialogue": "Lottery talk with lunch, and you aim the gossip at me? Keep the dish close — the gimbal stays steady either way.",
-   "uses": "obj_gimbal",
-   "target": {
-    "type": "character",
-    "id": "char_kwang"
-   }
-  },
-  {
-   "id": "frc_turn_5",
-   "tag": "tag_relationship_drama",
-   "speaker": "char_kwang",
-   "stage_directions": [
-    "Kwang picks the jammed stapler out of the paperwork and walks it over to the side bench, setting it down by the breaker box."
-   ],
-   "dialogue": "Spring dropped out again. I'll park the stapler by the breaker box and leave the jammed mouth open — keep clear of it.",
-   "uses": "obj_call_sheet",
-   "target": {
-    "type": "object",
-    "id": "obj_jammed_stapler"
-   }
-  },
-  {
-   "id": "frc_turn_6",
-   "tag": "tag_phone_call_trouble_v2",
-   "speaker": "char_kwang",
-   "stage_directions": [
-    "Kwang lays the look-book flat, framing the condo gate in his mind as the call drops mid-argument."
-   ],
-   "dialogue": "Call dropped at the gate, and now the argument's back. Show me the book — I'll frame the anger until the line returns.",
-   "uses": "obj_brand_board",
-   "target": {
-    "type": "character",
-    "id": "char_kwang"
-   }
-  },
-  {
-   "id": "frc_turn_7",
-   "tag": "tag_lost_soi",
-   "speaker": "char_kwang",
-   "stage_directions": [
-    "Kwang lowers the funeral gimbal to the pavement and asks Note about the alley's direction marks."
-   ],
-   "dialogue": "Wrong turn twice in this soi. Is there a name for the alley past the laundry? I'll follow it once you say it.",
-   "uses": "obj_gimbal",
-   "target": {
-    "type": "character",
-    "id": "char_note"
-   }
-  },
-  {
-   "id": "frc_turn_8",
-   "tag": "tag_drunk_return",
-   "speaker": "char_kwang",
-   "stage_directions": [
-    "Kwang pushes the jammed stapler behind the som tam crate, sliding it back under the awning's drip line."
-   ],
-   "dialogue": "Too many drinks, no ride. I'll shift the jammed stapler under the awning drip, out of anyone's way. Point me home.",
-   "uses": "obj_call_sheet",
-   "target": {
-    "type": "object",
-    "id": "obj_jammed_stapler"
-   }
-  },
-  {
-   "id": "frc_turn_9",
-   "tag": "tag_hunger_stomach",
-   "speaker": "char_kwang",
-   "stage_directions": [
-    "Kwang taps the look-book against his knee as his stomach growls over the mattress-ad printout laid flat on the shop counter."
-   ],
-   "dialogue": "That growl's louder than the afternoon truck. I'm holding this ad printout and a look-book and I can't tell if I'm hungry or the page is.",
-   "uses": "obj_brand_board",
-   "target": {
-    "type": "object",
-    "id": "obj_mattress_ad"
-   }
-  },
-  {
-   "id": "frc_turn_10",
-   "tag": "tag_laundromat_queue_v2",
-   "speaker": "char_kwang",
-   "stage_directions": [
-    "Kwang crosses to the jammed stapler with the funeral gimbal in his satchel, nudging the stuck office stapler away from the ledger tray."
-   ],
-   "dialogue": "Stapler's shifted again, back to half-rust and open-mouthed. Give it an hour and it'll be in front of something else that needs binding. Everyone's learned to work around it.",
-   "uses": "obj_gimbal",
-   "target": {
-    "type": "object",
-    "id": "obj_jammed_stapler"
-   }
-  },
-  {
-   "id": "frc_turn_11",
-   "tag": "tag_overflow_31",
-   "speaker": "char_kwang",
-   "stage_directions": [
-    "Kwang fans the call sheet across the counter toward the permit photo, weighing the tangle of errands in the soi."
-   ],
-   "dialogue": "Call sheet says three pickups before five, permit photo's still not in the folder. Everything's one small odd job now, all of it due at once.",
-   "uses": "obj_call_sheet",
-   "target": {
-    "type": "object",
-    "id": "obj_permit_photo"
-   }
-  },
-  {
-   "id": "frc_turn_12",
-   "tag": "tag_phone_call_trouble",
-   "speaker": "char_kwang",
-   "stage_directions": [
-    "Kwang presses the phone to his ear, look-book tucked under his arm, then sets it down on the out-tray counter when the line drops."
-   ],
-   "dialogue": "No, no, don't drop now — I've got the look-book open and the out-tray counter's waiting on the print. Line's gone. That's the worst moment for it, always.",
-   "uses": "obj_brand_board",
-   "target": {
-    "type": "container",
-    "id": "ctn_013_a"
-   }
-  },
-  {
-   "id": "frc_turn_13",
-   "tag": "tag_home_truth",
-   "speaker": "char_kwang",
-   "stage_directions": [
-    "Kwang holds the funeral gimbal by its handle and leans in at Note, listening to the family argument spill out over the dinner table."
-   ],
-   "dialogue": "Nobody at the table's saying the real thing, so here I am holding the gimbal at the door. Note, you were there — what did they actually mean?",
-   "uses": "obj_gimbal",
-   "target": {
-    "type": "character",
-    "id": "char_note"
-   }
-  },
-  {
-   "id": "frc_turn_14",
-   "tag": "tag_shop_watch_v2",
-   "speaker": "char_kwang",
-   "stage_directions": [
-    "Kwang lays the call sheet flat beside the out-tray counter, watching the shop turn into a debt argument and a wager."
-   ],
-   "dialogue": "Watch the counter, watch the call sheet — and by two o'clock it's a debt argument with a wager on the draw. I'll take the draw. I always take the draw.",
-   "uses": "obj_call_sheet",
-   "target": {
-    "type": "container",
-    "id": "ctn_013_a"
-   }
-  },
-  {
-   "id": "frc_turn_15",
-   "tag": "tag_clinic_injury",
-   "speaker": "char_kwang",
-   "stage_directions": [
-    "Kwang sits on the clinic bench, look-book in his lap, and turns to Lek about the twisted ankle."
-   ],
-   "dialogue": "Nurse says wrap it and stay off it. Lek, you're the clerk — does the look-book say anything about a swollen ankle, or is that one of those things nobody wrote down?",
-   "uses": "obj_brand_board",
-   "target": {
-    "type": "character",
-    "id": "char_lek"
-   }
-  },
-  {
-   "id": "frc_turn_16",
-   "tag": "tag_family_visit",
-   "speaker": "char_kwang",
-   "stage_directions": [
-    "Kwang sets the funeral gimbal down on the shop counter and pulls up a stool beside Lek as the relatives arrive late."
-   ],
-   "dialogue": "They came late, but they came. Lek, put down the ledgers a minute — they want to hear how the shop's been, and the gimbal can rest there on the counter.",
-   "uses": "obj_gimbal",
-   "target": {
-    "type": "character",
-    "id": "char_lek"
-   }
-  },
-  {
-   "id": "frc_turn_17",
-   "tag": "tag_laundromat_queue",
-   "speaker": "char_kwang",
-   "stage_directions": [
-    "Kwang sets the look-book on the folding bench and weighs the queue of baskets, then walks the line counting machines free."
-   ],
-   "dialogue": "If we wash the small loads first, the big basket clears before the Sunday school rush. I marked the order in the look-book so nobody loses their place.",
-   "uses": "obj_brand_board",
-   "target": {
-    "type": "character",
-    "id": "char_kwang"
-   }
-  },
-  {
-   "id": "frc_turn_18",
-   "tag": "tag_overflow_32",
-   "speaker": "char_kwang",
-   "stage_directions": [
-    "Kwang unfolds the look-book beside Lek's stack of errands and props it on the counter where both hands can see it."
-   ],
-   "dialogue": "These three slips, the reprint, and the parcel label all point at one strip of soi. Keep the look-book open so we see the whole tangle and not just the first corner.",
-   "uses": "obj_brand_board",
-   "target": {
-    "type": "character",
-    "id": "char_lek"
-   }
-  },
-  {
-   "id": "frc_turn_19",
-   "tag": "tag_shop_watch",
-   "speaker": "char_kwang",
-   "stage_directions": [
-    "Kwang clears a space for the jammed stapler, sets it square on the watch-counter, and nudges it aside with two fingers."
-   ],
-   "dialogue": "The stapler has crept onto your watch-counter again, mouth still stuck open on that bent staple. Workers are already reading around it like weather, so mind your ledger corner until it shoves back toward the shelf.",
-   "uses": "obj_gimbal",
-   "target": {
-    "type": "object",
-    "id": "obj_jammed_stapler"
-   }
-  },
-  {
-   "id": "frc_turn_20",
-   "tag": "tag_market_plan",
-   "speaker": "char_kwang",
-   "stage_directions": [
-    "Kwang holds the call sheet against the stall post, then shifts the jammed stapler off the price board onto the scale ledge."
-   ],
-   "dialogue": "The stapler has sat on your morning price board since dawn, and the red flags are underneath it. I'll move it to the scale ledge while we plan the market run, so your pages stay flat and readable.",
-   "uses": "obj_call_sheet",
-   "target": {
-    "type": "object",
-    "id": "obj_jammed_stapler"
-   }
-  },
-  {
-   "id": "frc_turn_21",
-   "tag": "tag_condo_neighbour",
-   "speaker": "char_kwang",
-   "stage_directions": [
-    "Kwang knocks lightly, steps back, and slides the call sheet onto the out-tray counter, the sheet flat under her palm."
-   ],
-   "dialogue": "I know it's late, and I'm not asking about the noise. The call sheet has one line about tomorrow's pickup, so I'll leave it on the out-tray counter and you can read it when the hour is yours.",
-   "uses": "obj_call_sheet",
-   "target": {
-    "type": "container",
-    "id": "ctn_013_a"
-   }
-  },
-  {
-   "id": "frc_turn_22",
-   "tag": "tag_last_rai_party",
-   "speaker": "char_kwang",
-   "stage_directions": [
-    "Kwang taps the call sheet against the table edge, crouches beside the gift table, and checks every name on the list."
-   ],
-   "dialogue": "The mount is loose on the gimbal and the speaker is cutting out. With your name on this call sheet as the one handing the envelope, I'll keep the cable fixed until the last song.",
-   "uses": "obj_gimbal",
-   "target": {
-    "type": "character",
-    "id": "char_lek"
-   }
-  },
-  {
-   "id": "frc_turn_23",
-   "tag": "tag_copy_shop_counter",
-   "speaker": "char_kwang",
-   "stage_directions": [
-    "Kwang lays the call sheet exactly along the edge of the counter, fingertips squared."
-   ],
-   "dialogue": "Three pages of enlargements and one reprint, and this is the only sheet I could get them on clean. Here at the counter, the call sheet is what decides which order is in front.",
-   "uses": "obj_call_sheet",
-   "target": {
-    "type": "character",
-    "id": "char_kwang"
-   }
-  },
-  {
-   "id": "frc_turn_24",
-   "tag": "tag_relationship_drama_v2",
-   "speaker": "char_kwang",
-   "stage_directions": [
-    "Kwang holds the look-book flat against the breach, and the jammed stapler lands beside her elbow on the counter corner."
-   ],
-   "dialogue": "Wait — that's the stapler on this counter now, the one that always sticks. Hold the look-book flat so the page doesn't curl while the complaint is still coming up the stairs.",
-   "uses": "obj_brand_board",
-   "target": {
-    "type": "character",
-    "id": "char_kwang"
-   }
-  }
- ],
- "finale": [
-  {
-   "character": null,
-   "place": "place_copy_shop",
-   "dialogue": "Kwang photographs the tin in the out-tray with the stamped paperwork behind it, then turns the camera on the jammed stapler, which he has not photographed all week. 'That's the real picture,' he says. Note finally notices the shop's router on the desk has three dead bars. He unplugs it, plugs it back, and says nothing. The tin stays in the tray, dented lid closed."
-  }
- ],
- "turnResults": {
-  "frc_turn_1": {
-   "speaker": "char_kwang",
-   "line": "He turns the the call sheet over in front of Lek, keeping his attention on him."
-  },
-  "frc_turn_2": {
-   "speaker": "char_kwang",
-   "line": "With the the call sheet in hand, him steps to the the out-tray counter."
-  },
-  "frc_turn_3": {
-   "speaker": "char_kwang",
-   "line": "He turns the the brand look-book over in front of Lek, keeping his attention on him."
-  },
-  "frc_turn_4": {
-   "speaker": "char_kwang",
-   "line": "He puts the the funeral gimbal to the task in front of Kwang, and the job moves a notch."
-  },
-  "frc_turn_5": {
-   "speaker": "char_kwang",
-   "line": "The jammed stapler ends up beside Kwang, and the night bends around it.",
-   "moveItems": {
-    "obj_jammed_stapler": "char_kwang"
-   }
-  },
-  "frc_turn_6": {
-   "speaker": "char_kwang",
-   "line": "He puts the the brand look-book to the task in front of Kwang, and the job moves a notch."
-  },
-  "frc_turn_7": {
-   "speaker": "char_kwang",
-   "line": "He puts the the funeral gimbal to the task in front of Note, and the job moves a notch."
-  },
-  "frc_turn_8": {
-   "speaker": "char_kwang",
-   "line": "The jammed stapler ends up beside Kwang, and the night bends around it.",
-   "moveItems": {
-    "obj_jammed_stapler": "char_kwang"
-   }
-  },
-  "frc_turn_9": {
-   "speaker": "char_kwang",
-   "line": "He sets the the brand look-book to work right in front of the the mattress ad printout."
-  },
-  "frc_turn_10": {
-   "speaker": "char_kwang",
-   "line": "The jammed stapler ends up beside Kwang, and the night bends around it.",
-   "moveItems": {
-    "obj_jammed_stapler": "char_kwang"
-   }
-  },
-  "frc_turn_11": {
-   "speaker": "char_kwang",
-   "line": "He sets the the call sheet to work right in front of the the permit photo."
-  },
-  "frc_turn_12": {
-   "speaker": "char_kwang",
-   "line": "With the the brand look-book in hand, him steps to the the out-tray counter."
-  },
-  "frc_turn_13": {
-   "speaker": "char_kwang",
-   "line": "He puts the the funeral gimbal to the task in front of Note, and the job moves a notch."
-  },
-  "frc_turn_14": {
-   "speaker": "char_kwang",
-   "line": "With the the call sheet in hand, him steps to the the out-tray counter."
-  },
-  "frc_turn_15": {
-   "speaker": "char_kwang",
-   "line": "He turns the the brand look-book over in front of Lek, keeping his attention on him."
-  },
-  "frc_turn_16": {
-   "speaker": "char_kwang",
-   "line": "He turns the the funeral gimbal over in front of Lek, keeping his attention on him."
-  },
-  "frc_turn_17": {
-   "speaker": "char_kwang",
-   "line": "He puts the the brand look-book to the task in front of Kwang, and the job moves a notch."
-  },
-  "frc_turn_18": {
-   "speaker": "char_kwang",
-   "line": "He turns the the brand look-book over in front of Lek, keeping his attention on him."
-  },
-  "frc_turn_19": {
-   "speaker": "char_kwang",
-   "line": "The jammed stapler ends up beside the out-tray counter, and the night bends around it.",
-   "moveItems": {
-    "obj_jammed_stapler": "ctn_013_a"
-   }
-  },
-  "frc_turn_20": {
-   "speaker": "char_kwang",
-   "line": "The jammed stapler ends up beside Note, and the night bends around it.",
-   "moveItems": {
-    "obj_jammed_stapler": "char_note"
-   }
-  },
-  "frc_turn_21": {
-   "speaker": "char_kwang",
-   "line": "With the the call sheet in hand, him steps to the the out-tray counter."
-  },
-  "frc_turn_22": {
-   "speaker": "char_kwang",
-   "line": "He turns the the funeral gimbal over in front of Lek, keeping his attention on him."
-  },
-  "frc_turn_23": {
-   "speaker": "char_kwang",
-   "line": "He puts the the call sheet to the task in front of Kwang, and the job moves a notch."
-  },
-  "frc_turn_24": {
-   "speaker": "char_kwang",
-   "line": "He puts the the brand look-book to the task in front of Kwang, and the job moves a notch."
-  }
- },
- "lekInventory": [
-  "obj_letter_washed",
-  "obj_score_report",
-  "obj_stamp_keys"
- ],
- "sceneObjects": [
-  "obj_jammed_stapler",
-  "obj_permit_photo",
-  "obj_mattress_ad"
- ],
- "quest": {
-  "statement": "Kwang needs a week's worth of the soi's paper in the out-tray before the grant photographer leaves for Bangkok, and the shop's out-tray is not filling itself. The month's books are somewhere in the shop, and the stapler has been stuck open since Tuesday, so anything that gets bound has to get past it.",
-  "stages": [
-   {
-    "id": "lvl_013_a",
-    "objective": "Get the blurred letter into Note's hands and have him read it",
-    "item": "obj_letter_washed",
-    "target": "char_note",
-    "gateTurns": false,
-    "clues": [
-     "A letter that went through a washing machine and came out with its address rubbed to a grey ghost and only the postage stamp still sharp.",
-     "The help-desk boy with the router in one palm and a phone in the other, who has been telling customers their lines are coming back."
-    ],
-    "actions": {
-     "give": "Hand the washed letter to Note at the help desk.",
-     "keep": "Keep the washed letter folded in your apron pocket.",
-     "work": "Read the letter aloud at the desk before you hand it over."
-    },
-    "speaker": "char_note",
-    "line": "You set the washed letter down in front of Note. He turns it over once, sees the stamp, and reads the house number out loud from memory before the grey blur stops him. 'That's Mae Tim's pick-up address,' he says. 'The number's near the bend.' He puts it under his phone like a receipt.",
-    "bubble": "The address is a grey ghost.",
-    "afterLine": "The washed letter sits under Note's phone at the help desk. He has read the address aloud once, and the shop has heard it.",
-    "world": {
-     "addToLek": [
-      "obj_biscuit_tin"
-     ],
-     "setObjectDesc": {
-      "obj_biscuit_tin": "A square biscuit tin with a dented lid and three vendors' books inside, each page ruled by a different hand, the tin's corners soft with handling. Tonight it is in Lek's hands, passed over in plain sight."
-     }
-    }
-   },
-   {
-    "id": "lvl_013_b",
-    "objective": "Carry the ledger tin out of the shop and land it in the out-tray counter",
-    "item": "obj_biscuit_tin",
-    "target": "ctn_013_a",
-    "gateTurns": false,
-    "clues": [
-     "A square tin that once held biscuits, lid dented, holding three vendors' books ruled in three different hands.",
-     "The tray on the counter by the door where finished jobs wait to be collected, a stack of bound documents with rubber bands around them."
-    ],
-    "actions": {
-     "give": "Set the biscuit tin in the out-tray counter.",
-     "keep": "Keep the biscuit tin behind the counter for now.",
-     "work": "Lift the lid and check the three books are inside before it goes out."
-    },
-    "speaker": "char_kwang",
-    "line": "You lift the biscuit tin from the shelf under the register, dented lid and all, and walk it to the out-tray counter by the door. The tin lands on a stack of rubber-banded jobs. Kwang does not take the picture yet. He just picks the tin up, tilts it against the light, and says, 'That's the cover. The dent is the story.'",
-    "bubble": "The dent is the story.",
-    "afterLine": "The biscuit tin of ledgers sits in the out-tray counter among the finished jobs, lid dented, three books inside.",
-    "world": {
-     "removeFromLek": [
-      "obj_biscuit_tin"
-     ],
-     "giveCharObject": {
-      "ctn_013_a": "obj_biscuit_tin"
-     },
-     "setObjectDesc": {
-      "obj_biscuit_tin": "A square biscuit tin with a dented lid and three vendors' books inside, each page ruled by a different hand, the tin's corners soft with handling. Tonight the out-tray counter holds it."
-     }
-    }
-   },
-   {
-    "id": "lvl_013_c",
-    "objective": "Open the stamp drawer with the brass keys and stamp the out-tray paperwork",
-    "item": "obj_stamp_keys",
-    "target": "ctn_013_a",
-    "gateTurns": false,
-    "clues": [
-     "Two brass keys on a wire ring, worn smooth, the wire bent back into a hook, for the drawer under the stamps at Khun Sanga's.",
-     "The same out-tray counter by the door, where the week's bound jobs and the ledger tin are waiting for the stamp."
-    ],
-    "actions": {
-     "give": "Fit the brass keys to the stamp drawer and stamp the out-tray paperwork.",
-     "keep": "Keep the keys on the wire ring in your apron.",
-     "work": "Unhook the wire ring and sort the two keys before opening the drawer."
-    },
-    "speaker": "char_kwang",
-    "line": "You fit the brass keys into the stamp drawer under the counter. The first key turns the lock, the second turns the inner bolt. You take out the shop's stamp and press it onto the out-tray paperwork beside the tin. The stamp comes down once, hard, and the jammed stapler at the door is not asked to do anything.",
-    "bubble": "Stamped, not stapled.",
-    "afterLine": "The out-tray paperwork carries the shop's stamp. The stamp drawer is locked again, and the jammed stapler is still jammed.",
-    "world": {
-     "addToLek": [
-      "obj_mattress_ad"
-     ],
-     "setObjectDesc": {
-      "obj_mattress_ad": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket. It came to Lek's hands tonight, earned on the night's last thread."
-     }
-    }
-   }
-  ]
- },
- "frcGoal": {
-  "who": "char_kwang",
-  "objective": "Photograph the soi's paper before the grant deadline and file the week's books",
-  "needsStages": [
-   "lvl_013_a",
-   "lvl_013_b"
+  "id": "lvl_013",
+  "title": "the tin that ate the month",
+  "location": "place_copy_shop",
+  "episodeId": null,
+  "frc": "char_kwang",
+  "cast": [
+    "char_note",
+    "char_kwang"
   ],
-  "turn": "frc_turn_14",
-  "rewardObject": "obj_gimbal",
-  "line": "Kwang does not need the books read. He needs the tin in the out-tray, dented lid up, and the shop's stamp on the paperwork behind it before Friday. The grant committee in Bangkok wants one picture of the soi's paper and one sentence about who keeps the accounts. He has the sentence. His mother's bank in Bangkok is the reason he stays in Pak Soi shooting receipts, but he will not say that to the counter. He needs the frame filled by Friday, and he needs Note to stop moving the router so the transfer reaches his editor.",
-  "rewardBubble": "The frame is filled, the stamp is down."
- },
- "objects": {
-  "obj_score_report": {
-   "name": "the laminated score report",
-   "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
-   "picture": "/img/obj_score_report.jpg"
+  "reward": "obj_mattress_ad",
+  "opening": [
+    {
+      "character": null,
+      "place": "place_copy_shop",
+      "dialogue": "The copy shop at the bend of the soi keeps its own weather: toner dust, hot paper, and the jammed stapler that every finished document must pass. This week Kwang is shooting the whole soi for a grant, and she has decided the biscuit tin is the picture. Nobody has told Note."
+    },
+    {
+      "character": "char_kwang",
+      "place": "place_copy_shop",
+      "dialogue": "Kwang sets her light on the counter and squints through the viewfinder at the biscuit tin. 'This is the front page,' she says. 'Three vendors, three books, one tin. I need the tin in the out-tray by Friday or the grant goes to the wat's flood photos.'"
+    },
+    {
+      "character": "char_note",
+      "place": "place_copy_shop",
+      "dialogue": "Note has his phone in one hand and a customer's router in the other, and he is telling someone their line will be up in twenty minutes. The shop's own line has been dead since Tuesday. He has not noticed, or he has decided it does not count."
+    },
+    {
+      "character": null,
+      "place": "place_copy_shop",
+      "dialogue": "By the door the jammed stapler sits open like a trap nobody springs. Three vendors come in with loose pages, see the bent staple, and stack their pages on the counter instead. Kwang photographs the stack. Note walks past it twice to plug in his charger."
+    }
+  ],
+  "turns": [
+    {
+      "id": "frc_turn_1",
+      "tag": "tag_lost_soi_v2",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "Kwang unfurls the call sheet on the counter and taps a blurred address row, keeping her lens cap dangling."
+      ],
+      "dialogue": "Coming down the soi past the clinic I lost my bearings. The copy shop gave me the map back — what's the fare to the main road?",
+      "uses": "obj_call_sheet",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "frc_turn_2",
+      "tag": "tag_somtam_order_v2",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "Kwang sets the call sheet flat beside the out-tray pile while she lifts the lid on the som tam chatter."
+      ],
+      "dialogue": "Easy on the chili, but I'm on assignment — can I photograph your bowl before the out-tray swallows it?",
+      "uses": "obj_call_sheet",
+      "target": {
+        "type": "container",
+        "id": "ctn_013_a"
+      }
+    },
+    {
+      "id": "frc_turn_3",
+      "tag": "tag_clinic_injury_v2",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "Kwang flips the brand look-book open on the clinic bench, scrawling the missing pen into the margin."
+      ],
+      "dialogue": "Bad dream last night, then my pen walked off. Show me a page — I'll write the work chat in the margin.",
+      "uses": "obj_brand_board",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "frc_turn_4",
+      "tag": "tag_win_rank_v2",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "Kwang thumbs the funeral gimbal's grip as the ranks gossip, nudging a som tam dish toward Kwang's own lap."
+      ],
+      "dialogue": "Lottery talk with lunch, and you aim the gossip at me? Keep the dish close — the gimbal stays steady either way.",
+      "uses": "obj_gimbal",
+      "target": {
+        "type": "character",
+        "id": "char_kwang"
+      }
+    },
+    {
+      "id": "frc_turn_5",
+      "tag": "tag_relationship_drama",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "Kwang picks the jammed stapler out of the paperwork and walks it over to the side bench, setting it down by the breaker box."
+      ],
+      "dialogue": "Spring dropped out again. I'll park the stapler by the breaker box and leave the jammed mouth open — keep clear of it.",
+      "uses": "obj_call_sheet",
+      "target": {
+        "type": "object",
+        "id": "obj_jammed_stapler"
+      }
+    },
+    {
+      "id": "frc_turn_6",
+      "tag": "tag_phone_call_trouble_v2",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "Kwang lays the look-book flat, framing the condo gate in her mind as the call drops mid-argument."
+      ],
+      "dialogue": "Call dropped at the gate, and now the argument's back. Show me the book — I'll frame the anger until the line returns.",
+      "uses": "obj_brand_board",
+      "target": {
+        "type": "character",
+        "id": "char_kwang"
+      }
+    },
+    {
+      "id": "frc_turn_7",
+      "tag": "tag_lost_soi",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "Kwang lowers the funeral gimbal to the pavement and asks Note about the alley's direction marks."
+      ],
+      "dialogue": "Wrong turn twice in this soi. Is there a name for the alley past the laundry? I'll follow it once you say it.",
+      "uses": "obj_gimbal",
+      "target": {
+        "type": "character",
+        "id": "char_note"
+      }
+    },
+    {
+      "id": "frc_turn_8",
+      "tag": "tag_drunk_return",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "Kwang pushes the jammed stapler behind the som tam crate, sliding it back under the awning's drip line."
+      ],
+      "dialogue": "Too many drinks, no ride. I'll shift the jammed stapler under the awning drip, out of anyone's way. Point me home.",
+      "uses": "obj_call_sheet",
+      "target": {
+        "type": "object",
+        "id": "obj_jammed_stapler"
+      }
+    },
+    {
+      "id": "frc_turn_9",
+      "tag": "tag_hunger_stomach",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "Kwang taps the look-book against her knee as her stomach growls over the mattress-ad printout laid flat on the shop counter."
+      ],
+      "dialogue": "That growl's louder than the afternoon truck. I'm holding this ad printout and a look-book and I can't tell if I'm hungry or the page is.",
+      "uses": "obj_brand_board",
+      "target": {
+        "type": "object",
+        "id": "obj_mattress_ad"
+      }
+    },
+    {
+      "id": "frc_turn_10",
+      "tag": "tag_laundromat_queue_v2",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "Kwang crosses to the jammed stapler with the funeral gimbal in her satchel, nudging the stuck office stapler away from the ledger tray."
+      ],
+      "dialogue": "Stapler's shifted again, back to half-rust and open-mouthed. Give it an hour and it'll be in front of something else that needs binding. Everyone's learned to work around it.",
+      "uses": "obj_gimbal",
+      "target": {
+        "type": "object",
+        "id": "obj_jammed_stapler"
+      }
+    },
+    {
+      "id": "frc_turn_11",
+      "tag": "tag_overflow_31",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "Kwang fans the call sheet across the counter toward the permit photo, weighing the tangle of errands in the soi."
+      ],
+      "dialogue": "Call sheet says three pickups before five, permit photo's still not in the folder. Everything's one small odd job now, all of it due at once.",
+      "uses": "obj_call_sheet",
+      "target": {
+        "type": "object",
+        "id": "obj_permit_photo"
+      }
+    },
+    {
+      "id": "frc_turn_12",
+      "tag": "tag_phone_call_trouble",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "Kwang presses the phone to her ear, look-book tucked under her arm, then sets it down on the out-tray counter when the line drops."
+      ],
+      "dialogue": "No, no, don't drop now — I've got the look-book open and the out-tray counter's waiting on the print. Line's gone. That's the worst moment for it, always.",
+      "uses": "obj_brand_board",
+      "target": {
+        "type": "container",
+        "id": "ctn_013_a"
+      }
+    },
+    {
+      "id": "frc_turn_13",
+      "tag": "tag_home_truth",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "Kwang holds the funeral gimbal by its handle and leans in at Note, listening to the family argument spill out over the dinner table."
+      ],
+      "dialogue": "Nobody at the table's saying the real thing, so here I am holding the gimbal at the door. Note, you were there — what did they actually mean?",
+      "uses": "obj_gimbal",
+      "target": {
+        "type": "character",
+        "id": "char_note"
+      }
+    },
+    {
+      "id": "frc_turn_14",
+      "tag": "tag_shop_watch_v2",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "Kwang lays the call sheet flat beside the out-tray counter, watching the shop turn into a debt argument and a wager."
+      ],
+      "dialogue": "Watch the counter, watch the call sheet — and by two o'clock it's a debt argument with a wager on the draw. I'll take the draw. I always take the draw.",
+      "uses": "obj_call_sheet",
+      "target": {
+        "type": "container",
+        "id": "ctn_013_a"
+      }
+    },
+    {
+      "id": "frc_turn_15",
+      "tag": "tag_clinic_injury",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "Kwang sits on the clinic bench, look-book in her lap, and turns to Lek about the twisted ankle."
+      ],
+      "dialogue": "Nurse says wrap it and stay off it. Lek, you're the clerk — does the look-book say anything about a swollen ankle, or is that one of those things nobody wrote down?",
+      "uses": "obj_brand_board",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "frc_turn_16",
+      "tag": "tag_family_visit",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "Kwang sets the funeral gimbal down on the shop counter and pulls up a stool beside Lek as the relatives arrive late."
+      ],
+      "dialogue": "They came late, but they came. Lek, put down the ledgers a minute — they want to hear how the shop's been, and the gimbal can rest there on the counter.",
+      "uses": "obj_gimbal",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "frc_turn_17",
+      "tag": "tag_laundromat_queue",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "Kwang sets the look-book on the folding bench and weighs the queue of baskets, then walks the line counting machines free."
+      ],
+      "dialogue": "If we wash the small loads first, the big basket clears before the Sunday school rush. I marked the order in the look-book so nobody loses their place.",
+      "uses": "obj_brand_board",
+      "target": {
+        "type": "character",
+        "id": "char_kwang"
+      }
+    },
+    {
+      "id": "frc_turn_18",
+      "tag": "tag_overflow_32",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "Kwang unfolds the look-book beside Lek's stack of errands and props it on the counter where both hands can see it."
+      ],
+      "dialogue": "These three slips, the reprint, and the parcel label all point at one strip of soi. Keep the look-book open so we see the whole tangle and not just the first corner.",
+      "uses": "obj_brand_board",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "frc_turn_19",
+      "tag": "tag_shop_watch",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "Kwang clears a space for the jammed stapler, sets it square on the watch-counter, and nudges it aside with two fingers."
+      ],
+      "dialogue": "The stapler has crept onto your watch-counter again, mouth still stuck open on that bent staple. Workers are already reading around it like weather, so mind your ledger corner until it shoves back toward the shelf.",
+      "uses": "obj_gimbal",
+      "target": {
+        "type": "object",
+        "id": "obj_jammed_stapler"
+      }
+    },
+    {
+      "id": "frc_turn_20",
+      "tag": "tag_market_plan",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "Kwang holds the call sheet against the stall post, then shifts the jammed stapler off the price board onto the scale ledge."
+      ],
+      "dialogue": "The stapler has sat on your morning price board since dawn, and the red flags are underneath it. I'll move it to the scale ledge while we plan the market run, so your pages stay flat and readable.",
+      "uses": "obj_call_sheet",
+      "target": {
+        "type": "object",
+        "id": "obj_jammed_stapler"
+      }
+    },
+    {
+      "id": "frc_turn_21",
+      "tag": "tag_condo_neighbour",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "Kwang knocks lightly, steps back, and slides the call sheet onto the out-tray counter, the sheet flat under her palm."
+      ],
+      "dialogue": "I know it's late, and I'm not asking about the noise. The call sheet has one line about tomorrow's pickup, so I'll leave it on the out-tray counter and you can read it when the hour is yours.",
+      "uses": "obj_call_sheet",
+      "target": {
+        "type": "container",
+        "id": "ctn_013_a"
+      }
+    },
+    {
+      "id": "frc_turn_22",
+      "tag": "tag_last_rai_party",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "Kwang taps the call sheet against the table edge, crouches beside the gift table, and checks every name on the list."
+      ],
+      "dialogue": "The mount is loose on the gimbal and the speaker is cutting out. With your name on this call sheet as the one handing the envelope, I'll keep the cable fixed until the last song.",
+      "uses": "obj_gimbal",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "frc_turn_23",
+      "tag": "tag_copy_shop_counter",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "Kwang lays the call sheet exactly along the edge of the counter, fingertips squared."
+      ],
+      "dialogue": "Three pages of enlargements and one reprint, and this is the only sheet I could get them on clean. Here at the counter, the call sheet is what decides which order is in front.",
+      "uses": "obj_call_sheet",
+      "target": {
+        "type": "character",
+        "id": "char_kwang"
+      }
+    },
+    {
+      "id": "frc_turn_24",
+      "tag": "tag_relationship_drama_v2",
+      "speaker": "char_kwang",
+      "stage_directions": [
+        "Kwang holds the look-book flat against the breach, and the jammed stapler lands beside her elbow on the counter corner."
+      ],
+      "dialogue": "Wait — that's the stapler on this counter now, the one that always sticks. Hold the look-book flat so the page doesn't curl while the complaint is still coming up the stairs.",
+      "uses": "obj_brand_board",
+      "target": {
+        "type": "character",
+        "id": "char_kwang"
+      }
+    }
+  ],
+  "finale": [
+    {
+      "character": null,
+      "place": "place_copy_shop",
+      "dialogue": "Kwang photographs the tin in the out-tray with the stamped paperwork behind it, then turns the camera on the jammed stapler, which she has not photographed all week. 'That's the real picture,' she says. Note finally notices the shop's router on the desk has three dead bars. He unplugs it, plugs it back, and says nothing. The tin stays in the tray, dented lid closed."
+    }
+  ],
+  "turnResults": {
+    "frc_turn_1": {
+      "speaker": "char_kwang",
+      "line": "With the call sheet in hand, Kwang moves beside Lek."
+    },
+    "frc_turn_2": {
+      "speaker": "char_kwang",
+      "line": "Kwang turns the call sheet over near the out-tray counter, testing the angle."
+    },
+    "frc_turn_3": {
+      "speaker": "char_kwang",
+      "line": "Kwang sets the brand look-book down beside Lek and watches what shifts."
+    },
+    "frc_turn_4": {
+      "speaker": "char_kwang",
+      "line": "Holding the funeral gimbal steady, Kwang steps toward Kwang."
+    },
+    "frc_turn_5": {
+      "speaker": "char_kwang",
+      "line": "The jammed stapler ends up beside Kwang, and the night bends around it.",
+      "moveItems": {
+        "obj_jammed_stapler": "char_kwang"
+      }
+    },
+    "frc_turn_6": {
+      "speaker": "char_kwang",
+      "line": "Kwang puts the brand look-book to work in front of Kwang, and her attention stays on the job."
+    },
+    "frc_turn_7": {
+      "speaker": "char_kwang",
+      "line": "With the funeral gimbal in hand, Kwang moves beside Note."
+    },
+    "frc_turn_8": {
+      "speaker": "char_kwang",
+      "line": "The jammed stapler ends up beside Kwang, and the night bends around it.",
+      "moveItems": {
+        "obj_jammed_stapler": "char_kwang"
+      }
+    },
+    "frc_turn_9": {
+      "speaker": "char_kwang",
+      "line": "Kwang sets the brand look-book down beside the mattress ad printout and watches what shifts."
+    },
+    "frc_turn_10": {
+      "speaker": "char_kwang",
+      "line": "The jammed stapler ends up beside Kwang, and the night bends around it.",
+      "moveItems": {
+        "obj_jammed_stapler": "char_kwang"
+      }
+    },
+    "frc_turn_11": {
+      "speaker": "char_kwang",
+      "line": "Kwang works the call sheet carefully near the permit photo."
+    },
+    "frc_turn_12": {
+      "speaker": "char_kwang",
+      "line": "Kwang puts the brand look-book to work in front of the out-tray counter, and her attention stays on the job."
+    },
+    "frc_turn_13": {
+      "speaker": "char_kwang",
+      "line": "With the funeral gimbal in hand, Kwang moves beside Note."
+    },
+    "frc_turn_14": {
+      "speaker": "char_kwang",
+      "line": "Kwang turns the call sheet over near the out-tray counter, testing the angle."
+    },
+    "frc_turn_15": {
+      "speaker": "char_kwang",
+      "line": "Kwang sets the brand look-book down beside Lek and watches what shifts."
+    },
+    "frc_turn_16": {
+      "speaker": "char_kwang",
+      "line": "Holding the funeral gimbal steady, Kwang steps toward Lek."
+    },
+    "frc_turn_17": {
+      "speaker": "char_kwang",
+      "line": "Kwang works the brand look-book carefully near Kwang."
+    },
+    "frc_turn_18": {
+      "speaker": "char_kwang",
+      "line": "Kwang puts the brand look-book to work in front of Lek, and her attention stays on the job."
+    },
+    "frc_turn_19": {
+      "speaker": "char_kwang",
+      "line": "The jammed stapler ends up beside the out-tray counter, and the night bends around it.",
+      "moveItems": {
+        "obj_jammed_stapler": "ctn_013_a"
+      }
+    },
+    "frc_turn_20": {
+      "speaker": "char_kwang",
+      "line": "The jammed stapler ends up beside Note, and the night bends around it.",
+      "moveItems": {
+        "obj_jammed_stapler": "char_note"
+      }
+    },
+    "frc_turn_21": {
+      "speaker": "char_kwang",
+      "line": "Kwang sets the call sheet down beside the out-tray counter and watches what shifts."
+    },
+    "frc_turn_22": {
+      "speaker": "char_kwang",
+      "line": "Holding the funeral gimbal steady, Kwang steps toward Lek."
+    },
+    "frc_turn_23": {
+      "speaker": "char_kwang",
+      "line": "Kwang works the call sheet carefully near Kwang."
+    },
+    "frc_turn_24": {
+      "speaker": "char_kwang",
+      "line": "Kwang puts the brand look-book to work in front of Kwang, and her attention stays on the job."
+    }
   },
-  "obj_stamp_keys": {
-   "name": "the stamp-drawer keys",
-   "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
-   "picture": "/img/obj_stamp_keys.jpg"
-  },
-  "obj_biscuit_tin": {
-   "name": "the biscuit tin of ledgers",
-   "description": "A square biscuit tin with a dented lid and three vendors' books inside, each page ruled by a different hand, the tin's corners soft with handling.",
-   "picture": "/img/obj_biscuit_tin.jpg"
-  },
-  "obj_call_sheet": {
-   "name": "the call sheet",
-   "description": "A folded call sheet with columns for shot, prop, and minute. Kwang keeps the rows square; the column for who is standing outside the frame is blank.",
-   "picture": null
-  },
-  "obj_permit_photo": {
-   "name": "the permit photo",
-   "description": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard.",
-   "picture": "/img/obj_permit_photo.jpg"
-  },
-  "obj_mattress_ad": {
-   "name": "the mattress ad printout",
-   "description": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket.",
-   "picture": "/img/obj_mattress_ad.jpg"
-  },
-  "obj_brand_board": {
-   "name": "the brand look-book",
-   "description": "A pocket look-book of approved warm light, approved smiles, and approved dust. Kwang's thumb rests on the swatch marked authentic.",
-   "picture": null
-  },
-  "obj_jammed_stapler": {
-   "name": "the jammed stapler",
-   "description": "A heavy office stapler, half-rusted, its mouth stuck open on a bent staple nobody has picked out. Every document that needs binding ends up in front of it.",
-   "picture": "/img/obj_jammed_stapler.jpg",
-   "penalty": true,
-   "penaltyLine": "The jammed stapler is with {holder} tonight, and working around it runs 1 point harder while it sits there — never impossible. {frc} shifts it around on their turns, and the paperwork piles up around it like water around a stone."
-  },
-  "obj_gimbal": {
-   "name": "the funeral gimbal",
-   "description": "A handheld gimbal with a phone clamp, one arm taped where it was dropped at a funeral livestream, the motor still whining softly when switched on.",
-   "picture": "/img/obj_gimbal.jpg"
-  },
-  "obj_letter_washed": {
-   "name": "the washed letter",
-   "description": "Letter run through a machine, address blurred to a grey ghost, stamp still legible.",
-   "picture": "/img/obj_letter_washed.jpg"
-  }
- },
- "containers": [
-  {
-   "id": "ctn_013_a",
-   "name": "the out-tray counter",
-   "description": "A counter tray of finished jobs — copies warm from the machine, envelopes squared, receipts clipped. What the shop has already answered.",
-   "objectIds": [
+  "lekInventory": [
+    "obj_letter_washed",
+    "obj_score_report",
+    "obj_stamp_keys"
+  ],
+  "sceneObjects": [
     "obj_jammed_stapler",
     "obj_permit_photo",
     "obj_mattress_ad"
-   ],
-   "picture": "/img/ctn_out_tray.jpg"
-  }
- ],
- "misfit": "char_note",
- "readings": {
-  "objectId": "obj_biscuit_tin",
-  "lek": "The tin is a filing cabinet with three books in it. You read the ledgers aloud to whoever cannot, you count what the books say is owed, and you keep the tin where it cannot walk off. A ledger only works once it is read; until then it is a box of paper.",
-  "frc": "The tin is the week itself. Three vendors wrote three books by hand, and the dent in the lid is the week's shape. I would carry it to the out-tray and photograph it before anyone opens it, because a thing photobefore anyone opens it, because a thing photographed is a thing that survives the month. A closed tin is a finished week.",
-  "frcWho": "char_kwang"
- },
- "charInventory": {
-  "char_kwang": [
-   "obj_gimbal",
-   "obj_call_sheet",
-   "obj_brand_board"
   ],
-  "char_note": [
-   "obj_biscuit_tin",
-   "obj_stamp_keys",
-   "obj_score_report"
-  ]
- }
+  "quest": {
+    "statement": "Kwang needs a week's worth of the soi's paper in the out-tray before the grant photographer leaves for Bangkok, and the shop's out-tray is not filling itself. The month's books are somewhere in the shop, and the stapler has been stuck open since Tuesday, so anything that gets bound has to get past it.",
+    "stages": [
+      {
+        "id": "lvl_013_a",
+        "objective": "Get the blurred letter into Note's hands and have him read it",
+        "item": "obj_letter_washed",
+        "target": "char_note",
+        "gateTurns": false,
+        "clues": [
+          "Here's the thing — I need that letter that went through the machine, the address smudged to a grey ghost.",
+          "Bring it to me — I'm the one who can actually read it, and I want to see what's still legible."
+        ],
+        "actions": {
+          "give": "Hand the washed letter to Note at the help desk.",
+          "keep": "Keep the washed letter folded in your apron pocket.",
+          "work": "Read the letter aloud at the desk before you hand it over."
+        },
+        "speaker": "char_note",
+        "line": "You set the washed letter down in front of Note. He turns it over once, sees the stamp, and reads the house number out loud from memory before the grey blur stops him. 'That's Mae Tim's pick-up address,' he says. 'The number's near the bend.' He puts it under his phone like a receipt.",
+        "bubble": "The address is a grey ghost.",
+        "afterLine": "The washed letter sits under Note's phone at the help desk. He has read the address aloud once, and the shop has heard it.",
+        "world": {
+          "addToLek": [
+            "obj_biscuit_tin"
+          ],
+          "setObjectDesc": {
+            "obj_biscuit_tin": "A square biscuit tin with a dented lid and three vendors' books inside, each page ruled by a different hand, the tin's corners soft with handling. Tonight it is in Lek's hands, passed over in plain sight."
+          }
+        }
+      },
+      {
+        "id": "lvl_013_b",
+        "objective": "Carry the ledger tin out of the shop and land it in the out-tray counter",
+        "item": "obj_biscuit_tin",
+        "target": "ctn_013_a",
+        "gateTurns": false,
+        "clues": [
+          "What I really need is the square biscuit tin with the dented lid, the one holding three vendors' books.",
+          "Take it to the out-tray counter — the tray of finished jobs where the copies are still warm from the machine."
+        ],
+        "actions": {
+          "give": "Set the biscuit tin in the out-tray counter.",
+          "keep": "Keep the biscuit tin behind the counter for now.",
+          "work": "Lift the lid and check the three books are inside before it goes out."
+        },
+        "speaker": "char_kwang",
+        "line": "You lift the biscuit tin from the shelf under the register, dented lid and all, and walk it to the out-tray counter by the door. The tin lands on a stack of rubber-banded jobs. Kwang does not take the picture yet. She just picks the tin up, tilts it against the light, and says, 'That's the cover. The dent is the story.'",
+        "bubble": "The dent is the story.",
+        "afterLine": "The biscuit tin of ledgers sits in the out-tray counter among the finished jobs, lid dented, three books inside.",
+        "world": {
+          "removeFromLek": [
+            "obj_biscuit_tin"
+          ],
+          "giveCharObject": {
+            "ctn_013_a": "obj_biscuit_tin"
+          },
+          "setObjectDesc": {
+            "obj_biscuit_tin": "A square biscuit tin with a dented lid and three vendors' books inside, each page ruled by a different hand, the tin's corners soft with handling. Tonight the out-tray counter holds it."
+          }
+        }
+      },
+      {
+        "id": "lvl_013_c",
+        "objective": "Open the stamp drawer with the brass keys and stamp the out-tray paperwork",
+        "item": "obj_stamp_keys",
+        "target": "ctn_013_a",
+        "gateTurns": false,
+        "clues": [
+          "Honestly, I need the two brass keys on that wire ring, the ones that open the stamp drawer.",
+          "That belongs on the out-tray counter — the tray where finished jobs sit, envelopes squared and receipts clipped."
+        ],
+        "actions": {
+          "give": "Fit the brass keys to the stamp drawer and stamp the out-tray paperwork.",
+          "keep": "Keep the keys on the wire ring in your apron.",
+          "work": "Unhook the wire ring and sort the two keys before opening the drawer."
+        },
+        "speaker": "char_kwang",
+        "line": "You fit the brass keys into the stamp drawer under the counter. The first key turns the lock, the second turns the inner bolt. You take out the shop's stamp and press it onto the out-tray paperwork beside the tin. The stamp comes down once, hard, and the jammed stapler at the door is not asked to do anything.",
+        "bubble": "Stamped, not stapled.",
+        "afterLine": "The out-tray paperwork carries the shop's stamp. The stamp drawer is locked again, and the jammed stapler is still jammed.",
+        "world": {
+          "addToLek": [
+            "obj_mattress_ad"
+          ],
+          "setObjectDesc": {
+            "obj_mattress_ad": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket. It came to Lek's hands tonight, earned on the night's last thread."
+          }
+        }
+      }
+    ]
+  },
+  "frcGoal": {
+    "who": "char_kwang",
+    "objective": "Photograph the soi's paper before the grant deadline and file the week's books",
+    "needsStages": [
+      "lvl_013_a",
+      "lvl_013_b"
+    ],
+    "turn": "frc_turn_14",
+    "rewardObject": "obj_gimbal",
+    "line": "Kwang does not need the books read. She needs the tin in the out-tray, dented lid up, and the shop's stamp on the paperwork behind it before Friday. The grant committee in Bangkok wants one picture of the soi's paper and one sentence about who keeps the accounts. She has the sentence. Her mother's bank in Bangkok is the reason she stays in Pak Soi shooting receipts, but she will not say that to the counter. She needs the frame filled by Friday, and she needs Note to stop moving the router so the transfer reaches her editor.",
+    "rewardBubble": "The frame is filled, the stamp is down."
+  },
+  "objects": {
+    "obj_score_report": {
+      "name": "the laminated score report",
+      "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+      "picture": "/img/obj_score_report.jpg"
+    },
+    "obj_stamp_keys": {
+      "name": "the stamp-drawer keys",
+      "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+      "picture": "/img/obj_stamp_keys.jpg"
+    },
+    "obj_biscuit_tin": {
+      "name": "the biscuit tin of ledgers",
+      "description": "A square biscuit tin with a dented lid and three vendors' books inside, each page ruled by a different hand, the tin's corners soft with handling.",
+      "picture": "/img/obj_biscuit_tin.jpg"
+    },
+    "obj_call_sheet": {
+      "name": "the call sheet",
+      "description": "A folded call sheet with columns for shot, prop, and minute. Kwang keeps the rows square; the column for who is standing outside the frame is blank.",
+      "picture": "/img/obj_call_sheet.jpg"
+    },
+    "obj_permit_photo": {
+      "name": "the permit photo",
+      "description": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard.",
+      "picture": "/img/obj_permit_photo.jpg"
+    },
+    "obj_mattress_ad": {
+      "name": "the mattress ad printout",
+      "description": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket.",
+      "picture": "/img/obj_mattress_ad.jpg"
+    },
+    "obj_brand_board": {
+      "name": "the brand look-book",
+      "description": "A pocket look-book of approved warm light, approved smiles, and approved dust. Kwang's thumb rests on the swatch marked authentic.",
+      "picture": "/img/obj_brand_board.jpg"
+    },
+    "obj_jammed_stapler": {
+      "name": "the jammed stapler",
+      "description": "A heavy office stapler, half-rusted, its mouth stuck open on a bent staple nobody has picked out. Every document that needs binding ends up in front of it.",
+      "picture": "/img/obj_jammed_stapler.jpg",
+      "penalty": true,
+      "penaltyLine": "The jammed stapler is with {holder} tonight, and working around it runs 1 point harder while it sits there — never impossible. {frc} shifts it around on their turns, and the paperwork piles up around it like water around a stone."
+    },
+    "obj_gimbal": {
+      "name": "the funeral gimbal",
+      "description": "A handheld gimbal with a phone clamp, one arm taped where it was dropped at a funeral livestream, the motor still whining softly when switched on.",
+      "picture": "/img/obj_gimbal.jpg"
+    },
+    "obj_letter_washed": {
+      "name": "the washed letter",
+      "description": "Letter run through a machine, address blurred to a grey ghost, stamp still legible.",
+      "picture": "/img/obj_letter_washed.jpg"
+    }
+  },
+  "containers": [
+    {
+      "id": "ctn_013_a",
+      "name": "the out-tray counter",
+      "description": "A counter tray of finished jobs — copies warm from the machine, envelopes squared, receipts clipped. What the shop has already answered.",
+      "objectIds": [
+        "obj_jammed_stapler",
+        "obj_permit_photo",
+        "obj_mattress_ad"
+      ],
+      "picture": "/img/ctn_out_tray.jpg"
+    }
+  ],
+  "misfit": "char_note",
+  "readings": {
+    "objectId": "obj_biscuit_tin",
+    "lek": "The tin is a filing cabinet with three books in it. You read the ledgers aloud to whoever cannot, you count what the books say is owed, and you keep the tin where it cannot walk off. A ledger only works once it is read; until then it is a box of paper.",
+    "frc": "The tin is the week itself. Three vendors wrote three books by hand, and the dent in the lid is the week's shape. I would carry it to the out-tray and photograph it before anyone opens it, because a thing photobefore anyone opens it, because a thing photographed is a thing that survives the month. A closed tin is a finished week.",
+    "frcWho": "char_kwang"
+  },
+  "charInventory": {
+    "char_kwang": [
+      "obj_gimbal",
+      "obj_call_sheet",
+      "obj_brand_board"
+    ],
+    "char_note": [
+      "obj_biscuit_tin",
+      "obj_stamp_keys",
+      "obj_score_report"
+    ]
+  }
 }

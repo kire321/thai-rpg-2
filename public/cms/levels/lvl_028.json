@@ -1,713 +1,713 @@
 {
- "id": "lvl_028",
- "title": "the fare that stands still",
- "location": "place_win_rank",
- "episodeId": null,
- "frc": "char_bank",
- "cast": [
-  "char_bank",
-  "char_ko_naing"
- ],
- "reward": "obj_permit_photo",
- "opening": [
-  {
-   "character": null,
-   "place": "place_win_rank",
-   "dialogue": "The win motors sleep in a row at the rank, and at the head of the queue a mirrored taxi charm blinks on and off, on and off, pulling every eye toward an empty seat. The fare box on the post stays latched."
-  },
-  {
-   "character": "char_bank",
-   "place": "place_win_rank",
-   "dialogue": "Bank counts the night in arrivals. One fare, he says, is worth three runs to the market and one bitten-back hour of sleep. He holds his phone up to the blinking charm, waiting for the ping that tells him this queue is moving."
-  },
-  {
-   "character": null,
-   "place": "place_win_rank",
-   "dialogue": "Ko Naing stands at the rank in his vest with a coin between his fingers and a granite mortar wedged behind the bench. The charm blinks again. Bank's bike sits behind him, and Bank does not look back at it, not once."
-  }
- ],
- "turns": [
-  {
-   "id": "frc_turn_1",
-   "tag": "tag_condo_neighbour_v2",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank taps the phone mount on the handlebar and speeds up the call, the green jacket whipping as he passes the win rank.",
-    "The neighbour's already phoned the office; I'm holding the loudspeaker, just tell me what you told her."
-   ],
-   "dialogue": "Khun Bu, the phone's on the mount, I've got the loudspeaker on, every word is going straight in the bowl. What else did you tell her?",
-   "uses": "obj_phone_mount",
-   "target": {
-    "type": "character",
-    "id": "char_bank"
-   }
-  },
-  {
-   "id": "frc_turn_2",
-   "tag": "tag_somtam_order",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank parks the bike by the som tam cart, jacket over his arm, mouth still deciding on the middle chilli.",
-    "Ko Naing is at the cart; Bank treats the order as a delivery he's taking from the customer's side."
-   ],
-   "dialogue": "Ko Naing, two som tam, one middle, one not even a middle, sticky rice for both. How much do I owe you before I get the jacket off?",
-   "uses": "obj_green_jacket",
-   "target": {
-    "type": "character",
-    "id": "char_ko_naing"
-   }
-  },
-  {
-   "id": "frc_turn_3",
-   "tag": "tag_wat_merit",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank drinks the lemongrass tea from the stall glass while the monk with the shaven eyebrows talks, and the fare box post sits in his line of sight.",
-    "He makes the merit and asks about the road without setting the glass down."
-   ],
-   "dialogue": "Luang phi, I make the merit tonight. My question is the road after the wat — is that a straight one or do I keep turning up here?",
-   "uses": "obj_tea_glass",
-   "target": {
-    "type": "container",
-    "id": "ctn_028_a"
-   }
-  },
-  {
-   "id": "frc_turn_4",
-   "tag": "tag_lost_soi_v2",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank holds the mount up while he asks the lamination man where the bus stands, the first fare still on the route.",
-    "The driver is asking the haggling price; Bank has the copy shop errand in the same hand as the fare."
-   ],
-   "dialogue": "I'm riding the copy run in the day — the bus for the fare, no meter, that's the habit, and the bus to the office pays itself on the little ticket.",
-   "uses": "obj_phone_mount",
-   "target": {
-    "type": "container",
-    "id": "ctn_028_a"
-   }
-  },
-  {
-   "id": "frc_turn_5",
-   "tag": "tag_somtam_order_v2",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank holds the tea glass while the som tam order becomes a talk about the spicy question, and the camera comes out of the jacket for the long chili.",
-    "If the chili looks right, he asks for the photo while the som tam waits."
-   ],
-   "dialogue": "Can you hold the som tam? Long chilli next to the driver, take the photo, that's the one thing I can't remember to order.",
-   "uses": "obj_tea_glass",
-   "target": {
-    "type": "container",
-    "id": "ctn_028_a"
-   }
-  },
-  {
-   "id": "frc_turn_6",
-   "tag": "tag_clinic_injury_v2",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank sets the clinic waiting glass down on the chart and says the dream on the way in, with the woman taking it and pushing the card toward the pen.",
-    "The missing pen is only a scribble about the drug card — the word is by the door, not a promise."
-   ],
-   "dialogue": "Not a dream, not a problem — just the pain, the doctor and the pen. I've done a day, what does the card say?",
-   "uses": "obj_tea_glass",
-   "target": {
-    "type": "character",
-    "id": "char_bank"
-   }
-  },
-  {
-   "id": "frc_turn_7",
-   "tag": "tag_win_rank_v2",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank swings the mirror charm off its hook and presses it into the palm at the win rank, setting it on the post as a face can keep it.",
-    "The box shifts where the evening crowd looks for the coin, and the charm is on the post, not the hook."
-   ],
-   "dialogue": "Achaan, there's no coin on the post, but the taxi charm keeps blinking for the cars in the dark — that's the opposite of a fare. Keep it with the win rank.",
-   "uses": "obj_phone_mount",
-   "target": {
-    "type": "object",
-    "id": "obj_blinker_charm"
-   }
-  },
-  {
-   "id": "frc_turn_8",
-   "tag": "tag_relationship_drama",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank points his phone at the som tam and the sticker, and the friend from the soi is told the breakup at the jeep, and the phone is on the phone.",
-    "Je Fah pushes the sticky rice closer, and the jacket's left button makes a square with the printed sticker."
-   ],
-   "dialogue": "The breakup has been told, not heard at the jeep. It's a small thing. The sticker is the answer to the story. I'll tell you what you already know from the same night.",
-   "uses": "obj_green_jacket",
-   "target": {
-    "type": "character",
-    "id": "char_lek"
-   }
-  },
-  {
-   "id": "frc_turn_9",
-   "tag": "tag_phone_call_trouble_v2",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank hangs the phone mount on the condo gate bar and wedges the phone into it, the dropped call blinking red on speaker.",
-    "He leans over and taps the locked fare box post between his sentences, like knocking on a door that owes him."
-   ],
-   "dialogue": "Hold on, hold on — the line dropped again and now you're shouting like I hung up on purpose. I'm standing at the gate with the mount on the post; it's free to talk, it's the signal that wants money.",
-   "uses": "obj_phone_mount",
-   "target": {
-    "type": "container",
-    "id": "ctn_028_a"
-   }
-  },
-  {
-   "id": "frc_turn_10",
-   "tag": "tag_lost_soi",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank pulls the phone mount from his handlebar, opens maps on the cracked screen, and turns it toward a stranger at the corner.",
-    "He points the turn marker toward the post where the fare box is bolted, spinning the wheel so the direction settles."
-   ],
-   "dialogue": "Sorry, sorry — I ride this soi every night and tonight the turns don't hold. That post by the fare box, the one with the missing number? Which way is the copy shop from there, my man?",
-   "uses": "obj_phone_mount",
-   "target": {
-    "type": "container",
-    "id": "ctn_028_a"
-   }
-  },
-  {
-   "id": "frc_turn_11",
-   "tag": "tag_drunk_return",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank pulls the green rider jacket around himself in the dark, rocking on his heels, bike resting on its stand.",
-    "He says it to the friend's husband, and his eyes keep sliding toward the post, where the fare box sits waiting for the fare home."
-   ],
-   "dialogue": "I'm not driving, brother, I'm parked. Left my bike at the post by the fare box; you put me in a taxi and I'll wire you the ride back when I sober up, okay?",
-   "uses": "obj_green_jacket",
-   "target": {
-    "type": "container",
-    "id": "ctn_028_a"
-   }
-  },
-  {
-   "id": "frc_turn_12",
-   "tag": "tag_hunger_stomach",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank puts his hand on his stomach and grabs the tea-stall glass off the counter, buzzing it against his belly.",
-    "He turns and calls Ko Naing over from the coin laundry's open door, holding the glass up like a light."
-   ],
-   "dialogue": "Ko Naing — heard that? My stomach just went off like a coin machine. Give me something from the fridge, and take a glass for yourself from the stall, since you're standing there anyway.",
-   "uses": "obj_tea_glass",
-   "target": {
-    "type": "character",
-    "id": "char_ko_naing"
-   }
-  },
-  {
-   "id": "frc_turn_13",
-   "tag": "tag_laundromat_queue_v2",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank unclips the phone mount from his handlebar and spins it in his hand as he walks up the queue, taking a number he doesn't need.",
-    "He holds the mount up so Ko Naing, at the coin laundry window, can see how the clamp has worn smooth."
-   ],
-   "dialogue": "Ko Naing, you're six baskets deep and my som tam's been sitting in the order like a debt. Is my load done yet, or do I eat first and queue after?",
-   "uses": "obj_phone_mount",
-   "target": {
-    "type": "character",
-    "id": "char_ko_naing"
-   }
-  },
-  {
-   "id": "frc_turn_14",
-   "tag": "tag_overflow_31",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank takes the green rider jacket off the seat of his bike and checks the blinking taxi charm hanging over the win boys' queue.",
-    "He loops the charm on the hook back into place by hand, so the queue stops staring at the flashing and can find the job again."
-   ],
-   "dialogue": "That blinking charm's been throwing light at every eye on this row all night; nobody can tell who's waiting on what. Let me hang it back — there, now the queue holds. What job's the one I'm taking?",
-   "uses": "obj_green_jacket",
-   "target": {
-    "type": "object",
-    "id": "obj_blinker_charm"
-   }
-  },
-  {
-   "id": "frc_turn_15",
-   "tag": "tag_phone_call_trouble",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank sets the tea-stall glass down on the counter with a clack and dials, phone held flat, waiting for a voice.",
-    "He turns toward Lek at the copy shop door, the glass between them full of standing water."
-   ],
-   "dialogue": "Lek, the call's gone dark again, third time tonight. You're the one who reads the signal; is it the phone, the line, or the guy who won't pick up? Here, mind my glass while I fix this.",
-   "uses": "obj_tea_glass",
-   "target": {
-    "type": "character",
-    "id": "char_lek"
-   }
-  },
-  {
-   "id": "frc_turn_16",
-   "tag": "tag_home_truth",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank puts the phone mount back on the handlebar and dials the dinner table, the call takes his mother's voice.",
-    "He holds the phone out toward Lek at the shop door, turning the screen so Lek can read the name that keeps calling back."
-   ],
-   "dialogue": "Lek, listen — she's calling everyone at the table now, asking who hid what in the tin. I'm at the post; tell her the fare box reads what it reads and I'm not the one keeping this line dark.",
-   "uses": "obj_phone_mount",
-   "target": {
-    "type": "character",
-    "id": "char_lek"
-   }
-  },
-  {
-   "id": "frc_turn_17",
-   "tag": "tag_shop_watch_v2",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank leans on the post with the tea-stall glass in hand, watching two boys argue over the wager and the fare box."
-   ],
-   "dialogue": "I'm just here for the glass, but watch the post — the draw goes one side or the other and the fare box hears both sides of the wager.",
-   "uses": "obj_tea_glass",
-   "target": {
-    "type": "container",
-    "id": "ctn_028_a"
-   }
-  },
-  {
-   "id": "frc_turn_18",
-   "tag": "tag_clinic_injury",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank sits at the clinic with his wrapped ankle, setting the tea-stall glass on the bench beside Lek."
-   ],
-   "dialogue": "Twisted it on the curb chasing a ping. The nurse says rest; I say the glass is still cold, so I'm not resting yet.",
-   "uses": "obj_tea_glass",
-   "target": {
-    "type": "character",
-    "id": "char_lek"
-   }
-  },
-  {
-   "id": "frc_turn_19",
-   "tag": "tag_family_visit",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank sets the phone mount on the living room table and angles it toward the relatives who arrived past midnight."
-   ],
-   "dialogue": "Late is still arriving, so the mount goes here — everyone's phone in the frame, everyone caught up in the same shot.",
-   "uses": "obj_phone_mount",
-   "target": {
-    "type": "character",
-    "id": "char_lek"
-   }
-  },
-  {
-   "id": "frc_turn_20",
-   "tag": "tag_laundromat_queue",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank holds the laundry basket against his hip, the green rider jacket folded on top, waiting behind Ko Naing for the machine."
-   ],
-   "dialogue": "Machine's got one more cycle in it. My jacket's on top of the basket — it gets washed before the uniform does, every time.",
-   "uses": "obj_green_jacket",
-   "target": {
-    "type": "character",
-    "id": "char_ko_naing"
-   }
-  },
-  {
-   "id": "frc_turn_21",
-   "tag": "tag_overflow_32",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank clips the phone mount to his handlebar and stacks the day's errands into one route toward Ko Naing's stop."
-   ],
-   "dialogue": "Four pings, one wrong turn, one odd job. The mount's here so I don't drop the phone while I sort the tangle at Ko Naing's corner.",
-   "uses": "obj_phone_mount",
-   "target": {
-    "type": "character",
-    "id": "char_ko_naing"
-   }
-  },
-  {
-   "id": "frc_turn_22",
-   "tag": "tag_shop_watch",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank reaches up and moves the blinking taxi charm to the shop post, hooking it where the queue passes."
-   ],
-   "dialogue": "The charm's blinking like a bad signal on the shop post now — I'll hang it here, and the whole queue can work around the off-beat.",
-   "uses": "obj_phone_mount",
-   "target": {
-    "type": "object",
-    "id": "obj_blinker_charm"
-   }
-  },
-  {
-   "id": "frc_turn_23",
-   "tag": "tag_market_plan",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank tucks the green rider jacket under his arm and shifts the taxi charm to the market stall post before the dawn trip."
-   ],
-   "dialogue": "Charm's over on the market post, blinking at the cold air. We leave at five, jacket for the wind, and everyone walks the same side of the blink.",
-   "uses": "obj_green_jacket",
-   "target": {
-    "type": "object",
-    "id": "obj_blinker_charm"
-   }
-  },
-  {
-   "id": "frc_turn_24",
-   "tag": "tag_condo_neighbour",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank nudges the tea-stall glass on the ledge and relocates the taxi charm to the condo stair rail where the neighbour can see it."
-   ],
-   "dialogue": "Noise complaint, so the charm goes on the stair rail. It blinks at the neighbour's door now, and I take the glass down to the lobby and listen.",
-   "uses": "obj_tea_glass",
-   "target": {
-    "type": "object",
-    "id": "obj_blinker_charm"
-   }
-  }
- ],
- "finale": [
-  {
-   "character": null,
-   "place": "place_win_rank",
-   "dialogue": "Ko Naing leans on the bench and weighs a single ten-baht coin in his palm before he drops it into the fare box. The mirrored charm blinks on and off, on and off, over the empty motorbike seat by the rank. Bank is already counting the queue, phone in hand, waiting for the ping that says the night is moving. Behind him his own bike sits unridden, and the charm blinks toward the seat no rider takes."
-  }
- ],
- "turnResults": {
-  "frc_turn_1": {
-   "speaker": "char_bank",
-   "line": "He puts the the phone mount to the task in front of Bank, and the job moves a notch."
-  },
-  "frc_turn_2": {
-   "speaker": "char_bank",
-   "line": "He puts the the green rider jacket to the task in front of Ko Naing, and the job moves a notch."
-  },
-  "frc_turn_3": {
-   "speaker": "char_bank",
-   "line": "With the the tea-stall glass in hand, him steps to the the fare box on the post."
-  },
-  "frc_turn_4": {
-   "speaker": "char_bank",
-   "line": "With the the phone mount in hand, him steps to the the fare box on the post."
-  },
-  "frc_turn_5": {
-   "speaker": "char_bank",
-   "line": "With the the tea-stall glass in hand, him steps to the the fare box on the post."
-  },
-  "frc_turn_6": {
-   "speaker": "char_bank",
-   "line": "He puts the the tea-stall glass to the task in front of Bank, and the job moves a notch."
-  },
-  "frc_turn_7": {
-   "speaker": "char_bank",
-   "line": "The blinking taxi charm ends up beside Bank, and the night bends around it.",
-   "moveItems": {
-    "obj_blinker_charm": "char_bank"
-   }
-  },
-  "frc_turn_8": {
-   "speaker": "char_bank",
-   "line": "He turns the the green rider jacket over in front of Lek, keeping his attention on him."
-  },
-  "frc_turn_9": {
-   "speaker": "char_bank",
-   "line": "With the the phone mount in hand, him steps to the the fare box on the post."
-  },
-  "frc_turn_10": {
-   "speaker": "char_bank",
-   "line": "With the the phone mount in hand, him steps to the the fare box on the post."
-  },
-  "frc_turn_11": {
-   "speaker": "char_bank",
-   "line": "With the the green rider jacket in hand, him steps to the the fare box on the post."
-  },
-  "frc_turn_12": {
-   "speaker": "char_bank",
-   "line": "He puts the the tea-stall glass to the task in front of Ko Naing, and the job moves a notch."
-  },
-  "frc_turn_13": {
-   "speaker": "char_bank",
-   "line": "He puts the the phone mount to the task in front of Ko Naing, and the job moves a notch."
-  },
-  "frc_turn_14": {
-   "speaker": "char_bank",
-   "line": "The blinking taxi charm ends up beside Ko Naing, and the night bends around it.",
-   "moveItems": {
-    "obj_blinker_charm": "char_ko_naing"
-   }
-  },
-  "frc_turn_15": {
-   "speaker": "char_bank",
-   "line": "He turns the the tea-stall glass over in front of Lek, keeping his attention on him."
-  },
-  "frc_turn_16": {
-   "speaker": "char_bank",
-   "line": "He turns the the phone mount over in front of Lek, keeping his attention on him."
-  },
-  "frc_turn_17": {
-   "speaker": "char_bank",
-   "line": "With the the tea-stall glass in hand, him steps to the the fare box on the post."
-  },
-  "frc_turn_18": {
-   "speaker": "char_bank",
-   "line": "He turns the the tea-stall glass over in front of Lek, keeping his attention on him."
-  },
-  "frc_turn_19": {
-   "speaker": "char_bank",
-   "line": "He turns the the phone mount over in front of Lek, keeping his attention on him."
-  },
-  "frc_turn_20": {
-   "speaker": "char_bank",
-   "line": "He puts the the green rider jacket to the task in front of Ko Naing, and the job moves a notch."
-  },
-  "frc_turn_21": {
-   "speaker": "char_bank",
-   "line": "He puts the the phone mount to the task in front of Ko Naing, and the job moves a notch."
-  },
-  "frc_turn_22": {
-   "speaker": "char_bank",
-   "line": "The blinking taxi charm ends up beside the fare box on the post, and the night bends around it.",
-   "moveItems": {
-    "obj_blinker_charm": "ctn_028_a"
-   }
-  },
-  "frc_turn_23": {
-   "speaker": "char_bank",
-   "line": "The blinking taxi charm ends up beside Bank, and the night bends around it.",
-   "moveItems": {
-    "obj_blinker_charm": "char_bank"
-   }
-  },
-  "frc_turn_24": {
-   "speaker": "char_bank",
-   "line": "The blinking taxi charm ends up beside the fare box on the post, and the night bends around it.",
-   "moveItems": {
-    "obj_blinker_charm": "ctn_028_a"
-   }
-  }
- },
- "lekInventory": [
-  "obj_mortar",
-  "obj_score_report",
-  "obj_stamp_keys"
- ],
- "sceneObjects": [
-  "obj_blinker_charm",
-  "obj_permit_photo",
-  "obj_share_envelope"
- ],
- "quest": {
-  "statement": "The rank at the win stop is stalling tonight while the fare box on the post stays latched and the queue asks for what it is owed before the morning shift. Bank wants the rank moving before the first light and the blinked-out charm has to stop distracting the drivers he is counting on.",
-  "stages": [
-   {
-    "id": "lvl_028_a",
-    "objective": "The rank's own weight comes off the bench and onto the driver standing in the vest",
-    "item": "obj_mortar",
-    "target": "char_ko_naing",
-    "gateTurns": false,
-    "clues": [
-     "Heavy granite mortar chipped at the rim, the one the som tam cart uses to pound the day's first chilies before the soi wakes up.",
-     "Ko Naing, the win driver in the numbered vest, standing at the head of the queue by the bench with a coin between his fingers."
-    ],
-    "actions": {
-     "give": "You carry the granite mortar over to Ko Naing at the head of the queue.",
-     "keep": "You set the mortar down on the bench beside Ko Naing's coin hand.",
-     "work": "You tip the mortar at the bench by Ko Naing's feet, rim down."
-    },
-    "speaker": "char_ko_naing",
-    "line": "You lift the granite mortar off the bench and set it into Ko Naing's hands. Ko Naing weighs it once, says the granite is the only honest word in the soi, and tips the mortar toward the bench. Ten baht coins slide out of it and stack themselves in two piles, ten in each. Ko Naing leaves them where they fall, one pile for the copy and one for the reading, and goes back to the head of the queue with his hands empty.",
-    "bubble": "Two piles, ten in each. Do not move them.",
-    "afterLine": "Ten coins from the mortar sit on the bench in two stacks under Ko Naing's eye, and the mortar stands rim-down by the rank.",
-    "world": {
-     "addToLek": [
-      "obj_coin_stack"
-     ],
-     "setObjectDesc": {
-      "obj_coin_stack": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading. Tonight it is in Lek's hands, passed over in plain sight."
-     }
-    }
-   },
-   {
-    "id": "lvl_028_b",
-    "objective": "Something that stays put is put into the fare box, so the box's latch is forced",
-    "item": "obj_coin_stack",
-    "target": "ctn_028_a",
-    "gateTurns": false,
-    "clues": [
-     "Ten baht coins stacked on the bench in two piles, one pile for the copy and one for the reading, counted out under Ko Naing's eye.",
-     "The fare box latched to the post at the head of the win rank, the one the drivers reach for first each time they pull up."
-    ],
-    "actions": {
-     "give": "You take the stack of ten-baht coins from the bench and put them in the fare box on the post.",
-     "keep": "You hold the stack of coins against the fare box on the post.",
-     "work": "You work the stack of coins at the latch of the fare box on the post."
-    },
-    "speaker": "char_bank",
-    "line": "You take the stack of ten-baht coins from the bench and feed them one by one into the slot of the fare box on the post. Each coin lands with the same flat clack, and the box gives back the same empty sound no matter how many coins go in. Ko Naing watches from the head of the queue and does not move to stop you. When the last coin drops, the box holds its latch a half-second longer than it should.",
-    "bubble": "Ten coins in, nothing out. The latch is thinking.",
-    "afterLine": "The fare box on the post is heavy with ten baht coins and its latch sits a half-second longer than it used to.",
-    "world": {
-     "removeFromLek": [
-      "obj_coin_stack"
-     ],
-     "giveCharObject": {
-      "ctn_028_a": "obj_coin_stack"
-     },
-     "setObjectDesc": {
-      "obj_coin_stack": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading. Tonight the fare box on the post holds it."
-     }
-    }
-   },
-   {
-    "id": "lvl_028_c",
-    "objective": "The keys from the shop open what the coins jammed shut",
-    "item": "obj_stamp_keys",
-    "target": "ctn_028_a",
-    "gateTurns": false,
-    "clues": [
-     "Two brass keys on a wire ring worn smooth, bent back into shape, for the stamp drawer at Khun Sanga's copy shop.",
-     "The fare box on the post at the head of the win rank, the one that has been holding onto its latch since the coins went in."
-    ],
-    "actions": {
-     "give": "You bring the stamp-drawer keys to the fare box on the post.",
-     "keep": "You hold the stamp-drawer keys against the fare box's latch on the post.",
-     "work": "You work the stamp-drawer keys at the fare box latch on the post."
-    },
-    "speaker": "char_bank",
-    "line": "You take the two brass keys on the wire ring from your pocket and work the bent wire end into the latch of the fare box on the post. The coins inside shift and drop as the box pops open, and the latch gives a full click this time. Ko Naing steps off the bench, takes one coin out of the box, and puts it back. The box is closed and it is still full of ten-baht coins, but now the latch is the one that sounds like moving.",
-    "bubble": "It opens. The fare box is full and moving.",
-    "afterLine": "The fare box on the post is latched again, full of coins, and its latch sounds like a queue that moves.",
-    "world": {
-     "addToLek": [
-      "obj_permit_photo"
-     ],
-     "setObjectDesc": {
-      "obj_permit_photo": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard. It came to Lek's hands tonight, earned on the night's last thread."
-     }
-    }
-   }
-  ]
- },
- "frcGoal": {
-  "who": "char_bank",
-  "objective": "A full night of arrivals with no hole in the count and no stalled hour on the rank",
-  "needsStages": [
-   "lvl_028_a",
-   "lvl_028_b"
+  "id": "lvl_028",
+  "title": "the fare that stands still",
+  "location": "place_win_rank",
+  "episodeId": null,
+  "frc": "char_bank",
+  "cast": [
+    "char_bank",
+    "char_ko_naing"
   ],
-  "turn": "frc_turn_19",
-  "rewardObject": "obj_phone_mount",
-  "line": "The rank's drivers behind Bank are pulling out one by one, and his phone keeps pinging like it is set to the same minute. Ko Naing stacks the last coins at the bench and his vest swings back toward the queue. Bank's own phone sits dark at his pocket, and his bike sits behind the rank with the helmet still on the mirror, and the mirrored charm blinks on and off over the empty seat like a fare that stopped.",
-  "rewardBubble": "Full count. No hole in the night."
- },
- "objects": {
-  "obj_bus_ticket": {
-   "name": "the bus ticket stub",
-   "description": "A folded bus ticket stub to Ko Naing's home province, kept soft from handling. The date on it has been postponed twice.",
-   "picture": null
+  "reward": "obj_permit_photo",
+  "opening": [
+    {
+      "character": null,
+      "place": "place_win_rank",
+      "dialogue": "The win motors sleep in a row at the rank, and at the head of the queue a mirrored taxi charm blinks on and off, on and off, pulling every eye toward an empty seat. The fare box on the post stays latched."
+    },
+    {
+      "character": "char_bank",
+      "place": "place_win_rank",
+      "dialogue": "Bank counts the night in arrivals. One fare, he says, is worth three runs to the market and one bitten-back hour of sleep. He holds his phone up to the blinking charm, waiting for the ping that tells him this queue is moving."
+    },
+    {
+      "character": null,
+      "place": "place_win_rank",
+      "dialogue": "Ko Naing stands at the rank in his vest with a coin between his fingers and a granite mortar wedged behind the bench. The charm blinks again. Bank's bike sits behind him, and Bank does not look back at it, not once."
+    }
+  ],
+  "turns": [
+    {
+      "id": "frc_turn_1",
+      "tag": "tag_condo_neighbour_v2",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank taps the phone mount on the handlebar and speeds up the call, the green jacket whipping as he passes the win rank.",
+        "The neighbour's already phoned the office; I'm holding the loudspeaker, just tell me what you told her."
+      ],
+      "dialogue": "Khun Bu, the phone's on the mount, I've got the loudspeaker on, every word is going straight in the bowl. What else did you tell her?",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "character",
+        "id": "char_bank"
+      }
+    },
+    {
+      "id": "frc_turn_2",
+      "tag": "tag_somtam_order",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank parks the bike by the som tam cart, jacket over his arm, mouth still deciding on the middle chilli.",
+        "Ko Naing is at the cart; Bank treats the order as a delivery he's taking from the customer's side."
+      ],
+      "dialogue": "Ko Naing, two som tam, one middle, one not even a middle, sticky rice for both. How much do I owe you before I get the jacket off?",
+      "uses": "obj_green_jacket",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    },
+    {
+      "id": "frc_turn_3",
+      "tag": "tag_wat_merit",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank drinks the lemongrass tea from the stall glass while the monk with the shaven eyebrows talks, and the fare box post sits in his line of sight.",
+        "He makes the merit and asks about the road without setting the glass down."
+      ],
+      "dialogue": "Luang phi, I make the merit tonight. My question is the road after the wat — is that a straight one or do I keep turning up here?",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "container",
+        "id": "ctn_028_a"
+      }
+    },
+    {
+      "id": "frc_turn_4",
+      "tag": "tag_lost_soi_v2",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank holds the mount up while he asks the lamination man where the bus stands, the first fare still on the route.",
+        "The driver is asking the haggling price; Bank has the copy shop errand in the same hand as the fare."
+      ],
+      "dialogue": "I'm riding the copy run in the day — the bus for the fare, no meter, that's the habit, and the bus to the office pays itself on the little ticket.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "container",
+        "id": "ctn_028_a"
+      }
+    },
+    {
+      "id": "frc_turn_5",
+      "tag": "tag_somtam_order_v2",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank holds the tea glass while the som tam order becomes a talk about the spicy question, and the camera comes out of the jacket for the long chili.",
+        "If the chili looks right, he asks for the photo while the som tam waits."
+      ],
+      "dialogue": "Can you hold the som tam? Long chilli next to the driver, take the photo, that's the one thing I can't remember to order.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "container",
+        "id": "ctn_028_a"
+      }
+    },
+    {
+      "id": "frc_turn_6",
+      "tag": "tag_clinic_injury_v2",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank sets the clinic waiting glass down on the chart and says the dream on the way in, with the woman taking it and pushing the card toward the pen.",
+        "The missing pen is only a scribble about the drug card — the word is by the door, not a promise."
+      ],
+      "dialogue": "Not a dream, not a problem — just the pain, the doctor and the pen. I've done a day, what does the card say?",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "character",
+        "id": "char_bank"
+      }
+    },
+    {
+      "id": "frc_turn_7",
+      "tag": "tag_win_rank_v2",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank swings the mirror charm off its hook and presses it into the palm at the win rank, setting it on the post as a face can keep it.",
+        "The box shifts where the evening crowd looks for the coin, and the charm is on the post, not the hook."
+      ],
+      "dialogue": "Achaan, there's no coin on the post, but the taxi charm keeps blinking for the cars in the dark — that's the opposite of a fare. Keep it with the win rank.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "object",
+        "id": "obj_blinker_charm"
+      }
+    },
+    {
+      "id": "frc_turn_8",
+      "tag": "tag_relationship_drama",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank points his phone at the som tam and the sticker, and the friend from the soi is told the breakup at the jeep, and the phone is on the phone.",
+        "Je Fah pushes the sticky rice closer, and the jacket's left button makes a square with the printed sticker."
+      ],
+      "dialogue": "The breakup has been told, not heard at the jeep. It's a small thing. The sticker is the answer to the story. I'll tell you what you already know from the same night.",
+      "uses": "obj_green_jacket",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "frc_turn_9",
+      "tag": "tag_phone_call_trouble_v2",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank hangs the phone mount on the condo gate bar and wedges the phone into it, the dropped call blinking red on speaker.",
+        "He leans over and taps the locked fare box post between his sentences, like knocking on a door that owes him."
+      ],
+      "dialogue": "Hold on, hold on — the line dropped again and now you're shouting like I hung up on purpose. I'm standing at the gate with the mount on the post; it's free to talk, it's the signal that wants money.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "container",
+        "id": "ctn_028_a"
+      }
+    },
+    {
+      "id": "frc_turn_10",
+      "tag": "tag_lost_soi",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank pulls the phone mount from his handlebar, opens maps on the cracked screen, and turns it toward a stranger at the corner.",
+        "He points the turn marker toward the post where the fare box is bolted, spinning the wheel so the direction settles."
+      ],
+      "dialogue": "Sorry, sorry — I ride this soi every night and tonight the turns don't hold. That post by the fare box, the one with the missing number? Which way is the copy shop from there, my man?",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "container",
+        "id": "ctn_028_a"
+      }
+    },
+    {
+      "id": "frc_turn_11",
+      "tag": "tag_drunk_return",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank pulls the green rider jacket around himself in the dark, rocking on his heels, bike resting on its stand.",
+        "He says it to the friend's husband, and his eyes keep sliding toward the post, where the fare box sits waiting for the fare home."
+      ],
+      "dialogue": "I'm not driving, brother, I'm parked. Left my bike at the post by the fare box; you put me in a taxi and I'll wire you the ride back when I sober up, okay?",
+      "uses": "obj_green_jacket",
+      "target": {
+        "type": "container",
+        "id": "ctn_028_a"
+      }
+    },
+    {
+      "id": "frc_turn_12",
+      "tag": "tag_hunger_stomach",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank puts his hand on his stomach and grabs the tea-stall glass off the counter, buzzing it against his belly.",
+        "He turns and calls Ko Naing over from the coin laundry's open door, holding the glass up like a light."
+      ],
+      "dialogue": "Ko Naing — heard that? My stomach just went off like a coin machine. Give me something from the fridge, and take a glass for yourself from the stall, since you're standing there anyway.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    },
+    {
+      "id": "frc_turn_13",
+      "tag": "tag_laundromat_queue_v2",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank unclips the phone mount from his handlebar and spins it in his hand as he walks up the queue, taking a number he doesn't need.",
+        "He holds the mount up so Ko Naing, at the coin laundry window, can see how the clamp has worn smooth."
+      ],
+      "dialogue": "Ko Naing, you're six baskets deep and my som tam's been sitting in the order like a debt. Is my load done yet, or do I eat first and queue after?",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    },
+    {
+      "id": "frc_turn_14",
+      "tag": "tag_overflow_31",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank takes the green rider jacket off the seat of his bike and checks the blinking taxi charm hanging over the win boys' queue.",
+        "He loops the charm on the hook back into place by hand, so the queue stops staring at the flashing and can find the job again."
+      ],
+      "dialogue": "That blinking charm's been throwing light at every eye on this row all night; nobody can tell who's waiting on what. Let me hang it back — there, now the queue holds. What job's the one I'm taking?",
+      "uses": "obj_green_jacket",
+      "target": {
+        "type": "object",
+        "id": "obj_blinker_charm"
+      }
+    },
+    {
+      "id": "frc_turn_15",
+      "tag": "tag_phone_call_trouble",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank sets the tea-stall glass down on the counter with a clack and dials, phone held flat, waiting for a voice.",
+        "He turns toward Lek at the copy shop door, the glass between them full of standing water."
+      ],
+      "dialogue": "Lek, the call's gone dark again, third time tonight. You're the one who reads the signal; is it the phone, the line, or the guy who won't pick up? Here, mind my glass while I fix this.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "frc_turn_16",
+      "tag": "tag_home_truth",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank puts the phone mount back on the handlebar and dials the dinner table, the call takes his mother's voice.",
+        "He holds the phone out toward Lek at the shop door, turning the screen so Lek can read the name that keeps calling back."
+      ],
+      "dialogue": "Lek, listen — she's calling everyone at the table now, asking who hid what in the tin. I'm at the post; tell her the fare box reads what it reads and I'm not the one keeping this line dark.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "frc_turn_17",
+      "tag": "tag_shop_watch_v2",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank leans on the post with the tea-stall glass in hand, watching two boys argue over the wager and the fare box."
+      ],
+      "dialogue": "I'm just here for the glass, but watch the post — the draw goes one side or the other and the fare box hears both sides of the wager.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "container",
+        "id": "ctn_028_a"
+      }
+    },
+    {
+      "id": "frc_turn_18",
+      "tag": "tag_clinic_injury",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank sits at the clinic with his wrapped ankle, setting the tea-stall glass on the bench beside Lek."
+      ],
+      "dialogue": "Twisted it on the curb chasing a ping. The nurse says rest; I say the glass is still cold, so I'm not resting yet.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "frc_turn_19",
+      "tag": "tag_family_visit",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank sets the phone mount on the living room table and angles it toward the relatives who arrived past midnight."
+      ],
+      "dialogue": "Late is still arriving, so the mount goes here — everyone's phone in the frame, everyone caught up in the same shot.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "frc_turn_20",
+      "tag": "tag_laundromat_queue",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank holds the laundry basket against his hip, the green rider jacket folded on top, waiting behind Ko Naing for the machine."
+      ],
+      "dialogue": "Machine's got one more cycle in it. My jacket's on top of the basket — it gets washed before the uniform does, every time.",
+      "uses": "obj_green_jacket",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    },
+    {
+      "id": "frc_turn_21",
+      "tag": "tag_overflow_32",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank clips the phone mount to his handlebar and stacks the day's errands into one route toward Ko Naing's stop."
+      ],
+      "dialogue": "Four pings, one wrong turn, one odd job. The mount's here so I don't drop the phone while I sort the tangle at Ko Naing's corner.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    },
+    {
+      "id": "frc_turn_22",
+      "tag": "tag_shop_watch",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank reaches up and moves the blinking taxi charm to the shop post, hooking it where the queue passes."
+      ],
+      "dialogue": "The charm's blinking like a bad signal on the shop post now — I'll hang it here, and the whole queue can work around the off-beat.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "object",
+        "id": "obj_blinker_charm"
+      }
+    },
+    {
+      "id": "frc_turn_23",
+      "tag": "tag_market_plan",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank tucks the green rider jacket under his arm and shifts the taxi charm to the market stall post before the dawn trip."
+      ],
+      "dialogue": "Charm's over on the market post, blinking at the cold air. We leave at five, jacket for the wind, and everyone walks the same side of the blink.",
+      "uses": "obj_green_jacket",
+      "target": {
+        "type": "object",
+        "id": "obj_blinker_charm"
+      }
+    },
+    {
+      "id": "frc_turn_24",
+      "tag": "tag_condo_neighbour",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank nudges the tea-stall glass on the ledge and relocates the taxi charm to the condo stair rail where the neighbour can see it."
+      ],
+      "dialogue": "Noise complaint, so the charm goes on the stair rail. It blinks at the neighbour's door now, and I take the glass down to the lobby and listen.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "object",
+        "id": "obj_blinker_charm"
+      }
+    }
+  ],
+  "finale": [
+    {
+      "character": null,
+      "place": "place_win_rank",
+      "dialogue": "Ko Naing leans on the bench and weighs a single ten-baht coin in his palm before he drops it into the fare box. The mirrored charm blinks on and off, on and off, over the empty motorbike seat by the rank. Bank is already counting the queue, phone in hand, waiting for the ping that says the night is moving. Behind him his own bike sits unridden, and the charm blinks toward the seat no rider takes."
+    }
+  ],
+  "turnResults": {
+    "frc_turn_1": {
+      "speaker": "char_bank",
+      "line": "With the phone mount in hand, Bank moves beside Bank."
+    },
+    "frc_turn_2": {
+      "speaker": "char_bank",
+      "line": "Bank turns the green rider jacket over near Ko Naing, testing the angle."
+    },
+    "frc_turn_3": {
+      "speaker": "char_bank",
+      "line": "Bank sets the tea-stall glass down beside the fare box on the post and watches what shifts."
+    },
+    "frc_turn_4": {
+      "speaker": "char_bank",
+      "line": "Holding the phone mount steady, Bank steps toward the fare box on the post."
+    },
+    "frc_turn_5": {
+      "speaker": "char_bank",
+      "line": "Bank works the tea-stall glass carefully near the fare box on the post."
+    },
+    "frc_turn_6": {
+      "speaker": "char_bank",
+      "line": "Bank puts the tea-stall glass to work in front of Bank, and his attention stays on the job."
+    },
+    "frc_turn_7": {
+      "speaker": "char_bank",
+      "line": "The blinking taxi charm ends up beside Bank, and the night bends around it.",
+      "moveItems": {
+        "obj_blinker_charm": "char_bank"
+      }
+    },
+    "frc_turn_8": {
+      "speaker": "char_bank",
+      "line": "Bank turns the green rider jacket over near Lek, testing the angle."
+    },
+    "frc_turn_9": {
+      "speaker": "char_bank",
+      "line": "Bank sets the phone mount down beside the fare box on the post and watches what shifts."
+    },
+    "frc_turn_10": {
+      "speaker": "char_bank",
+      "line": "Holding the phone mount steady, Bank steps toward the fare box on the post."
+    },
+    "frc_turn_11": {
+      "speaker": "char_bank",
+      "line": "Bank works the green rider jacket carefully near the fare box on the post."
+    },
+    "frc_turn_12": {
+      "speaker": "char_bank",
+      "line": "Bank puts the tea-stall glass to work in front of Ko Naing, and his attention stays on the job."
+    },
+    "frc_turn_13": {
+      "speaker": "char_bank",
+      "line": "With the phone mount in hand, Bank moves beside Ko Naing."
+    },
+    "frc_turn_14": {
+      "speaker": "char_bank",
+      "line": "The blinking taxi charm ends up beside Ko Naing, and the night bends around it.",
+      "moveItems": {
+        "obj_blinker_charm": "char_ko_naing"
+      }
+    },
+    "frc_turn_15": {
+      "speaker": "char_bank",
+      "line": "Bank sets the tea-stall glass down beside Lek and watches what shifts."
+    },
+    "frc_turn_16": {
+      "speaker": "char_bank",
+      "line": "Holding the phone mount steady, Bank steps toward Lek."
+    },
+    "frc_turn_17": {
+      "speaker": "char_bank",
+      "line": "Bank works the tea-stall glass carefully near the fare box on the post."
+    },
+    "frc_turn_18": {
+      "speaker": "char_bank",
+      "line": "Bank puts the tea-stall glass to work in front of Lek, and his attention stays on the job."
+    },
+    "frc_turn_19": {
+      "speaker": "char_bank",
+      "line": "With the phone mount in hand, Bank moves beside Lek."
+    },
+    "frc_turn_20": {
+      "speaker": "char_bank",
+      "line": "Bank turns the green rider jacket over near Ko Naing, testing the angle."
+    },
+    "frc_turn_21": {
+      "speaker": "char_bank",
+      "line": "Bank sets the phone mount down beside Ko Naing and watches what shifts."
+    },
+    "frc_turn_22": {
+      "speaker": "char_bank",
+      "line": "The blinking taxi charm ends up beside the fare box on the post, and the night bends around it.",
+      "moveItems": {
+        "obj_blinker_charm": "ctn_028_a"
+      }
+    },
+    "frc_turn_23": {
+      "speaker": "char_bank",
+      "line": "The blinking taxi charm ends up beside Bank, and the night bends around it.",
+      "moveItems": {
+        "obj_blinker_charm": "char_bank"
+      }
+    },
+    "frc_turn_24": {
+      "speaker": "char_bank",
+      "line": "The blinking taxi charm ends up beside the fare box on the post, and the night bends around it.",
+      "moveItems": {
+        "obj_blinker_charm": "ctn_028_a"
+      }
+    }
   },
-  "obj_coin_stack": {
-   "name": "the stack of ten-baht coins",
-   "description": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading.",
-   "picture": "/img/obj_coin_stack.jpg"
-  },
-  "obj_share_envelope": {
-   "name": "the circle envelope",
-   "description": "Brown paper envelope with the share circle's payout inside, counted twice, short by one member's share, kept under Mae Tim's counter.",
-   "picture": "/img/obj_share_envelope.jpg"
-  },
-  "obj_permit_photo": {
-   "name": "the permit photo",
-   "description": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard.",
-   "picture": "/img/obj_permit_photo.jpg"
-  },
-  "obj_qr_sign": {
-   "name": "the QR sign",
-   "description": "Laminated card, corners curled from the heat, payment code printed over a photo of a rack of clothes.",
-   "picture": "/img/obj_qr_sign.jpg"
-  },
-  "obj_green_jacket": {
-   "name": "the green rider jacket",
-   "description": "A green delivery jacket hung on the hoarding wire, reflective stripe peeling at the shoulder, the name of no company on the back.",
-   "picture": "/img/obj_green_jacket.jpg"
-  },
-  "obj_phone_mount": {
-   "name": "the phone mount",
-   "description": "Handlebar phone mount, clamp stiff with road dust, holding a cracked phone that still shows the camp-gate broker's number.",
-   "picture": "/img/obj_phone_mount.jpg"
-  },
-  "obj_blinker_charm": {
-   "name": "the blinking taxi charm",
-   "description": "A mirrored taxi charm with a dying LED that blinks on and off all night, hung where the win boys queue. It is supposed to bring fares; mostly it pulls the eye at the wrong moment.",
-   "picture": "/img/obj_blinker_charm.jpg",
-   "penalty": true,
-   "penaltyLine": "The blinking taxi charm is with {holder} tonight, and working around it runs 1 point harder while it sits there — never impossible. {frc} shifts it around on their turns, and its dying light keeps counting a queue nobody is standing in."
-  },
-  "obj_tea_glass": {
-   "name": "the tea-stall glass",
-   "description": "A small glass with a chip at the rim, the sweet tea gone amber and still, a ring of it dried on the outside where a hand held it.",
-   "picture": "/img/obj_tea_glass.jpg"
-  },
-  "obj_mortar": {
-   "name": "the granite mortar",
-   "description": "Heavy granite mortar, chipped at the rim, used at the som tam cart to pound the day's first chilies before the soi wakes.",
-   "picture": "/img/obj_mortar.jpg"
-  },
-  "obj_score_report": {
-   "name": "the laminated score report",
-   "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
-   "picture": "/img/obj_score_report.jpg"
-  },
-  "obj_stamp_keys": {
-   "name": "the stamp-drawer keys",
-   "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
-   "picture": "/img/obj_stamp_keys.jpg"
-  }
- },
- "containers": [
-  {
-   "id": "ctn_028_a",
-   "name": "the fare box on the post",
-   "description": "A biscuit tin nailed to the post, the day's coins pressed flat under a rubber band. Gloves and water bottles crowd its lip.",
-   "objectIds": [
+  "lekInventory": [
+    "obj_mortar",
+    "obj_score_report",
+    "obj_stamp_keys"
+  ],
+  "sceneObjects": [
     "obj_blinker_charm",
     "obj_permit_photo",
     "obj_share_envelope"
-   ],
-   "picture": "/img/ctn_fare_box.jpg"
-  }
- ],
- "misfit": "char_bank",
- "readings": {
-  "objectId": "obj_coin_stack",
-  "lek": "Ten baht counted into two piles: the copy and the reading. The fare box closes on them and now the latch sits a half-second longer — enough to make the drivers stop counting and start reaching. Paper outlives the day; a coin in a box is a word that has arrived.",
-  "frc": "A coin is the only honest word in the soi — it never lies, so you can weigh it. Ten of them stack into a night with no hole in it; the fare box is where the quotient sits, and when it is full the queue is already moving. What cannot be weighed is the paper Bank clips to his phone.",
-  "frcWho": "char_bank"
- },
- "charInventory": {
-  "char_bank": [
-   "obj_phone_mount",
-   "obj_green_jacket",
-   "obj_tea_glass"
   ],
-  "char_ko_naing": [
-   "obj_coin_stack",
-   "obj_qr_sign",
-   "obj_bus_ticket"
-  ]
- }
+  "quest": {
+    "statement": "The rank at the win stop is stalling tonight while the fare box on the post stays latched and the queue asks for what it is owed before the morning shift. Bank wants the rank moving before the first light and the blinked-out charm has to stop distracting the drivers he is counting on.",
+    "stages": [
+      {
+        "id": "lvl_028_a",
+        "objective": "The rank's own weight comes off the bench and onto the driver standing in the vest",
+        "item": "obj_mortar",
+        "target": "char_ko_naing",
+        "gateTurns": false,
+        "clues": [
+          "What I'm after is the heavy granite mortar, chipped at the rim, the one the som tam cart pounds the first chilies in.",
+          "Bring it to me — I'm the one on the tower crew, and I want it set down on the bench before the shift starts."
+        ],
+        "actions": {
+          "give": "You carry the granite mortar over to Ko Naing at the head of the queue.",
+          "keep": "You set the mortar down on the bench beside Ko Naing's coin hand.",
+          "work": "You tip the mortar at the bench by Ko Naing's feet, rim down."
+        },
+        "speaker": "char_ko_naing",
+        "line": "You lift the granite mortar off the bench and set it into Ko Naing's hands. Ko Naing weighs it once, says the granite is the only honest word in the soi, and tips the mortar toward the bench. Ten baht coins slide out of it and stack themselves in two piles, ten in each. Ko Naing leaves them where they fall, one pile for the copy and one for the reading, and goes back to the head of the queue with his hands empty.",
+        "bubble": "Two piles, ten in each. Do not move them.",
+        "afterLine": "Ten coins from the mortar sit on the bench in two stacks under Ko Naing's eye, and the mortar stands rim-down by the rank.",
+        "world": {
+          "addToLek": [
+            "obj_coin_stack"
+          ],
+          "setObjectDesc": {
+            "obj_coin_stack": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading. Tonight it is in Lek's hands, passed over in plain sight."
+          }
+        }
+      },
+      {
+        "id": "lvl_028_b",
+        "objective": "Something that stays put is put into the fare box, so the box's latch is forced",
+        "item": "obj_coin_stack",
+        "target": "ctn_028_a",
+        "gateTurns": false,
+        "clues": [
+          "What I really need is the stack of ten-baht coins, counted into two piles, one for the copy and one for the reading.",
+          "Take it over to the fare box on the post — the biscuit tin nailed up there, with the day's coins pressed flat under a rubber band."
+        ],
+        "actions": {
+          "give": "You take the stack of ten-baht coins from the bench and put them in the fare box on the post.",
+          "keep": "You hold the stack of coins against the fare box on the post.",
+          "work": "You work the stack of coins at the latch of the fare box on the post."
+        },
+        "speaker": "char_bank",
+        "line": "You take the stack of ten-baht coins from the bench and feed them one by one into the slot of the fare box on the post. Each coin lands with the same flat clack, and the box gives back the same empty sound no matter how many coins go in. Ko Naing watches from the head of the queue and does not move to stop you. When the last coin drops, the box holds its latch a half-second longer than it should.",
+        "bubble": "Ten coins in, nothing out. The latch is thinking.",
+        "afterLine": "The fare box on the post is heavy with ten baht coins and its latch sits a half-second longer than it used to.",
+        "world": {
+          "removeFromLek": [
+            "obj_coin_stack"
+          ],
+          "giveCharObject": {
+            "ctn_028_a": "obj_coin_stack"
+          },
+          "setObjectDesc": {
+            "obj_coin_stack": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading. Tonight the fare box on the post holds it."
+          }
+        }
+      },
+      {
+        "id": "lvl_028_c",
+        "objective": "The keys from the shop open what the coins jammed shut",
+        "item": "obj_stamp_keys",
+        "target": "ctn_028_a",
+        "gateTurns": false,
+        "clues": [
+          "Honestly, what I need are the two brass keys on the bent wire ring, the ones that open the stamp drawer at Khun Sanga's shop.",
+          "That goes in the fare box on the post — the biscuit tin with the coins under a rubber band, the one the gloves and water bottles crowd around."
+        ],
+        "actions": {
+          "give": "You bring the stamp-drawer keys to the fare box on the post.",
+          "keep": "You hold the stamp-drawer keys against the fare box's latch on the post.",
+          "work": "You work the stamp-drawer keys at the fare box latch on the post."
+        },
+        "speaker": "char_bank",
+        "line": "You take the two brass keys on the wire ring from your pocket and work the bent wire end into the latch of the fare box on the post. The coins inside shift and drop as the box pops open, and the latch gives a full click this time. Ko Naing steps off the bench, takes one coin out of the box, and puts it back. The box is closed and it is still full of ten-baht coins, but now the latch is the one that sounds like moving.",
+        "bubble": "It opens. The fare box is full and moving.",
+        "afterLine": "The fare box on the post is latched again, full of coins, and its latch sounds like a queue that moves.",
+        "world": {
+          "addToLek": [
+            "obj_permit_photo"
+          ],
+          "setObjectDesc": {
+            "obj_permit_photo": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard. It came to Lek's hands tonight, earned on the night's last thread."
+          }
+        }
+      }
+    ]
+  },
+  "frcGoal": {
+    "who": "char_bank",
+    "objective": "A full night of arrivals with no hole in the count and no stalled hour on the rank",
+    "needsStages": [
+      "lvl_028_a",
+      "lvl_028_b"
+    ],
+    "turn": "frc_turn_19",
+    "rewardObject": "obj_phone_mount",
+    "line": "The rank's drivers behind Bank are pulling out one by one, and his phone keeps pinging like it is set to the same minute. Ko Naing stacks the last coins at the bench and his vest swings back toward the queue. Bank's own phone sits dark at his pocket, and his bike sits behind the rank with the helmet still on the mirror, and the mirrored charm blinks on and off over the empty seat like a fare that stopped.",
+    "rewardBubble": "Full count. No hole in the night."
+  },
+  "objects": {
+    "obj_bus_ticket": {
+      "name": "the bus ticket stub",
+      "description": "A folded bus ticket stub to Ko Naing's home province, kept soft from handling. The date on it has been postponed twice.",
+      "picture": "/img/obj_bus_ticket.jpg"
+    },
+    "obj_coin_stack": {
+      "name": "the stack of ten-baht coins",
+      "description": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading.",
+      "picture": "/img/obj_coin_stack.jpg"
+    },
+    "obj_share_envelope": {
+      "name": "the circle envelope",
+      "description": "Brown paper envelope with the share circle's payout inside, counted twice, short by one member's share, kept under Mae Tim's counter.",
+      "picture": "/img/obj_share_envelope.jpg"
+    },
+    "obj_permit_photo": {
+      "name": "the permit photo",
+      "description": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard.",
+      "picture": "/img/obj_permit_photo.jpg"
+    },
+    "obj_qr_sign": {
+      "name": "the QR sign",
+      "description": "Laminated card, corners curled from the heat, payment code printed over a photo of a rack of clothes.",
+      "picture": "/img/obj_qr_sign.jpg"
+    },
+    "obj_green_jacket": {
+      "name": "the green rider jacket",
+      "description": "A green delivery jacket hung on the hoarding wire, reflective stripe peeling at the shoulder, the name of no company on the back.",
+      "picture": "/img/obj_green_jacket.jpg"
+    },
+    "obj_phone_mount": {
+      "name": "the phone mount",
+      "description": "Handlebar phone mount, clamp stiff with road dust, holding a cracked phone that still shows the camp-gate broker's number.",
+      "picture": "/img/obj_phone_mount.jpg"
+    },
+    "obj_blinker_charm": {
+      "name": "the blinking taxi charm",
+      "description": "A mirrored taxi charm with a dying LED that blinks on and off all night, hung where the win boys queue. It is supposed to bring fares; mostly it pulls the eye at the wrong moment.",
+      "picture": "/img/obj_blinker_charm.jpg",
+      "penalty": true,
+      "penaltyLine": "The blinking taxi charm is with {holder} tonight, and working around it runs 1 point harder while it sits there — never impossible. {frc} shifts it around on their turns, and its dying light keeps counting a queue nobody is standing in."
+    },
+    "obj_tea_glass": {
+      "name": "the tea-stall glass",
+      "description": "A small glass with a chip at the rim, the sweet tea gone amber and still, a ring of it dried on the outside where a hand held it.",
+      "picture": "/img/obj_tea_glass.jpg"
+    },
+    "obj_mortar": {
+      "name": "the granite mortar",
+      "description": "Heavy granite mortar, chipped at the rim, used at the som tam cart to pound the day's first chilies before the soi wakes.",
+      "picture": "/img/obj_mortar.jpg"
+    },
+    "obj_score_report": {
+      "name": "the laminated score report",
+      "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+      "picture": "/img/obj_score_report.jpg"
+    },
+    "obj_stamp_keys": {
+      "name": "the stamp-drawer keys",
+      "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+      "picture": "/img/obj_stamp_keys.jpg"
+    }
+  },
+  "containers": [
+    {
+      "id": "ctn_028_a",
+      "name": "the fare box on the post",
+      "description": "A biscuit tin nailed to the post, the day's coins pressed flat under a rubber band. Gloves and water bottles crowd its lip.",
+      "objectIds": [
+        "obj_blinker_charm",
+        "obj_permit_photo",
+        "obj_share_envelope"
+      ],
+      "picture": "/img/ctn_fare_box.jpg"
+    }
+  ],
+  "misfit": "char_bank",
+  "readings": {
+    "objectId": "obj_coin_stack",
+    "lek": "Ten baht counted into two piles: the copy and the reading. The fare box closes on them and now the latch sits a half-second longer — enough to make the drivers stop counting and start reaching. Paper outlives the day; a coin in a box is a word that has arrived.",
+    "frc": "A coin is the only honest word in the soi — it never lies, so you can weigh it. Ten of them stack into a night with no hole in it; the fare box is where the quotient sits, and when it is full the queue is already moving. What cannot be weighed is the paper Bank clips to his phone.",
+    "frcWho": "char_bank"
+  },
+  "charInventory": {
+    "char_bank": [
+      "obj_phone_mount",
+      "obj_green_jacket",
+      "obj_tea_glass"
+    ],
+    "char_ko_naing": [
+      "obj_coin_stack",
+      "obj_qr_sign",
+      "obj_bus_ticket"
+    ]
+  }
 }

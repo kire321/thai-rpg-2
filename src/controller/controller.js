@@ -326,52 +326,61 @@ function getCardDueDate(card, stats, againQueue) {
 
 // Count due cards (reviewed at least once + again/overdue) across all acts of an episode.
 // Shares the due-date logic with isCardDue and getCardDueDate — unified code path.
+const dueCountMemo = new Map();
 function countDueCardsInEpisode(episode, state, env) {
   const allCards = state.cards || [];
   const allStats = state.cardStats || {};
   const againQueue = state.againQueue || [];
   const today = getEffectiveDay(env, state.dateshift || 0);
   const tags = state.tags || {};
+  const levelsMap = (state && state.levels) || null;
 
-  // D5: level episodes cover vocab through their TURNS' situation tags, not
-  // through v1-style acts — score them from the level content itself so
-  // episode selection can pick the level that reviews what is actually due.
+  const memoKey = episode && (episode.id || episode.level) ? String(episode.id || episode.level) : episode;
+  const entry = dueCountMemo.get(memoKey);
+  if (entry && entry.ep === episode && entry.cards === allCards && entry.cardStats === allStats &&
+      entry.againQueue === againQueue && entry.tags === tags &&
+      entry.levels === levelsMap && entry.today === today) {
+    return entry.due;
+  }
+
+  // Union of vocabulary ids across acts / turn tags, collected once.
+  // Semantically identical to the old per-act loop with seenCardIds dedup.
+  const vocabSet = new Set();
   let lvlTags = null;
   if (episode.level && typeof episode.level === 'string') {
-    const lvl = ((state || {}).levels || {})[episode.level];
+    const lvl = levelsMap ? levelsMap[episode.level] : null;
     if (lvl && Array.isArray(lvl.turns)) {
       lvlTags = lvl.turns.map((t) => t.tag).filter(Boolean);
     }
   }
-  const acts = lvlTags ? [{ tags: lvlTags }] : (episode.acts || []);
-
-  const seenCardIds = new Set();
-  let dueCount = 0;
-
-  for (const act of acts) {
-    const actTags = lvlTags ? (act.tags || []) : getActTags(act);
-    const tagVocabIds = [];
-    for (const tag of actTags) {
-      tagVocabIds.push(...(tags[tag] || []));
+  if (lvlTags) {
+    for (const tag of lvlTags) {
+      const vids = tags[tag];
+      if (vids) for (const vid of vids) vocabSet.add(vid);
     }
-    for (const card of allCards) {
-      if (!tagVocabIds.includes(card.vocabId)) continue;
-      if (seenCardIds.has(card.id)) continue;
-      seenCardIds.add(card.id);
-
-      const s = getCardStats(card, allStats);
-      // Due = has been reviewed at least once AND is either again or overdue
-      if (s && s.lastReviewed !== null) {
-        if (againQueue.includes(card.id) || s.failedToday) {
-          dueCount++;
-        } else {
-          const dueDate = s.lastReviewed + (s.interval || 0);
-          if (dueDate <= today) dueCount++;
-        }
+  } else {
+    for (const act of (episode.acts || [])) {
+      for (const tag of getActTags(act)) {
+        const vids = tags[tag];
+        if (vids) for (const vid of vids) vocabSet.add(vid);
       }
     }
   }
-
+  const againSet = new Set(againQueue);
+  let dueCount = 0;
+  for (const card of allCards) {
+    if (!vocabSet.has(card.vocabId)) continue;
+    const st = getCardStats(card, allStats);
+    if (st && st.lastReviewed !== null) {
+      if (againSet.has(card.id) || st.failedToday) {
+        dueCount++;
+      } else if (st.lastReviewed + (st.interval || 0) <= today) {
+        dueCount++;
+      }
+    }
+  }
+  if (dueCountMemo.size > 512) dueCountMemo.clear();
+  dueCountMemo.set(memoKey, { ep: episode, cards: allCards, cardStats: allStats, againQueue, tags, levels: levelsMap, today, due: dueCount });
   return dueCount;
 }
 
@@ -398,10 +407,25 @@ function resolveStartableEpisode(state, env) {
 // tiers, finale, inventories, and the flag graph — and (b) links — a
 // cross-reference graph so any entity can be traced to everything that
 // mentions it (and back).
+let contentBrowserMemo = null;
 function buildContentBrowser(state) {
   const tagMeta = state.tagMeta || {};
   const tags = state.tags || {};
   const vocabItems = state.vocabItems || [];
+  const charsRef = state.characters || {};
+  const placesRef = state.places || {};
+  const levelsRef = state.levels || null;
+  const epsRef = state.episodes || [];
+  if (contentBrowserMemo &&
+      contentBrowserMemo.levels === levelsRef &&
+      contentBrowserMemo.episodes === epsRef &&
+      contentBrowserMemo.tags === tags &&
+      contentBrowserMemo.tagMeta === tagMeta &&
+      contentBrowserMemo.vocabItems === vocabItems &&
+      contentBrowserMemo.characters === charsRef &&
+      contentBrowserMemo.places === placesRef) {
+    return { ...contentBrowserMemo.payload, open: !!state.showContentBrowser };
+  }
   const vocabById = Object.fromEntries(vocabItems.map((v) => [v.id, v]));
   const vocabTags = {}; // vocabId -> [tag names]
   const vocabTagIds = {}; // vocabId -> [tag ids]
@@ -429,8 +453,7 @@ function buildContentBrowser(state) {
   const levelDetails = orderedIds.map((id) => buildLevelDetail(state, levelsMap[id]));
   const levelDetail = levelDetails[0] || null;
   const links = buildBrowserLinks(state, levelDetails);
-  return {
-    open: !!state.showContentBrowser,
+  const payload = {
     characters: Object.values(state.characters || {}).map((c) => ({ id: c.id, name: c.name, description: c.description || '', picture: c.picture || null })),
     places: Object.values(state.places || {}).map((p) => ({ id: p.id, name: p.name, description: p.description || '', picture: p.picture || null })),
     vocab: vocabItems.map((v) => ({ id: v.id, thai: v.thai, english: v.english, phonetics: v.phonetics || '', tags: vocabTags[v.id] || [], tagRefs: (vocabTagIds[v.id] || []).map((tid) => ({ id: tid, name: (tagMeta[tid] || {}).name || tid })) })),
@@ -462,6 +485,11 @@ function buildContentBrowser(state) {
     levelDetails,
     links,
   };
+  contentBrowserMemo = {
+    levels: levelsRef, episodes: epsRef, tags, tagMeta, vocabItems,
+    characters: charsRef, places: placesRef, payload,
+  };
+  return { ...payload, open: !!state.showContentBrowser };
 }
 
 // D6 writer's view: the level as a QUEST — the explicit statement, the
@@ -3250,59 +3278,75 @@ Object.assign(Handlers, {
         }
         return { ...completed, lvlLastPowerUpAward: null };
       }
-      if (success) {
-        // Truthful partial information — the item's own record, nothing more.
-        const rec = objs[item] || {};
-        return {
-          ...upd, lvlPhase: 'result',
-          lvlResult: { speaker: chars[scene] ? scene : null, line: rec.description || `${rec.name || item} stays what it is — the night takes no notice.`, bubble: '' },
-          lvlResultSource: 'lek',
-        };
-      }
-      // 2026-12-21 item 3: the penalty object never blocks and never requires
-      // waiting. It adds difficulty where it sits; the FRC's scripted moves
-      // shift it among stage targets, making one task harder and another easier.
-      // 2026-12-24 tweak: the narration is content-driven (per-location penalty
-      // objects carry their own `penaltyLine` template with {holder}/{frc}
-      // slots); the engine falls back to a generic truthful line.
-      if (info.penaltyIds && info.penaltyIds.length) {
-        const holderName = (chars[scene] || {}).name || (containerRecord(state, scene) || {}).name || 'the soi';
-        const frcWho = (L.frc && chars[L.frc]) ? chars[L.frc].name : 'the other player';
-        const penRec = objs[info.penaltyIds[0]] || {};
-        const tpl = penRec.penaltyLine
-          || `${penRec.name ? penRec.name.charAt(0).toUpperCase() + penRec.name.slice(1) : 'The distracting thing'} is with ${holderName} tonight, and working around it runs 1 point harder while it sits there — never impossible. ${frcWho} shifts it around on their turns, so its −1 lands on different tasks from round to round. Try again, or try another stance.`;
-        return {
-          ...upd, lvlPhase: 'result',
-          lvlResult: {
-            speaker: null,
-            line: tpl.replace('{holder}', holderName).replace('{frc}', frcWho),
-            bubble: '',
-          },
-          lvlResultSource: 'lek',
-        };
-      }
-      // 2026-12-24 tweak: a failed roll now delivers the escalating clue tier
-      // for the CURRENT stage (beta-1 parity): the first miss names the world
-      // target, further misses name the inventory item. The clue is spoken in
-      // the result line AND kept in the logbook, so the quest pair is ASSEMBLED
-      // from gathered clues instead of read off the quest summary.
-      {
-        const st = info.stage;
-        const n = state.lvlStageAttempts || 0;
-        const tier = Math.min(n, 1); // 0 -> item clue, 1+ -> target clue (beta-1 convention)
-        const clue = st ? ((st.clues || [])[tier] || st.objective) : null;
-        if (clue) {
-          const clues = [...(state.lvlQuestClues || [])];
-          if (!clues.includes(clue)) clues.push(clue);
+      const usedItemName = (objs[item] || {}).name || 'that item';
+      const sceneCtn = scene ? containerRecord(state, scene) : null;
+      const usedTargetName = (chars[scene] || {}).name || (sceneCtn || {}).name || 'that spot';
+      const prep = chars[scene] ? 'on' : 'toward';
+
+      if (!success) {
+        // USER SPEC 2026-12-26 (item 1): a failed skill check shows an explicit
+        // FAILURE — never a clue. Clues are earned on a successful roll that
+        // used the wrong combination.
+        const failCount = (state.lvlFailCount || 0) + 1;
+        if (info.penaltyIds && info.penaltyIds.length) {
+          const holderName = (chars[scene] || {}).name || (sceneCtn || {}).name || 'the soi';
+          const frcWho = (L.frc && chars[L.frc]) ? chars[L.frc].name : 'the other player';
+          const penRec = objs[info.penaltyIds[0]] || {};
+          const tpl = penRec.penaltyLine
+            || `${penRec.name ? penRec.name.charAt(0).toUpperCase() + penRec.name.slice(1) : 'The distracting thing'} is with {holder} tonight, and working around it runs 1 point harder while it sits there — never impossible. {frc} shifts it around on their turns, so its −1 lands on different tasks from round to round.`;
+          const failLine = `The attempt fails — nothing comes of trying ${usedItemName} ${prep} ${usedTargetName}. `
+            + tpl.replace('{holder}', holderName).replace('{frc}', frcWho);
           return {
-            ...upd, lvlStageAttempts: n + 1, lvlQuestClues: clues, lvlPhase: 'result',
-            lvlResult: { speaker: chars[scene] ? scene : null, line: clue, bubble: '' },
+            ...upd, lvlFailCount: failCount, lvlPhase: 'result',
+            lvlResult: { speaker: null, line: failLine, bubble: '' },
             lvlResultSource: 'lek',
           };
         }
+        const failLines = [
+          `The attempt fails — trying ${usedItemName} ${prep} ${usedTargetName} comes to nothing. Lek gets no further with it.`,
+          `Nothing lands. Lek's try with ${usedItemName} ${prep} ${usedTargetName} fizzles out and the night leaves things exactly as they were.`,
+          `The action fails to take. ${usedItemName.charAt(0).toUpperCase() + usedItemName.slice(1)} ${prep} ${usedTargetName} produces nothing but a pause in the soi.`,
+        ];
         return {
-          ...upd, lvlPhase: 'result',
-          lvlResult: { speaker: null, line: 'Nothing comes of it. The soi holds its breath and lets the moment pass.', bubble: '' },
+          ...upd, lvlFailCount: failCount, lvlPhase: 'result',
+          lvlResult: { speaker: null, line: failLines[(state.lvlFailCount || 0) % failLines.length], bubble: '' },
+          lvlResultSource: 'lek',
+        };
+      }
+
+      // ROLL SUCCEEDED, WRONG COMBINATION -> conversational clue from the
+      // stage speaker responding to what Lek just tried (item 6).
+      {
+        const st = info.stage;
+        if (!st) {
+          return {
+            ...upd, lvlPhase: 'result',
+            lvlResult: { speaker: null, line: 'The quest is settled; only the rounds remain.', bubble: '' },
+            lvlResultSource: 'lek',
+          };
+        }
+        const n = state.lvlStageAttempts || 0;
+        const tier = Math.min(n, 1); // 0 -> item clue, 1+ -> target clue
+        const body = (st.clues || [])[tier] || st.objective || '';
+        // When Lek tried the combination on the speaking character themself,
+        // the spoken opener addresses them as "me" (not their own name).
+        const spokenTgt = (scene === st.speaker && chars[scene]) ? 'me' : usedTargetName;
+        const openers = [
+          `Trying ${usedItemName} ${prep} ${spokenTgt} doesn't do it.`,
+          `No, trying ${usedItemName} ${prep} ${spokenTgt} gets us nowhere.`,
+          `Trying ${usedItemName} ${prep} ${spokenTgt} falls flat.`,
+        ];
+        const opener = openers[n % openers.length];
+        const clueLine = `${opener} ${body}`.trim();
+        const clues = [...(state.lvlQuestClues || [])];
+        if (!clues.includes(clueLine)) clues.push(clueLine);
+        const clueSpeaker = st.speaker && chars[st.speaker] ? st.speaker : (chars[scene] ? scene : null);
+        return {
+          ...upd,
+          lvlStageAttempts: n + 1,
+          lvlQuestClues: clues,
+          lvlPhase: 'result',
+          lvlResult: { speaker: clueSpeaker, line: clueLine, bubble: '' },
           lvlResultSource: 'lek',
         };
       }

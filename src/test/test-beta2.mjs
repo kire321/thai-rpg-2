@@ -127,25 +127,40 @@ function makeState(overrides = {}) {
   s = play(s, 'onLevelBackToMove');
   assert(s.lvlPhase === 'playerMove' && !s.lvlSelectedScene && !s.lvlSelectedItem, 'closing the drawer deselects the pair');
 
-  // Forced FAIL on a wrong pair: nothing happens, no clue escalation.
+  // USER SPEC 2026-12-26 item 1: clues ONLY on skill-check success + wrong pair.
+  // Forced FAIL on a wrong pair: explicit failure line, no clue, no advance.
   const stageBefore = s.lvlQuestStage || 0;
-  const wrongItem = s.lvlInventory.find((i) => i !== (levels.lvl_001.quest.stages[stageBefore] || {}).item) || inv0;
+  const curStage = levels.lvl_001.quest.stages[stageBefore];
+  const wrongItem = s.lvlInventory.find((i) => i !== curStage.item) || inv0;
   s = play(s, 'onSelectInventoryCard', wrongItem);
   s = play(s, 'onSelectSceneCard', ctn.id);
   GAUSS = -10;
   s = play(s, 'onLevelChooseAction', 0);
   GAUSS = 0;
   assert((s.lvlQuestStage || 0) === stageBefore, 'beta-2 fail: the story does not advance');
-  assert((s.lvlQuestClues || []).length === 0, 'beta-2 fail: no clue pushed (fails do nothing)');
+  assert((s.lvlQuestClues || []).length === 0, 'beta-2 fail: no clue pushed on failed skill check');
+  assert(s.lvlResult && s.lvlResult.speaker === null && /fails|nothing lands|comes to nothing|fails to take/i.test(s.lvlResult.line)
+    && !s.lvlResult.line.includes((curStage.clues[0] || '').slice(0, 25)), `beta-2 fail: explicit failure line not a clue (got: ${s.lvlResult && s.lvlResult.line})`);
 
-  // Forced PASS on a wrong pair: truthful observation only (the item record).
+  // Forced PASS on a wrong pair: escalating conversational clue from stage speaker.
+  s = play(s, 'onLevelResultDone'); // leave fail result -> FRC cycle
+  while (s.lvlPhase !== 'playerMove' && s.lvlPhase !== 'won') {
+    if (s.lvlPhase === 'result') s = play(s, 'onLevelResultDone');
+    else if (s.lvlPhase === 'charTurn') s = play(s, 'onLevelCharTurnDone');
+    else if (s.lvlPhase === 'quiz') { s = play(s, 'onShowAnswer'); s = play(s, 'onLevelRateCard', s.vocabReviewCardId, 2); }
+    else if (s.lvlPhase === 'narrator') s = play(s, 'onLevelNextLine');
+    else break;
+  }
+  s = { ...s, lvlPhase: 'playerMove', lvlSelectedScene: null, lvlSelectedItem: null, lvlQuestStage: stageBefore, lvlStageAttempts: 0 };
   s = play(s, 'onSelectInventoryCard', wrongItem);
   s = play(s, 'onSelectSceneCard', ctn.id);
   GAUSS = 10;
   s = play(s, 'onLevelChooseAction', 0);
   GAUSS = 0;
   assert((s.lvlQuestStage || 0) === stageBefore, 'beta-2 wrong-pair pass: still no advance');
-  assert(s.lvlResult && typeof s.lvlResult.line === 'string' && s.lvlResult.line.length > 10, 'wrong-pair pass speaks a truthful observation');
+  assert(s.lvlResult && typeof s.lvlResult.line === 'string' && s.lvlResult.line.includes(curStage.clues[0].slice(0, 25)), 'wrong-pair pass delivers clue 0 tied to the action');
+  assert(!s.lvlResult.line.includes('{') && s.lvlResult.line.includes((levels.lvl_001.objects[wrongItem] || {}).name || wrongItem), 'clue line substitutes no placeholders and names Lek\'s used item');
+  assert((s.lvlQuestClues || []).length === 1, 'wrong-pair pass pushes the clue into the quest log');
 
   // Forced PASS on the QUEST pair (item x container-holding-target): advance.
   const st = levels.lvl_001.quest.stages[stageBefore];
@@ -274,6 +289,7 @@ function makeState(overrides = {}) {
     s2 = play(s2, 'onLevelChooseAction', 0);
     GAUSS = 0;
     assert(s2.lvlResult && !/charger bank/.test(s2.lvlResult.line), 'no penalty on target -> generic fail line');
+    assert(/fail|nothing lands|comes to nothing|fails to take/i.test(s2.lvlResult.line) && (s2.lvlQuestClues || []).length === 0, 'generic fail line explicitly reports failure and pushes no clue');
   }
 }
 

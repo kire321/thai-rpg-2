@@ -1,712 +1,712 @@
 {
- "id": "lvl_019",
- "title": "the lime that waits",
- "location": "place_somtam_cart",
- "episodeId": null,
- "frc": "char_bank",
- "cast": [
-  "char_je_fah",
-  "char_bank"
- ],
- "reward": "obj_mattress_ad",
- "opening": [
-  {
-   "character": null,
-   "place": "place_somtam_cart",
-   "dialogue": "The som tam cart at the bend of the soi runs on one lime. Pa Yong keeps it in the wire basket by the pestle, going dry at the edges, and sets the pace of the evening by whether it still gives juice. The queue watches the basket, not the chilies."
-  },
-  {
-   "character": "char_bank",
-   "place": "place_somtam_cart",
-   "dialogue": "Bank's win is parked with the engine running, phone on the seat, order ping counting up in the corner of the screen. He has four deliveries due before the market closes and one hand free to eat standing. He asks the cart's side table for a plastic bag and does not look at the light."
-  },
-  {
-   "character": "char_je_fah",
-   "place": "place_somtam_cart",
-   "dialogue": "Je Fah sits at the side table with her merit box open, counting coins into stacks of ten. She watches Pa Yong squeeze the lime over the first plate and says the merit of a fresh lime is not the same as the merit of a dry one. Pa Yong does not answer; the basket is the basket."
-  }
- ],
- "turns": [
-  {
-   "id": "frc_turn_1",
-   "tag": "tag_home_truth",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank sets his helmet on the table and leans over it, phone still pinging in his jacket pocket, then stops it with his palm."
-   ],
-   "dialogue": "My aunt found the transfer at dinner, everybody sat there with spoons in mid-air. I said nothing for the whole argument, I just watched the rice go cold and my phone ring, and I thought, my deliveries have never once arrived this late.",
-   "uses": "obj_phone_mount",
-   "target": {
-    "type": "character",
-    "id": "char_bank"
-   }
-  },
-  {
-   "id": "frc_turn_2",
-   "tag": "tag_shop_watch_v2",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank drags a plastic stool to the side table and flattens the unpaid tickets under his elbow as he loads the jacket pockets with napkins."
-   ],
-   "dialogue": "No, no, wager me baht, not sympathy. The draw comes out of that tin at seven, and I already know I'm waking up at six for nothing. But put a hundred on it, and I'll tell you what the ticket says before I even look at it.",
-   "uses": "obj_green_jacket",
-   "target": {
-    "type": "container",
-    "id": "ctn_019_a"
-   }
-  },
-  {
-   "id": "frc_turn_3",
-   "tag": "tag_clinic_injury",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank limps past the side table, wraps the swollen ankle in the glass, and sits down heavily on the edge of the table while lifting it to check the wrap."
-   ],
-   "dialogue": "You told me warm, you told me not to walk on it, and now the nurse says the opposite — I'm limping over there anyway, because if I don't collect the box today, it goes back and I lose a day. My route doesn't care that I twisted it.",
-   "uses": "obj_tea_glass",
-   "target": {
-    "type": "container",
-    "id": "ctn_019_a"
-   }
-  },
-  {
-   "id": "frc_turn_4",
-   "tag": "tag_family_visit",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank pushes the phone mount around the table to face Je Fah and lowers his voice, glancing at the door as the aunts settle onto the plastic chairs."
-   ],
-   "dialogue": "They came at seven, we finished eating at six, and now my aunt is telling the whole story of the year like she made it up herself. I got the mount aimed at her and I'm filming whether she's back for the money or for the funeral.",
-   "uses": "obj_phone_mount",
-   "target": {
-    "type": "character",
-    "id": "char_je_fah"
-   }
-  },
-  {
-   "id": "frc_turn_5",
-   "tag": "tag_laundromat_queue",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank moves the last lime to the back of the basket at the side table, turns the jacket collar up, and watches the queue lights of the laundromat through the glass front."
-   ],
-   "dialogue": "That lime goes on the move again — Pa Yong's little joke, coming through the window at the side table and dry at the edges. The whole queue waits behind me while I hold this basket, and my jacket collar is up. It's the weather we're all living under here.",
-   "uses": "obj_green_jacket",
-   "target": {
-    "type": "object",
-    "id": "obj_last_lime"
-   }
-  },
-  {
-   "id": "frc_turn_6",
-   "tag": "tag_overflow_32",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank snatches the glass off the side table, drinks the last tea, and starts sorting his route list on the same table top while his phone buzzes against his wrist."
-   ],
-   "dialogue": "Three things at once: the parcel, the stamp drawer, and now this. My phone is in my hand and I'm still doing the count in my head, and every time I stop one of them starts again. I haven't sat down since seven, and this glass is the only thing that's been finished today.",
-   "uses": "obj_tea_glass",
-   "target": {
-    "type": "character",
-    "id": "char_bank"
-   }
-  },
-  {
-   "id": "frc_turn_7",
-   "tag": "tag_shop_watch",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank reaches past the ring light at the side table and turns its bent tripod slightly straight, then sets the phone mount on top of it."
-   ],
-   "dialogue": "Just watch the rim light, five minutes. If someone comes asking for me, tell them the next round is on the table and I'm taking the shortcut through the market. Don't move the lamp, it's the only thing on the tripod that's holding up.",
-   "uses": "obj_phone_mount",
-   "target": {
-    "type": "object",
-    "id": "obj_ring_light"
-   }
-  },
-  {
-   "id": "frc_turn_8",
-   "tag": "tag_market_plan",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank points the phone mount back at the side table mirror, resets the ring light to catch the reflection, and pulls the green jacket on with a quick shake."
-   ],
-   "dialogue": "Six is fine for the market, but the lamp has to come off the side table first. You bring the bags and I'll bring the donor, and when we get back I'll take the whole basket in one trip. The lime can make its own way.",
-   "uses": "obj_green_jacket",
-   "target": {
-    "type": "container",
-    "id": "ctn_019_a"
-   }
-  },
-  {
-   "id": "frc_turn_9",
-   "tag": "tag_condo_neighbour",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank unlatches his door with the jacket still over one arm, the delivery bag in the other hand.",
-    "He shifts the jacket to a chair back and points through the doorway at the blank wall behind him.",
-    "He lifts the lime's wire basket off the sink ledge and sets it by the plug, as if moving weather across the room."
-   ],
-   "dialogue": "No music from me, auntie — I'm on the late route. But the drying lime, I'll keep it by the fan tonight. Birds are what's loud for you, not me.",
-   "uses": "obj_green_jacket",
-   "target": {
-    "type": "object",
-    "id": "obj_last_lime"
-   }
-  },
-  {
-   "id": "frc_turn_10",
-   "tag": "tag_last_rai_party",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank crowds his bike into the camp party's edge, the phone mount still clamped to the handlebar.",
-    "He grabs the lime basket off the end of the plastic table and moves it to the roaster's trestle, where smoke lives.",
-    "He reaches past the departing worker's shoulder to clip the mount tight."
-   ],
-   "dialogue": "My phone stays mounted, drinks don't touch it. Here, the lime lives near the smoke now — party doesn't talk to dried fruit anyway. Your van's at five, yes?",
-   "uses": "obj_phone_mount",
-   "target": {
-    "type": "object",
-    "id": "obj_last_lime"
-   }
-  },
-  {
-   "id": "frc_turn_11",
-   "tag": "tag_copy_shop_counter",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank walks into the copy shop with his jacket on, one hand flat on the counter like a rider signing for proof.",
-    "He sets his shoulder to the glass and nods down at his own deliveries pinned to his chest."
-   ],
-   "dialogue": "Twelve sets, size A4, one enlargement to the grey tray on your left. These go to the rattan sofa across from you. Slip them under the jacket, plain bags — the night total is mine.",
-   "uses": "obj_green_jacket",
-   "target": {
-    "type": "character",
-    "id": "char_bank"
-   }
-  },
-  {
-   "id": "frc_turn_12",
-   "tag": "tag_relationship_drama_v2",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank hears the confession start and then the neighbour's door bang; he turns to the glass, hands the lime basket over.",
-    "He shifts the basket toward the back of the table so the conflict has room, then taps the glass twice."
-   ],
-   "dialogue": "Not my breakup, that one's yours. But the noise is going to eat the evening, so the lime's in your glass now — keep it dry. Tell him after the door shuts.",
-   "uses": "obj_tea_glass",
-   "target": {
-    "type": "object",
-    "id": "obj_last_lime"
-   }
-  },
-  {
-   "id": "frc_turn_13",
-   "tag": "tag_win_rank",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank jogs the phone mount off the bike and sets it on the shrine steps beside the smoking tin.",
-    "He carries the lime basket from the offering shelf down to the base, as if lowered out of a guest's sight."
-   ],
-   "dialogue": "The draw's done and your numbers did what they did. The mount sits high, see everyone. Lime here at the base now — rain doesn't write tickets, the board's not ours.",
-   "uses": "obj_phone_mount",
-   "target": {
-    "type": "object",
-    "id": "obj_last_lime"
-   }
-  },
-  {
-   "id": "frc_turn_14",
-   "tag": "tag_market_plan_v2",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank participates in the gossip only long enough to point at the dog's corner with two fingers, jacket sleeve bunched.",
-    "He then walks to the ring light and tips its bent tripod toward the dog's corner, undoing the cord's tape."
-   ],
-   "dialogue": "The dog got loud, not me — but I cannot fit a lens over it. This six-by-six goes in the dog's corner. Don't put it on the tall red post. Nothing loud goes up first; it fires at the halo, the grey ring.",
-   "uses": "obj_green_jacket",
-   "target": {
-    "type": "object",
-    "id": "obj_ring_light"
-   }
-  },
-  {
-   "id": "frc_turn_15",
-   "tag": "tag_copy_shop_counter_v2",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank leans on the copy counter, takes the glass side-table and sets it down with a clink.",
-    "He turns it so the empty seat of the rattan chair faces him, the counter still between his hands and Je Fah's receipts."
-   ],
-   "dialogue": "Your complaint can't sit at the rattan seat. The glass belongs to the side table, know? Leave the empty rattan there and the table knows its job.",
-   "uses": "obj_tea_glass",
-   "target": {
-    "type": "container",
-    "id": "ctn_019_a"
-   }
-  },
-  {
-   "id": "frc_turn_16",
-   "tag": "tag_motorbike_taxi_v2",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank slides the phone mount from the taxi's bars to hang loose in his hand while he takes the call.",
-    "He tips the stack of ten-baht coins at the edge of the seat out into his palm and counts against it."
-   ],
-   "dialogue": "Hold on, the car's buzzing, I'm counting coin into the base stack — they only make change from the top. If your friend's line isn't up, check the bars. The coins don't multiply.",
-   "uses": "obj_phone_mount",
-   "target": {
-    "type": "object",
-    "id": "obj_coin_stack"
-   }
-  },
-  {
-   "id": "frc_turn_17",
-   "tag": "tag_last_rai_party_v2",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank straps his green rider jacket to the seat and tucks a delivery bag into the basket while the party spills into the street."
-   ],
-   "dialogue": "Your friend's ride is here and the jacket's already on the seat. Breakup after a party never lands clean. Sit, breathe, and I'll get you both home before the soi goes quiet.",
-   "uses": "obj_green_jacket",
-   "target": {
-    "type": "character",
-    "id": "char_je_fah"
-   }
-  },
-  {
-   "id": "frc_turn_18",
-   "tag": "tag_motorbike_taxi",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank flags a motorbike taxi at the entrance and sets the tea-stall glass down on the cart's side table."
-   ],
-   "dialogue": "Wat Pho side, past the three-way. Don't pour that glass anywhere but the side table, it's still warm and the cart will want it back tonight.",
-   "uses": "obj_tea_glass",
-   "target": {
-    "type": "container",
-    "id": "ctn_019_a"
-   }
-  },
-  {
-   "id": "frc_turn_19",
-   "tag": "tag_condo_neighbour_v2",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank holds up the phone mount as the neighbour's complaint turns into a call, then tilts the mount toward Je Fah."
-   ],
-   "dialogue": "Put the phone in the mount and let the neighbour say it once. Je Fah, take this from her, not from me. I'm only the one who rides; I don't hold the line.",
-   "uses": "obj_phone_mount",
-   "target": {
-    "type": "character",
-    "id": "char_je_fah"
-   }
-  },
-  {
-   "id": "frc_turn_20",
-   "tag": "tag_somtam_order",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank sets the green rider jacket on his arm and leans toward the cart as the som tam order comes up."
-   ],
-   "dialogue": "Som tam, one, sticky rice, one. Mild first, I'm eating standing at midnight anyway. Bank, you order like you're keeping a schedule. I am.",
-   "uses": "obj_green_jacket",
-   "target": {
-    "type": "character",
-    "id": "char_bank"
-   }
-  },
-  {
-   "id": "frc_turn_21",
-   "tag": "tag_wat_merit",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank kneels at the wat's merit table with the green rider jacket over his forearm, looking toward the ring light."
-   ],
-   "dialogue": "I'm giving what I've got and I'm keeping the jacket on, because it's the only thing between me and the rain. The light over there is still on. I'll take that as the answer.",
-   "uses": "obj_green_jacket",
-   "target": {
-    "type": "object",
-    "id": "obj_ring_light"
-   }
-  },
-  {
-   "id": "frc_turn_22",
-   "tag": "tag_lost_soi_v2",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank pulls out the phone mount at the copy shop and sets it on the cart's side table while bus fare gets haggled."
-   ],
-   "dialogue": "Back street, three lefts, the copy shop with the green awning. Put the phone in the mount and the bus fare stops being a fight. It's 12 baht for the soi ride and I won't be argued down.",
-   "uses": "obj_phone_mount",
-   "target": {
-    "type": "container",
-    "id": "ctn_019_a"
-   }
-  },
-  {
-   "id": "frc_turn_23",
-   "tag": "tag_somtam_order_v2",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank moves the last lime from the wire basket and sets it at the cart's edge while the som tam talk gets spicy."
-   ],
-   "dialogue": "The lime's going dry at the edges; Pa Yong keeps it for the regular who counts it. Leave it where it is and the order still moves. Move it, and it's weather for the rest of us.",
-   "uses": "obj_green_jacket",
-   "target": {
-    "type": "object",
-    "id": "obj_last_lime"
-   }
-  },
-  {
-   "id": "frc_turn_24",
-   "tag": "tag_clinic_injury_v2",
-   "speaker": "char_bank",
-   "stage_directions": [
-    "Bank sets the tea-stall glass down by the clinic bench and leans toward Je Fah as the chat turns to work and a bad dream."
-   ],
-   "dialogue": "I had a dream the route didn't end and the last drop was mine. I woke up, checked the phone, and still nobody's delivery was for me. Je Fah, I'm fine to keep going. I only said it once.",
-   "uses": "obj_tea_glass",
-   "target": {
-    "type": "character",
-    "id": "char_je_fah"
-   }
-  }
- ],
- "finale": [
-  {
-   "character": null,
-   "place": "place_somtam_cart",
-   "dialogue": "The ring light burns on the cart's side table, the mortar is warm, and the last lime has gone fully dry in its basket. Pa Yong serves the queue anyway, one plate at a time. Bank's phone shows a new ping from the copy shop; he turns the brass keys over, counts the hours he has left, and stays where he is, eating standing, the light on his face."
-  }
- ],
- "turnResults": {
-  "frc_turn_1": {
-   "speaker": "char_bank",
-   "line": "He puts the the phone mount to the task in front of Bank, and the job moves a notch."
-  },
-  "frc_turn_2": {
-   "speaker": "char_bank",
-   "line": "With the the green rider jacket in hand, him steps to the the cart's side table."
-  },
-  "frc_turn_3": {
-   "speaker": "char_bank",
-   "line": "With the the tea-stall glass in hand, him steps to the the cart's side table."
-  },
-  "frc_turn_4": {
-   "speaker": "char_bank",
-   "line": "He puts the the phone mount to the task in front of Je Fah, and the job moves a notch."
-  },
-  "frc_turn_5": {
-   "speaker": "char_bank",
-   "line": "The last lime ends up beside Je Fah, and the night bends around it.",
-   "moveItems": {
-    "obj_last_lime": "char_je_fah"
-   }
-  },
-  "frc_turn_6": {
-   "speaker": "char_bank",
-   "line": "He puts the the tea-stall glass to the task in front of Bank, and the job moves a notch."
-  },
-  "frc_turn_7": {
-   "speaker": "char_bank",
-   "line": "He sets the the phone mount to work right in front of the the ring light."
-  },
-  "frc_turn_8": {
-   "speaker": "char_bank",
-   "line": "With the the green rider jacket in hand, him steps to the the cart's side table."
-  },
-  "frc_turn_9": {
-   "speaker": "char_bank",
-   "line": "The last lime ends up beside Je Fah, and the night bends around it.",
-   "moveItems": {
-    "obj_last_lime": "char_je_fah"
-   }
-  },
-  "frc_turn_10": {
-   "speaker": "char_bank",
-   "line": "He sets the the phone mount to work right in front of the the last lime."
-  },
-  "frc_turn_11": {
-   "speaker": "char_bank",
-   "line": "He puts the the green rider jacket to the task in front of Bank, and the job moves a notch."
-  },
-  "frc_turn_12": {
-   "speaker": "char_bank",
-   "line": "The last lime ends up beside Je Fah, and the night bends around it.",
-   "moveItems": {
-    "obj_last_lime": "char_je_fah"
-   }
-  },
-  "frc_turn_13": {
-   "speaker": "char_bank",
-   "line": "The last lime ends up beside Je Fah, and the night bends around it.",
-   "moveItems": {
-    "obj_last_lime": "char_je_fah"
-   }
-  },
-  "frc_turn_14": {
-   "speaker": "char_bank",
-   "line": "He sets the the green rider jacket to work right in front of the the ring light."
-  },
-  "frc_turn_15": {
-   "speaker": "char_bank",
-   "line": "With the the tea-stall glass in hand, him steps to the the cart's side table."
-  },
-  "frc_turn_16": {
-   "speaker": "char_bank",
-   "line": "He sets the the phone mount to work right in front of the the stack of ten-baht coins."
-  },
-  "frc_turn_17": {
-   "speaker": "char_bank",
-   "line": "He puts the the green rider jacket to the task in front of Je Fah, and the job moves a notch."
-  },
-  "frc_turn_18": {
-   "speaker": "char_bank",
-   "line": "With the the tea-stall glass in hand, him steps to the the cart's side table."
-  },
-  "frc_turn_19": {
-   "speaker": "char_bank",
-   "line": "He puts the the phone mount to the task in front of Je Fah, and the job moves a notch."
-  },
-  "frc_turn_20": {
-   "speaker": "char_bank",
-   "line": "He puts the the green rider jacket to the task in front of Bank, and the job moves a notch."
-  },
-  "frc_turn_21": {
-   "speaker": "char_bank",
-   "line": "He sets the the green rider jacket to work right in front of the the ring light."
-  },
-  "frc_turn_22": {
-   "speaker": "char_bank",
-   "line": "With the the phone mount in hand, him steps to the the cart's side table."
-  },
-  "frc_turn_23": {
-   "speaker": "char_bank",
-   "line": "The last lime ends up beside the cart's side table, and the night bends around it.",
-   "moveItems": {
-    "obj_last_lime": "ctn_019_a"
-   }
-  },
-  "frc_turn_24": {
-   "speaker": "char_bank",
-   "line": "He puts the the tea-stall glass to the task in front of Je Fah, and the job moves a notch."
-  }
- },
- "lekInventory": [
-  "obj_mortar",
-  "obj_score_report",
-  "obj_stamp_keys"
- ],
- "sceneObjects": [
-  "obj_ring_light",
-  "obj_last_lime",
-  "obj_coin_stack"
- ],
- "quest": {
-  "statement": "At Pa Yong's cart the evening's orders wait on one lime, and a crew with a ring light is filming the soi's last ordinary hour. The food-delivery rider who is already three pings behind wants the cart's stall back on schedule before the market shuts.",
-  "stages": [
-   {
-    "id": "lvl_019_a",
-    "objective": "Get the first plate pounded and set out where the cart can serve it.",
-    "item": "obj_mortar",
-    "target": "ctn_019_a",
-    "gateTurns": false,
-    "clues": [
-     "The granite mortar sits at the back of the cart, chipped at the rim, still holding the smell of this morning's first chilies.",
-     "The cart keeps a low side table beside the queue — the only flat spot Pa Yong has for a finished plate."
-    ],
-    "actions": {
-     "give": "Haul the mortar to the side table and set it down.",
-     "keep": "Leave the mortar where it is; the queue can wait.",
-     "work": "Pound the first chilies in the mortar before moving it."
-    },
-    "speaker": "char_bank",
-    "line": "You haul the granite mortar across the cart's boards and set it on the low side table, chipped rim toward the queue. Pa Yong drops in the first chilies and you pound them once, twice, until the smell reaches the hoardings. The first plate goes out before the rider's phone can buzz again.",
-    "bubble": "The mortar lands; the first plate goes out.",
-    "afterLine": "The granite mortar rests on the side table, rim chipped, warm from the first chilies.",
-    "world": {
-     "addToLek": [
-      "obj_ring_light"
-     ],
-     "setObjectDesc": {
-      "obj_ring_light": "A collapsible ring light on a bent tripod, its white LEDs dimmed with dust, the power cord wrapped in electrical tape at the join. Tonight it is in Lek's hands, passed over in plain sight."
-     }
-    }
-   },
-   {
-    "id": "lvl_019_b",
-    "objective": "Get the ring light up over the cart so the filming can begin.",
-    "item": "obj_ring_light",
-    "target": "ctn_019_a",
-    "gateTurns": false,
-    "clues": [
-     "A collapsible ring light on a bent tripod leans against the cart's frame, white LEDs dimmed with dust, its cord wrapped in electrical tape.",
-     "The cart's low side table is the one spot clear enough to stand a tripod on without blocking the queue."
-    ],
-    "actions": {
-     "give": "Stand the ring light on the side table and aim it at the pot.",
-     "keep": "Leave the ring light folded against the cart.",
-     "work": "Wipe the dusty LEDs clear before setting it up."
-    },
-    "speaker": "char_bank",
-    "line": "You unfold the bent tripod and stand the ring light on the cart's side table, cord trailing to the coin laundry's socket. The white LEDs come up dim through the dust, then brighter once you wipe them. The crew behind the hoardings stop shifting their feet; Pa Yong's hands are lit.",
-    "bubble": "The ring light stands; the cart is lit.",
-    "afterLine": "The ring light burns on the side table, its cord taped and plugged, the cart lit.",
-    "world": {
-     "removeFromLek": [
-      "obj_ring_light"
-     ],
-     "giveCharObject": {
-      "ctn_019_a": "obj_ring_light"
-     },
-     "setObjectDesc": {
-      "obj_ring_light": "A collapsible ring light on a bent tripod, its white LEDs dimmed with dust, the power cord wrapped in electrical tape at the join. Tonight the cart's side table holds it."
-     }
-    }
-   },
-   {
-    "id": "lvl_019_c",
-    "objective": "Get the stamp drawer open and the cart's papers stamped before the market shuts.",
-    "item": "obj_stamp_keys",
-    "target": "char_bank",
-    "gateTurns": false,
-    "clues": [
-     "Two brass keys on a bent wire ring, worn smooth, open the stamp drawer at Khun Sanga's copy shop.",
-     "Bank is at the cart with his phone counting pings, the one person on the soi whose name is on the cart's stall license."
-    ],
-    "actions": {
-     "give": "Hand the brass keys to Bank.",
-     "keep": "Hold the keys; the drawer can wait.",
-     "work": "Sort the keys on the wire ring before handing them over."
-    },
-    "speaker": "char_bank",
-    "line": "You press the two brass keys into Bank's hand, wire ring first. He turns them once, looks at the phone, and says the drawer takes one key and the license takes the other. He is already on his bike when he says it, engine running, the ring light still burning on the cart's side table behind him.",
-    "bubble": "The keys change hands; the bike is already running.",
-    "afterLine": "The brass keys are with Bank, and the stamp drawer at the shop is his to open.",
-    "world": {
-     "addToLek": [
-      "obj_mattress_ad"
-     ],
-     "setObjectDesc": {
-      "obj_mattress_ad": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket. It came to Lek's hands tonight, earned on the night's last thread."
-     }
-    }
-   }
-  ]
- },
- "frcGoal": {
-  "who": "char_bank",
-  "objective": "Get the cart's stall back on schedule before the market shuts.",
-  "needsStages": [
-   "lvl_019_a",
-   "lvl_019_b"
+  "id": "lvl_019",
+  "title": "the lime that waits",
+  "location": "place_somtam_cart",
+  "episodeId": null,
+  "frc": "char_bank",
+  "cast": [
+    "char_je_fah",
+    "char_bank"
   ],
-  "turn": "frc_turn_15",
-  "rewardObject": "obj_phone_mount",
-  "line": "Bank wants the som tam cart running like the rest of his route: mortar out, first plate served, the stall lit and its papers stamped before the market shuts at nine. He has four deliveries and one hour. He does not count the meals that never leave a kitchen; he counts the pings that arrive, and tonight the cart is one of them.",
-  "rewardBubble": "The cart is back on the schedule."
- },
- "objects": {
-  "obj_mortar": {
-   "name": "the granite mortar",
-   "description": "Heavy granite mortar, chipped at the rim, used at the som tam cart to pound the day's first chilies before the soi wakes.",
-   "picture": "/img/obj_mortar.jpg"
+  "reward": "obj_mattress_ad",
+  "opening": [
+    {
+      "character": null,
+      "place": "place_somtam_cart",
+      "dialogue": "The som tam cart at the bend of the soi runs on one lime. Pa Yong keeps it in the wire basket by the pestle, going dry at the edges, and sets the pace of the evening by whether it still gives juice. The queue watches the basket, not the chilies."
+    },
+    {
+      "character": "char_bank",
+      "place": "place_somtam_cart",
+      "dialogue": "Bank's win is parked with the engine running, phone on the seat, order ping counting up in the corner of the screen. He has four deliveries due before the market closes and one hand free to eat standing. He asks the cart's side table for a plastic bag and does not look at the light."
+    },
+    {
+      "character": "char_je_fah",
+      "place": "place_somtam_cart",
+      "dialogue": "Je Fah sits at the side table with her merit box open, counting coins into stacks of ten. She watches Pa Yong squeeze the lime over the first plate and says the merit of a fresh lime is not the same as the merit of a dry one. Pa Yong does not answer; the basket is the basket."
+    }
+  ],
+  "turns": [
+    {
+      "id": "frc_turn_1",
+      "tag": "tag_home_truth",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank sets his helmet on the table and leans over it, phone still pinging in his jacket pocket, then stops it with his palm."
+      ],
+      "dialogue": "My aunt found the transfer at dinner, everybody sat there with spoons in mid-air. I said nothing for the whole argument, I just watched the rice go cold and my phone ring, and I thought, my deliveries have never once arrived this late.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "character",
+        "id": "char_bank"
+      }
+    },
+    {
+      "id": "frc_turn_2",
+      "tag": "tag_shop_watch_v2",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank drags a plastic stool to the side table and flattens the unpaid tickets under his elbow as he loads the jacket pockets with napkins."
+      ],
+      "dialogue": "No, no, wager me baht, not sympathy. The draw comes out of that tin at seven, and I already know I'm waking up at six for nothing. But put a hundred on it, and I'll tell you what the ticket says before I even look at it.",
+      "uses": "obj_green_jacket",
+      "target": {
+        "type": "container",
+        "id": "ctn_019_a"
+      }
+    },
+    {
+      "id": "frc_turn_3",
+      "tag": "tag_clinic_injury",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank limps past the side table, wraps the swollen ankle in the glass, and sits down heavily on the edge of the table while lifting it to check the wrap."
+      ],
+      "dialogue": "You told me warm, you told me not to walk on it, and now the nurse says the opposite — I'm limping over there anyway, because if I don't collect the box today, it goes back and I lose a day. My route doesn't care that I twisted it.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "container",
+        "id": "ctn_019_a"
+      }
+    },
+    {
+      "id": "frc_turn_4",
+      "tag": "tag_family_visit",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank pushes the phone mount around the table to face Je Fah and lowers his voice, glancing at the door as the aunts settle onto the plastic chairs."
+      ],
+      "dialogue": "They came at seven, we finished eating at six, and now my aunt is telling the whole story of the year like she made it up herself. I got the mount aimed at her and I'm filming whether she's back for the money or for the funeral.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "character",
+        "id": "char_je_fah"
+      }
+    },
+    {
+      "id": "frc_turn_5",
+      "tag": "tag_laundromat_queue",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank moves the last lime to the back of the basket at the side table, turns the jacket collar up, and watches the queue lights of the laundromat through the glass front."
+      ],
+      "dialogue": "That lime goes on the move again — Pa Yong's little joke, coming through the window at the side table and dry at the edges. The whole queue waits behind me while I hold this basket, and my jacket collar is up. It's the weather we're all living under here.",
+      "uses": "obj_green_jacket",
+      "target": {
+        "type": "object",
+        "id": "obj_last_lime"
+      }
+    },
+    {
+      "id": "frc_turn_6",
+      "tag": "tag_overflow_32",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank snatches the glass off the side table, drinks the last tea, and starts sorting his route list on the same table top while his phone buzzes against his wrist."
+      ],
+      "dialogue": "Three things at once: the parcel, the stamp drawer, and now this. My phone is in my hand and I'm still doing the count in my head, and every time I stop one of them starts again. I haven't sat down since seven, and this glass is the only thing that's been finished today.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "character",
+        "id": "char_bank"
+      }
+    },
+    {
+      "id": "frc_turn_7",
+      "tag": "tag_shop_watch",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank reaches past the ring light at the side table and turns its bent tripod slightly straight, then sets the phone mount on top of it."
+      ],
+      "dialogue": "Just watch the rim light, five minutes. If someone comes asking for me, tell them the next round is on the table and I'm taking the shortcut through the market. Don't move the lamp, it's the only thing on the tripod that's holding up.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "object",
+        "id": "obj_ring_light"
+      }
+    },
+    {
+      "id": "frc_turn_8",
+      "tag": "tag_market_plan",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank points the phone mount back at the side table mirror, resets the ring light to catch the reflection, and pulls the green jacket on with a quick shake."
+      ],
+      "dialogue": "Six is fine for the market, but the lamp has to come off the side table first. You bring the bags and I'll bring the donor, and when we get back I'll take the whole basket in one trip. The lime can make its own way.",
+      "uses": "obj_green_jacket",
+      "target": {
+        "type": "container",
+        "id": "ctn_019_a"
+      }
+    },
+    {
+      "id": "frc_turn_9",
+      "tag": "tag_condo_neighbour",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank unlatches his door with the jacket still over one arm, the delivery bag in the other hand.",
+        "He shifts the jacket to a chair back and points through the doorway at the blank wall behind him.",
+        "He lifts the lime's wire basket off the sink ledge and sets it by the plug, as if moving weather across the room."
+      ],
+      "dialogue": "No music from me, auntie — I'm on the late route. But the drying lime, I'll keep it by the fan tonight. Birds are what's loud for you, not me.",
+      "uses": "obj_green_jacket",
+      "target": {
+        "type": "object",
+        "id": "obj_last_lime"
+      }
+    },
+    {
+      "id": "frc_turn_10",
+      "tag": "tag_last_rai_party",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank crowds his bike into the camp party's edge, the phone mount still clamped to the handlebar.",
+        "He grabs the lime basket off the end of the plastic table and moves it to the roaster's trestle, where smoke lives.",
+        "He reaches past the departing worker's shoulder to clip the mount tight."
+      ],
+      "dialogue": "My phone stays mounted, drinks don't touch it. Here, the lime lives near the smoke now — party doesn't talk to dried fruit anyway. Your van's at five, yes?",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "object",
+        "id": "obj_last_lime"
+      }
+    },
+    {
+      "id": "frc_turn_11",
+      "tag": "tag_copy_shop_counter",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank walks into the copy shop with his jacket on, one hand flat on the counter like a rider signing for proof.",
+        "He sets his shoulder to the glass and nods down at his own deliveries pinned to his chest."
+      ],
+      "dialogue": "Twelve sets, size A4, one enlargement to the grey tray on your left. These go to the rattan sofa across from you. Slip them under the jacket, plain bags — the night total is mine.",
+      "uses": "obj_green_jacket",
+      "target": {
+        "type": "character",
+        "id": "char_bank"
+      }
+    },
+    {
+      "id": "frc_turn_12",
+      "tag": "tag_relationship_drama_v2",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank hears the confession start and then the neighbour's door bang; he turns to the glass, hands the lime basket over.",
+        "He shifts the basket toward the back of the table so the conflict has room, then taps the glass twice."
+      ],
+      "dialogue": "Not my breakup, that one's yours. But the noise is going to eat the evening, so the lime's in your glass now — keep it dry. Tell him after the door shuts.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "object",
+        "id": "obj_last_lime"
+      }
+    },
+    {
+      "id": "frc_turn_13",
+      "tag": "tag_win_rank",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank jogs the phone mount off the bike and sets it on the shrine steps beside the smoking tin.",
+        "He carries the lime basket from the offering shelf down to the base, as if lowered out of a guest's sight."
+      ],
+      "dialogue": "The draw's done and your numbers did what they did. The mount sits high, see everyone. Lime here at the base now — rain doesn't write tickets, the board's not ours.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "object",
+        "id": "obj_last_lime"
+      }
+    },
+    {
+      "id": "frc_turn_14",
+      "tag": "tag_market_plan_v2",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank participates in the gossip only long enough to point at the dog's corner with two fingers, jacket sleeve bunched.",
+        "He then walks to the ring light and tips its bent tripod toward the dog's corner, undoing the cord's tape."
+      ],
+      "dialogue": "The dog got loud, not me — but I cannot fit a lens over it. This six-by-six goes in the dog's corner. Don't put it on the tall red post. Nothing loud goes up first; it fires at the halo, the grey ring.",
+      "uses": "obj_green_jacket",
+      "target": {
+        "type": "object",
+        "id": "obj_ring_light"
+      }
+    },
+    {
+      "id": "frc_turn_15",
+      "tag": "tag_copy_shop_counter_v2",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank leans on the copy counter, takes the glass side-table and sets it down with a clink.",
+        "He turns it so the empty seat of the rattan chair faces him, the counter still between his hands and Je Fah's receipts."
+      ],
+      "dialogue": "Your complaint can't sit at the rattan seat. The glass belongs to the side table, know? Leave the empty rattan there and the table knows its job.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "container",
+        "id": "ctn_019_a"
+      }
+    },
+    {
+      "id": "frc_turn_16",
+      "tag": "tag_motorbike_taxi_v2",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank slides the phone mount from the taxi's bars to hang loose in his hand while he takes the call.",
+        "He tips the stack of ten-baht coins at the edge of the seat out into his palm and counts against it."
+      ],
+      "dialogue": "Hold on, the car's buzzing, I'm counting coin into the base stack — they only make change from the top. If your friend's line isn't up, check the bars. The coins don't multiply.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "object",
+        "id": "obj_coin_stack"
+      }
+    },
+    {
+      "id": "frc_turn_17",
+      "tag": "tag_last_rai_party_v2",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank straps his green rider jacket to the seat and tucks a delivery bag into the basket while the party spills into the street."
+      ],
+      "dialogue": "Your friend's ride is here and the jacket's already on the seat. Breakup after a party never lands clean. Sit, breathe, and I'll get you both home before the soi goes quiet.",
+      "uses": "obj_green_jacket",
+      "target": {
+        "type": "character",
+        "id": "char_je_fah"
+      }
+    },
+    {
+      "id": "frc_turn_18",
+      "tag": "tag_motorbike_taxi",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank flags a motorbike taxi at the entrance and sets the tea-stall glass down on the cart's side table."
+      ],
+      "dialogue": "Wat Pho side, past the three-way. Don't pour that glass anywhere but the side table, it's still warm and the cart will want it back tonight.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "container",
+        "id": "ctn_019_a"
+      }
+    },
+    {
+      "id": "frc_turn_19",
+      "tag": "tag_condo_neighbour_v2",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank holds up the phone mount as the neighbour's complaint turns into a call, then tilts the mount toward Je Fah."
+      ],
+      "dialogue": "Put the phone in the mount and let the neighbour say it once. Je Fah, take this from her, not from me. I'm only the one who rides; I don't hold the line.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "character",
+        "id": "char_je_fah"
+      }
+    },
+    {
+      "id": "frc_turn_20",
+      "tag": "tag_somtam_order",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank sets the green rider jacket on his arm and leans toward the cart as the som tam order comes up."
+      ],
+      "dialogue": "Som tam, one, sticky rice, one. Mild first, I'm eating standing at midnight anyway. Bank, you order like you're keeping a schedule. I am.",
+      "uses": "obj_green_jacket",
+      "target": {
+        "type": "character",
+        "id": "char_bank"
+      }
+    },
+    {
+      "id": "frc_turn_21",
+      "tag": "tag_wat_merit",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank kneels at the wat's merit table with the green rider jacket over his forearm, looking toward the ring light."
+      ],
+      "dialogue": "I'm giving what I've got and I'm keeping the jacket on, because it's the only thing between me and the rain. The light over there is still on. I'll take that as the answer.",
+      "uses": "obj_green_jacket",
+      "target": {
+        "type": "object",
+        "id": "obj_ring_light"
+      }
+    },
+    {
+      "id": "frc_turn_22",
+      "tag": "tag_lost_soi_v2",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank pulls out the phone mount at the copy shop and sets it on the cart's side table while bus fare gets haggled."
+      ],
+      "dialogue": "Back street, three lefts, the copy shop with the green awning. Put the phone in the mount and the bus fare stops being a fight. It's 12 baht for the soi ride and I won't be argued down.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "container",
+        "id": "ctn_019_a"
+      }
+    },
+    {
+      "id": "frc_turn_23",
+      "tag": "tag_somtam_order_v2",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank moves the last lime from the wire basket and sets it at the cart's edge while the som tam talk gets spicy."
+      ],
+      "dialogue": "The lime's going dry at the edges; Pa Yong keeps it for the regular who counts it. Leave it where it is and the order still moves. Move it, and it's weather for the rest of us.",
+      "uses": "obj_green_jacket",
+      "target": {
+        "type": "object",
+        "id": "obj_last_lime"
+      }
+    },
+    {
+      "id": "frc_turn_24",
+      "tag": "tag_clinic_injury_v2",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank sets the tea-stall glass down by the clinic bench and leans toward Je Fah as the chat turns to work and a bad dream."
+      ],
+      "dialogue": "I had a dream the route didn't end and the last drop was mine. I woke up, checked the phone, and still nobody's delivery was for me. Je Fah, I'm fine to keep going. I only said it once.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "character",
+        "id": "char_je_fah"
+      }
+    }
+  ],
+  "finale": [
+    {
+      "character": null,
+      "place": "place_somtam_cart",
+      "dialogue": "The ring light burns on the cart's side table, the mortar is warm, and the last lime has gone fully dry in its basket. Pa Yong serves the queue anyway, one plate at a time. Bank's phone shows a new ping from the copy shop; he turns the brass keys over, counts the hours he has left, and stays where he is, eating standing, the light on his face."
+    }
+  ],
+  "turnResults": {
+    "frc_turn_1": {
+      "speaker": "char_bank",
+      "line": "With the phone mount in hand, Bank moves beside Bank."
+    },
+    "frc_turn_2": {
+      "speaker": "char_bank",
+      "line": "Bank turns the green rider jacket over near the cart's side table, testing the angle."
+    },
+    "frc_turn_3": {
+      "speaker": "char_bank",
+      "line": "Bank sets the tea-stall glass down beside the cart's side table and watches what shifts."
+    },
+    "frc_turn_4": {
+      "speaker": "char_bank",
+      "line": "Holding the phone mount steady, Bank steps toward Je Fah."
+    },
+    "frc_turn_5": {
+      "speaker": "char_bank",
+      "line": "The last lime ends up beside Je Fah, and the night bends around it.",
+      "moveItems": {
+        "obj_last_lime": "char_je_fah"
+      }
+    },
+    "frc_turn_6": {
+      "speaker": "char_bank",
+      "line": "Bank puts the tea-stall glass to work in front of Bank, and his attention stays on the job."
+    },
+    "frc_turn_7": {
+      "speaker": "char_bank",
+      "line": "With the phone mount in hand, Bank moves beside the ring light."
+    },
+    "frc_turn_8": {
+      "speaker": "char_bank",
+      "line": "Bank turns the green rider jacket over near the cart's side table, testing the angle."
+    },
+    "frc_turn_9": {
+      "speaker": "char_bank",
+      "line": "The last lime ends up beside Je Fah, and the night bends around it.",
+      "moveItems": {
+        "obj_last_lime": "char_je_fah"
+      }
+    },
+    "frc_turn_10": {
+      "speaker": "char_bank",
+      "line": "Holding the phone mount steady, Bank steps toward the last lime."
+    },
+    "frc_turn_11": {
+      "speaker": "char_bank",
+      "line": "Bank works the green rider jacket carefully near Bank."
+    },
+    "frc_turn_12": {
+      "speaker": "char_bank",
+      "line": "The last lime ends up beside Je Fah, and the night bends around it.",
+      "moveItems": {
+        "obj_last_lime": "char_je_fah"
+      }
+    },
+    "frc_turn_13": {
+      "speaker": "char_bank",
+      "line": "The last lime ends up beside Je Fah, and the night bends around it.",
+      "moveItems": {
+        "obj_last_lime": "char_je_fah"
+      }
+    },
+    "frc_turn_14": {
+      "speaker": "char_bank",
+      "line": "Bank turns the green rider jacket over near the ring light, testing the angle."
+    },
+    "frc_turn_15": {
+      "speaker": "char_bank",
+      "line": "Bank sets the tea-stall glass down beside the cart's side table and watches what shifts."
+    },
+    "frc_turn_16": {
+      "speaker": "char_bank",
+      "line": "Holding the phone mount steady, Bank steps toward the stack of ten-baht coins."
+    },
+    "frc_turn_17": {
+      "speaker": "char_bank",
+      "line": "Bank works the green rider jacket carefully near Je Fah."
+    },
+    "frc_turn_18": {
+      "speaker": "char_bank",
+      "line": "Bank puts the tea-stall glass to work in front of the cart's side table, and his attention stays on the job."
+    },
+    "frc_turn_19": {
+      "speaker": "char_bank",
+      "line": "With the phone mount in hand, Bank moves beside Je Fah."
+    },
+    "frc_turn_20": {
+      "speaker": "char_bank",
+      "line": "Bank turns the green rider jacket over near Bank, testing the angle."
+    },
+    "frc_turn_21": {
+      "speaker": "char_bank",
+      "line": "Bank sets the green rider jacket down beside the ring light and watches what shifts."
+    },
+    "frc_turn_22": {
+      "speaker": "char_bank",
+      "line": "Holding the phone mount steady, Bank steps toward the cart's side table."
+    },
+    "frc_turn_23": {
+      "speaker": "char_bank",
+      "line": "The last lime ends up beside the cart's side table, and the night bends around it.",
+      "moveItems": {
+        "obj_last_lime": "ctn_019_a"
+      }
+    },
+    "frc_turn_24": {
+      "speaker": "char_bank",
+      "line": "Bank puts the tea-stall glass to work in front of Je Fah, and his attention stays on the job."
+    }
   },
-  "obj_coin_stack": {
-   "name": "the stack of ten-baht coins",
-   "description": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading.",
-   "picture": "/img/obj_coin_stack.jpg"
-  },
-  "obj_share_envelope": {
-   "name": "the circle envelope",
-   "description": "Brown paper envelope with the share circle's payout inside, counted twice, short by one member's share, kept under Mae Tim's counter.",
-   "picture": "/img/obj_share_envelope.jpg"
-  },
-  "obj_tea_glass": {
-   "name": "the tea-stall glass",
-   "description": "A small glass with a chip at the rim, the sweet tea gone amber and still, a ring of it dried on the outside where a hand held it.",
-   "picture": "/img/obj_tea_glass.jpg"
-  },
-  "obj_qr_sign": {
-   "name": "the QR sign",
-   "description": "Laminated card, corners curled from the heat, payment code printed over a photo of a rack of clothes.",
-   "picture": "/img/obj_qr_sign.jpg"
-  },
-  "obj_stock_tags": {
-   "name": "the bundle of stock tags",
-   "description": "A rubber-banded bundle of handwritten price tags, each with a baht figure on one side and a cost on the back that Je Fah never reads aloud.",
-   "picture": null
-  },
-  "obj_ring_light": {
-   "name": "the ring light",
-   "description": "A collapsible ring light on a bent tripod, its white LEDs dimmed with dust, the power cord wrapped in electrical tape at the join.",
-   "picture": "/img/obj_ring_light.jpg"
-  },
-  "obj_last_lime": {
-   "name": "the last lime",
-   "description": "One lime, going dry at the edges, in the cart's wire basket. Pa Yong keeps it for the regular who counts it; everyone else's order waits on its mood.",
-   "picture": "/img/obj_last_lime.jpg",
-   "penalty": true,
-   "penaltyLine": "The last lime is with {holder} tonight, and working around it runs 1 point harder while it sits there — never impossible. {frc} shifts it around on their turns, and every order leans a little toward sour."
-  },
-  "obj_phone_mount": {
-   "name": "the phone mount",
-   "description": "Handlebar phone mount, clamp stiff with road dust, holding a cracked phone that still shows the camp-gate broker's number.",
-   "picture": "/img/obj_phone_mount.jpg"
-  },
-  "obj_green_jacket": {
-   "name": "the green rider jacket",
-   "description": "A green delivery jacket hung on the hoarding wire, reflective stripe peeling at the shoulder, the name of no company on the back.",
-   "picture": "/img/obj_green_jacket.jpg"
-  },
-  "obj_score_report": {
-   "name": "the laminated score report",
-   "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
-   "picture": "/img/obj_score_report.jpg"
-  },
-  "obj_stamp_keys": {
-   "name": "the stamp-drawer keys",
-   "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
-   "picture": "/img/obj_stamp_keys.jpg"
-  },
-  "obj_mattress_ad": {
-   "name": "the mattress ad printout",
-   "description": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket.",
-   "picture": "/img/obj_mattress_ad.jpg"
-  }
- },
- "containers": [
-  {
-   "id": "ctn_019_a",
-   "name": "the cart's side table",
-   "description": "A folding table lashed to the cart's flank — the mortar's rest, the change cup, and whatever gets set down mid-rush.",
-   "objectIds": [
+  "lekInventory": [
+    "obj_mortar",
+    "obj_score_report",
+    "obj_stamp_keys"
+  ],
+  "sceneObjects": [
     "obj_ring_light",
     "obj_last_lime",
     "obj_coin_stack"
-   ],
-   "picture": "/img/ctn_side_table.jpg"
-  }
- ],
- "misfit": "char_bank",
- "readings": {
-  "objectId": "obj_ring_light",
-  "lek": "You read the ring light as a lampshade for the cart: it stands where the side table is flat and sends the pot's steam up into the frame so the food can be photographed and the stall can stay on the soi's books. A light is a thing that helps a document get read.",
-  "frc": "A ring light is a thing that gets delivered. Dust on the LEDs, tape on the cord, a bent leg — fix it, stand it up, and the stall is on the schedule. What it shines on is not the question; the question is whether it burns by the time the market shuts.",
-  "frcWho": "char_bank"
- },
- "charInventory": {
-  "char_bank": [
-   "obj_phone_mount",
-   "obj_green_jacket",
-   "obj_tea_glass"
   ],
-  "char_je_fah": [
-   "obj_share_envelope",
-   "obj_stock_tags",
-   "obj_qr_sign"
-  ]
- }
+  "quest": {
+    "statement": "At Pa Yong's cart the evening's orders wait on one lime, and a crew with a ring light is filming the soi's last ordinary hour. The food-delivery rider who is already three pings behind wants the cart's stall back on schedule before the market shuts.",
+    "stages": [
+      {
+        "id": "lvl_019_a",
+        "objective": "Get the first plate pounded and set out where the cart can serve it.",
+        "item": "obj_mortar",
+        "target": "ctn_019_a",
+        "gateTurns": false,
+        "clues": [
+          "What the cart needs is the heavy granite mortar, chipped at the rim, the one that pounds the first chilies.",
+          "Put it on the cart's side table, the folding one lashed to the flank where the change cup sits."
+        ],
+        "actions": {
+          "give": "Haul the mortar to the side table and set it down.",
+          "keep": "Leave the mortar where it is; the queue can wait.",
+          "work": "Pound the first chilies in the mortar before moving it."
+        },
+        "speaker": "char_bank",
+        "line": "You haul the granite mortar across the cart's boards and set it on the low side table, chipped rim toward the queue. Pa Yong drops in the first chilies and you pound them once, twice, until the smell reaches the hoardings. The first plate goes out before the rider's phone can buzz again.",
+        "bubble": "The mortar lands; the first plate goes out.",
+        "afterLine": "The granite mortar rests on the side table, rim chipped, warm from the first chilies.",
+        "world": {
+          "addToLek": [
+            "obj_ring_light"
+          ],
+          "setObjectDesc": {
+            "obj_ring_light": "A collapsible ring light on a bent tripod, its white LEDs dimmed with dust, the power cord wrapped in electrical tape at the join. Tonight it is in Lek's hands, passed over in plain sight."
+          }
+        }
+      },
+      {
+        "id": "lvl_019_b",
+        "objective": "Get the ring light up over the cart so the filming can begin.",
+        "item": "obj_ring_light",
+        "target": "ctn_019_a",
+        "gateTurns": false,
+        "clues": [
+          "Here's the thing — I need the collapsible ring light on the bent tripod, its cord wrapped in electrical tape.",
+          "Set it on the cart's side table, the folding one lashed to the flank, so the filming can start."
+        ],
+        "actions": {
+          "give": "Stand the ring light on the side table and aim it at the pot.",
+          "keep": "Leave the ring light folded against the cart.",
+          "work": "Wipe the dusty LEDs clear before setting it up."
+        },
+        "speaker": "char_bank",
+        "line": "You unfold the bent tripod and stand the ring light on the cart's side table, cord trailing to the coin laundry's socket. The white LEDs come up dim through the dust, then brighter once you wipe them. The crew behind the hoardings stop shifting their feet; Pa Yong's hands are lit.",
+        "bubble": "The ring light stands; the cart is lit.",
+        "afterLine": "The ring light burns on the side table, its cord taped and plugged, the cart lit.",
+        "world": {
+          "removeFromLek": [
+            "obj_ring_light"
+          ],
+          "giveCharObject": {
+            "ctn_019_a": "obj_ring_light"
+          },
+          "setObjectDesc": {
+            "obj_ring_light": "A collapsible ring light on a bent tripod, its white LEDs dimmed with dust, the power cord wrapped in electrical tape at the join. Tonight the cart's side table holds it."
+          }
+        }
+      },
+      {
+        "id": "lvl_019_c",
+        "objective": "Get the stamp drawer open and the cart's papers stamped before the market shuts.",
+        "item": "obj_stamp_keys",
+        "target": "char_bank",
+        "gateTurns": false,
+        "clues": [
+          "What I really need is the two brass keys on that bent wire ring, the ones that open the stamp drawer at Khun Sanga's shop.",
+          "Bring them straight to me — I'm the one in the green jacket who still has to get that drawer open before the market shuts."
+        ],
+        "actions": {
+          "give": "Hand the brass keys to Bank.",
+          "keep": "Hold the keys; the drawer can wait.",
+          "work": "Sort the keys on the wire ring before handing them over."
+        },
+        "speaker": "char_bank",
+        "line": "You press the two brass keys into Bank's hand, wire ring first. He turns them once, looks at the phone, and says the drawer takes one key and the license takes the other. He is already on his bike when he says it, engine running, the ring light still burning on the cart's side table behind him.",
+        "bubble": "The keys change hands; the bike is already running.",
+        "afterLine": "The brass keys are with Bank, and the stamp drawer at the shop is his to open.",
+        "world": {
+          "addToLek": [
+            "obj_mattress_ad"
+          ],
+          "setObjectDesc": {
+            "obj_mattress_ad": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket. It came to Lek's hands tonight, earned on the night's last thread."
+          }
+        }
+      }
+    ]
+  },
+  "frcGoal": {
+    "who": "char_bank",
+    "objective": "Get the cart's stall back on schedule before the market shuts.",
+    "needsStages": [
+      "lvl_019_a",
+      "lvl_019_b"
+    ],
+    "turn": "frc_turn_15",
+    "rewardObject": "obj_phone_mount",
+    "line": "Bank wants the som tam cart running like the rest of his route: mortar out, first plate served, the stall lit and its papers stamped before the market shuts at nine. He has four deliveries and one hour. He does not count the meals that never leave a kitchen; he counts the pings that arrive, and tonight the cart is one of them.",
+    "rewardBubble": "The cart is back on the schedule."
+  },
+  "objects": {
+    "obj_mortar": {
+      "name": "the granite mortar",
+      "description": "Heavy granite mortar, chipped at the rim, used at the som tam cart to pound the day's first chilies before the soi wakes.",
+      "picture": "/img/obj_mortar.jpg"
+    },
+    "obj_coin_stack": {
+      "name": "the stack of ten-baht coins",
+      "description": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading.",
+      "picture": "/img/obj_coin_stack.jpg"
+    },
+    "obj_share_envelope": {
+      "name": "the circle envelope",
+      "description": "Brown paper envelope with the share circle's payout inside, counted twice, short by one member's share, kept under Mae Tim's counter.",
+      "picture": "/img/obj_share_envelope.jpg"
+    },
+    "obj_tea_glass": {
+      "name": "the tea-stall glass",
+      "description": "A small glass with a chip at the rim, the sweet tea gone amber and still, a ring of it dried on the outside where a hand held it.",
+      "picture": "/img/obj_tea_glass.jpg"
+    },
+    "obj_qr_sign": {
+      "name": "the QR sign",
+      "description": "Laminated card, corners curled from the heat, payment code printed over a photo of a rack of clothes.",
+      "picture": "/img/obj_qr_sign.jpg"
+    },
+    "obj_stock_tags": {
+      "name": "the bundle of stock tags",
+      "description": "A rubber-banded bundle of handwritten price tags, each with a baht figure on one side and a cost on the back that Je Fah never reads aloud.",
+      "picture": "/img/obj_stock_tags.jpg"
+    },
+    "obj_ring_light": {
+      "name": "the ring light",
+      "description": "A collapsible ring light on a bent tripod, its white LEDs dimmed with dust, the power cord wrapped in electrical tape at the join.",
+      "picture": "/img/obj_ring_light.jpg"
+    },
+    "obj_last_lime": {
+      "name": "the last lime",
+      "description": "One lime, going dry at the edges, in the cart's wire basket. Pa Yong keeps it for the regular who counts it; everyone else's order waits on its mood.",
+      "picture": "/img/obj_last_lime.jpg",
+      "penalty": true,
+      "penaltyLine": "The last lime is with {holder} tonight, and working around it runs 1 point harder while it sits there — never impossible. {frc} shifts it around on their turns, and every order leans a little toward sour."
+    },
+    "obj_phone_mount": {
+      "name": "the phone mount",
+      "description": "Handlebar phone mount, clamp stiff with road dust, holding a cracked phone that still shows the camp-gate broker's number.",
+      "picture": "/img/obj_phone_mount.jpg"
+    },
+    "obj_green_jacket": {
+      "name": "the green rider jacket",
+      "description": "A green delivery jacket hung on the hoarding wire, reflective stripe peeling at the shoulder, the name of no company on the back.",
+      "picture": "/img/obj_green_jacket.jpg"
+    },
+    "obj_score_report": {
+      "name": "the laminated score report",
+      "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+      "picture": "/img/obj_score_report.jpg"
+    },
+    "obj_stamp_keys": {
+      "name": "the stamp-drawer keys",
+      "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+      "picture": "/img/obj_stamp_keys.jpg"
+    },
+    "obj_mattress_ad": {
+      "name": "the mattress ad printout",
+      "description": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket.",
+      "picture": "/img/obj_mattress_ad.jpg"
+    }
+  },
+  "containers": [
+    {
+      "id": "ctn_019_a",
+      "name": "the cart's side table",
+      "description": "A folding table lashed to the cart's flank — the mortar's rest, the change cup, and whatever gets set down mid-rush.",
+      "objectIds": [
+        "obj_ring_light",
+        "obj_last_lime",
+        "obj_coin_stack"
+      ],
+      "picture": "/img/ctn_side_table.jpg"
+    }
+  ],
+  "misfit": "char_bank",
+  "readings": {
+    "objectId": "obj_ring_light",
+    "lek": "You read the ring light as a lampshade for the cart: it stands where the side table is flat and sends the pot's steam up into the frame so the food can be photographed and the stall can stay on the soi's books. A light is a thing that helps a document get read.",
+    "frc": "A ring light is a thing that gets delivered. Dust on the LEDs, tape on the cord, a bent leg — fix it, stand it up, and the stall is on the schedule. What it shines on is not the question; the question is whether it burns by the time the market shuts.",
+    "frcWho": "char_bank"
+  },
+  "charInventory": {
+    "char_bank": [
+      "obj_phone_mount",
+      "obj_green_jacket",
+      "obj_tea_glass"
+    ],
+    "char_je_fah": [
+      "obj_share_envelope",
+      "obj_stock_tags",
+      "obj_qr_sign"
+    ]
+  }
 }

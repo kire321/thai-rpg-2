@@ -10,6 +10,7 @@ import type { ViewProps } from '../types';
 import { ContentBrowser } from './ContentBrowser';
 import { ART_VERSION } from '../artVersion';
 import { getOtaProgress } from '../ota/client';
+import { speakThai } from '../model/tts';
 
 // All content is bundled: pictures live under ./cms relative to the app.
 const CMS_BASE = 'cms';
@@ -1232,8 +1233,8 @@ const B2ChoicesDrawer: React.FC<{
   }, []);
   return (
     <div className="fixed inset-0 z-50">
-      <div className={`absolute inset-0 bg-black/30 transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0'}`} onClick={getHandler('onLevelBackToMove')} />
-      <div className={`absolute inset-y-0 right-0 w-80 max-w-[85vw] bg-white dark:bg-slate-900 shadow-2xl flex flex-col p-4 overflow-y-auto transform transition-transform duration-300 ease-out ${open ? 'translate-x-0' : 'translate-x-full'}`}>
+      <div className={`absolute inset-0 bg-black/30 transition-opacity duration-200 ${open ? 'opacity-100' : 'opacity-0'}`} onClick={getHandler('onLevelBackToMove')} />
+      <div className={`absolute inset-y-0 right-0 w-80 max-w-[85vw] bg-white dark:bg-slate-900 shadow-2xl flex flex-col p-4 overflow-y-auto transform transition-transform duration-200 ease-out ${open ? 'translate-x-0' : 'translate-x-full'}`}>
         <p className="text-sm text-slate-500 dark:text-slate-400">
           Lek, with <b className="text-slate-800 dark:text-slate-100">{choices.itemName}</b>{' '}
           {choices.sceneKind === 'character' ? <>to <b className="text-slate-800 dark:text-slate-100">{choices.sceneName}</b></> : <>toward <b className="text-slate-800 dark:text-slate-100">{choices.sceneName}</b></>}:
@@ -1521,7 +1522,7 @@ export const View: React.FC<ViewProps> = (props) => {
     return <ViewInner {...props} />;
   } catch (e: any) {
     return (
-      <div className="min-h-screen bg-slate-100 dark:bg-slate-950 flex items-center justify-center p-4">
+      <div className="min-h-screen touch-manipulation bg-slate-100 dark:bg-slate-950 flex items-center justify-center p-4">
         <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 max-w-md text-center">
           <div className="text-4xl mb-4">⚠️</div>
           <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Something went wrong</h2>
@@ -1562,12 +1563,7 @@ const ViewInner: React.FC<ViewProps> = (props) => {
   const toast = props.toast ?? null;
 
   const onSpeakThai = (text: string) => {
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'th-TH'; u.rate = 0.8;
-      window.speechSynthesis.speak(u);
-    }
+    speakThai(text);
   };
 
   // pb-14 clears the fixed Lek footer during beta-2 levels so in-flow buttons
@@ -1579,7 +1575,7 @@ const ViewInner: React.FC<ViewProps> = (props) => {
   const outcomeAttribute = props.outcomeAttribute;
 
   return (
-    <div className={`min-h-screen bg-slate-100 dark:bg-slate-950 ${hasFooter ? 'pb-14' : ''}`}>
+    <div className={`min-h-screen touch-manipulation bg-slate-100 dark:bg-slate-950 ${hasFooter ? 'pb-14' : ''}`}>
       <Header showGearIcon={showGearIcon} showNextScenario={currentView === 'episode'}
         doneCount={doneCount} dueCount={dueCount} newCount={newCount}
         leftCount={leftCount} episodesUnplayed={episodesUnplayed} dateshift={dateshift} showDateshift={showDateshift}

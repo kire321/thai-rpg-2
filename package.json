@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "validate:content": "node tools/validate-beta2-content.mjs"
+    "validate:content": "node tools/validate-b3v3-content.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.1",

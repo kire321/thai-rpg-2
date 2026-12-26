@@ -6,6 +6,13 @@
          reinstall, resurrecting exactly the stale-content disease this
          migration exists to kill. Uninstall = clean slate; durability
          comes from the export/import buttons. -->
+    <!-- Package visibility (Android 11+) so TextToSpeech can bind to the TTS engine -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
