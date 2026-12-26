@@ -1,0 +1,718 @@
+{
+  "id": "lvl_038",
+  "title": "the cord that hums",
+  "location": "place_construction_camp",
+  "episodeId": null,
+  "frc": "char_bank",
+  "cast": [
+    "char_bank",
+    "char_ko_naing"
+  ],
+  "reward": "obj_mattress_ad",
+  "opening": [
+    {
+      "character": null,
+      "place": "place_construction_camp",
+      "dialogue": "The camp behind the hoarding runs one orange extension cord through the mud, patched twice with tape, and the cord hums whenever more than two things draw on it. Tonight every phone, kettle, and radio on the site wants the first socket."
+    },
+    {
+      "character": "char_bank",
+      "place": "place_construction_camp",
+      "dialogue": "Bank has his rider bag across his chest and his phone in his hand. He says the camp is a route like any route, and the cord is the night's queue. Two things draw and it hums; three draw and somebody's food goes cold."
+    },
+    {
+      "character": "char_ko_naing",
+      "place": "place_construction_camp",
+      "dialogue": "Ko Naing weighs the humming cord in his hand and says it weighs nothing and still pulls harder than a loaded win. He sets it down on the shelf and it hums on, a sound with no weight to it."
+    },
+    {
+      "character": "char_bank",
+      "place": "place_construction_camp",
+      "dialogue": "Bank checks four phones in his bag, all of them his customers', none of them his. He counts the queues they are in and does not hear the one his own phone is not in, the dead bar in the corner of his screen."
+    }
+  ],
+  "turns": [
+    {
+      "id": "frc_turn_1",
+      "tag": "tag_lost_soi",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank parks the green jacket across the handlebars and points down the hoarding gap toward the camp gate.",
+        "He pats the jacket pocket where the braid sits, then nods at the shelf loomed past the rebar."
+      ],
+      "dialogue": "Soi's behind you, brother — the camp's through the gap where the hoarding ends. Ask for Ko Naing, he's got the braid cable. Shelf by the gate, that's where things land.",
+      "uses": "obj_green_jacket",
+      "target": {
+        "type": "object",
+        "id": "obj_usb_cable"
+      }
+    },
+    {
+      "id": "frc_turn_2",
+      "tag": "tag_drunk_return",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank steadies the drunk man against the green jacket sleeve and walks him past the wet-concrete puddles.",
+        "He steers him to the site shelf and lowers him to sit against the plywood brace."
+      ],
+      "dialogue": "Easy, easy — lean on the jacket, I've got your arm. Sit down here at the shelf till the drink lets go of your legs. Nobody's driving you home like that.",
+      "uses": "obj_green_jacket",
+      "target": {
+        "type": "container",
+        "id": "ctn_038_a"
+      }
+    },
+    {
+      "id": "frc_turn_3",
+      "tag": "tag_hunger_stomach",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank sets the tea-stall glass down on the shelf and puts his palm flat on his stomach.",
+        "He counts off the camp kitchens with two fingers and points toward the unplugged rice cooker."
+      ],
+      "dialogue": "My stomach's been talking since two. There's a rice cooker by the shelf, rice left in it, cold — that'll hold me. Somebody eats the rest or it goes in the bin.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "container",
+        "id": "ctn_038_a"
+      }
+    },
+    {
+      "id": "frc_turn_4",
+      "tag": "tag_laundromat_queue_v2",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank lays the phone mount on the shelf edge and points at the queue of helmets behind the hoarding.",
+        "He upticks his chin toward the som tam order still waiting on the bench."
+      ],
+      "dialogue": "Queue's backed past the shelf, and there's som tam sitting on the bench getting warm. If that order goes out before the laundry does, I want to hear somebody say it out loud.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "container",
+        "id": "ctn_038_a"
+      }
+    },
+    {
+      "id": "frc_turn_5",
+      "tag": "tag_overflow_31",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank taps the phone mount against his knee and reads the four notes jammed into it.",
+        "He looks at his own empty jacket pocket, then back at the mount, and names himself."
+      ],
+      "dialogue": "Four errands on this mount and every one's for somebody else. Nobody's asked what Bank needs this week. I'm asking. I'm the odd job today — write me down.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "character",
+        "id": "char_bank"
+      }
+    },
+    {
+      "id": "frc_turn_6",
+      "tag": "tag_phone_call_trouble",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank moves the humming extension cord off the site shelf and plugs it into the camp's pole, wrapping the taped joints over a nail.",
+        "He lifts two phones off it, leaving one socket open, and tells the boys to stop leaning on it."
+      ],
+      "dialogue": "Cord's humming again — that's the weather out here today. I'm moving it to the pole, and two things only. If the kettle starts this hour, the phones wait their turn.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "object",
+        "id": "obj_humming_cord"
+      }
+    },
+    {
+      "id": "frc_turn_7",
+      "tag": "tag_home_truth",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank sets the phone mount on the shelf and flips it face-up, and lays his own phone beside it, silent.",
+        "He nods at the camp's card table where the family is arguing over the hidden paper."
+      ],
+      "dialogue": "Took two calls to get the truth out of that table — first one dropped, second one nobody picked up. Fine. Shelf's got the mount; the truth can sit here where I can see it.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "container",
+        "id": "ctn_038_a"
+      }
+    },
+    {
+      "id": "frc_turn_8",
+      "tag": "tag_shop_watch_v2",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank moves the humming extension cord to Ko Naing's coin laundry corner and hangs it from the win-driver rack.",
+        "He steps back from the taped joints and waves the boys toward the coin machines."
+      ],
+      "dialogue": "Cord's humming, so it waits over here by Ko Naing's rack, not at the shelf. Let's settle it like the shop does — coin on the draw, winner decides. I'm holding the cord till then.",
+      "uses": "obj_green_jacket",
+      "target": {
+        "type": "object",
+        "id": "obj_humming_cord"
+      }
+    },
+    {
+      "id": "frc_turn_9",
+      "tag": "tag_clinic_injury",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank hauls his tired ankle into the clinic and sets the phone mount on the counter so the nurse can see the wrist holding steady.",
+        "He keeps the arm still while the nurse prods the swollen joint and tests how the brace fits."
+      ],
+      "dialogue": "My phone mount is holding up fine, but my ankle isn't. Can you look at this twist before I have to take the stairs again?",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "frc_turn_10",
+      "tag": "tag_family_visit",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank slides the phone mount onto the living room table and leaves the screen lit so the late arrivals can see the time.",
+        "He sits beside Lek while everyone talks over the bad traffic and the missed bus."
+      ],
+      "dialogue": "I brought the phone mount so you could see how late it got. The meal was already cold by the time I arrived.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "frc_turn_11",
+      "tag": "tag_laundromat_queue",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank unfolds the green rider jacket and drapes it at the head of the queue before nudging the humming extension cord toward the farthest outlet.",
+        "The cord's buzz rises, so he moves the jacket to keep the queue from stepping on the first socket."
+      ],
+      "dialogue": "That extension cord's humming again, so keep your basket clear. I'll shift it down the wall and hold your place in line while it settles.",
+      "uses": "obj_green_jacket",
+      "target": {
+        "type": "object",
+        "id": "obj_humming_cord"
+      }
+    },
+    {
+      "id": "frc_turn_12",
+      "tag": "tag_overflow_32",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank sets the tea-stall glass down on a stool and loops the humming extension cord toward the tea-stall post, freeing the socket nearest the queue.",
+        "He bumps the glass aside with his wrist so the cord's plug lands cleanly."
+      ],
+      "dialogue": "The cord's buzzing carried across the soi, so I'm moving it over by the tea stall. Hold the glass steady while I unplug it before I catch these errands.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "object",
+        "id": "obj_humming_cord"
+      }
+    },
+    {
+      "id": "frc_turn_13",
+      "tag": "tag_shop_watch",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank rests the tea-stall glass on the counter beside the braided charging cable and checks the cable's frayed cuff.",
+        "He asks the neighbour to watch the stall only until the cable is untangled from the till."
+      ],
+      "dialogue": "Watch my stall for two minutes. This braided charging cable has been sitting here with three owners' initials, and I need to see whose it really is.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "object",
+        "id": "obj_usb_cable"
+      }
+    },
+    {
+      "id": "frc_turn_14",
+      "tag": "tag_market_plan",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank pulls on the green rider jacket and folds it over his arm before turning the braided charging cable in his hand for the neighbour to see.",
+        "He points across the soi toward the market road and waits for an answer."
+      ],
+      "dialogue": "If I wear the green rider jacket tomorrow, will you walk the market with me? I need to return this braided charging cable to whoever's missing it first.",
+      "uses": "obj_green_jacket",
+      "target": {
+        "type": "object",
+        "id": "obj_usb_cable"
+      }
+    },
+    {
+      "id": "frc_turn_15",
+      "tag": "tag_condo_neighbour",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank sets the tea-stall glass by the door and listens to the complaint while glancing toward the site shelf in the corridor.",
+        "He moves his hand along the shelf edge and lifts the tea-stall glass clear of the papers."
+      ],
+      "dialogue": "I hear the noise from the corridor, so I'm taking my tea glass inside. Your things are on the site shelf, and I'll move the glass before it spills on them.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "container",
+        "id": "ctn_038_a"
+      }
+    },
+    {
+      "id": "frc_turn_16",
+      "tag": "tag_last_rai_party",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Bank raises the phone mount among the camp workers so the leaving man's ride is visible and the goodbyes stay on his face.",
+        "He turns to Ko Naing and waits for him to answer the group."
+      ],
+      "dialogue": "This phone mount has your ride marked, Ko Naing. Before the party clears out, say what you're taking with you from the soi.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    },
+    {
+      "id": "frc_turn_17",
+      "tag": "tag_copy_shop_counter",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Set the tea-stall glass down on the counter and tap the printed price list twice, sliding the order slip across."
+      ],
+      "dialogue": "Eight copies of the permit photo, please — A6, and don't trim the staple. Ko Naing's coming by for the reprint, so keep the glass where he left it.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    },
+    {
+      "id": "frc_turn_18",
+      "tag": "tag_relationship_drama_v2",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Pick the tea-stall glass up from beside the stack of paper and stand it on the site shelf, turning it handle-out so the drips stay off the ledge."
+      ],
+      "dialogue": "I heard the rest of that story at the gate, and then the neighbour started banging her broom. Leave her glass up here on the shelf, with the receipts, so nobody knocks it over.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "container",
+        "id": "ctn_038_a"
+      }
+    },
+    {
+      "id": "frc_turn_19",
+      "tag": "tag_win_rank",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Snap the phone into the mount on the bike's handlebar and angle it toward the light, reading the shrine numbers off the screen."
+      ],
+      "dialogue": "Lek, don't put the numbers in your notebook yet — the draw's at six and I still owe you for the last round. Which one did the shrine wheel give you?",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "frc_turn_20",
+      "tag": "tag_market_plan_v2",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Zip the green rider jacket and pin the queue board's corner back with a fold of the collar so the wind stops flapping the pages."
+      ],
+      "dialogue": "That dog's been at the party table since ten, and the market plan talk has moved clear over to it. Hold the board steady a second — this jacket keeps the pages flat while I read the list.",
+      "uses": "obj_green_jacket",
+      "target": {
+        "type": "object",
+        "id": "obj_chalk_board"
+      }
+    },
+    {
+      "id": "frc_turn_21",
+      "tag": "tag_copy_shop_counter_v2",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Fold the green rider jacket over one arm and set it beside the counter, then call over the partition toward the phones."
+      ],
+      "dialogue": "Ko Naing, the complainers are back at the copy shop door, and the lottery talk has swallowed the order desk. Come take the jacket off this counter before it walks out with someone.",
+      "uses": "obj_green_jacket",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    },
+    {
+      "id": "frc_turn_22",
+      "tag": "tag_motorbike_taxi_v2",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Pull the phone from its mount, check the call light, and brace it in the site shelf's notch so the speaker faces the yard."
+      ],
+      "dialogue": "It's a late call about a friend who didn't come home, and I can't hear it over the engine — put the phone up on the shelf here and let it talk while I fill the tank.",
+      "uses": "obj_phone_mount",
+      "target": {
+        "type": "container",
+        "id": "ctn_038_a"
+      }
+    },
+    {
+      "id": "frc_turn_23",
+      "tag": "tag_last_rai_party_v2",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Unplug the humming extension cord from the kettle socket, coil it quickly, and sling the green jacket over the coil to carry it across the yard."
+      ],
+      "dialogue": "The party's breaking up into a ride home and somebody's breakup, and the kettle just died with the cord humming — I'm shifting the cord to the laundry side, where the noise belongs tonight.",
+      "uses": "obj_green_jacket",
+      "target": {
+        "type": "object",
+        "id": "obj_humming_cord"
+      }
+    },
+    {
+      "id": "frc_turn_24",
+      "tag": "tag_motorbike_taxi",
+      "speaker": "char_bank",
+      "stage_directions": [
+        "Lift the tea-stall glass off the site shelf, wipe the ring it left, and set it on the bench beside the parked bike."
+      ],
+      "dialogue": "Motorbike taxi, gate two, construction camp behind the hoarding — and this glass is Ko Naing's, so it rides with me until the shelf's dry and he comes back for it.",
+      "uses": "obj_tea_glass",
+      "target": {
+        "type": "container",
+        "id": "ctn_038_a"
+      }
+    }
+  ],
+  "finale": [
+    {
+      "character": null,
+      "place": "place_construction_camp",
+      "dialogue": "The orange cord hums through the mud, and Bank stands at the first socket with four customers' phones. He keeps the hum inside the night's count and does not hear his own phone reading the dead bar. The cord weighs nothing and pulls the whole camp forward, one queue at a time."
+    }
+  ],
+  "turnResults": {
+    "frc_turn_1": {
+      "speaker": "char_bank",
+      "line": "With the green rider jacket in hand, Bank moves beside the braided charging cable."
+    },
+    "frc_turn_2": {
+      "speaker": "char_bank",
+      "line": "Bank turns the green rider jacket over near the site shelf, testing the angle."
+    },
+    "frc_turn_3": {
+      "speaker": "char_bank",
+      "line": "Bank sets the tea-stall glass down beside the site shelf and watches what shifts."
+    },
+    "frc_turn_4": {
+      "speaker": "char_bank",
+      "line": "Holding the phone mount steady, Bank steps toward the site shelf."
+    },
+    "frc_turn_5": {
+      "speaker": "char_bank",
+      "line": "Bank works the phone mount carefully near Bank."
+    },
+    "frc_turn_6": {
+      "speaker": "char_bank",
+      "line": "The humming extension cord ends up beside Bank, and the night bends around it.",
+      "moveItems": {
+        "obj_humming_cord": "char_bank"
+      }
+    },
+    "frc_turn_7": {
+      "speaker": "char_bank",
+      "line": "With the phone mount in hand, Bank moves beside the site shelf."
+    },
+    "frc_turn_8": {
+      "speaker": "char_bank",
+      "line": "The humming extension cord ends up beside the site shelf, and the night bends around it.",
+      "moveItems": {
+        "obj_humming_cord": "ctn_038_a"
+      }
+    },
+    "frc_turn_9": {
+      "speaker": "char_bank",
+      "line": "Bank sets the phone mount down beside Lek and watches what shifts."
+    },
+    "frc_turn_10": {
+      "speaker": "char_bank",
+      "line": "Holding the phone mount steady, Bank steps toward Lek."
+    },
+    "frc_turn_11": {
+      "speaker": "char_bank",
+      "line": "The humming extension cord ends up beside Bank, and the night bends around it.",
+      "moveItems": {
+        "obj_humming_cord": "char_bank"
+      }
+    },
+    "frc_turn_12": {
+      "speaker": "char_bank",
+      "line": "The humming extension cord ends up beside Bank, and the night bends around it.",
+      "moveItems": {
+        "obj_humming_cord": "char_bank"
+      }
+    },
+    "frc_turn_13": {
+      "speaker": "char_bank",
+      "line": "With the tea-stall glass in hand, Bank moves beside the braided charging cable."
+    },
+    "frc_turn_14": {
+      "speaker": "char_bank",
+      "line": "Bank turns the green rider jacket over near the braided charging cable, testing the angle."
+    },
+    "frc_turn_15": {
+      "speaker": "char_bank",
+      "line": "Bank sets the tea-stall glass down beside the site shelf and watches what shifts."
+    },
+    "frc_turn_16": {
+      "speaker": "char_bank",
+      "line": "Holding the phone mount steady, Bank steps toward Ko Naing."
+    },
+    "frc_turn_17": {
+      "speaker": "char_bank",
+      "line": "Bank works the tea-stall glass carefully near Ko Naing."
+    },
+    "frc_turn_18": {
+      "speaker": "char_bank",
+      "line": "Bank puts the tea-stall glass to work in front of the site shelf, and his attention stays on the job."
+    },
+    "frc_turn_19": {
+      "speaker": "char_bank",
+      "line": "With the phone mount in hand, Bank moves beside Lek."
+    },
+    "frc_turn_20": {
+      "speaker": "char_bank",
+      "line": "Bank turns the green rider jacket over near the queue board, testing the angle."
+    },
+    "frc_turn_21": {
+      "speaker": "char_bank",
+      "line": "Bank sets the green rider jacket down beside Ko Naing and watches what shifts."
+    },
+    "frc_turn_22": {
+      "speaker": "char_bank",
+      "line": "Holding the phone mount steady, Bank steps toward the site shelf."
+    },
+    "frc_turn_23": {
+      "speaker": "char_bank",
+      "line": "The humming extension cord ends up beside Ko Naing, and the night bends around it.",
+      "moveItems": {
+        "obj_humming_cord": "char_ko_naing"
+      }
+    },
+    "frc_turn_24": {
+      "speaker": "char_bank",
+      "line": "Bank puts the tea-stall glass to work in front of the site shelf, and his attention stays on the job."
+    }
+  },
+  "lekInventory": [
+    "obj_permit_photo",
+    "obj_score_report",
+    "obj_stamp_keys"
+  ],
+  "sceneObjects": [
+    "obj_usb_cable",
+    "obj_humming_cord",
+    "obj_chalk_board"
+  ],
+  "quest": {
+    "statement": "The construction camp runs on one noisy extension cord, and the site office wants its paperwork settled before the morning crew draws power. Bank wants every queue closed before the hum gets worse.",
+    "stages": [
+      {
+        "id": "lvl_038_a",
+        "objective": "Fix the camp's province on the permit and the shelf",
+        "item": "obj_permit_photo",
+        "target": "ctn_038_a",
+        "gateTurns": false,
+        "clues": [
+          "Here's the thing — I need the passport photo stapled to the construction permit, the one with the province pressed in hard.",
+          "Set it flat on the site shelf, the plank one on two paint cans, next to the hard hats and the stiff gloves."
+        ],
+        "actions": {
+          "give": "Bank hands the permit photo to the site shelf, tucking it under the clipboard edge.",
+          "keep": "Bank keeps the permit photo in his rider bag and feels the stapled corner through the canvas.",
+          "work": "Bank presses the permit photo flat on the site shelf, straightening the province's hard-written line."
+        },
+        "speaker": "char_bank",
+        "line": "The shelf behind the hoarding holds the camp's permits in a plastic tray, and the province on Bank's permit is one pen-stroke off the tray's list. He tucks the photo under the clipboard and the tray slides back into line. The shelf does not hum. The cord does.",
+        "bubble": "The permit photo sits flat on the shelf.",
+        "afterLine": "The permit photo is filed on the site shelf, its province now matching the tray's list.",
+        "world": {
+          "addToLek": [
+            "obj_usb_cable"
+          ],
+          "setObjectDesc": {
+            "obj_usb_cable": "A braided charging cable with a frayed cuff and three owners' initials in marker. Note can coax a charge out of it that a shop charger refuses. Tonight it is in Lek's hands, passed over in plain sight."
+          }
+        }
+      },
+      {
+        "id": "lvl_038_b",
+        "objective": "Get the braided charging cable onto the site shelf",
+        "item": "obj_usb_cable",
+        "target": "ctn_038_a",
+        "gateTurns": false,
+        "clues": [
+          "What'll actually do it is a braided charging cable, the one with the frayed cuff and three owners' initials in marker — Note can coax a charge out of it that a shop charger won't.",
+          "Set it down on the site shelf, the plank one on two paint cans — that's where the shift leaves its hard hats and tape measure."
+        ],
+        "actions": {
+          "give": "Bank lays the braided charging cable on the site shelf and its frayed cuff hangs over the tray edge.",
+          "keep": "Bank keeps the braided charging cable in his rider bag and feels the three sets of initials under his thumb.",
+          "work": "Bank runs the braided charging cable along the shelf edge and its frayed cuff catches the clipboard."
+        },
+        "speaker": "char_bank",
+        "line": "The braided charging cable has three owners' initials along its length and a frayed cuff. Bank lays it on the site shelf beside the permit photo, and its frayed cuff hangs over the tray edge like a fourth name. The shelf does not hum; the cord does.",
+        "bubble": "The braided charging cable lies on the site shelf.",
+        "afterLine": "The braided charging cable rests on the site shelf with its frayed cuff over the tray edge.",
+        "world": {
+          "removeFromLek": [
+            "obj_usb_cable"
+          ],
+          "giveCharObject": {
+            "ctn_038_a": "obj_usb_cable"
+          },
+          "setObjectDesc": {
+            "obj_usb_cable": "A braided charging cable with a frayed cuff and three owners' initials in marker. Note can coax a charge out of it that a shop charger refuses. Tonight the site shelf holds it."
+          }
+        }
+      },
+      {
+        "id": "lvl_038_c",
+        "objective": "Hand the stamp-drawer keys to Bank",
+        "item": "obj_stamp_keys",
+        "target": "char_bank",
+        "gateTurns": false,
+        "clues": [
+          "Honestly, I need the two brass keys on the bent wire ring, the ones that open the stamp drawer at Khun Sanga's shop.",
+          "Bring them straight to me — I'm the one standing here with a dead phone, and I need that drawer open before my next run."
+        ],
+        "actions": {
+          "give": "Bank drops the stamp-drawer keys into his own palm and the brass ring warms.",
+          "keep": "Bank keeps the stamp-drawer keys on his finger and the wire ring bites lightly.",
+          "work": "Bank turns the stamp-drawer keys over once and the worn brass catches the shelf's light."
+        },
+        "speaker": "char_bank",
+        "line": "The stamp-drawer keys are two brass keys on a wire ring, worn smooth, and Bank's own hand closes on them before anyone else reaches. He weighs them once and slips them into his pocket with his phone. The cord hums on, and his own phone shows the dead bar.",
+        "bubble": "Bank pockets the stamp-drawer keys and his phone stays dead.",
+        "afterLine": "The stamp-drawer keys are in Bank's pocket, and his phone still shows no bar.",
+        "world": {
+          "addToLek": [
+            "obj_mattress_ad"
+          ],
+          "setObjectDesc": {
+            "obj_mattress_ad": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket. It came to Lek's hands tonight, earned on the night's last thread."
+          }
+        }
+      }
+    ]
+  },
+  "frcGoal": {
+    "who": "char_bank",
+    "objective": "Bank wants every phone on the camp's cord charged before dawn.",
+    "needsStages": [
+      "lvl_038_a",
+      "lvl_038_b"
+    ],
+    "turn": "frc_turn_17",
+    "rewardObject": "obj_phone_mount",
+    "line": "Bank stands at the humming cord with his rider bag open and four phones in it, all his customers'. He will keep the queue moving until every bar stands up, because a stalled hour has a price and a night with a hole in it is a night he did not deliver. His own phone stays in his pocket, dead.",
+    "rewardBubble": "Four phones charged, his own still dead."
+  },
+  "objects": {
+    "obj_gimbal": {
+      "name": "the funeral gimbal",
+      "description": "A handheld gimbal with a phone clamp, one arm taped where it was dropped at a funeral livestream, the motor still whining softly when switched on.",
+      "picture": "/img/obj_gimbal.jpg"
+    },
+    "obj_mattress_ad": {
+      "name": "the mattress ad printout",
+      "description": "Glossy printout of a mattress advertisement, a beach photograph on the back, creased where it was folded to fit a pocket.",
+      "picture": "/img/obj_mattress_ad.jpg"
+    },
+    "obj_phone_mount": {
+      "name": "the phone mount",
+      "description": "Handlebar phone mount, clamp stiff with road dust, holding a cracked phone that still shows the camp-gate broker's number.",
+      "picture": "/img/obj_phone_mount.jpg"
+    },
+    "obj_green_jacket": {
+      "name": "the green rider jacket",
+      "description": "A green delivery jacket hung on the hoarding wire, reflective stripe peeling at the shoulder, the name of no company on the back.",
+      "picture": "/img/obj_green_jacket.jpg"
+    },
+    "obj_letter_washed": {
+      "name": "the washed letter",
+      "description": "Letter run through a machine, address blurred to a grey ghost, stamp still legible.",
+      "picture": "/img/obj_letter_washed.jpg"
+    },
+    "obj_chalk_board": {
+      "name": "the queue board",
+      "description": "A small chalkboard propped by the change machine, the queue numbers written in a child's hand and half-erased by a sleeve.",
+      "picture": "/img/obj_chalk_board.jpg"
+    },
+    "obj_usb_cable": {
+      "name": "the braided charging cable",
+      "description": "A braided charging cable with a frayed cuff and three owners' initials in marker. Note can coax a charge out of it that a shop charger refuses.",
+      "picture": "/img/obj_usb_cable.jpg"
+    },
+    "obj_humming_cord": {
+      "name": "the humming extension cord",
+      "description": "An orange extension cord, patched twice with tape, that hums when more than two things draw on it. Every phone, kettle, and radio in the camp wants its first socket.",
+      "picture": "/img/obj_humming_cord.jpg",
+      "penalty": true,
+      "penaltyLine": "The humming extension cord is with {holder} tonight, and working around it runs 1 point harder while it sits there — never impossible. {frc} shifts it around on their turns, and the whole camp hums a note lower until it moves."
+    },
+    "obj_tea_glass": {
+      "name": "the tea-stall glass",
+      "description": "A small glass with a chip at the rim, the sweet tea gone amber and still, a ring of it dried on the outside where a hand held it.",
+      "picture": "/img/obj_tea_glass.jpg"
+    },
+    "obj_permit_photo": {
+      "name": "the permit photo",
+      "description": "Passport photo stapled to a construction permit, the camp's province written in a hand that pressed too hard.",
+      "picture": "/img/obj_permit_photo.jpg"
+    },
+    "obj_score_report": {
+      "name": "the laminated score report",
+      "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+      "picture": "/img/obj_score_report.jpg"
+    },
+    "obj_stamp_keys": {
+      "name": "the stamp-drawer keys",
+      "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+      "picture": "/img/obj_stamp_keys.jpg"
+    }
+  },
+  "containers": [
+    {
+      "id": "ctn_038_a",
+      "name": "the site shelf",
+      "description": "A plank shelf on two paint cans — hard hats, a tape measure, gloves stiff with plaster, and what the shift set down.",
+      "objectIds": [
+        "obj_usb_cable",
+        "obj_humming_cord",
+        "obj_chalk_board"
+      ],
+      "picture": "/img/ctn_site_shelf.jpg"
+    }
+  ],
+  "misfit": "char_bank",
+  "readings": {
+    "objectId": "obj_usb_cable",
+    "lek": "To Lek the braided charging cable is a document that has to be read: three owners' initials as names on a permit, the frayed cuff as a torn edge that needs a copy filed before it counts. He would straighten it and trace each letter aloud.",
+    "frc": "To Bank the braided charging cable is half a route. Three owners already waited in its queue, and the frayed cuff is where the next one joins. He would plug the next person in and count it as delivered.",
+    "frcWho": "char_bank"
+  },
+  "charInventory": {
+    "char_bank": [
+      "obj_phone_mount",
+      "obj_green_jacket",
+      "obj_tea_glass"
+    ],
+    "char_ko_naing": [
+      "obj_gimbal",
+      "obj_mattress_ad",
+      "obj_letter_washed"
+    ]
+  }
+}

@@ -1,0 +1,706 @@
+{
+  "id": "lvl_007",
+  "title": "the half-worn pair",
+  "location": "place_laundromat",
+  "episodeId": null,
+  "frc": "char_mae_tim",
+  "cast": [
+    "char_mae_tim",
+    "char_ko_naing"
+  ],
+  "reward": "obj_deed_bag",
+  "opening": [
+    {
+      "character": null,
+      "place": "place_laundromat",
+      "dialogue": "SADUEK SAK 24, where the soi runs its own small accounting and the coin machine keeps the hours. Mae Tim stands at the change counter and does not look at the lit drum: the load is turning, so it owes this hour to no one. She holds a key for everyone on the lane and a key for no drawer nearby."
+    },
+    {
+      "character": "char_mae_tim",
+      "place": "place_laundromat",
+      "dialogue": "'Board says seven tickets. Seven, one to seven.' She reads the numbers written in a child's hand, then wipes a sleeve across the bottom half. 'They will come anyway. They owe their hour.' The chalk smudges; she is already counting the next load by ear."
+    },
+    {
+      "character": "char_ko_naing",
+      "place": "place_laundromat",
+      "dialogue": "Ko Naing lifts a single sock from the basket, folds it into a blue rectangle, and drops it on the scale. 'Twelve grams,' he says. 'Put it against the other and they weigh less than one.' He weighs it again, hoping to be wrong. The needle moves to the same line."
+    },
+    {
+      "character": "char_mae_tim",
+      "place": "place_laundromat",
+      "dialogue": "Mae Tim takes a ticket from the peg, adds four to its number, and writes it on the queue board as the next arrival. 'There,' she says, 'now it owes me the hour.' The board lies by one ticket and she does not see it. The socks on the shelf stay where they are."
+    }
+  ],
+  "turns": [
+    {
+      "id": "frc_turn_1",
+      "tag": "tag_last_rai_party",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "Mae Tim tucks a folded orange queue vest under her arm and steps over the camp's tarp edge toward Lek's table.",
+        "She sets the vest down beside his cup and taps the fold twice."
+      ],
+      "dialogue": "Lek, you're the one always writing for other people — take this vest back to the shop and leave my count out of it. The camp's throwing a party tonight, not a court hearing.",
+      "uses": "obj_vest_orange",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "frc_turn_2",
+      "tag": "tag_copy_shop_counter",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "Mae Tim lifts the change-machine key off its nail and walks to the copy-shop counter, sliding the key and a slip of paper over the laminate.",
+        "She turns the key ring over once with two fingers."
+      ],
+      "dialogue": "Two copies of this, one enlargement — and before you ask, the key is for the machine, not your drawer. The counter smells like toner and rain; keep the pages flat.",
+      "uses": "obj_change_key",
+      "target": {
+        "type": "object",
+        "id": "obj_sock_basket"
+      }
+    },
+    {
+      "id": "frc_turn_3",
+      "tag": "tag_relationship_drama_v2",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "Mae Tim pulls the orange queue vest from her shoulder and folds it while the neighbour's complaint leaks through the wall.",
+        "She lays the vest across the counter and smooths the crease."
+      ],
+      "dialogue": "Hold the vest a minute. The girl next door is crying about the man who left, and the man on the other side is banging his wall about the noise — both of them want me to count who owes what.",
+      "uses": "obj_vest_orange",
+      "target": {
+        "type": "object",
+        "id": "obj_sock_basket"
+      }
+    },
+    {
+      "id": "frc_turn_4",
+      "tag": "tag_win_rank",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "Mae Tim shifts the laundry basket off the stool and onto her hip, its damp rim pressing into her arm.",
+        "She sets it down near the shrine steps and pulls the lottery slip from her pocket."
+      ],
+      "dialogue": "The draw gave me nothing again. I keep my numbers in this basket because the basket is honest — it holds what it holds and never promises more. Your numbers, though, those are luck, not debt.",
+      "uses": "obj_laundry_basket",
+      "target": {
+        "type": "object",
+        "id": "obj_sock_basket"
+      }
+    },
+    {
+      "id": "frc_turn_5",
+      "tag": "tag_market_plan_v2",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "Mae Tim lifts the laundry basket off the shelf and carries it across the soi toward the market tables, the plastic handles creaking.",
+        "She sets it down beside the gossip and wipes her palm on her apron."
+      ],
+      "dialogue": "The dog barks at every guest and the party down the row goes past midnight — the market plan is the last thing on my mind. But the rent is the rent, and I still need my due.",
+      "uses": "obj_laundry_basket",
+      "target": {
+        "type": "character",
+        "id": "char_mae_tim"
+      }
+    },
+    {
+      "id": "frc_turn_6",
+      "tag": "tag_copy_shop_counter_v2",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "Mae Tim twists the orange queue vest out of the bag and lays it on the copy-shop counter beside a complaint slip.",
+        "She folds her arms over the vest and waits."
+      ],
+      "dialogue": "The neighbour filed a complaint about the party noise, and the lottery crowd is already arguing about the number. Move the vest — it's the only quiet thing on this counter.",
+      "uses": "obj_vest_orange",
+      "target": {
+        "type": "container",
+        "id": "ctn_007_a"
+      }
+    },
+    {
+      "id": "frc_turn_7",
+      "tag": "tag_motorbike_taxi_v2",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "Mae Tim props the laundry basket between her knees on the motorbike seat and grips the handle while the taxi idles.",
+        "She balances the basket and listens to the phone against her ear."
+      ],
+      "dialogue": "My friend hasn't come home and the phone is ringing dead — hold still, the basket's going nowhere. If you see him, tell him he owes me for the laundry and I keep a list, even at this hour.",
+      "uses": "obj_laundry_basket",
+      "target": {
+        "type": "object",
+        "id": "obj_word_notebook"
+      }
+    },
+    {
+      "id": "frc_turn_8",
+      "tag": "tag_last_rai_party_v2",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "Mae Tim unlocks the change machine with the key, hauls the party tray out, and sets it down beside the outgoing fare.",
+        "She tucks the key ring back into her apron pocket and turns to the waiting ride."
+      ],
+      "dialogue": "The party broke early and the man wants a ride home — but the girl is already crying on the steps about her breakup. Load the tray, keep the key, and don't let the night's leftovers ride past my gate.",
+      "uses": "obj_change_key",
+      "target": {
+        "type": "object",
+        "id": "obj_word_notebook"
+      }
+    },
+    {
+      "id": "frc_turn_9",
+      "tag": "tag_motorbike_taxi",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "Mae Tim hauls the laundry basket onto the kerb and waves down a motorbike, calling the destination over the engine noise."
+      ],
+      "dialogue": "Sak 24, the copy shop — no, wait, I'm changing my mind, take me to the wat first. And hold this basket on your lap before it tips, the socks are the only thing in this soi that never asks me for anything.",
+      "uses": "obj_laundry_basket",
+      "target": {
+        "type": "character",
+        "id": "char_mae_tim"
+      }
+    },
+    {
+      "id": "frc_turn_10",
+      "tag": "tag_condo_neighbour_v2",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "Mae Tim lifts the basket off the lost-and-found shelf and sets it down by the neighbour's gate for the afternoon, like a lid closing on the argument."
+      ],
+      "dialogue": "Go on, phone her, but you're shouting past these socks while you do it. Every one of these came in alone — no partner, no name, no deposit. I'll leave them here by your wall until you calm down, and nothing comes out of this basket for free, not even patience.",
+      "uses": "obj_laundry_basket",
+      "target": {
+        "type": "object",
+        "id": "obj_sock_basket"
+      }
+    },
+    {
+      "id": "frc_turn_11",
+      "tag": "tag_somtam_order",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "Mae Tim counts coins into the change-machine key's slot at the som tam cart and exchanges a dry nod with Ko Naing across the alms bowls."
+      ],
+      "dialogue": "Two som tam, one sticky rice, and keep the coins — I know how you weigh them, Khun Naing. This key turned for me before the machine ever did. A coin never lies. This one's going to the cart and coming back as change with a little dirt on it.",
+      "uses": "obj_change_key",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    },
+    {
+      "id": "frc_turn_12",
+      "tag": "tag_wat_merit",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "Mae Tim sets the sock basket by the temple steps on the way in, moves on, and speaks to the monk in the low doorway."
+      ],
+      "dialogue": "Good morning, Luang Phi — the socks from the lost-and-found shelf are sitting at your steps now, one of each, the way a thing looks before the merit gets counted. I keep meaning to match them. The soi keeps meaning otherwise. Where do I put the offering today?",
+      "uses": "obj_vest_orange",
+      "target": {
+        "type": "object",
+        "id": "obj_sock_basket"
+      }
+    },
+    {
+      "id": "frc_turn_13",
+      "tag": "tag_lost_soi_v2",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "Mae Tim checks the sock basket against the copy-shop counter, then argues the bus fare down while she works."
+      ],
+      "dialogue": "No, not by the queue board — that basket belongs by your door until the afternoon. Don't let anyone think they bought it. And it's twelve on the meter, not fifteen. I count for a living, even the rides I can't take.",
+      "uses": "obj_laundry_basket",
+      "target": {
+        "type": "object",
+        "id": "obj_sock_basket"
+      }
+    },
+    {
+      "id": "frc_turn_14",
+      "tag": "tag_somtam_order_v2",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "Mae Tim pulls the sock basket back from the copy counter to the change machine, exchanging mild talk and laughing off a photo request."
+      ],
+      "dialogue": "I'll move these out of your way — back to the lost-and-found shelf where the soi can't quit them, before they end up in a photograph. Take the som tam inside before the pepper goes dull. Everyone wants my picture today; no one asks what's in the basket.",
+      "uses": "obj_change_key",
+      "target": {
+        "type": "object",
+        "id": "obj_sock_basket"
+      }
+    },
+    {
+      "id": "frc_turn_15",
+      "tag": "tag_clinic_injury_v2",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "Mae Tim props the sock basket against the clinic bench, pocketing the missing pen she sees and handing over the change."
+      ],
+      "dialogue": "There's your pen, under the intake sheet. You had a bad dream and lost a night's sleep — that's a debt worse than a fever. And these socks are staying by this bench now, until I can match them, so don't count them in my rent.",
+      "uses": "obj_vest_orange",
+      "target": {
+        "type": "character",
+        "id": "char_mae_tim"
+      }
+    },
+    {
+      "id": "frc_turn_16",
+      "tag": "tag_win_rank_v2",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "Mae Tim crosses the win rank with the sock basket balanced on one hip and trades the lottery gossip at Ko Naing's stall."
+      ],
+      "dialogue": "I'm not buying a ticket, Khun Naing. I'm transferring the socks into your corner for the afternoon — you made the weather today, so you carry the lost ones. One sock never wins a pair. They only ever win a stall.",
+      "uses": "obj_laundry_basket",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    },
+    {
+      "id": "frc_turn_17",
+      "tag": "tag_relationship_drama",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "Mae Tim folds the orange queue vest over her forearm and leans on the tiled counter to listen to Ko Naing.",
+        "She keeps her eyes on the gate while he talks about the jealousy and the breakup at home."
+      ],
+      "dialogue": "Sit, sit. Ko Naing, hold the vest for me a second. If she's jealous of a phone that won't answer, that's not the phone's fault. Tell me what he said when he left the condo gate.",
+      "uses": "obj_vest_orange",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    },
+    {
+      "id": "frc_turn_18",
+      "tag": "tag_phone_call_trouble_v2",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "Mae Tim drapes the orange queue vest over the rail and crosses to the shelf where the sock basket sits.",
+        "She lifts the basket with both hands and sets it down again beside the dropped-call argument."
+      ],
+      "dialogue": "That missed call arguing at the gate isn't a signal problem, it's a mouth problem. Here, the basket of single socks stays right by the shelf today, so nobody trips on the argument between it and the gate.",
+      "uses": "obj_vest_orange",
+      "target": {
+        "type": "object",
+        "id": "obj_sock_basket"
+      }
+    },
+    {
+      "id": "frc_turn_19",
+      "tag": "tag_lost_soi",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "Mae Tim props the laundry basket against her hip and walks to the soi mouth to point a stranger the way.",
+        "She turns the basket so its handles clear the walk and nods toward the lost-and-found shelf."
+      ],
+      "dialogue": "You're turned around — Sak 24 is the small one, past the laundry. Follow the wet floor line and you'll reach the lost-and-found shelf; the shop is before it, not after.",
+      "uses": "obj_laundry_basket",
+      "target": {
+        "type": "container",
+        "id": "ctn_007_a"
+      }
+    },
+    {
+      "id": "frc_turn_20",
+      "tag": "tag_drunk_return",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "Mae Tim plucks the change-machine key off its hook and weighs it before tucking it into her apron.",
+        "She slides the sock basket toward the shelf so the drunk driver has a clear path to sit down."
+      ],
+      "dialogue": "Don't drive it, friend — leave the bike at the curb. I took the change-machine key so you don't sleep in the wet. The basket of single socks is out of the way now; sit until the water clears your head.",
+      "uses": "obj_change_key",
+      "target": {
+        "type": "object",
+        "id": "obj_sock_basket"
+      }
+    },
+    {
+      "id": "frc_turn_21",
+      "tag": "tag_hunger_stomach",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "Mae Tim lifts the laundry basket and counts the folded bundles inside while the fridge door of the shop stands open behind her.",
+        "She calls across to Lek at the biscuit tin with the counting pencil in her mouth."
+      ],
+      "dialogue": "Lek! If the stomach's already growling, take the rice from the back. I'm holding the laundry basket and the count — one hand each, so don't ask me for a third.",
+      "uses": "obj_laundry_basket",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "frc_turn_22",
+      "tag": "tag_laundromat_queue_v2",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "Mae Tim bends to shift the sock basket one shelf over so the queue line runs straight.",
+        "She then moves the laundry basket of washed bundles next to the som tam order and keeps the line spoken in Thai street chatter."
+      ],
+      "dialogue": "Queue stays one line, som tam stays one order. I'm moving the basket of single socks off the step before the next customer reaches the machine — the soi can step around it, the queue can't.",
+      "uses": "obj_laundry_basket",
+      "target": {
+        "type": "object",
+        "id": "obj_sock_basket"
+      }
+    },
+    {
+      "id": "frc_turn_23",
+      "tag": "tag_overflow_31",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "Mae Tim turns the change-machine key twice to check the coin return before handing the small errand list to the stranger.",
+        "She points with the key toward the lost-and-found shelf where the parcel waits."
+      ],
+      "dialogue": "Everything's tangled into one odd job, so do it in one trip. The machine key goes back on its hook, and your parcel is on the lost-and-found shelf behind the shop, under the paper tray.",
+      "uses": "obj_change_key",
+      "target": {
+        "type": "container",
+        "id": "ctn_007_a"
+      }
+    },
+    {
+      "id": "frc_turn_24",
+      "tag": "tag_phone_call_trouble",
+      "speaker": "char_mae_tim",
+      "stage_directions": [
+        "Mae Tim pulls the orange queue vest off the hook and shakes the dust out before laying it over the shelf edge.",
+        "She sets the sock basket down nearest the machine and keeps her hands free for the dropped call."
+      ],
+      "dialogue": "A call that drops at the wrong moment — I hear it. Bring the vest back and I'll put the basket of single socks where the machine can see it, not where the argument can. Then call again from here.",
+      "uses": "obj_vest_orange",
+      "target": {
+        "type": "object",
+        "id": "obj_sock_basket"
+      }
+    }
+  ],
+  "finale": [
+    {
+      "character": null,
+      "place": "place_laundromat",
+      "dialogue": "The midnight load turns and the coin machine drops the hour it owed. On the lost-and-found shelf the basket holds eleven socks, each weighed twice by Ko Naing and neither time matched. Mae Tim dries her hands on the towel, cuts the top from the wire ring, and drops it into the basket as a twelveth. The dryer turns; the board reads eleven; her count reads one."
+    }
+  ],
+  "turnResults": {
+    "frc_turn_1": {
+      "speaker": "char_mae_tim",
+      "line": "With the orange queue vest in hand, Mae Tim moves beside Lek."
+    },
+    "frc_turn_2": {
+      "speaker": "char_mae_tim",
+      "line": "Mae Tim turns the change-machine key over near the basket of single socks, testing the angle."
+    },
+    "frc_turn_3": {
+      "speaker": "char_mae_tim",
+      "line": "The basket of single socks ends up beside Ko Naing, and the night bends around it.",
+      "moveItems": {
+        "obj_sock_basket": "char_ko_naing"
+      }
+    },
+    "frc_turn_4": {
+      "speaker": "char_mae_tim",
+      "line": "Holding the laundry basket steady, Mae Tim steps toward the basket of single socks."
+    },
+    "frc_turn_5": {
+      "speaker": "char_mae_tim",
+      "line": "Mae Tim works the laundry basket carefully near Mae Tim."
+    },
+    "frc_turn_6": {
+      "speaker": "char_mae_tim",
+      "line": "Mae Tim puts the orange queue vest to work in front of the lost-and-found shelf, and her attention stays on the job."
+    },
+    "frc_turn_7": {
+      "speaker": "char_mae_tim",
+      "line": "With the laundry basket in hand, Mae Tim moves beside the word notebook."
+    },
+    "frc_turn_8": {
+      "speaker": "char_mae_tim",
+      "line": "Mae Tim turns the change-machine key over near the word notebook, testing the angle."
+    },
+    "frc_turn_9": {
+      "speaker": "char_mae_tim",
+      "line": "Mae Tim sets the laundry basket down beside Mae Tim and watches what shifts."
+    },
+    "frc_turn_10": {
+      "speaker": "char_mae_tim",
+      "line": "Holding the laundry basket steady, Mae Tim steps toward the basket of single socks."
+    },
+    "frc_turn_11": {
+      "speaker": "char_mae_tim",
+      "line": "Mae Tim works the change-machine key carefully near Ko Naing."
+    },
+    "frc_turn_12": {
+      "speaker": "char_mae_tim",
+      "line": "Mae Tim puts the orange queue vest to work in front of the basket of single socks, and her attention stays on the job."
+    },
+    "frc_turn_13": {
+      "speaker": "char_mae_tim",
+      "line": "The basket of single socks ends up beside the lost-and-found shelf, and the night bends around it.",
+      "moveItems": {
+        "obj_sock_basket": "ctn_007_a"
+      }
+    },
+    "frc_turn_14": {
+      "speaker": "char_mae_tim",
+      "line": "The basket of single socks ends up beside Ko Naing, and the night bends around it.",
+      "moveItems": {
+        "obj_sock_basket": "char_ko_naing"
+      }
+    },
+    "frc_turn_15": {
+      "speaker": "char_mae_tim",
+      "line": "Mae Tim sets the orange queue vest down beside Mae Tim and watches what shifts."
+    },
+    "frc_turn_16": {
+      "speaker": "char_mae_tim",
+      "line": "Holding the laundry basket steady, Mae Tim steps toward Ko Naing."
+    },
+    "frc_turn_17": {
+      "speaker": "char_mae_tim",
+      "line": "Mae Tim works the orange queue vest carefully near Ko Naing."
+    },
+    "frc_turn_18": {
+      "speaker": "char_mae_tim",
+      "line": "Mae Tim puts the orange queue vest to work in front of the basket of single socks, and her attention stays on the job."
+    },
+    "frc_turn_19": {
+      "speaker": "char_mae_tim",
+      "line": "With the laundry basket in hand, Mae Tim moves beside the lost-and-found shelf."
+    },
+    "frc_turn_20": {
+      "speaker": "char_mae_tim",
+      "line": "The basket of single socks ends up beside Ko Naing, and the night bends around it.",
+      "moveItems": {
+        "obj_sock_basket": "char_ko_naing"
+      }
+    },
+    "frc_turn_21": {
+      "speaker": "char_mae_tim",
+      "line": "Mae Tim sets the laundry basket down beside Lek and watches what shifts."
+    },
+    "frc_turn_22": {
+      "speaker": "char_mae_tim",
+      "line": "The basket of single socks ends up beside Ko Naing, and the night bends around it.",
+      "moveItems": {
+        "obj_sock_basket": "char_ko_naing"
+      }
+    },
+    "frc_turn_23": {
+      "speaker": "char_mae_tim",
+      "line": "Mae Tim works the change-machine key carefully near the lost-and-found shelf."
+    },
+    "frc_turn_24": {
+      "speaker": "char_mae_tim",
+      "line": "Mae Tim puts the orange queue vest to work in front of the basket of single socks, and her attention stays on the job."
+    }
+  },
+  "lekInventory": [
+    "obj_chalk_board",
+    "obj_score_report",
+    "obj_stamp_keys"
+  ],
+  "sceneObjects": [
+    "obj_word_notebook",
+    "obj_sock_basket"
+  ],
+  "quest": {
+    "statement": "A spare hour sits in the soi's night, and the change counter wants the count closed clean. The last load turns at midnight; the coin machine is the night's only clock. What the books and the shelf will say when the hour passes is not yet decided.",
+    "stages": [
+      {
+        "id": "lvl_007_a",
+        "objective": "A wrong hour is settled against the shelf's ledger",
+        "item": "obj_chalk_board",
+        "target": "ctn_007_a",
+        "gateTurns": false,
+        "clues": [
+          "Honestly, what I'm after is the little queue board by the change machine — chalk numbers in a child's hand, half wiped off.",
+          "Take it to the lost-and-found shelf, the wire one three baskets deep with buttons and receipts in it."
+        ],
+        "actions": {
+          "give": "Settle the queue board against the shelf's own count.",
+          "keep": "Copy the board's last line before the sleeve erases it.",
+          "work": "Write the shelf's correct count under the smudged one."
+        },
+        "speaker": "char_mae_tim",
+        "line": "You carry the small queue board to the lost-and-found shelf and write the shelf's own count across the bottom in chalk, eleven, not the twelve the sleeve erased. The board now agrees with the basket. The pegs below the change machine are empty. The child's numbers stay on top, untouched.",
+        "bubble": "the board counts eleven, not twelve",
+        "afterLine": "The queue board now reads eleven at the bottom; the change machine has dropped the wrong hour.",
+        "world": {
+          "addToLek": [
+            "obj_word_notebook"
+          ],
+          "setObjectDesc": {
+            "obj_word_notebook": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank. Tonight it is in Lek's hands, passed over in plain sight."
+          }
+        }
+      },
+      {
+        "id": "lvl_007_b",
+        "objective": "A borrowed page is entered in the laundromat's ledger",
+        "item": "obj_word_notebook",
+        "target": "char_mae_tim",
+        "gateTurns": false,
+        "clues": [
+          "I need the squared-paper notebook with the taped spine, the one full of other people's words in small handwriting.",
+          "Bring it to me — I'm the one who reads a borrowed page out loud instead of counting it."
+        ],
+        "actions": {
+          "give": "Hand the notebook's back pages to the count she keeps.",
+          "keep": "Read one page aloud so the words leave the book.",
+          "work": "Let her see her name on a line, not a number."
+        },
+        "speaker": "char_mae_tim",
+        "line": "You open the word notebook at the change counter and read her name from the back page aloud — 'Tim, owes one line to the soi, not one hour.' She takes the notebook, turns it over, and counts the pages like a drum. For a moment her mouth shapes the name. Then she writes 'one hour' in the margin, satisfied.",
+        "bubble": "her name is read out, not counted",
+        "afterLine": "Her name is now on paper in the shop's hand; the loop has one line it did not compose.",
+        "world": {
+          "removeFromLek": [
+            "obj_word_notebook"
+          ],
+          "giveCharObject": {
+            "char_mae_tim": "obj_word_notebook"
+          },
+          "setObjectDesc": {
+            "obj_word_notebook": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank. Tonight Mae Tim holds it."
+          }
+        }
+      },
+      {
+        "id": "lvl_007_c",
+        "objective": "The counter is opened by the shop's own stamp drawer",
+        "item": "obj_stamp_keys",
+        "target": "char_mae_tim",
+        "gateTurns": false,
+        "clues": [
+          "What would settle this is the two brass keys on the bent wire ring — the pair worn smooth by years of use.",
+          "Hand them to me, please — I'm the one who has to open that drawer and close the loop with the shop's own seal."
+        ],
+        "actions": {
+          "give": "Give the keys to the count that keeps the loop.",
+          "keep": "Open the drawer yourself, but in his presence.",
+          "work": "Stamp his own hour into the shop's book."
+        },
+        "speaker": "char_mae_tim",
+        "line": "You lay the stamp-drawer keys on the change counter. Mae Tim threads them through her ring, opens the shop's hour book, and stamps the empty page with the copy shop's seal. Eleven hours, she writes under it, and the loop closes on its own number. The keys stay in her hand.",
+        "bubble": "the loop closes with his own seal",
+        "afterLine": "The hour book now carries the shop stamp and eleven hours in his hand; the loop is closed.",
+        "world": {
+          "addToLek": [
+            "obj_deed_bag"
+          ],
+          "setObjectDesc": {
+            "obj_deed_bag": "A rice bag folded twice and tied with string, the deed inside soft at the creases from being carried to the camp and back. It came to Lek's hands tonight, earned on the night's last thread."
+          }
+        }
+      }
+    ]
+  },
+  "frcGoal": {
+    "who": "char_mae_tim",
+    "objective": "to close the count before the midnight load, and owe nothing",
+    "needsStages": [
+      "lvl_007_a",
+      "lvl_007_b"
+    ],
+    "turn": "frc_turn_15",
+    "rewardObject": "obj_laundry_basket",
+    "line": "The change key is my hand's, the queue board my word, and the last load is turning now. I hold everyone's hour on this lane and I do not owe one myself. Let the book stay closed and the basket keep what it keeps; the drum will stop on the number I wrote on the board, not on the one the shelf can weigh.",
+    "rewardBubble": "the count closes at eleven, not twelve"
+  },
+  "objects": {
+    "obj_change_key": {
+      "name": "the change-machine key",
+      "description": "A brass key on a plastic fob, the fob worn blank, the key fitting the change machine's coin box that the owner opens at closing.",
+      "picture": "/img/obj_change_key.jpg"
+    },
+    "obj_laundry_basket": {
+      "name": "the laundry basket",
+      "description": "A red plastic basket with one handle cracked and taped, holding one good shirt, one work shirt, and a folded slip of paper on top.",
+      "picture": "/img/obj_laundry_basket.jpg"
+    },
+    "obj_vest_orange": {
+      "name": "the orange queue vest",
+      "description": "Orange safety vest with a torn shoulder seam, worn over the one good shirt, washed on Sundays in the first slot.",
+      "picture": "/img/obj_vest_orange.jpg"
+    },
+    "obj_deed_bag": {
+      "name": "the deed in the rice bag",
+      "description": "A rice bag folded twice and tied with string, the deed inside soft at the creases from being carried to the camp and back.",
+      "picture": "/img/obj_deed_bag.jpg"
+    },
+    "obj_chalk_board": {
+      "name": "the queue board",
+      "description": "A small chalkboard propped by the change machine, the queue numbers written in a child's hand and half-erased by a sleeve.",
+      "picture": "/img/obj_chalk_board.jpg"
+    },
+    "obj_letter_washed": {
+      "name": "the washed letter",
+      "description": "Letter run through a machine, address blurred to a grey ghost, stamp still legible.",
+      "picture": "/img/obj_letter_washed.jpg"
+    },
+    "obj_word_notebook": {
+      "name": "the word notebook",
+      "description": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank.",
+      "picture": "/img/obj_word_notebook.jpg"
+    },
+    "obj_sock_basket": {
+      "name": "the basket of single socks",
+      "description": "A plastic basket on the lost-and-found shelf, full of socks whose partners never came back. Mae Tim keeps meaning to match them; the soi keeps adding to them.",
+      "picture": "/img/obj_sock_basket.jpg",
+      "penalty": true,
+      "penaltyLine": "The basket of single socks is with {holder} tonight, and working around it runs 1 point harder while it sits there — never impossible. {frc} shifts it around on their turns, and everyone steps around the missing pairs without looking down."
+    },
+    "obj_score_report": {
+      "name": "the laminated score report",
+      "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+      "picture": "/img/obj_score_report.jpg"
+    },
+    "obj_stamp_keys": {
+      "name": "the stamp-drawer keys",
+      "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+      "picture": "/img/obj_stamp_keys.jpg"
+    }
+  },
+  "containers": [
+    {
+      "id": "ctn_007_a",
+      "name": "the lost-and-found shelf",
+      "description": "A wire shelf three baskets deep — everything the machines and the customers gave back: buttons, receipts, a child's hairclip.",
+      "objectIds": [
+        "obj_word_notebook",
+        "obj_sock_basket"
+      ],
+      "picture": "/img/ctn_lost_found.jpg"
+    }
+  ],
+  "misfit": "char_mae_tim",
+  "readings": {
+    "objectId": "obj_word_notebook",
+    "lek": "The notebook is a page that has not yet been read aloud or filed, so it does not exist until a voice gives it its passport. Read it once in her hearing and the names on it enter the soi's ledger; the words owe nothing, the paper does.",
+    "frc": "It is a book of lines, each with a name and an estate, and no page leaves my count. She reads it herself, aloud, and locks it in the bottom drawer.",
+    "frcWho": "char_mae_tim"
+  },
+  "charInventory": {
+    "char_mae_tim": [
+      "obj_laundry_basket",
+      "obj_change_key",
+      "obj_vest_orange"
+    ],
+    "char_ko_naing": [
+      "obj_letter_washed",
+      "obj_chalk_board",
+      "obj_deed_bag"
+    ]
+  }
+}

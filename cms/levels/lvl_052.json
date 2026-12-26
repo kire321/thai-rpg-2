@@ -1,0 +1,720 @@
+{
+  "id": "lvl_052",
+  "title": "the brass key on the lost shelf",
+  "location": "place_laundromat",
+  "episodeId": null,
+  "frc": "char_ko_naing",
+  "cast": [
+    "char_mae_tim",
+    "char_ko_naing"
+  ],
+  "reward": "obj_deed_bag",
+  "opening": [
+    {
+      "character": "char_ko_naing",
+      "place": "place_laundromat",
+      "dialogue": "The coin box on machine four has jammed its door since Tuesday. I told the owner I'd take the weight of it in my hand before I'd take a promise, and the key to that box went onto the lost-and-found shelf when he left for the province. A brass key on a plastic fob, fob worn to nothing."
+    },
+    {
+      "character": "char_mae_tim",
+      "place": "place_laundromat",
+      "dialogue": "I keep the keys of this soi on my ring, every door and every meter. The lost-and-found shelf is not a door, so nothing on it belongs on my ring. I mean to match those single socks someday, but a sock that stands still in a basket owes me the rent of the space it takes."
+    },
+    {
+      "character": "char_ko_naing",
+      "place": "place_laundromat",
+      "dialogue": "A boy in a green jacket came in at midnight to charge his phone and his uniform, the way he always does. He left something on the folding table, laminated against the rain. I weighed it in my palm and it weighed nothing, so I set it aside for the shelf."
+    },
+    {
+      "character": null,
+      "place": "place_laundromat",
+      "dialogue": "Mae Tim stands at the change machine with her counting voice on, tallying the coins into stacks of ten and noting which stacks have stopped growing. She does not look at the fob hanging blank on the key that opens the box, or at the basket of single socks beside it."
+    }
+  ],
+  "turns": [
+    {
+      "id": "frc_turn_1",
+      "tag": "tag_home_truth",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "Ko Naing sets the stack of ten-baht coins down on the dinner table, pushing the sock basket aside with a knuckle to make room."
+      ],
+      "dialogue": "The counter's down the street in the basket, and the truth never came down the stairs from upstairs all week. Sit. Count the coins with me, and say what you hid.",
+      "uses": "obj_coin_stack",
+      "target": {
+        "type": "object",
+        "id": "obj_sock_basket"
+      }
+    },
+    {
+      "id": "frc_turn_2",
+      "tag": "tag_shop_watch_v2",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "Ko Naing leans on the counter beside the shop, sliding the stack of coins back and forth while Mae Tim watches the draw."
+      ],
+      "dialogue": "Mae Tim, I'll watch your shop for ten minutes. You mark the wager in the coins, not the mouth. What's the draw, and who owes me the ten?",
+      "uses": "obj_coin_stack",
+      "target": {
+        "type": "character",
+        "id": "char_mae_tim"
+      }
+    },
+    {
+      "id": "frc_turn_3",
+      "tag": "tag_clinic_injury",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "At the clinic, Ko Naing sets the sock basket' feet on the bench by the door, the bus ticket stub pushed across the counter."
+      ],
+      "dialogue": "The ankle's the size of a mug, and I've got the basket of socks on the bench. The nurse says there are more socks than your questions. Wave something, say I did this right.",
+      "uses": "obj_bus_ticket",
+      "target": {
+        "type": "object",
+        "id": "obj_sock_basket"
+      }
+    },
+    {
+      "id": "frc_turn_4",
+      "tag": "tag_family_visit",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "Ko Naing puts the circle envelope into the lost-and-found shelf, sliding the lip between the shelf boards so it rests on the wire."
+      ],
+      "dialogue": "The relatives are late and the envelope is the only thing that's on time. Put it up here on the shelf, where it waits by the socks. I've been standing in a door, not with anything.",
+      "uses": "obj_share_envelope",
+      "target": {
+        "type": "container",
+        "id": "ctn_052_a"
+      }
+    },
+    {
+      "id": "frc_turn_5",
+      "tag": "tag_laundromat_queue",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "Ko Naing holds the laundry basket against the counter, the coins laid out in a row beside him, ticking at the change machine."
+      ],
+      "dialogue": "I've got the basket in hand and the machine is behind you. The coin's ready. My own: the load stays, mine comes. I'm at Ko Naing; the pocket has it.",
+      "uses": "obj_coin_stack",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    },
+    {
+      "id": "frc_turn_6",
+      "tag": "tag_overflow_32",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "Ko Naing shoves the bus ticket stub, the sock basket, and the shelf all together; the little odd job climbs the shelf's lip."
+      ],
+      "dialogue": "All the errands and the bus stub landed in one odd job. The one on the shelf there is the shelf. It's the only odd job, and it sits in the shape of the socks, wait the odd job list; I'll bracket the word.",
+      "uses": "obj_bus_ticket",
+      "target": {
+        "type": "container",
+        "id": "ctn_052_a"
+      }
+    },
+    {
+      "id": "frc_turn_7",
+      "tag": "tag_shop_watch",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "Ko Naing wipes the key with the press and puts it on the envelope, checking it against the tube in the shop's left pocket."
+      ],
+      "dialogue": "My cousin, do the mind where you've gone; the shop has the envelope and the machine is keyed. Just take the packet and I'm not the key. This wants me to mind the shop; the key went to the shelf.",
+      "uses": "obj_share_envelope",
+      "target": {
+        "type": "object",
+        "id": "obj_change_key"
+      }
+    },
+    {
+      "id": "frc_turn_8",
+      "tag": "tag_market_plan",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "Ko Naing sets the basket of single socks on the market table and puts the coin stack beside it, pretending to be important and not yet sad."
+      ],
+      "dialogue": "The market at seven. The socks, no. There's more coming than the basket can hold, and the clock is a blind sock in the basket. We meet the basket, and a lost socks note is what goes to the market.",
+      "uses": "obj_coin_stack",
+      "target": {
+        "type": "object",
+        "id": "obj_sock_basket"
+      }
+    },
+    {
+      "id": "frc_turn_9",
+      "tag": "tag_condo_neighbour",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "Ko Naing crosses to the doorway, counting ten-baht coins into a neat stack on the shelf beside the rice bag before answering the knock.",
+        "He lifts the rice bag's mouth open with one hand and slides the coin stack upright inside, so the neighbour's complaint is answered with weight already counted."
+      ],
+      "dialogue": "Ten baht, every one counted. Put your complaint in the bag with it — the rice takes the noise and I'll take the coins, that's how this shelf balances.",
+      "uses": "obj_coin_stack",
+      "target": {
+        "type": "object",
+        "id": "obj_deed_bag"
+      }
+    },
+    {
+      "id": "frc_turn_10",
+      "tag": "tag_last_rai_party",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "Ko Naing carries the circle envelope to the lost-and-found shelf and sets it flat on the top ledge, squared with the shelf's edge.",
+        "He taps the envelope twice, looks at the shelf's unclaimed rows, and leaves the envelope where the shelf's front lip will shadow it."
+      ],
+      "dialogue": "Someone from the camp is leaving, so the envelope goes up on the shelf with the things nobody came back for. Maybe it gets collected tonight; maybe it just gets dusted.",
+      "uses": "obj_share_envelope",
+      "target": {
+        "type": "container",
+        "id": "ctn_052_a"
+      }
+    },
+    {
+      "id": "frc_turn_11",
+      "tag": "tag_copy_shop_counter",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "Ko Naing sets the stack of ten-baht coins on the copy shop counter and fans them under his palm while Mae Tim leans on the glass.",
+        "He counts the coins out one by one onto the counter edge, the way he counts laundry tickets."
+      ],
+      "dialogue": "Mae Tim, these ten-baht coins are for the copies, and I want the receipt written in your hand, not mine. You're the only count in this soi I'll stand behind.",
+      "uses": "obj_coin_stack",
+      "target": {
+        "type": "character",
+        "id": "char_mae_tim"
+      }
+    },
+    {
+      "id": "frc_turn_12",
+      "tag": "tag_relationship_drama_v2",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "Ko Naing pulls the bus ticket stub from his pocket and lays it on the lost-and-found shelf, holding it down against the noise from the neighbour's room.",
+        "He presses the stub flat with two fingers, then lifts a corner to check the date is still legible."
+      ],
+      "dialogue": "Forget the breakup for one minute — that noise complaint is louder than both of you. Put the stub up here on the shelf and let the shelf hold what you can't say out loud.",
+      "uses": "obj_bus_ticket",
+      "target": {
+        "type": "container",
+        "id": "ctn_052_a"
+      }
+    },
+    {
+      "id": "frc_turn_13",
+      "tag": "tag_win_rank",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "Ko Naing holds the bus ticket stub out to Mae Tim, point first, and waits for her to take it or refuse it.",
+        "He sets the stub on the edge of her counter and pulls his hand back so she has to reach for it."
+      ],
+      "dialogue": "The numbers came up wrong again at the shrine. Keep this stub for me, Mae Tim — you keep the true count in this soi, and I don't want to be the one who loses it.",
+      "uses": "obj_bus_ticket",
+      "target": {
+        "type": "character",
+        "id": "char_mae_tim"
+      }
+    },
+    {
+      "id": "frc_turn_14",
+      "tag": "tag_market_plan_v2",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "Ko Naing slides the stack of ten-baht coins toward Lek at the market table and motions at the dog barking across the way.",
+        "He holds the coins up in his fist, shakes them once for the noise, then sets them down in front of Lek."
+      ],
+      "dialogue": "Lek, take these ten-baht coins. The dog's been at it since the party started. Write it down for me — what I heard, what time, all of it.",
+      "uses": "obj_coin_stack",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "frc_turn_15",
+      "tag": "tag_copy_shop_counter_v2",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "Ko Naing flips the bus ticket stub between his fingers at the copy counter, waiting out the neighbour's complaint before he speaks.",
+        "He drops the stub on the counter glass, slides it toward Mae Tim, and taps the lottery slip beside it."
+      ],
+      "dialogue": "That neighbour's noise complaint can wait, and the lottery numbers can wait longer. Mae Tim, hold this stub — you count better than the shrine does, and you don't charge for it.",
+      "uses": "obj_bus_ticket",
+      "target": {
+        "type": "character",
+        "id": "char_mae_tim"
+      }
+    },
+    {
+      "id": "frc_turn_16",
+      "tag": "tag_motorbike_taxi_v2",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "Ko Naing lifts the plastic basket of single socks off the shelf and carries it across the soi, the loose socks sliding as he walks.",
+        "He sets the basket down in its new spot, presses the sides so the socks settle, and steps back from it."
+      ],
+      "dialogue": "The basket's moving tonight — one sock's partner never came back and neither has the one that knocked. Let the sun find it in the new spot; it's the weather this soi works around.",
+      "uses": "obj_share_envelope",
+      "target": {
+        "type": "object",
+        "id": "obj_sock_basket"
+      }
+    },
+    {
+      "id": "frc_turn_17",
+      "tag": "tag_last_rai_party_v2",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "Ko Naing stacks the ten-baht coins into a short tower on the laundry counter, counting them twice before sliding them toward the till."
+      ],
+      "dialogue": "Ten baht a coin, and every one of these came home tonight. The box is full, the basket of single socks is on the shelf where it lives, and I'm not chasing it again before morning.",
+      "uses": "obj_coin_stack",
+      "target": {
+        "type": "object",
+        "id": "obj_sock_basket"
+      }
+    },
+    {
+      "id": "frc_turn_18",
+      "tag": "tag_motorbike_taxi",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "Ko Naing raises his arm at the soi mouth, the bus ticket stub pinched between two fingers, and names a destination over the engine noise."
+      ],
+      "dialogue": "Saduek Sak 24, the laundry with the green sign. Here, take my bus stub for the fare — I'll walk the last stretch, the bike's already full of my own business.",
+      "uses": "obj_bus_ticket",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    },
+    {
+      "id": "frc_turn_19",
+      "tag": "tag_condo_neighbour_v2",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "Ko Naing lifts the circle envelope from the counter and points with it toward the lost-and-found shelf, still talking into the phone against his shoulder."
+      ],
+      "dialogue": "You want the complaint in writing? The papers are on the lost-and-found shelf, no, the plastic basket with the single socks — that's where your envelope should have gone this whole time.",
+      "uses": "obj_share_envelope",
+      "target": {
+        "type": "container",
+        "id": "ctn_052_a"
+      }
+    },
+    {
+      "id": "frc_turn_20",
+      "tag": "tag_somtam_order",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "Ko Naing counts coins out of his palm for the som tam cart, holding the stack of ten-baht coins steady as he orders."
+      ],
+      "dialogue": "Som tam, sticky rice, two of each. Twenty on the cart, and the rest goes in the basket of single socks — I'm not the one who'll need it, but I'll be the one who paid it.",
+      "uses": "obj_coin_stack",
+      "target": {
+        "type": "container",
+        "id": "ctn_052_a"
+      }
+    },
+    {
+      "id": "frc_turn_21",
+      "tag": "tag_wat_merit",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "Ko Naing presses a folded ten-baht coin into the merit box at the wat, the basket of single socks kept upright against his hip while he bows."
+      ],
+      "dialogue": "The basket of single socks goes on the shelf before I make merit — one sock before one coin, that's my order tonight. Luang por, the socks lose something and the coins don't, and I can't tell which half of that is the lesson.",
+      "uses": "obj_coin_stack",
+      "target": {
+        "type": "object",
+        "id": "obj_sock_basket"
+      }
+    },
+    {
+      "id": "frc_turn_22",
+      "tag": "tag_lost_soi_v2",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "Ko Naing taps the circle envelope against his knee at the copy shop, holding the exit open while he argues the fare with the driver."
+      ],
+      "dialogue": "The lost-and-found shelf, then — the driver says the fare is fifty, I have your circle envelope and forty baht. On the shelf is where the difference goes back, not a penny in his pocket.",
+      "uses": "obj_share_envelope",
+      "target": {
+        "type": "container",
+        "id": "ctn_052_a"
+      }
+    },
+    {
+      "id": "frc_turn_23",
+      "tag": "tag_somtam_order_v2",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "Ko Naing drops coins onto the som tam cart while holding his phone up for a photo near the shelf, asking a question between bites."
+      ],
+      "dialogue": "Twenty on the cart, sticky rice to go, and can I get a picture of the lost-and-found shelf? The basket of single socks is in every shot, so it might as well be in mine.",
+      "uses": "obj_coin_stack",
+      "target": {
+        "type": "container",
+        "id": "ctn_052_a"
+      }
+    },
+    {
+      "id": "frc_turn_24",
+      "tag": "tag_clinic_injury_v2",
+      "speaker": "char_ko_naing",
+      "stage_directions": [
+        "Ko Naing sits on the clinic bench, bus ticket stub folded in his hand, and talks to himself until the nurse looks over."
+      ],
+      "dialogue": "I lost a pen again. Funny thing — the lost-and-found shelf keeps everything the soi drops and the bus ticket stub keeps me in the bus, and both of them are the only papers I can find tonight.",
+      "uses": "obj_bus_ticket",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    }
+  ],
+  "finale": [
+    {
+      "character": null,
+      "place": "place_laundromat",
+      "dialogue": "The coin box stands open on machine four, its key hanging with Mae Tim's ring, and the counted coins sit in the tray where anyone can see them. She picks up the basket of single socks to put them away, and the basket is heavier than her count allowed. She sets it down again on the shelf and goes back to her ten-stacks."
+    }
+  ],
+  "turnResults": {
+    "frc_turn_1": {
+      "speaker": "char_ko_naing",
+      "line": "With the stack of ten-baht coins in hand, Ko Naing moves beside the basket of single socks."
+    },
+    "frc_turn_2": {
+      "speaker": "char_ko_naing",
+      "line": "Ko Naing turns the stack of ten-baht coins over near Mae Tim, testing the angle."
+    },
+    "frc_turn_3": {
+      "speaker": "char_ko_naing",
+      "line": "The basket of single socks ends up beside Ko Naing, and the night bends around it.",
+      "moveItems": {
+        "obj_sock_basket": "char_ko_naing"
+      }
+    },
+    "frc_turn_4": {
+      "speaker": "char_ko_naing",
+      "line": "Holding the circle envelope steady, Ko Naing steps toward the lost-and-found shelf."
+    },
+    "frc_turn_5": {
+      "speaker": "char_ko_naing",
+      "line": "Ko Naing works the stack of ten-baht coins carefully near Ko Naing."
+    },
+    "frc_turn_6": {
+      "speaker": "char_ko_naing",
+      "line": "Ko Naing puts the bus ticket stub to work in front of the lost-and-found shelf, and his attention stays on the job."
+    },
+    "frc_turn_7": {
+      "speaker": "char_ko_naing",
+      "line": "With the circle envelope in hand, Ko Naing moves beside the change-machine key."
+    },
+    "frc_turn_8": {
+      "speaker": "char_ko_naing",
+      "line": "The basket of single socks ends up beside Mae Tim, and the night bends around it.",
+      "moveItems": {
+        "obj_sock_basket": "char_mae_tim"
+      }
+    },
+    "frc_turn_9": {
+      "speaker": "char_ko_naing",
+      "line": "Ko Naing sets the stack of ten-baht coins down beside the deed in the rice bag and watches what shifts."
+    },
+    "frc_turn_10": {
+      "speaker": "char_ko_naing",
+      "line": "Holding the circle envelope steady, Ko Naing steps toward the lost-and-found shelf."
+    },
+    "frc_turn_11": {
+      "speaker": "char_ko_naing",
+      "line": "Ko Naing works the stack of ten-baht coins carefully near Mae Tim."
+    },
+    "frc_turn_12": {
+      "speaker": "char_ko_naing",
+      "line": "Ko Naing puts the bus ticket stub to work in front of the lost-and-found shelf, and his attention stays on the job."
+    },
+    "frc_turn_13": {
+      "speaker": "char_ko_naing",
+      "line": "With the bus ticket stub in hand, Ko Naing moves beside Mae Tim."
+    },
+    "frc_turn_14": {
+      "speaker": "char_ko_naing",
+      "line": "Ko Naing turns the stack of ten-baht coins over near Lek, testing the angle."
+    },
+    "frc_turn_15": {
+      "speaker": "char_ko_naing",
+      "line": "Ko Naing sets the bus ticket stub down beside Mae Tim and watches what shifts."
+    },
+    "frc_turn_16": {
+      "speaker": "char_ko_naing",
+      "line": "The basket of single socks ends up beside Ko Naing, and the night bends around it.",
+      "moveItems": {
+        "obj_sock_basket": "char_ko_naing"
+      }
+    },
+    "frc_turn_17": {
+      "speaker": "char_ko_naing",
+      "line": "The basket of single socks ends up beside Ko Naing, and the night bends around it.",
+      "moveItems": {
+        "obj_sock_basket": "char_ko_naing"
+      }
+    },
+    "frc_turn_18": {
+      "speaker": "char_ko_naing",
+      "line": "Ko Naing puts the bus ticket stub to work in front of Ko Naing, and his attention stays on the job."
+    },
+    "frc_turn_19": {
+      "speaker": "char_ko_naing",
+      "line": "With the circle envelope in hand, Ko Naing moves beside the lost-and-found shelf."
+    },
+    "frc_turn_20": {
+      "speaker": "char_ko_naing",
+      "line": "Ko Naing turns the stack of ten-baht coins over near the lost-and-found shelf, testing the angle."
+    },
+    "frc_turn_21": {
+      "speaker": "char_ko_naing",
+      "line": "The basket of single socks ends up beside Mae Tim, and the night bends around it.",
+      "moveItems": {
+        "obj_sock_basket": "char_mae_tim"
+      }
+    },
+    "frc_turn_22": {
+      "speaker": "char_ko_naing",
+      "line": "Holding the circle envelope steady, Ko Naing steps toward the lost-and-found shelf."
+    },
+    "frc_turn_23": {
+      "speaker": "char_ko_naing",
+      "line": "Ko Naing works the stack of ten-baht coins carefully near the lost-and-found shelf."
+    },
+    "frc_turn_24": {
+      "speaker": "char_ko_naing",
+      "line": "Ko Naing puts the bus ticket stub to work in front of Ko Naing, and his attention stays on the job."
+    }
+  },
+  "lekInventory": [
+    "obj_score_report",
+    "obj_stamp_keys",
+    "obj_biscuit_tin"
+  ],
+  "sceneObjects": [
+    "obj_change_key",
+    "obj_sock_basket",
+    "obj_deed_bag"
+  ],
+  "quest": {
+    "statement": "A jammed coin box has closed one machine at the launderette, and the landlady will not open it without her count being settled first. Everyone on the soi wants the box opened before the morning wash; the count comes due when the water does.",
+    "stages": [
+      {
+        "id": "lvl_052_a",
+        "objective": "Settle the doubt about the box by filing a second pair of eyes where the missing key sits",
+        "item": "obj_score_report",
+        "target": "ctn_052_a",
+        "gateTurns": false,
+        "clues": [
+          "What I really need is the laminated score slip, the one that's three points short in red and has been kept in a breast pocket since the second failure.",
+          "Put it on the lost-and-found shelf — the wire one, three baskets deep, where buttons and receipts and a child's hairclip all wait to be claimed."
+        ],
+        "actions": {
+          "give": "Set the laminated score report upright on the lost-and-found shelf, beside the basket of single socks.",
+          "keep": "Keep the laminated score report in your breast pocket; it weighs nothing and settles nothing here.",
+          "work": "Turn the score report over in your hands and check the red figure against its line."
+        },
+        "speaker": "char_ko_naing",
+        "line": "You set the laminated score report upright on the lost-and-found shelf, red figure facing the aisle. Ko Naing looks at it and looks at the jambed box, then takes the brass key off the hook beside the shelf and presses it into your palm. The fob is worn blank, and the key fits the box he was not allowed to open.",
+        "bubble": "The box opens only for me and the owner.",
+        "afterLine": "The laminated score report stands on the shelf where the shelf's keeper can see it, and the brass key is out of its hook.",
+        "world": {
+          "addToLek": [
+            "obj_change_key"
+          ],
+          "setObjectDesc": {
+            "obj_change_key": "A brass key on a plastic fob, the fob worn blank, the key fitting the change machine's coin box that the owner opens at closing. Tonight it is in Lek's hands, passed over in plain sight."
+          }
+        }
+      },
+      {
+        "id": "lvl_052_b",
+        "objective": "Get the landlady to open the coin box and agree the count",
+        "item": "obj_change_key",
+        "target": "char_mae_tim",
+        "gateTurns": false,
+        "clues": [
+          "Honestly, I need the brass key on the plastic fob, the one that fits the coin box on the change machine — the fob's worn blank.",
+          "Bring it to me — I'm the one who opens that coin box at closing, and I'll count the coins with you before I agree to anything."
+        ],
+        "actions": {
+          "give": "Walk the brass key to Mae Tim at the change machine and put it in her hand.",
+          "keep": "Hold the brass key yourself and let the box stay jammed till the count comes due.",
+          "work": "Try the brass key in the coin box door; it turns, and the coins spill into your hands before she has counted them."
+        },
+        "speaker": "char_mae_tim",
+        "line": "You hold out the brass key, and Mae Tim takes it without looking up from her stacks of ten. She fits it to the coin box, turns it, and the door drops open with the night's coins already in the tray. She counts them into tens, writes the total on the back of a damp receipt, and clips it to her ring, satisfied.",
+        "bubble": "Coins that stop moving owe nothing. These are still moving.",
+        "afterLine": "The coin box is open and the count is entered on her ring; the key now hangs with the others.",
+        "world": {
+          "removeFromLek": [
+            "obj_change_key"
+          ],
+          "giveCharObject": {
+            "char_mae_tim": "obj_change_key"
+          },
+          "setObjectDesc": {
+            "obj_change_key": "A brass key on a plastic fob, the fob worn blank, the key fitting the change machine's coin box that the owner opens at closing. Tonight Mae Tim holds it."
+          }
+        }
+      },
+      {
+        "id": "lvl_052_c",
+        "objective": "Make the counted coins answer for what the machine and the shelf have been holding",
+        "item": "obj_biscuit_tin",
+        "target": "ctn_052_a",
+        "gateTurns": false,
+        "clues": [
+          "Look, I need the square biscuit tin with the dented lid, the one holding three vendors' books, each page ruled by a different hand.",
+          "It belongs on the lost-and-found shelf — the wire rack three baskets deep, where the buttons and receipts and a child's hairclip sit."
+        ],
+        "actions": {
+          "give": "Lay the biscuit tin of ledgers open on the lost-and-found shelf, beside the single socks.",
+          "keep": "Keep the biscuit tin under the counter and let the shelf keep only socks.",
+          "work": "Open the biscuit tin and read the ledgers aloud from the top of the shelf."
+        },
+        "speaker": "char_ko_naing",
+        "line": "You set the biscuit tin on the lost-and-found shelf and lift the dented lid. Three ledgers, three hands, and Ko Naing reads the figures off in his weighman's voice while Mae Tim follows with her pencil, checking each line against her count. When the last figure is read, she marks the final sum in the margin and closes the tin.",
+        "bubble": "Paper says what the mouth won't count.",
+        "afterLine": "The ledgers' sums now stand on the shelf, entered in Mae Tim's hand beside her own count.",
+        "world": {
+          "addToLek": [
+            "obj_deed_bag"
+          ],
+          "setObjectDesc": {
+            "obj_deed_bag": "A rice bag folded twice and tied with string, the deed inside soft at the creases from being carried to the camp and back. It came to Lek's hands tonight, earned on the night's last thread."
+          }
+        }
+      }
+    ]
+  },
+  "frcGoal": {
+    "who": "char_ko_naing",
+    "objective": "Get the jammed box weighed and opened so the launderette keeps running",
+    "needsStages": [
+      "lvl_052_a",
+      "lvl_052_b"
+    ],
+    "turn": "frc_turn_14",
+    "rewardObject": "obj_share_envelope",
+    "line": "I don't care whose key it is. The box has weighed on this floor since Tuesday, and a box that stays shut is a box nobody can use. If the landlady wants her count first, then let her count the coins honest and open it. I'll carry the key to her myself if that's what it takes, because weight that stays still on one machine is the worst kind of weight there is.",
+    "rewardBubble": "A box that opens is lighter than one that doesn't."
+  },
+  "objects": {
+    "obj_change_key": {
+      "name": "the change-machine key",
+      "description": "A brass key on a plastic fob, the fob worn blank, the key fitting the change machine's coin box that the owner opens at closing.",
+      "picture": "/img/obj_change_key.jpg"
+    },
+    "obj_laundry_basket": {
+      "name": "the laundry basket",
+      "description": "A red plastic basket with one handle cracked and taped, holding one good shirt, one work shirt, and a folded slip of paper on top.",
+      "picture": "/img/obj_laundry_basket.jpg"
+    },
+    "obj_vest_orange": {
+      "name": "the orange queue vest",
+      "description": "Orange safety vest with a torn shoulder seam, worn over the one good shirt, washed on Sundays in the first slot.",
+      "picture": "/img/obj_vest_orange.jpg"
+    },
+    "obj_deed_bag": {
+      "name": "the deed in the rice bag",
+      "description": "A rice bag folded twice and tied with string, the deed inside soft at the creases from being carried to the camp and back.",
+      "picture": "/img/obj_deed_bag.jpg"
+    },
+    "obj_chalk_board": {
+      "name": "the queue board",
+      "description": "A small chalkboard propped by the change machine, the queue numbers written in a child's hand and half-erased by a sleeve.",
+      "picture": "/img/obj_chalk_board.jpg"
+    },
+    "obj_letter_washed": {
+      "name": "the washed letter",
+      "description": "Letter run through a machine, address blurred to a grey ghost, stamp still legible.",
+      "picture": "/img/obj_letter_washed.jpg"
+    },
+    "obj_word_notebook": {
+      "name": "the word notebook",
+      "description": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank.",
+      "picture": "/img/obj_word_notebook.jpg"
+    },
+    "obj_sock_basket": {
+      "name": "the basket of single socks",
+      "description": "A plastic basket on the lost-and-found shelf, full of socks whose partners never came back. Mae Tim keeps meaning to match them; the soi keeps adding to them.",
+      "picture": "/img/obj_sock_basket.jpg",
+      "penalty": true,
+      "penaltyLine": "The basket of single socks is with {holder} tonight, and working around it runs 1 point harder while it sits there — never impossible. {frc} shifts it around on their turns, and everyone steps around the missing pairs without looking down."
+    },
+    "obj_share_envelope": {
+      "name": "the circle envelope",
+      "description": "Brown paper envelope with the share circle's payout inside, counted twice, short by one member's share, kept under Mae Tim's counter.",
+      "picture": "/img/obj_share_envelope.jpg"
+    },
+    "obj_coin_stack": {
+      "name": "the stack of ten-baht coins",
+      "description": "Ten coins stacked on the bench, counted into two piles, one for the copy and one for the reading.",
+      "picture": "/img/obj_coin_stack.jpg"
+    },
+    "obj_bus_ticket": {
+      "name": "the bus ticket stub",
+      "description": "A folded bus ticket stub to Ko Naing's home province, kept soft from handling. The date on it has been postponed twice.",
+      "picture": "/img/obj_bus_ticket.jpg"
+    },
+    "obj_score_report": {
+      "name": "the laminated score report",
+      "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+      "picture": "/img/obj_score_report.jpg"
+    },
+    "obj_stamp_keys": {
+      "name": "the stamp-drawer keys",
+      "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+      "picture": "/img/obj_stamp_keys.jpg"
+    },
+    "obj_biscuit_tin": {
+      "name": "the biscuit tin of ledgers",
+      "description": "A square biscuit tin with a dented lid and three vendors' books inside, each page ruled by a different hand, the tin's corners soft with handling.",
+      "picture": "/img/obj_biscuit_tin.jpg"
+    }
+  },
+  "containers": [
+    {
+      "id": "ctn_052_a",
+      "name": "the lost-and-found shelf",
+      "description": "A wire shelf three baskets deep — everything the machines and the customers gave back: buttons, receipts, a child's hairclip.",
+      "objectIds": [
+        "obj_change_key",
+        "obj_sock_basket",
+        "obj_deed_bag"
+      ],
+      "picture": "/img/ctn_lost_found.jpg"
+    }
+  ],
+  "misfit": "char_mae_tim",
+  "readings": {
+    "objectId": "obj_change_key",
+    "lek": "A key like this gets kept in a drawer or hung where its owner can point to it. You lay it in her hand and it opens what she says it opens; a thing that opens gets used, and a thing that gets used gets filed.",
+    "frc": "Weight is the only word that doesn't flatter you. A brass key has honest heft in the palm, and so does a basket of socks that sit still; paper is the one that weighs nothing when it lies.",
+    "frcWho": "char_ko_naing"
+  },
+  "charInventory": {
+    "char_ko_naing": [
+      "obj_share_envelope",
+      "obj_coin_stack",
+      "obj_bus_ticket"
+    ],
+    "char_mae_tim": [
+      "obj_letter_washed",
+      "obj_laundry_basket",
+      "obj_chalk_board"
+    ]
+  }
+}
