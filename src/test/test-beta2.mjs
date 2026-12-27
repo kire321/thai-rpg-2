@@ -436,8 +436,9 @@ function makeState(overrides = {}) {
   assert(['container', 'character'].includes(ch.sceneKind) && ch.sceneName.length > 3, 'choices sceneName resolves scene holder name');
   const bd = ch.breakdown;
   assert(!('keepsake' in bd), 'keepsake bonus removed from beta-2 breakdown');
-  assert(bd.powerUp + bd.container + bd.phase === bd.median, 'breakdown sums to the median modifier');
-  assert(bd.powerUp === 0 && [0, -1].includes(bd.container) && [0, -1].includes(bd.phase), 'each factor in its spec range');
+  assert(!('powerUp' in bd), 'powerUp removed from median-modifier breakdown');
+  assert(bd.container + bd.phase === bd.median, 'breakdown sums container + phase to the median modifier');
+  assert([0, -1].includes(bd.container) && [0, -1].includes(bd.phase), 'each factor in its spec range');
   assert(bd.median >= -2 && bd.median <= 0, 'median modifier between -2 and 0 in beta 2');
 }
 

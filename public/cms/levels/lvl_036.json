@@ -113,7 +113,7 @@
       "speaker": "char_kwang",
       "stage_directions": [
         "Kwang raises a hand at the soi entrance, phone in the other, and unzips the look-book for the driver to look at.",
-        "He points at the soi sign, then the corner, and folds the page over his thumb."
+        "She points at the soi sign, then the corner, and folds the page over her thumb."
       ],
       "dialogue": "Motorbike taxi — Parkland Lite by the temple corner, do you know it? Page in the look-book says the drop is the lobby; I've got a bag of prints and no idea which floor they're for yet.",
       "uses": "obj_brand_board",
@@ -128,7 +128,7 @@
       "speaker": "char_kwang",
       "stage_directions": [
         "Kwang lowers the funeral gimbal to the ground beside the lobby plant and wipes dust off the paddle with her sleeve.",
-        "He holds his phone out, screen forward, showing the missed calls and a warning he cannot finish."
+        "She holds her phone out, screen forward, showing the missed calls and a warning she cannot finish."
       ],
       "dialogue": "The neighbour's complaint went from the stairwell to a phone call by eleven — and then that call turned into a warning about somebody's relationship. I heard it all through my own line; the signal here drops by the lift.",
       "uses": "obj_gimbal",
@@ -143,7 +143,7 @@
       "speaker": "char_kwang",
       "stage_directions": [
         "Kwang slides the call sheet under her arm and steadies the directory against the cart's corner, pushing its base square with her shoe.",
-        "He holds the door flap open with the directory while pointing at the som tam menu."
+        "She holds the door flap open with the directory while pointing at the som tam menu."
       ],
       "dialogue": "Som tam and sticky rice — and keep the paper off your fingers, the call sheet's on top. That directory's been riding the air currents in this lobby all day; I keep setting it back by the change machine and it travels.",
       "uses": "obj_call_sheet",

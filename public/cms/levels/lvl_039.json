@@ -51,7 +51,7 @@
       "tag": "tag_somtam_order",
       "speaker": "char_note",
       "stage_directions": [
-        "Note taps the incense packet flat on the counter to straighten the sticks, then nudges the jammed stapler aside. qem"
+        "Note taps the incense packet flat on the counter to straighten the sticks, then nudges the jammed stapler aside."
       ],
       "dialogue": "Som tam, sticky rice, and — give me the stapler-free version, I've got a bent staple stuck in this thing and it's eating my order of nerves.",
       "uses": "obj_incense_pack",
@@ -65,7 +65,7 @@
       "tag": "tag_wat_merit",
       "speaker": "char_note",
       "stage_directions": [
-        "Note holds the microSD card between two fingers, tilting it toward the monk like a question he can't phrase. qem"
+        "Note holds the microSD card between two fingers, tilting it toward the monk like a question he can't phrase."
       ],
       "dialogue": "Every sound file I keep, I keep for other people. This card has my own voice on it and I've never played it back once — is that merit or is that just storage?",
       "uses": "obj_memory_card",
@@ -79,7 +79,7 @@
       "tag": "tag_lost_soi_v2",
       "speaker": "char_note",
       "stage_directions": [
-        "Note sets the braided charging cable down and lifts the jammed stapler by its rusted jaw, shifting it off the receipt edge. qem"
+        "Note sets the braided charging cable down and lifts the jammed stapler by its rusted jaw, shifting it off the receipt edge."
       ],
       "dialogue": "Wrong soi, right advert — yes, I'm lost. I'll take the copy shop, but only if the bus fare isn't more than the stapler's worth.",
       "uses": "obj_usb_cable",
@@ -93,7 +93,7 @@
       "tag": "tag_somtam_order_v2",
       "speaker": "char_note",
       "stage_directions": [
-        "Note loops the braided charging cable around his wrist and leans his elbow near the out-tray, keeping the stapler clear while he talks. qem"
+        "Note loops the braided charging cable around his wrist and leans his elbow near the out-tray, keeping the stapler clear while he talks."
       ],
       "dialogue": "Not too spicy on my account — the photo, though, I'll take it. Hold still, the light off that tray is better than the light at my desk.",
       "uses": "obj_usb_cable",
@@ -107,7 +107,7 @@
       "tag": "tag_clinic_injury_v2",
       "speaker": "char_note",
       "stage_directions": [
-        "Note slides the microSD card across toward the chair where Kwang sits, leaving it flat and visible. qem"
+        "Note slides the microSD card across toward the chair where Kwang sits, leaving it flat and visible."
       ],
       "dialogue": "The pen's gone, the dream's the usual, and the card's here if you want the file tonight — I don't ask what the dream was, I just ask if it left you tired.",
       "uses": "obj_memory_card",
@@ -121,7 +121,7 @@
       "tag": "tag_win_rank_v2",
       "speaker": "char_note",
       "stage_directions": [
-        "Note wraps the braided charging cable neat, resting it on the counter while Lek counts, pointing with his chin. qem"
+        "Note wraps the braided charging cable neat, resting it on the counter while Lek counts, pointing with his chin."
       ],
       "dialogue": "Lek, I'll take the numbers down if you read them slow — and don't use the stapler, the stapler's in a mood, it's been one stuck staple all week.",
       "uses": "obj_usb_cable",
@@ -135,7 +135,7 @@
       "tag": "tag_relationship_drama",
       "speaker": "char_note",
       "stage_directions": [
-        "Note lays the incense packet on the counter and, with his other hand, slides the jammed stapler clear toward the out-tray's corner. qem"
+        "Note lays the incense packet on the counter and, with his other hand, slides the jammed stapler clear toward the out-tray's corner."
       ],
       "dialogue": "I know how a breakup sounds on a phone line. It sounds like someone hanging up but still talking. Leave the file with me, it goes in the tray; leave the stapler out of it.",
       "uses": "obj_incense_pack",

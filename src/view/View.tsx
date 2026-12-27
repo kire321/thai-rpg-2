@@ -1152,15 +1152,15 @@ const B2Scene: React.FC<{
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{move.footer.name}</p>
             <div className="flex flex-wrap gap-1 mt-1.5">
-              {move.footer.objects.length === 0 && !(move.footer.powerUps && move.footer.powerUps.length) && <span className="text-[10px] italic text-slate-400">pockets empty</span>}
+              {move.footer.objects.length === 0 && !(Array.isArray(move.footer.powerUps) && move.footer.powerUps.some((x: any) => x.count > 0)) && <span className="text-[10px] italic text-slate-400">pockets empty</span>}
               {move.footer.objects.map((o: any) => (
                 <B2Badge key={o.id} o={o} selectable selected={move.selectedItem === o.id} disabled={!!disabled}
                   highlighted={hlIds.includes(o.id)}
                   onTap={() => getHandler('onSelectInventoryCard')(o.id)}
                   onInspect={() => getHandler('onLevelExpandCard')(o.id)} />
               ))}
-              {/* Beta 3: power-ups shown in Lek's inventory, grayed out and non-selectable. */}
-              {Array.isArray(move.footer.powerUps) && move.footer.powerUps.map((pu: any) => (
+              {/* Beta 3: owned power-ups shown in Lek's inventory, grayed out and non-selectable. */}
+              {Array.isArray(move.footer.powerUps) && move.footer.powerUps.filter((pu: any) => (pu.count || 0) > 0).map((pu: any) => (
                 <span
                   key={pu.id}
                   data-testid={`inventory-powerup-${pu.id}`}
@@ -1185,8 +1185,7 @@ const B2Scene: React.FC<{
 
 // The beta-2 stance drawer: slides from the right when a pair is selected.
 // Tapping outside (or the system back button) deselects and closes.
-// USER SPEC 2026-12-15: the median-modifier anatomy. Two columns (value left,
-// label right), four rows: keepsake bonus, container penalty, phase penalty,
+// Median-modifier anatomy: two factor rows (container penalty, phase penalty)
 // and the median modifier at the bottom. Positive = green circle with an
 // explicit +, negative = red circle with an explicit −.
 const B2BreakdownChip: React.FC<{ value: number }> = ({ value }) => {
@@ -1197,14 +1196,13 @@ const B2BreakdownChip: React.FC<{ value: number }> = ({ value }) => {
 
 const B2ModifierTable: React.FC<{ breakdown: any }> = ({ breakdown }) => {
   const rows = [
-    { label: 'power-up bonus', value: breakdown.powerUp || 0 },
     { label: 'container penalty', value: breakdown.container },
     { label: 'phase penalty', value: breakdown.phase },
   ];
   return (
-    <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700">
+    <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700" data-testid="median-modifier-table">
       {rows.map((r) => (
-        <div key={r.label} className="flex items-center gap-2 py-1">
+        <div key={r.label} data-testid={`modifier-row-${r.label.startsWith('container') ? 'container' : 'phase'}`} className="flex items-center gap-2 py-1">
           <span className="w-7 flex justify-end shrink-0"><B2BreakdownChip value={r.value} /></span>
           <span className="text-xs text-slate-500 dark:text-slate-400">{r.label}</span>
         </div>
@@ -1213,9 +1211,6 @@ const B2ModifierTable: React.FC<{ breakdown: any }> = ({ breakdown }) => {
         <span className="w-7 flex justify-end shrink-0"><B2BreakdownChip value={breakdown.median} /></span>
         <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">median modifier</span>
       </div>
-      {breakdown.beta3 && (
-        <p className="text-[10px] text-slate-400 mt-1 leading-snug">A power-up adds +1 chance to its stance alone — it is not part of the median modifier.</p>
-      )}
     </div>
   );
 };
@@ -1579,7 +1574,7 @@ const ViewInner: React.FC<ViewProps> = (props) => {
       <Header showGearIcon={showGearIcon} showNextScenario={currentView === 'episode'}
         doneCount={doneCount} dueCount={dueCount} newCount={newCount}
         leftCount={leftCount} episodesUnplayed={episodesUnplayed} dateshift={dateshift} showDateshift={showDateshift}
-        turnIndicator={props.level && props.level.whoseTurn ? (props.level.whoseTurn === 'frc' ? `${props.level.frcName || 'FRC'}'s move` : "Lek's move") : null}
+        turnIndicator={props.level && props.level.whoseTurn ? (props.level.whoseTurn === 'frc' ? (props.level.frcName ? `${props.level.frcName}'s move` : 'Their move') : "Lek's move") : null}
         onTapGear={getHandler('onTapGear')} onTapNextScenario={getHandler('onTapNextScenario')}
         onTapHome={currentView === 'level' ? getHandler('onLevelHome') : null} />
 

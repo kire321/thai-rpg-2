@@ -504,7 +504,7 @@
     "obj_stamp_keys"
   ],
   "quest": {
-    "statement": "A fresh printout is stuck at the shop because Khun Sanga won't send anything out unproofed, and an unbound stack is one order held up at the counter. The FRC wants proof of what's on the paper before the counter closes tonight, and the road to it has been hard to keep clear.",
+    "statement": "A fresh printout is stuck at the shop because Khun Sanga won't send anything out unproofed, and an unbound stack is one order held up at the counter. The Note wants proof of what's on the paper before the counter closes tonight, and the road to it has been hard to keep clear.",
     "stages": [
       {
         "id": "lvl_061_a",

@@ -360,7 +360,8 @@ const footerPu = await page.evaluate(() => {
     text: el.textContent, ariaDisabled: el.getAttribute('aria-disabled'), opacity: parseFloat(getComputedStyle(el).opacity),
   }));
 });
-check('Beta 3 Lek inventory shows 3 grayed-out power-ups', footerPu.length === 3 && footerPu.every((x) => x.ariaDisabled === 'true' && x.opacity < 1), JSON.stringify(footerPu));
+check('Beta 3 Lek inventory shows ONLY owned grayed-out power-ups (2 owned, 0-count hidden)',
+  footerPu.length === 2 && footerPu.every((x) => x.ariaDisabled === 'true' && x.opacity < 1) && !(await page.$('[data-testid="inventory-powerup-powerup_amulet"]')), JSON.stringify(footerPu));
 
 await page.click('[data-testid="inventory-powerup-powerup_candy_bar"]');
 await page.waitForTimeout(400);
@@ -380,12 +381,16 @@ const b3Drawer = await page.evaluate(() => ({
   diffBadges: document.querySelectorAll('[title="difficulty — lower is easier"]').length,
   pu0: (document.querySelector('[data-testid="powerup-effect-0"]') || {}).textContent,
   drawerNote: document.body.innerText.includes('not part of the median modifier'),
+  hasPowerRow: !!document.querySelector('[data-testid="modifier-row-power"]'),
+  hasContainerRow: !!document.querySelector('[data-testid="modifier-row-container"]'),
+  hasPhaseRow: !!document.querySelector('[data-testid="modifier-row-phase"]'),
 }));
 check('Beta 3 choice badges show chances (not difficulty)',
   b3Drawer.chances.every((v) => /^\d+$/.test(v)) && b3Drawer.diffBadges === 0, JSON.stringify(b3Drawer));
 check('Beta 3 power-up button shows positive +1 chance and boosted value',
   typeof b3Drawer.pu0 === 'string' && b3Drawer.pu0.startsWith('+1 chance (') && !b3Drawer.pu0.includes('diff'), b3Drawer.pu0);
-check('Beta 3 modifier table notes power bonus is outside median', b3Drawer.drawerNote);
+check('Beta 3 modifier table has ONLY container + phase rows and NO explanatory note',
+  !b3Drawer.drawerNote && !b3Drawer.hasPowerRow && b3Drawer.hasContainerRow && b3Drawer.hasPhaseRow, JSON.stringify(b3Drawer));
 
 // Close drawer via scrim click, Home, enter Beta 2 (firewall: 3 -> 2).
 await page.evaluate(() => {
@@ -426,6 +431,45 @@ const b2DiffText = await page.evaluate(() => document.body.innerText);
 check('Beta 2 drawer still shows −1 diff power-up label', b2DiffText.includes('−1 diff'));
 check('Beta 2 drawer still shows difficulty badges', (await page.$('[title="difficulty — lower is easier"]')) !== null);
 
+// ---- LAYER 8: b3v4 Content Browser current-level tab, action labels, no FRC acronym ----
+console.log('LAYER 8: Content Browser current-level tab and dynamic-order labels');
+// Close the open choice drawer via its scrim, then open settings -> Browse content.
+await page.evaluate(() => {
+  const scrim = document.querySelector('.fixed.inset-0.z-50 > div');
+  if (scrim) scrim.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+});
+await page.waitForTimeout(400);
+await page.click('button[aria-label="Open settings"]');
+await page.waitForTimeout(400);
+await page.click('button:has-text("Browse content")');
+await page.waitForTimeout(600);
+const cbInLevel = await page.evaluate(() => ({
+  tabCount: document.querySelectorAll('[data-testid="content-tab-current"]').length,
+  detailVisible: !!document.querySelector('[data-testid="content-current-level"]'),
+  bodyText: (document.querySelector('[data-testid="content-current-level"]') || {}).innerText || '',
+  browserText: document.body.innerText,
+}));
+check('in-level content browser shows Current level tab selected by default', cbInLevel.tabCount === 1 && cbInLevel.detailVisible, JSON.stringify({ tabCount: cbInLevel.tabCount, detailVisible: cbInLevel.detailVisible }));
+check('script entries labeled as script slots, not Turn 1/Turn 2 order', cbInLevel.bodyText.includes('script slot') && !/\bTurn \d+\b/.test(cbInLevel.bodyText));
+check('content browser shows no FRC acronym chip/label', !/\bFRC\b/.test(cbInLevel.browserText), cbInLevel.browserText.match(/.{0,30}\bFRC\b.{0,30}/g) || '');
+await page.click('[data-testid="content-tab-Levels"]');
+await page.waitForTimeout(250);
+await page.click('[data-testid="content-tab-current"]');
+await page.waitForTimeout(250);
+check('switching away and back to Current level tab restores current level detail', !!(await page.$('[data-testid="content-current-level"]')));
+
+// Leave to Home while browser is open via state-driven seedAndReload (clean welcome).
+await seedAndReload({
+  pageIndex: 0, isSettingsOpen: false, showContentBrowser: false, currentView: 'welcome', betaVersion: 2,
+  dateshift: 0, toast: null, lekPowerUps: { give: 0, keep: 0, work: 0 },
+}, BASE + '/');
+await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
+await page.waitForSelector('button:has-text("Beta 3")', { timeout: 30000 });
+await page.click('button[aria-label="Open settings"]');
+await page.waitForTimeout(300);
+await page.click('button:has-text("Browse content")');
+await page.waitForTimeout(500);
+check('home screen content browser has NO Current level tab', (await page.$$('[data-testid="content-tab-current"]')).length === 0);
 
 check('zero uncaught page errors', pageErrors.length === 0, pageErrors.slice(0, 2).join(' | '));
 await browser.close();

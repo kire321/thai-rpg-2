@@ -177,8 +177,7 @@ function syncLekLoc(s, loc) {
           const bdNoPu = beta2ActionInfo({ ...sB3, lekPowerUps: { give: 0, keep: 0, work: 0 } }, holder, st.item).breakdown;
           assert(bd3.median === bdNoPu.median, 'median modifier unchanged by held power-ups');
           assert(bd3.median === bd3.container + bd3.phase, 'median modifier sums container + phase only (power excluded)');
-          assert(bd3.powerUp + bd3.container + bd3.phase === bd3.median, 'powerUp(0) + container + phase = median');
-          assert(bd3.beta3 === true, 'Beta 3 breakdown marked beta3');
+          assert(!('powerUp' in bd3) && !('beta3' in bd3), 'breakdown carries only container, phase, median');
 
           // Probability invariance: identical outcome across Beta 2 and Beta 3 for every draw.
           for (const draw of [-2, -0.5, 0, 0.5, 2]) {
@@ -286,9 +285,9 @@ function syncLekLoc(s, loc) {
   s3 = apply(s3, { lvlPhase: 'playerMove' });
   const p3 = getProps(s3, env).level;
   const fp = p3.move.footer.powerUps;
-  assert(Array.isArray(fp) && fp.length === 3, 'Beta 3 footer inventory carries all 3 power-up entries');
+  assert(Array.isArray(fp) && fp.length === 2, 'Beta 3 footer inventory lists ONLY power-ups Lek owns (2 of 3 here)');
   assert(fp.find((x) => x.id === 'powerup_candy_bar').name === '2x candy bar' && fp.find((x) => x.id === 'powerup_candy_bar').count === 2, 'stacked count label in footer');
-  assert(fp.find((x) => x.id === 'powerup_energy_drink').count === 0, 'zero-count power-up still listed (grayed out) in footer');
+  assert(!fp.some((x) => x.id === 'powerup_energy_drink' || x.count === 0), 'zero-count power-up is NOT listed in footer');
   assert(p3.move.footer.objects.every((o) => !o.isPowerUp && !String(o.id).startsWith('powerup_')), 'selectable footer objects exclude power-ups');
   assert(p3.move.footer.objectIds.every((id) => !String(id).startsWith('powerup_')), 'footer objectIds exclude power-ups');
   // Real inventory objects stay selectable alongside grayed-out power-ups.

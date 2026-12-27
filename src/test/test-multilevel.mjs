@@ -5,7 +5,7 @@
 // frame exposes character items. Synthetic minimal universe; no bundled
 // content required.
 
-import { getProps, Handlers, generateCards, chooseLevelTurn, countDueCardsInEpisode, episodeTags, turnTagUrgency } from '../controller/controller.js';
+import { getProps, Handlers, generateCards, chooseLevelTurn, countDueCardsInEpisode, episodeTags, turnTagUrgency, pickDirectDueCardForTag } from '../controller/controller.js';
 
 let passed = 0, failed = 0;
 const ok = (name, cond) => { if (cond) { passed++; } else { failed++; console.log('FAIL:', name); } };
@@ -113,25 +113,25 @@ ok('urgency: tag_b (due) > tag_c (none)', turnTagUrgency(st, env, 'tag_b') > tur
 const pick = chooseLevelTurn({ ...st, lvlTurnIndex: 0 }, env);
 ok('turn choice picks the again-tag turn', pick.turn && pick.turn.tag === 'tag_d');
 
-// 3. turn cycling: every turn presents once per cycle even when one tag stays hot
+// 3. due-first selection: a hot tag stays eligible (repeats allowed) until its due vocab is cleared
 {
-  // tag_b keeps a due card forever; a free choice must still rotate through
-  // the whole script instead of repeating the hot turn.
   const hot = mkState({
     currentEpisodeId: 'lvl_b',
     cardStats: {
-      'card-v4-eng-thai': { repetitions: 2, interval: 10, ef: 2.4, lastReviewed: DAY - 10, failedToday: false }, // due in tag_d, never rated here
+      'card-v4-eng-thai': { repetitions: 2, interval: 10, ef: 2.4, lastReviewed: DAY - 10, failedToday: false }, // due in tag_d
     },
   });
   const seen = [];
   let s = { ...hot, lvlTurnIndex: 0, lvlTurnsUsed: [] };
   for (let i = 0; i < 2; i++) {
     const p = chooseLevelTurn(s, env);
-    seen.push(p.turn.id);
+    seen.push(p.turn);
     s = { ...s, lvlTurnIndex: p.nextIndex, lvlTurnsUsed: [...(s.lvlTurnsUsed || []), p.turn.id] };
   }
-  ok('cycle: two picks are distinct turns', seen[0] !== seen[1]);
-  ok('cycle: the hot turn is not simply repeated', new Set(seen).size === seen.length);
+  ok('due-first: chooser repeats the hot due action rather than abandoning its tag', seen[0].tag === 'tag_d' && seen[1].tag === 'tag_d');
+  // Once the due card is rated (not due anymore), the hot tag is no longer forced.
+  const cleared = { ...s, cardStats: { ...s.cardStats, 'card-v4-eng-thai': { repetitions: 3, interval: 4, ef: 2.4, lastReviewed: DAY, failedToday: false } } };
+  ok('due-first: cleared due card releases direct-due lock on that tag', pickDirectDueCardForTag(cleared, env, 'tag_d') === null);
 }
 
 // 4. episode coverage counted from level turns

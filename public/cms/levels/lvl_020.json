@@ -243,7 +243,7 @@
       "speaker": "char_bank",
       "stage_directions": [
         "He comes off the bike, drinks the tea stall's glass dry, and sets it on the shelf, stacking his errands into one order in his head.",
-        "She nudges the humming cord further from the shelf to give the one socket to the glass's spot and the bad kettle together."
+        "He nudges the humming cord further from the shelf to give the one socket to the glass's spot and the bad kettle together."
       ],
       "dialogue": "A bag for the aunt, a signature from the copy shop, a parcel for the clinic, and every one of them is along the same road. Shelf's a mess; I'll work this whole row in one pass.",
       "uses": "obj_tea_glass",
@@ -257,8 +257,8 @@
       "tag": "tag_shop_watch",
       "speaker": "char_bank",
       "stage_directions": [
-        "She swings the phone into the mount and calls across the soi to Ko Naing, asking him to hold the stall.",
-        "She lifts the washed letter from the shelf edge and sets it upright on the mount's ledge so it can dry while the stall is watched."
+        "He swings the phone into the mount and calls across the soi to Ko Naing, asking him to hold the stall.",
+        "He lifts the washed letter from the shelf edge and sets it upright on the mount's ledge so it can dry while the stall is watched."
       ],
       "dialogue": "Ko Naing, can you watch the stall a few minutes? The letter I pulled off the shelf is wet from the rain; I'm leaving it here in the air while I run.",
       "uses": "obj_phone_mount",
@@ -300,7 +300,7 @@
       "tag": "tag_last_rai_party",
       "speaker": "char_bank",
       "stage_directions": [
-        "Bank unclips the phone mount from the handlebar to pass it around the circle, keeping her voice low over the singing cord."
+        "Bank unclips the phone mount from the handlebar to pass it around the circle, keeping his voice low over the singing cord."
       ],
       "dialogue": "Tonight we eat at the camp, not the soi, because that cord behind the wall hums so loud the whole row hears it. Bring one hot dish each and let the man leave with his name said out loud.",
       "uses": "obj_phone_mount",
@@ -328,7 +328,7 @@
       "tag": "tag_relationship_drama_v2",
       "speaker": "char_bank",
       "stage_directions": [
-        "Bank holds the braided charging cable out toward Lek's desk, the frayed cuff dangling, keeping her voice down so the stall can't hear."
+        "Bank holds the braided charging cable out toward Lek's desk, the frayed cuff dangling, keeping his voice down so the stall can't hear."
       ],
       "dialogue": "Whatever she tells you, do not let her say it was my fault — you were there when the match went out and the kettle sang. Ask her to read the message back before she does anything.",
       "uses": "obj_usb_cable",
@@ -356,7 +356,7 @@
       "tag": "tag_market_plan_v2",
       "speaker": "char_bank",
       "stage_directions": [
-        "Bank pulls the green jacket collar up and taps the market tag on the shelving with one knuckle, tilting her head at the hum."
+        "Bank pulls the green jacket collar up and taps the market tag on the shelving with one knuckle, tilting his head at the hum."
       ],
       "dialogue": "The plan holds if the dog stays tied where he is and that cord stays right where it is. Six o'clock, our gap, and mind the kitten under the tarp — she's taken to the shelf and won't move for me.",
       "uses": "obj_green_jacket",
@@ -370,7 +370,7 @@
       "tag": "tag_copy_shop_counter_v2",
       "speaker": "char_bank",
       "stage_directions": [
-        "Bank sets the tea-stall glass down on the counter's edge, watching her own reflection in the glass worry at the cord's noise."
+        "Bank sets the tea-stall glass down on the counter's edge, watching his own reflection in the glass worry at the cord's noise."
       ],
       "dialogue": "That complaint — no, it's my staircase that hums, the man next door won't stop about it. I'll move the cord and lose nothing. What were the numbers for this draw, and did he really win?",
       "uses": "obj_tea_glass",
@@ -610,7 +610,7 @@
     ],
     "turn": "frc_turn_16",
     "rewardObject": "obj_phone_mount",
-    "line": "Bank has sixty rides a night and every one is for someone else. The cord hums, the socket queue moves, and she wants one message to leave this camp before midnight — not a meal, not a parcel, just a word with her name on it. When the message goes, the week will have no hole in it, and the hum will be only weather again.",
+    "line": "Bank has sixty rides a night and every one is for someone else. The cord hums, the socket queue moves, and he wants one message to leave this camp before midnight — not a meal, not a parcel, just a word with his name on it. When the message goes, the week will have no hole in it, and the hum will be only weather again.",
     "rewardBubble": "one message out before midnight"
   },
   "objects": {

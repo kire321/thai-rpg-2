@@ -8,6 +8,7 @@ import { dirname, join } from 'path';
 import {
   getProps, Handlers, generateCards, startLevelState, getContents,
   getItemLocations, getItemLocation, countDueCardsInEpisode, POWER_UP_OBJECTS, beta2ActionInfo,
+  chooseLevelTurn, pickLevelQuizCard, pickDirectDueCardForTag, levelObjects,
 } from '../src/controller/controller.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -53,7 +54,7 @@ console.log('validate-b3v3-content: manifest, episodes, SW cache & art version..
   const m1 = sw.match(/const CACHE_NAME = '([^']+)'/);
   const m2 = sw.match(/const CONTENT_CACHE_NAME = '([^']+)'/);
   assert(m1 && m2 && m1[1] === m2[1], 'sw.js CACHE_NAME === CONTENT_CACHE_NAME');
-  assert(sw.includes('2026-12-26-paksoi-b3v3'), 'sw.js cache bumped to b3v3');
+  assert(sw.includes('2026-12-28-paksoi-b3v4'), 'sw.js cache bumped to b3v4');
   for (const id of ids) assert(sw.includes(`${id}.json`), `${id} precached/referenced in sw.js`);
 }
 
@@ -171,7 +172,11 @@ console.log('validate-b3v3-content: initial single-location, SIG & power-up inva
     s = { ...s, lvlPhase: 'playerMove', lvlInventory: L.lekInventory };
     const p = getProps(s, env).level;
     assert(p.move && p.move.beta2 === true, `${lid} beta-3 move props render`);
-    assert(Array.isArray(p.move.footer.powerUps) && p.move.footer.powerUps.length === 3, `${lid} beta-3 footer shows 3 power-ups`);
+    assert(Array.isArray(p.move.footer.powerUps) && p.move.footer.powerUps.length === 1 && p.move.footer.powerUps.every((x) => x.count > 0), `${lid} beta-3 footer shows ONLY owned power-ups (1 of 3 owned here)`);
+    // Object badges must carry display names, never raw obj_ ids.
+    for (const row of [...p.move.containers, p.move.footer]) {
+      for (const o of row.objects || []) assert(typeof o.name === 'string' && o.name.length > 0 && !/^obj_/.test(o.name) && o.name !== o.id, `${lid} badge ${o.id} has display name "${o.name}"`);
+    }
     // Single location: every rendered badge location matches its row, each item rendered once
     const counts = {};
     for (const row of [...p.move.containers, p.move.footer]) {
@@ -216,6 +221,147 @@ console.log('validate-b3v3-content: countDueCardsInEpisode reference parity...')
     if (got !== ref) mismatches++;
   }
   assert(mismatches === 0, `countDueCardsInEpisode matches reference across all 70 episodes (${mismatches} mismatches)`);
+}
+
+console.log('validate-b3v3-content: b3v4 content hygiene (qem, FRC acronym, Bank/all-cast pronouns, median)...');
+{
+  const SENT_SUBJ_RE = /^(Ko Naing|Je Fah|Mae Tim|Bank|Lek|Note|Kwang)\b(?!,)([^.!?]*)/;
+  const FEM_NAMES = new Set(['Kwang', 'Je Fah', 'Mae Tim']);
+  for (const L of Object.values(levels)) {
+    // 1. No "qem" word and no "FRC" acronym anywhere in level strings.
+    const visit = (v, p) => {
+      if (v && typeof v === 'object') {
+        if (Array.isArray(v)) v.forEach((x, i) => visit(x, `${p}[${i}]`));
+        else for (const [k, x] of Object.entries(v)) visit(x, `${p}.${k}`);
+      } else if (typeof v === 'string') {
+        assert(!/\bqem\b/i.test(v), `${L.id}${p} contains no 'qem'`);
+        assert(!/\bFRC\b/.test(v), `${L.id}${p} contains no literal 'FRC' acronym`);
+      }
+    };
+    visit(L, '');
+    // 2. Speaker-leading stage pronoun matches turn speaker's canonical gender.
+    const GID = { char_bank: 'M', char_lek: 'M', char_note: 'M', char_ko_naing: 'M', char_kwang: 'F', char_je_fah: 'F', char_mae_tim: 'F' };
+    for (const t of L.turns || []) {
+      const sd0 = (t.stage_directions || [])[0] || '';
+      const m = sd0.match(/^(She|He)\b/);
+      if (m) assert((m[1] === 'She' ? 'F' : 'M') === GID[t.speaker], `${L.id} ${t.id} sd[0] subject pronoun matches speaker gender`);
+    }
+    // 3a. Sentence-initial named subject's own/reflexive pronoun matches gender.
+    for (const s of (function* strings(x) { if (typeof x === 'string') yield x; else if (x && typeof x === 'object') for (const v of Object.values(x)) yield* strings(v); })(L)) {
+      for (const sent of s.split(/(?<=[.!?])\s+/)) {
+        const m = sent.match(SENT_SUBJ_RE);
+        if (!m) continue;
+        const g = FEM_NAMES.has(m[1]) ? 'F' : 'M';
+        let rest = m[2];
+        const nxt = rest.search(/\b(Ko Naing|Je Fah|Mae Tim|Bank|Lek|Note|Kwang)\b/);
+        if (nxt >= 0) rest = rest.slice(0, nxt);
+        for (const pm of rest.matchAll(/\b(her own|his own|herself|himself)\b/g)) {
+          const pg = pm[1].startsWith('her') ? 'F' : 'M';
+          assert(pg === g, `${L.id} reflexive/own "${pm[1]}" mismatches sentence subject ${m[1]}: ${sent}`);
+        }
+      }
+    }
+    // 3b. Standard turnResult attention template possessive matches r.speaker.
+    for (const r of Object.values(L.turnResults || {})) {
+      const am = (r.line || '').match(/, and (his|her) attention stays on the job/);
+      if (am && r.speaker) {
+        const femaleSp = ['char_kwang', 'char_je_fah', 'char_mae_tim'].includes(r.speaker);
+        assert((am[1] === 'her') === femaleSp, `${L.id} attention-template possessive matches speaker ${r.speaker}`);
+      }
+    }
+    // 4. Bank's own sentence-initial clauses never take she/her/hers/herself.
+    for (const s of (function* strings(x) { if (typeof x === 'string') yield x; else if (x && typeof x === 'object') for (const v of Object.values(x)) yield* strings(v); })(L)) {
+      for (const sent of s.split(/(?<=[.!?])\s+/)) {
+        const m = sent.match(/^Bank\b(?!,)([^.!?]*)/);
+        if (!m) continue;
+        let rest = m[1];
+        const nxt = rest.search(/\b(Ko Naing|Je Fah|Mae Tim|Bank|Lek|Note|Kwang)\b/);
+        if (nxt >= 0) rest = rest.slice(0, nxt);
+        rest = rest.split(/\s+(?:as|before|when|while)\s+/)[0].split(/,\s+but\s+she\b/)[0];
+        assert(!/\b(she|hers|herself)\b/i.test(rest) && !/\bher own\b/i.test(rest), `${L.id} Bank clause carries no female subject/reflexive pronoun: ${sent}`);
+      }
+    }
+  }
+  // Global object resolution: obj_gimbal resolves by display name everywhere, never raw id.
+  for (const L of Object.values(levels)) {
+    const baseState = {
+      betaVersion: 3, currentView: 'level', currentEpisodeId: L.id, level: manifest, levels,
+      vocabItems, cards: generateCards(vocabItems), tags, characters, places, tagMeta, episodes,
+      cardStats: {}, againQueue: [], lekPowerUps: { give: 0, keep: 2, work: 0 },
+    };
+    const objs = levelObjects({ ...baseState });
+    assert(objs.obj_gimbal && objs.obj_gimbal.name && objs.obj_gimbal.name !== 'obj_gimbal', `${L.id} global obj_gimbal resolves display name`);
+    const info = beta2ActionInfo({ ...baseState, lvlQuestStage: 0 }, L.frc, L.quest.stages[0].item);
+    assert(JSON.stringify(Object.keys(info.breakdown).sort()) === JSON.stringify(['container', 'median', 'phase']), `${L.id} median breakdown has ONLY container, phase, median`);
+    assert(info.breakdown.median === info.breakdown.container + info.breakdown.phase, `${L.id} median = container + phase`);
+  }
+}
+
+console.log('validate-b3v3-content: b3v4 due-first FRC selection across all 70 levels (no Again presses)...');
+{
+  const allCards = generateCards(vocabItems);
+  const env = { time: { getDaysSinceEpoch: () => 20810 }, beta2Rng: () => 0.5 };
+  for (const ep of episodes) {
+    const L = levels[ep.level];
+    // Valve open from global due cards in tags outside this level's own tags so
+    // any non-due action WOULD trigger the valve if picked prematurely.
+    const lvlVids = new Set();
+    for (const t of L.turns) for (const vid of (tags[t.tag] || [])) lvlVids.add(vid);
+    const cardStats = {};
+    let madeDue = 0;
+    for (const c of allCards) {
+      if (!lvlVids.has(c.vocabId) && madeDue < 30) {
+        cardStats[c.id] = { repetitions: 2, interval: 10, ef: 2.5, lastReviewed: 20780 - madeDue, failedToday: false };
+        madeDue++;
+      }
+    }
+    // Seed 4 due cards into one of the level's own tags (multi-card due tag!).
+    const hotTag = L.turns[0].tag;
+    let hotSeeded = 0;
+    for (const c of allCards) {
+      if (tags[hotTag].includes(c.vocabId) && hotSeeded < 4) {
+        cardStats[c.id] = { repetitions: 2, interval: 6, ef: 2.5, lastReviewed: 20800 - hotSeeded, failedToday: false };
+        hotSeeded++;
+      }
+    }
+    let s = {
+      betaVersion: 3, currentView: 'level', currentEpisodeId: ep.id, lvlPhase: 'playerMove',
+      level: manifest, levels, vocabItems, cards: allCards, tags, characters, places, tagMeta, episodes,
+      cardStats, againQueue: [], lastQuizCardIds: [], episodePlays: {}, episodesPlayedToday: [],
+      lekPowerUps: { give: 0, keep: 0, work: 0 }, lekStances: { give: 0, keep: 0, work: 0 }, newCardsPerDay: 10, newCardsRatedToday: 0, newCardsRatedTodayDay: 20810,
+      lvlInventory: L.lekInventory, lvlQuestStage: 0, lvlQuestClues: [], dateshift: 0,
+    };
+    s = { ...s, ...startLevelState(s, ep), lvlPhase: 'playerMove', lvlNarratorQueue: [] };
+    let valveWhileDue = 0, directDueServedWhileAvailable = 0, roundsChecked = 0;
+    for (let r = 0; r < 14; r++) {
+      const anyDirectDue = L.turns.some((t) => pickDirectDueCardForTag(s, env, t.tag));
+      const chosenBefore = chooseLevelTurn(s, env).turn;
+      assert(!anyDirectDue || (chosenBefore && !!pickDirectDueCardForTag(s, env, chosenBefore.tag)), `${ep.level} round ${r} chooseLevelTurn picks a due-serving action when any exists`);
+      let p = Handlers.onLevelWait(s, env);
+      s = { ...s, ...p };
+      if (s.lvlPhase !== 'charTurn') break;
+      p = Handlers.onLevelCharTurnDone(s, env);
+      s = { ...s, ...p };
+      if (s.lvlPhase === 'quiz') {
+        const card = s.cards.find((c) => c.id === s.vocabReviewCardId);
+        const tagHas = (tags[s.lvlCurrentTurn.tag] || []).includes(card && card.vocabId);
+        if (anyDirectDue) {
+          roundsChecked++;
+          if (tagHas && !((s.toast || '').includes('backlog valve'))) directDueServedWhileAvailable++;
+          else valveWhileDue++;
+        }
+        // Rate Good (never Again) -> back to Lek's move.
+        p = Handlers.onLevelRateCard(s, env, s.vocabReviewCardId, 4);
+        s = { ...s, ...p };
+      }
+      if (s.lvlPhase === 'result') {
+        p = Handlers.onLevelResultDone(s, env);
+        s = { ...s, ...p };
+      }
+      if (s.lvlPhase === 'playerMove') s = { ...s, toast: null };
+    }
+    assert(valveWhileDue === 0 && roundsChecked > 0 && directDueServedWhileAvailable === roundsChecked, `${L.id} never triggers valve while an action reviews due vocab (checked ${roundsChecked} rounds)`);
+  }
 }
 
 console.log(`\nvalidate-b3v3-content: ${passed} passed, ${failed} failed`);

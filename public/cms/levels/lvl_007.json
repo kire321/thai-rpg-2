@@ -593,8 +593,8 @@
         },
         "speaker": "char_mae_tim",
         "line": "You lay the stamp-drawer keys on the change counter. Mae Tim threads them through her ring, opens the shop's hour book, and stamps the empty page with the copy shop's seal. Eleven hours, she writes under it, and the loop closes on its own number. The keys stay in her hand.",
-        "bubble": "the loop closes with his own seal",
-        "afterLine": "The hour book now carries the shop stamp and eleven hours in his hand; the loop is closed.",
+        "bubble": "the loop closes with her own seal",
+        "afterLine": "The hour book now carries the shop stamp and eleven hours in her hand; the loop is closed.",
         "world": {
           "addToLek": [
             "obj_deed_bag"

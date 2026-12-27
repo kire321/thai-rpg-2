@@ -416,6 +416,15 @@ function buildContentBrowser(state) {
   const placesRef = state.places || {};
   const levelsRef = state.levels || null;
   const epsRef = state.episodes || [];
+  const currentView = state.currentView || 'welcome';
+  const curLevel = getLevel(state);
+  const currentLevelId = (curLevel && curLevel.id && !['welcome', 'home'].includes(currentView)) ? curLevel.id : null;
+  const decorate = (p) => ({
+    ...p,
+    open: !!state.showContentBrowser,
+    currentLevelId,
+    currentLevel: currentLevelId ? (p.levelDetails || []).find((d) => d && d.id === currentLevelId) || null : null,
+  });
   if (contentBrowserMemo &&
       contentBrowserMemo.levels === levelsRef &&
       contentBrowserMemo.episodes === epsRef &&
@@ -424,7 +433,7 @@ function buildContentBrowser(state) {
       contentBrowserMemo.vocabItems === vocabItems &&
       contentBrowserMemo.characters === charsRef &&
       contentBrowserMemo.places === placesRef) {
-    return { ...contentBrowserMemo.payload, open: !!state.showContentBrowser };
+    return decorate(contentBrowserMemo.payload);
   }
   const vocabById = Object.fromEntries(vocabItems.map((v) => [v.id, v]));
   const vocabTags = {}; // vocabId -> [tag names]
@@ -489,7 +498,7 @@ function buildContentBrowser(state) {
     levels: levelsRef, episodes: epsRef, tags, tagMeta, vocabItems,
     characters: charsRef, places: placesRef, payload,
   };
-  return { ...payload, open: !!state.showContentBrowser };
+  return decorate(payload);
 }
 
 // D6 writer's view: the level as a QUEST — the explicit statement, the
@@ -500,14 +509,16 @@ function buildLevelDetail(state, levelOverride) {
   if (!L) return null;
   const characters = state.characters || {};
   const places = state.places || {};
-  const objects = L.objects || {};
+  const globalObjects = {};
+  for (const lv of Object.values(state.levels || {})) Object.assign(globalObjects, (lv && lv.objects) || {});
+  const objects = { ...globalObjects, ...(L.objects || {}) };
   const tagMeta = state.tagMeta || {};
   const tagsMap = state.tags || {};
   const vocabItems = state.vocabItems || [];
   const vocabById = Object.fromEntries(vocabItems.map((v) => [v.id, v]));
   const cname = (id) => (characters[id] || {}).name || id;
   const pname = (id) => (places[id] || {}).name || id;
-  const oname = (id) => (objects[id] || {}).name || id;
+  const oname = (id) => (objects[id] || {}).name || fallbackObjectName(id);
   const tname = (id) => (tagMeta[id] || {}).name || id;
   const cref = (id) => ({ id, name: cname(id) });
   const oref = (id) => ({ id, name: oname(id) });
@@ -614,7 +625,7 @@ function buildBrowserLinks(state, levelDetails) {
   const lt = `“${D.title}” — `;
   const onameSafe = (id) => (((state.levels || {})[D.id] || {}).objects || {})[id] ? (((state.levels || {})[D.id]).objects)[id].name : id;
 
-  if (D.frc) add('characters', D.frc.id, `${lt}level FRC, speaks all ${D.turns.length} turns`, lvl);
+  if (D.frc) add('characters', D.frc.id, `${lt}main character, speaks all ${D.turns.length} actions`, lvl);
   if (D.location) add('places', D.location.id, `${lt}level location`, lvl);
   if (D.reward) add('objects', D.reward.id, `${lt}level reward (granted on level_won)`, lvl);
 
@@ -647,8 +658,8 @@ function buildBrowserLinks(state, levelDetails) {
     });
   });
   if (D.frcGoal) {
-    (D.frcGoal.needsStages || []).forEach((sid) => add('tags', sid, `${lt}FRC goal precondition (quest stage)`, lvl));
-    if (D.frcGoal.rewardObject) add('objects', D.frcGoal.rewardObject.id, `${lt}FRC goal reward (visible in their carried inventory)`, lvl);
+    (D.frcGoal.needsStages || []).forEach((sid) => add('tags', sid, `${lt}goal precondition (quest stage)`, lvl));
+    if (D.frcGoal.rewardObject) add('objects', D.frcGoal.rewardObject.id, `${lt}goal reward (visible in their carried inventory)`, lvl);
   }
   D.lekInventory.forEach((o) => add('objects', o.id, `${lt}in Lek's starting inventory`, lvl));
   D.sceneObjects.forEach((o) => {
@@ -1839,9 +1850,16 @@ function allLevelObjects(state) {
   return merged;
 }
 
+// Never show a raw object id to the player if a display record is missing.
+function fallbackObjectName(id) {
+  return String(id || '').replace(/^(obj|ctn|char)_/, '').replace(/_/g, ' ');
+}
+
 function levelObjects(state) {
   const L = getLevel(state);
-  const base = (L && L.objects) || {};
+  // Merge canonical records from all bundled levels underneath this level's
+  // own object records so a carried item is never reduced to a raw obj_ id.
+  const base = { ...allLevelObjects(state), ...((L && L.objects) || {}) };
   // D6: world effects (quest stage completions) may rewrite an object's
   // description — the visible, inspectable record of progress. Merge the
   // per-level-instance overrides over the bundled records.
@@ -2012,12 +2030,17 @@ function computeInitialItemLocations(state) {
 }
 
 function getItemLocations(state) {
+  const L = getLevel(state);
   const initial = computeInitialItemLocations(state);
   const stored = state.lvlItemLocations;
   if (!stored || typeof stored !== 'object') return initial;
   const valid = validContainerIds(state);
   const merged = { ...initial };
+  const localObjs = (L && L.objects) || {};
   for (const [oid, cid] of Object.entries(stored)) {
+    // Ignore stale keys left over from another level's location map — an item
+    // unknown to this level must not leak into its scene or badges.
+    if (!Object.prototype.hasOwnProperty.call(initial, oid) && !Object.prototype.hasOwnProperty.call(localObjs, oid)) continue;
     if (typeof cid === 'string' && valid.has(cid)) merged[oid] = cid;
     else if (cid == null) delete merged[oid];
   }
@@ -2043,8 +2066,8 @@ function itemRecordsForLocations(state, locations) {
   return Object.entries(locations || {}).map(([id, location]) => ({
     id,
     location, // single container id string — never an array
-    ...(objs[id] || { name: id }),
-    name: (objs[id] || {}).name || id,
+    ...(objs[id] || {}),
+    name: (objs[id] || {}).name || fallbackObjectName(id),
     description: (objs[id] || {}).description || '',
   }));
 }
@@ -2205,10 +2228,9 @@ function beta2ActionInfo(state, scene, item) {
   // better: container penalty -1 (never blocks, only shifts roll threshold),
   // final-stage phase penalty -1. Power-up +1 is applied per press.
   const phase_penalty = stageIdx === stages.length - 1 ? -1 : 0;
-  // Beta 2 replaced keepsakes with stance power-ups: object `helps` no
-  // longer grants passive bonuses, and the power-up +1 is applied per
-  // power-up button press in onLevelChooseAction.
-  const keepsake_bonus = 0;
+  // Median modifier has EXACTLY two inputs: container penalty and phase
+  // penalty. Power-ups (+1 chance / -1 diff on one stance press) never enter
+  // the median calculation.
   let container_penalty = 0;
   let penaltyIds = [];
   {
@@ -2217,12 +2239,12 @@ function beta2ActionInfo(state, scene, item) {
     penaltyIds = heldIds.filter((id) => objs[id] && objs[id].penalty);
     if (penaltyIds.length) container_penalty = -1;
   }
-  const median = keepsake_bonus + container_penalty + phase_penalty;
+  const median = container_penalty + phase_penalty;
   const base = 5 - median; // the median difficulty (stance modifiers vary around it)
   const stanceMods = b2StanceMods(state, scene, item);
   const difficulties = LEK_STANCES.map((st, i) => base + stanceMods[i]);
   return { match, stage, stageIdx, stages, difficulties, base, stanceMods, penaltyIds,
-    breakdown: { powerUp: 0, container: container_penalty, phase: phase_penalty, median } };
+    breakdown: { container: container_penalty, phase: phase_penalty, median } };
 }
 
 // Per-turn result of the FRC's action (step 4): content-driven — level.json
@@ -2464,18 +2486,83 @@ function turnTagUrgency(state, env, tagId) {
   return score;
 }
 
-// Turn cycling: the level's script IS the night's review payload — every
-// turn presents exactly once per cycle, urgency only REORDERS within the
-// cycle. Without this, one hot situation monopolizes the night under real
-// grading (observed 2026-12-05: a single again-locked card made the FRC act
-// bank_turn_2 seven rounds in a row, and the FRC's own goal turn never came
-// around). Rounds past the script length start a fresh cycle (a level can
-// outlive its 8 rounds while a turn-gated finale is still pending).
+// Directly servable DUE card for a situation tag — the exact steps 1-3 of
+// pickLevelQuizCard (again cards in queue order, then reviewed due cards in
+// tag with no cooldown filter, most overdue first, partner-locked excluded).
+// Returns { card, dueDate, againRank } or null when the tag has no due card
+// it can review without falling through to the valve/new-card fallbacks.
+function pickDirectDueCardForTag(state, env, tagId) {
+  const cards = state.cards || [];
+  const stats = state.cardStats || {};
+  const againQueue = state.againQueue || [];
+  const today = getEffectiveDay(env, state.dateshift || 0);
+  const vocabIds = new Set((state.tags || {})[tagId] || []);
+  const tagCards = cards.filter((c) => vocabIds.has(c.vocabId));
+  if (!tagCards.length) return null;
+
+  for (let ai = 0; ai < againQueue.length; ai++) {
+    const againCard = tagCards.find((c) => c.id === againQueue[ai]);
+    if (againCard) return { card: againCard, dueDate: -Infinity, againRank: ai };
+  }
+  const lockedVocabIds = new Set();
+  for (const againCardId of againQueue) {
+    const againCard = cards.find((c) => c.id === againCardId);
+    if (againCard) lockedVocabIds.add(againCard.vocabId);
+  }
+  const reviewedDue = tagCards.filter((card) => {
+    if (lockedVocabIds.has(card.vocabId)) return false;
+    const s = getCardStats(card, stats);
+    if (!s || s.lastReviewed === null) return false;
+    return isCardDue(s, today, false);
+  }).sort((a, b) => getCardDueDate(a, stats, againQueue) - getCardDueDate(b, stats, againQueue));
+  if (reviewedDue.length) {
+    return { card: reviewedDue[0], dueDate: getCardDueDate(reviewedDue[0], stats, againQueue), againRank: -1 };
+  }
+  return null;
+}
+
+// FRC action selection (2026-12-28 user spec): take the action tagged with
+// the MOST OVERDUE due vocabulary, POTENTIALLY REPEATING ACTIONS. Each FRC
+// turn quizzes ONE card, while a rich situation tag holds many due cards —
+// locking each action after one use per script cycle starved the remaining
+// due cards in that tag and forced later actions into the overpressure valve.
+// So: while ANY turn directly serves due vocabulary, pick among those turns
+// by most overdue due card (again queue first, then earliest due date), and
+// never exclude a turn merely because it was already used. Only once no turn
+// directly serves due vocab do we fall back to the unused-turn urgency walk
+// (new cards if the valve is closed, or valve-served global due cards if the
+// level's own due tags are exhausted).
 function chooseLevelTurn(state, env) {
   const turns = (getLevel(state) || {}).turns || (getLevel(state) || {}).noiTurns || [];
   if (turns.length === 0) return { turn: null, nextIndex: (state.lvlTurnIndex || 0) + 1 };
   const start = (state.lvlTurnIndex || 0) % turns.length;
   const used = state.lvlTurnsUsed || [];
+  const useCounts = {};
+  for (const id of used) useCounts[id] = (useCounts[id] || 0) + 1;
+
+  const dueTurns = [];
+  for (let idx = 0; idx < turns.length; idx++) {
+    const t = turns[idx];
+    const due = pickDirectDueCardForTag(state, env, t.tag);
+    if (due) dueTurns.push({ t, idx, due, cnt: useCounts[t.id] || 0 });
+  }
+  if (dueTurns.length) {
+    dueTurns.sort((a, b) => {
+      // Again-queued cards are always the most urgent; within again cards,
+      // preserve queue order. Then earliest due date = most overdue.
+      const aA = a.due.againRank >= 0 ? 0 : 1, bA = b.due.againRank >= 0 ? 0 : 1;
+      if (aA !== bA) return aA - bA;
+      if (aA === 0 && a.due.againRank !== b.due.againRank) return a.due.againRank - b.due.againRank;
+      if (a.due.dueDate !== b.due.dueDate) return a.due.dueDate - b.due.dueDate;
+      // Equal urgency: spread over least-taken actions, then rotation order.
+      if (a.cnt !== b.cnt) return a.cnt - b.cnt;
+      const da = (a.idx - start + turns.length) % turns.length;
+      const db = (b.idx - start + turns.length) % turns.length;
+      return da - db;
+    });
+    return { turn: dueTurns[0].t, nextIndex: dueTurns[0].idx + 1 };
+  }
+
   let pool = turns.map((t, idx) => ({ t, idx })).filter((s) => !used.includes(s.t.id));
   if (!pool.length) pool = turns.map((t, idx) => ({ t, idx })); // new cycle
   let best = null;
@@ -2525,18 +2612,16 @@ function pickLevelQuizCard(state, env, tagId) {
   const stats = state.cardStats || {};
   const againQueue = state.againQueue || [];
   const againDelayCounter = state.againDelayCounter || 0;
-  const today = getEffectiveDay(env, state.dateshift || 0);
   const vocabIds = new Set((state.tags || {})[tagId] || []);
   const tagCards = cards.filter((c) => vocabIds.has(c.vocabId));
   const globalDue = () => getGlobalDueCard(state, env);
 
-  if (tagCards.length > 0) {
-    // 1. AGAIN cards in tag — v1: bypass the delay counter entirely.
-    for (const againCardId of againQueue) {
-      const againCard = tagCards.find((c) => c.id === againCardId);
-      if (againCard) return againCard;
-    }
+  // 1-3. Direct in-tag due review (shared helper with chooseLevelTurn so the
+  // action chooser and the quiz picker never disagree on what is due).
+  const direct = pickDirectDueCardForTag(state, env, tagId);
+  if (direct) return direct.card;
 
+  if (tagCards.length > 0) {
     // 2. Lock partner cards that share a vocabId with an again card (v1).
     const lockedVocabIds = new Set();
     for (const againCardId of againQueue) {
@@ -2548,15 +2633,6 @@ function pickLevelQuizCard(state, env, tagId) {
       if (lockedVocabIds.has(card.vocabId)) return false;
       return true;
     });
-
-    // 3. Reviewed due cards for THIS tag, most overdue first (v1 due check;
-    //    NO cooldown filter — the cooldown exists only for global serving).
-    const reviewedDue = available.filter((card) => {
-      const s = getCardStats(card, stats);
-      if (!s || s.lastReviewed === null) return false;
-      return isCardDue(s, today, false);
-    }).sort((a, b) => getCardDueDate(a, stats, againQueue) - getCardDueDate(b, stats, againQueue));
-    if (reviewedDue.length) return reviewedDue[0];
 
     // 4. OVERPRESSURE VALVE (v1): Due > New → no new cards; serve the
     //    globally most-due card instead. `due > new` guarantees due ≥ 1, so
@@ -2729,7 +2805,7 @@ function buildLevelProps(state, env) {
       return {
         id: rec.id,
         location: rec.location, // single container id, never a list
-        name: o.name || rec.id,
+        name: o.name || rec.name || fallbackObjectName(rec.id),
         picture: o.picture,
         description: o.description || '',
         penalty: !!o.penalty,
@@ -2757,9 +2833,10 @@ function buildLevelProps(state, env) {
     }, state);
     p.move.powerUps = powerUpList(state.lekPowerUps);
     if (state.betaVersion === 3) {
-      // Grayed-out power-up badges for Lek's inventory footer. Kept out of
-      // objects/objectIds/locations so they can never be picked for actions.
-      p.move.footer.powerUps = powerUpList(state.lekPowerUps).map((x) => ({
+      // Grayed-out power-up badges for Lek's inventory footer — ONLY power-ups
+      // Lek actually owns (count > 0). Kept out of objects/objectIds/locations
+      // so they can never be picked for actions.
+      p.move.footer.powerUps = powerUpList(state.lekPowerUps).filter((x) => x.count > 0).map((x) => ({
         id: x.id, name: x.label, count: x.count, stance: x.stance, bonus: 1, isPowerUp: true,
       }));
     }
@@ -2781,7 +2858,7 @@ function buildLevelProps(state, env) {
       item: state.lvlSelectedItem,
       itemName: (objs[state.lvlSelectedItem] || {}).name,
       options: getLevelChoices(state, state.lvlSelectedScene, state.lvlSelectedItem),
-      breakdown: (isB2Family(state) ? (state.betaVersion === 3 ? { ...beta2ActionInfo(state, state.lvlSelectedScene, state.lvlSelectedItem).breakdown, beta3: true } : beta2ActionInfo(state, state.lvlSelectedScene, state.lvlSelectedItem).breakdown) : null),
+      breakdown: (isB2Family(state) ? beta2ActionInfo(state, state.lvlSelectedScene, state.lvlSelectedItem).breakdown : null),
       powerUps: isB2Family(state) ? powerUpList(state.lekPowerUps) : [],
     };
   }
@@ -3432,4 +3509,4 @@ Object.assign(Handlers, {
   onLevelHome: (state, env) => Handlers.onLevelLeave(state, env),
 });
 
-export { POWER_UP_OBJECTS, drawPowerUpCount, isB2Family, getContents, getItemLocations, getItemLocation, getLevel, levelObjects, beta2ActionInfo, getProps, Handlers, sm2Schedule, generateCards, shuffleArray, mergeStats, getMostOverdueCardInfo, getNextEpisodeInfo, formatDueDate, getCardDueDate, getNextEpisode, getQuizCardForTag, countDueCardsInEpisode, normalizeLine, getActTags, getVirtualAct, getVirtualActCount, getTotalVirtualActs, getActAtIndex, daysSinceEpochLocal, chooseLevelTurn, pickLevelQuizCard, getLevelChoices, episodeTags, turnTagUrgency, tagHasDueCard, tagHasNewCard, startLevelState };
+export { POWER_UP_OBJECTS, drawPowerUpCount, isB2Family, getContents, getItemLocations, getItemLocation, getLevel, levelObjects, beta2ActionInfo, getProps, Handlers, sm2Schedule, generateCards, shuffleArray, mergeStats, getMostOverdueCardInfo, getNextEpisodeInfo, formatDueDate, getCardDueDate, getNextEpisode, getQuizCardForTag, countDueCardsInEpisode, normalizeLine, getActTags, getVirtualAct, getVirtualActCount, getTotalVirtualActs, getActAtIndex, daysSinceEpochLocal, chooseLevelTurn, pickLevelQuizCard, pickDirectDueCardForTag, getLevelChoices, episodeTags, turnTagUrgency, tagHasDueCard, tagHasNewCard, startLevelState };

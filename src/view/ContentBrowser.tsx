@@ -10,7 +10,7 @@ import React from 'react';
 import { ChevronRight } from 'lucide-react';
 
 const CONTENT_SECTIONS = ['Characters', 'Places', 'Vocab', 'Tags', 'Objects', 'Levels'] as const;
-type BrowserSection = (typeof CONTENT_SECTIONS)[number];
+type BrowserSection = (typeof CONTENT_SECTIONS)[number] | 'Current level';
 
 // Small chip that jumps to another entity's detail (cross-links).
 const LinkChip: React.FC<{ text: string; onClick?: () => void; accent?: boolean }> = ({ text, onClick, accent }) => {
@@ -57,7 +57,7 @@ const LevelDetail: React.FC<{ level: any; onNavigate: (s: BrowserSection, id?: s
         <p className="font-semibold text-slate-900 dark:text-white">{level.title} <span className="text-xs font-normal text-slate-400">({level.id})</span></p>
         <div className="flex flex-wrap gap-1 mt-2">
           {level.location && <LinkChip text={`location: ${level.location.name}`} onClick={() => nav('Places', level.location.id)} accent />}
-          {level.frc && <LinkChip text={`FRC: ${level.frc.name}`} onClick={() => nav('Characters', level.frc.id)} accent />}
+          {level.frc && <LinkChip text={level.frc.name} onClick={() => nav('Characters', level.frc.id)} accent />}
           {level.reward && <LinkChip text={`reward: ${level.reward.name}`} onClick={() => nav('Objects', level.reward.id)} accent />}
         </div>
         <div className="flex gap-2 mt-3">
@@ -72,6 +72,11 @@ const LevelDetail: React.FC<{ level: any; onNavigate: (s: BrowserSection, id?: s
 
       {tab === 'script' && (
         <div className="mt-3 space-y-3">
+          <p className="text-xs italic text-slate-500 dark:text-slate-400 px-1" data-testid="action-order-note">
+            Live action order is chosen dynamically, not by script number: {level.frc ? level.frc.name : 'the main character'} picks
+            an action whose situation tag serves the most overdue due vocabulary, repeating actions when needed until no due
+            cards remain in the level's tags. The script slot numbers below identify written entries only.
+          </p>
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Opening</p>
             {level.opening.map((l: any, i: number) => <ScriptLine key={i} line={l} />)}
@@ -79,7 +84,7 @@ const LevelDetail: React.FC<{ level: any; onNavigate: (s: BrowserSection, id?: s
           {level.turns.map((t: any) => (
             <div key={t.id} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Turn {t.index}</p>
+                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Action {t.index} <span className="font-normal text-slate-400">· script slot</span></p>
                 <LinkChip text={t.speaker.name} onClick={() => nav('Characters', t.speaker.id)} />
               </div>
               <div className="flex flex-wrap gap-1 mt-1.5">
@@ -179,7 +184,7 @@ const LevelDetail: React.FC<{ level: any; onNavigate: (s: BrowserSection, id?: s
           ))}
           {level.frcGoal && (
             <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-teal-600 dark:text-teal-400">FRC goal (their own turn-based want)</p>
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-teal-600 dark:text-teal-400">{level.frc ? `${level.frc.name}'s goal` : 'Goal'} (their own turn-based want)</p>
               <p className="text-sm text-slate-700 dark:text-slate-300 mt-1">{level.frcGoal.objective}</p>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">preconditions (quest stages): {(level.frcGoal.needsStages || []).join(', ')} · on turn: <b>{level.frcGoal.turn}</b></p>
               <p className="text-sm italic text-slate-600 dark:text-slate-400 mt-1">{level.frcGoal.line}</p>
@@ -227,7 +232,9 @@ const LevelDetail: React.FC<{ level: any; onNavigate: (s: BrowserSection, id?: s
 
 const ContentBrowser: React.FC<{ browser: any; onBack: () => void }> = ({ browser, onBack }) => {
   // Nav stack: cross-links push {section, id}; header back pops (or exits).
-  const [stack, setStack] = React.useState<{ section: BrowserSection; id?: string }[]>([{ section: 'Characters' }]);
+  const hasCurrent = !!(browser.currentLevel && browser.currentLevelId);
+  const sections: readonly BrowserSection[] = hasCurrent ? (['Current level', ...CONTENT_SECTIONS] as const) : CONTENT_SECTIONS;
+  const [stack, setStack] = React.useState<{ section: BrowserSection; id?: string }[]>([{ section: hasCurrent ? 'Current level' : 'Characters' }]);
   const top = stack[stack.length - 1];
   const navigate = (section: BrowserSection, id?: string) => setStack((s) => [...s, { section, id }]);
   const goBack = () => { if (stack.length > 1) setStack((s) => s.slice(0, -1)); else onBack(); };
@@ -257,13 +264,20 @@ const ContentBrowser: React.FC<{ browser: any; onBack: () => void }> = ({ browse
         <span className="w-9" />
       </div>
       <div className="flex gap-2 px-4 py-3 overflow-x-auto">
-        {CONTENT_SECTIONS.map((s) => (
+        {sections.map((s) => (
           <button key={s} onClick={() => jumpSection(s)}
+            data-testid={s === 'Current level' ? 'content-tab-current' : `content-tab-${s}`}
             className={`px-3 py-1.5 rounded-full text-sm whitespace-nowrap transition-colors ${top.section === s ? 'bg-amber-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'}`}>
             {s}
           </button>
         ))}
       </div>
+
+      {top.section === 'Current level' && browser.currentLevel && (
+        <div data-testid="content-current-level">
+          <LevelDetail level={browser.currentLevel} onNavigate={navigate} />
+        </div>
+      )}
 
       {top.section === 'Levels' && !selected && (
         <p className="px-4 pb-2 text-xs italic text-slate-500 dark:text-slate-400">
@@ -309,7 +323,7 @@ const ContentBrowser: React.FC<{ browser: any; onBack: () => void }> = ({ browse
         </div>
       )}
 
-      {!selected && (
+      {top.section !== 'Current level' && !selected && (
         <div className="grid grid-cols-3 gap-2 px-4 pb-4">
           {items.map((it: any) => (
             <button key={it.id} onClick={() => navigate(top.section, it.id)} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-2 text-center hover:border-amber-500 transition-colors">
