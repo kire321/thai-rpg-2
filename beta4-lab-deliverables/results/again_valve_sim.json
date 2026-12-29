@@ -1,0 +1,372 @@
+{
+  "calmLowBacklog": {
+    "0.05": {
+      "R0_b3v4_repeat": {
+        "pValve1plusPct": 8.9,
+        "pValve2plusPct": 3.6,
+        "meanValvePerLevel": 0.14,
+        "meanOutOfTagCardsPerLevel": 0.14,
+        "meanAgainGiven": 0.74,
+        "meanLeftoverAgainQueueAtEnd": 0.07,
+        "meanRepeatedTurnsPerLevel": 1.05
+      },
+      "R1_no_repeat": {
+        "pValve1plusPct": 25.7,
+        "pValve2plusPct": 9.3,
+        "meanValvePerLevel": 0.37,
+        "meanOutOfTagCardsPerLevel": 0.37,
+        "meanAgainGiven": 0.74,
+        "meanLeftoverAgainQueueAtEnd": 0.39,
+        "meanRepeatedTurnsPerLevel": 0
+      },
+      "R2_repeat_for_again_only": {
+        "pValve1plusPct": 18.6,
+        "pValve2plusPct": 5.4,
+        "meanValvePerLevel": 0.25,
+        "meanOutOfTagCardsPerLevel": 0.25,
+        "meanAgainGiven": 0.74,
+        "meanLeftoverAgainQueueAtEnd": 0.07,
+        "meanRepeatedTurnsPerLevel": 0.44
+      },
+      "R1_strict_no_repeat": {
+        "pValve1plusPct": 25.7,
+        "pValve2plusPct": 9.3,
+        "meanValvePerLevel": 0.37,
+        "meanOutOfTagCardsPerLevel": 0.37,
+        "meanAgainGiven": 0.74,
+        "meanLeftoverAgainQueueAtEnd": 0.39,
+        "meanRepeatedTurnsPerLevel": 0
+      }
+    },
+    "0.15": {
+      "R0_b3v4_repeat": {
+        "pValve1plusPct": 5.7,
+        "pValve2plusPct": 1.8,
+        "meanValvePerLevel": 0.08,
+        "meanOutOfTagCardsPerLevel": 0.08,
+        "meanAgainGiven": 2.06,
+        "meanLeftoverAgainQueueAtEnd": 0.17,
+        "meanRepeatedTurnsPerLevel": 1.93
+      },
+      "R1_no_repeat": {
+        "pValve1plusPct": 33.2,
+        "pValve2plusPct": 11.4,
+        "meanValvePerLevel": 0.51,
+        "meanOutOfTagCardsPerLevel": 0.51,
+        "meanAgainGiven": 2.06,
+        "meanLeftoverAgainQueueAtEnd": 1.07,
+        "meanRepeatedTurnsPerLevel": 0
+      },
+      "R2_repeat_for_again_only": {
+        "pValve1plusPct": 10,
+        "pValve2plusPct": 2.5,
+        "meanValvePerLevel": 0.13,
+        "meanOutOfTagCardsPerLevel": 0.13,
+        "meanAgainGiven": 2.06,
+        "meanLeftoverAgainQueueAtEnd": 0.17,
+        "meanRepeatedTurnsPerLevel": 1.25
+      },
+      "R1_strict_no_repeat": {
+        "pValve1plusPct": 33.2,
+        "pValve2plusPct": 11.4,
+        "meanValvePerLevel": 0.51,
+        "meanOutOfTagCardsPerLevel": 0.51,
+        "meanAgainGiven": 2.06,
+        "meanLeftoverAgainQueueAtEnd": 1.07,
+        "meanRepeatedTurnsPerLevel": 0
+      }
+    },
+    "0.25": {
+      "R0_b3v4_repeat": {
+        "pValve1plusPct": 2.9,
+        "pValve2plusPct": 0.7,
+        "meanValvePerLevel": 0.04,
+        "meanOutOfTagCardsPerLevel": 0.04,
+        "meanAgainGiven": 3.41,
+        "meanLeftoverAgainQueueAtEnd": 0.28,
+        "meanRepeatedTurnsPerLevel": 2.85
+      },
+      "R1_no_repeat": {
+        "pValve1plusPct": 42.9,
+        "pValve2plusPct": 15,
+        "meanValvePerLevel": 0.67,
+        "meanOutOfTagCardsPerLevel": 0.67,
+        "meanAgainGiven": 3.41,
+        "meanLeftoverAgainQueueAtEnd": 1.8,
+        "meanRepeatedTurnsPerLevel": 0
+      },
+      "R2_repeat_for_again_only": {
+        "pValve1plusPct": 5,
+        "pValve2plusPct": 0.7,
+        "meanValvePerLevel": 0.06,
+        "meanOutOfTagCardsPerLevel": 0.06,
+        "meanAgainGiven": 3.41,
+        "meanLeftoverAgainQueueAtEnd": 0.28,
+        "meanRepeatedTurnsPerLevel": 2.25
+      },
+      "R1_strict_no_repeat": {
+        "pValve1plusPct": 42.9,
+        "pValve2plusPct": 15,
+        "meanValvePerLevel": 0.67,
+        "meanOutOfTagCardsPerLevel": 0.67,
+        "meanAgainGiven": 3.41,
+        "meanLeftoverAgainQueueAtEnd": 1.8,
+        "meanRepeatedTurnsPerLevel": 0
+      }
+    },
+    "0.4": {
+      "R0_b3v4_repeat": {
+        "pValve1plusPct": 1.1,
+        "pValve2plusPct": 0.4,
+        "meanValvePerLevel": 0.02,
+        "meanOutOfTagCardsPerLevel": 0.02,
+        "meanAgainGiven": 5.62,
+        "meanLeftoverAgainQueueAtEnd": 0.44,
+        "meanRepeatedTurnsPerLevel": 4.58
+      },
+      "R1_no_repeat": {
+        "pValve1plusPct": 55.7,
+        "pValve2plusPct": 32.1,
+        "meanValvePerLevel": 1.07,
+        "meanOutOfTagCardsPerLevel": 1.07,
+        "meanAgainGiven": 5.62,
+        "meanLeftoverAgainQueueAtEnd": 2.99,
+        "meanRepeatedTurnsPerLevel": 0
+      },
+      "R2_repeat_for_again_only": {
+        "pValve1plusPct": 1.8,
+        "pValve2plusPct": 0.4,
+        "meanValvePerLevel": 0.03,
+        "meanOutOfTagCardsPerLevel": 0.03,
+        "meanAgainGiven": 5.62,
+        "meanLeftoverAgainQueueAtEnd": 0.44,
+        "meanRepeatedTurnsPerLevel": 3.9
+      },
+      "R1_strict_no_repeat": {
+        "pValve1plusPct": 55.7,
+        "pValve2plusPct": 32.1,
+        "meanValvePerLevel": 1.07,
+        "meanOutOfTagCardsPerLevel": 1.07,
+        "meanAgainGiven": 5.62,
+        "meanLeftoverAgainQueueAtEnd": 2.99,
+        "meanRepeatedTurnsPerLevel": 0
+      }
+    }
+  },
+  "morningSpikeBacklog": {
+    "0.05": {
+      "R0_b3v4_repeat": {
+        "pValve1plusPct": 0,
+        "pValve2plusPct": 0,
+        "meanValvePerLevel": 0,
+        "meanOutOfTagCardsPerLevel": 0,
+        "meanAgainGiven": 0.72,
+        "meanLeftoverAgainQueueAtEnd": 0.06,
+        "meanRepeatedTurnsPerLevel": 0.35
+      },
+      "R1_no_repeat": {
+        "pValve1plusPct": 0,
+        "pValve2plusPct": 0,
+        "meanValvePerLevel": 0,
+        "meanOutOfTagCardsPerLevel": 0,
+        "meanAgainGiven": 0.72,
+        "meanLeftoverAgainQueueAtEnd": 0.4,
+        "meanRepeatedTurnsPerLevel": 0
+      },
+      "R2_repeat_for_again_only": {
+        "pValve1plusPct": 0,
+        "pValve2plusPct": 0,
+        "meanValvePerLevel": 0,
+        "meanOutOfTagCardsPerLevel": 0,
+        "meanAgainGiven": 0.72,
+        "meanLeftoverAgainQueueAtEnd": 0.06,
+        "meanRepeatedTurnsPerLevel": 0.34
+      },
+      "R1_strict_no_repeat": {
+        "pValve1plusPct": 0,
+        "pValve2plusPct": 0,
+        "meanValvePerLevel": 0,
+        "meanOutOfTagCardsPerLevel": 0,
+        "meanAgainGiven": 0.72,
+        "meanLeftoverAgainQueueAtEnd": 0.4,
+        "meanRepeatedTurnsPerLevel": 0
+      }
+    },
+    "0.15": {
+      "R0_b3v4_repeat": {
+        "pValve1plusPct": 0,
+        "pValve2plusPct": 0,
+        "meanValvePerLevel": 0,
+        "meanOutOfTagCardsPerLevel": 0,
+        "meanAgainGiven": 2.19,
+        "meanLeftoverAgainQueueAtEnd": 0.19,
+        "meanRepeatedTurnsPerLevel": 1.15
+      },
+      "R1_no_repeat": {
+        "pValve1plusPct": 0,
+        "pValve2plusPct": 0,
+        "meanValvePerLevel": 0,
+        "meanOutOfTagCardsPerLevel": 0,
+        "meanAgainGiven": 2.19,
+        "meanLeftoverAgainQueueAtEnd": 1.23,
+        "meanRepeatedTurnsPerLevel": 0
+      },
+      "R2_repeat_for_again_only": {
+        "pValve1plusPct": 0,
+        "pValve2plusPct": 0,
+        "meanValvePerLevel": 0,
+        "meanOutOfTagCardsPerLevel": 0,
+        "meanAgainGiven": 2.19,
+        "meanLeftoverAgainQueueAtEnd": 0.19,
+        "meanRepeatedTurnsPerLevel": 1.13
+      },
+      "R1_strict_no_repeat": {
+        "pValve1plusPct": 0,
+        "pValve2plusPct": 0,
+        "meanValvePerLevel": 0,
+        "meanOutOfTagCardsPerLevel": 0,
+        "meanAgainGiven": 2.19,
+        "meanLeftoverAgainQueueAtEnd": 1.23,
+        "meanRepeatedTurnsPerLevel": 0
+      }
+    },
+    "0.25": {
+      "R0_b3v4_repeat": {
+        "pValve1plusPct": 0,
+        "pValve2plusPct": 0,
+        "meanValvePerLevel": 0,
+        "meanOutOfTagCardsPerLevel": 0,
+        "meanAgainGiven": 3.63,
+        "meanLeftoverAgainQueueAtEnd": 0.27,
+        "meanRepeatedTurnsPerLevel": 2.05
+      },
+      "R1_no_repeat": {
+        "pValve1plusPct": 0,
+        "pValve2plusPct": 0,
+        "meanValvePerLevel": 0,
+        "meanOutOfTagCardsPerLevel": 0,
+        "meanAgainGiven": 3.63,
+        "meanLeftoverAgainQueueAtEnd": 2.11,
+        "meanRepeatedTurnsPerLevel": 0
+      },
+      "R2_repeat_for_again_only": {
+        "pValve1plusPct": 0,
+        "pValve2plusPct": 0,
+        "meanValvePerLevel": 0,
+        "meanOutOfTagCardsPerLevel": 0,
+        "meanAgainGiven": 3.63,
+        "meanLeftoverAgainQueueAtEnd": 0.27,
+        "meanRepeatedTurnsPerLevel": 2.07
+      },
+      "R1_strict_no_repeat": {
+        "pValve1plusPct": 0,
+        "pValve2plusPct": 0,
+        "meanValvePerLevel": 0,
+        "meanOutOfTagCardsPerLevel": 0,
+        "meanAgainGiven": 3.63,
+        "meanLeftoverAgainQueueAtEnd": 2.11,
+        "meanRepeatedTurnsPerLevel": 0
+      }
+    },
+    "0.4": {
+      "R0_b3v4_repeat": {
+        "pValve1plusPct": 0,
+        "pValve2plusPct": 0,
+        "meanValvePerLevel": 0,
+        "meanOutOfTagCardsPerLevel": 0,
+        "meanAgainGiven": 5.68,
+        "meanLeftoverAgainQueueAtEnd": 0.41,
+        "meanRepeatedTurnsPerLevel": 3.44
+      },
+      "R1_no_repeat": {
+        "pValve1plusPct": 0,
+        "pValve2plusPct": 0,
+        "meanValvePerLevel": 0,
+        "meanOutOfTagCardsPerLevel": 0,
+        "meanAgainGiven": 5.68,
+        "meanLeftoverAgainQueueAtEnd": 3.42,
+        "meanRepeatedTurnsPerLevel": 0
+      },
+      "R2_repeat_for_again_only": {
+        "pValve1plusPct": 0,
+        "pValve2plusPct": 0,
+        "meanValvePerLevel": 0,
+        "meanOutOfTagCardsPerLevel": 0,
+        "meanAgainGiven": 5.68,
+        "meanLeftoverAgainQueueAtEnd": 0.41,
+        "meanRepeatedTurnsPerLevel": 3.53
+      },
+      "R1_strict_no_repeat": {
+        "pValve1plusPct": 0,
+        "pValve2plusPct": 0,
+        "meanValvePerLevel": 0,
+        "meanOutOfTagCardsPerLevel": 0,
+        "meanAgainGiven": 5.68,
+        "meanLeftoverAgainQueueAtEnd": 3.42,
+        "meanRepeatedTurnsPerLevel": 0
+      }
+    }
+  },
+  "nonloc20Tags": {
+    "initialDue8": {
+      "R0_b3v4_repeat": {
+        "pValve1plusPct": 0,
+        "pValve2plusPct": 0,
+        "meanOutOfTagCardsPerLevel": 0,
+        "meanLeftoverAgainQueueAtEnd": 0.11,
+        "meanRepeatedTurnsPerLevel": 2.74
+      },
+      "R1_no_repeat": {
+        "pValve1plusPct": 18.2,
+        "pValve2plusPct": 5.4,
+        "meanOutOfTagCardsPerLevel": 0.24,
+        "meanLeftoverAgainQueueAtEnd": 1.51,
+        "meanRepeatedTurnsPerLevel": 0
+      },
+      "R2_repeat_for_again_only": {
+        "pValve1plusPct": 1.8,
+        "pValve2plusPct": 0,
+        "meanOutOfTagCardsPerLevel": 0.02,
+        "meanLeftoverAgainQueueAtEnd": 0.11,
+        "meanRepeatedTurnsPerLevel": 1.65
+      },
+      "R1_strict_no_repeat": {
+        "pValve1plusPct": 18.2,
+        "pValve2plusPct": 5.4,
+        "meanOutOfTagCardsPerLevel": 0.24,
+        "meanLeftoverAgainQueueAtEnd": 1.51,
+        "meanRepeatedTurnsPerLevel": 0
+      }
+    },
+    "initialDue45": {
+      "R0_b3v4_repeat": {
+        "pValve1plusPct": 0,
+        "pValve2plusPct": 0,
+        "meanOutOfTagCardsPerLevel": 0,
+        "meanLeftoverAgainQueueAtEnd": 0.14,
+        "meanRepeatedTurnsPerLevel": 1.42
+      },
+      "R1_no_repeat": {
+        "pValve1plusPct": 0,
+        "pValve2plusPct": 0,
+        "meanOutOfTagCardsPerLevel": 0,
+        "meanLeftoverAgainQueueAtEnd": 1.49,
+        "meanRepeatedTurnsPerLevel": 0
+      },
+      "R2_repeat_for_again_only": {
+        "pValve1plusPct": 0,
+        "pValve2plusPct": 0,
+        "meanOutOfTagCardsPerLevel": 0,
+        "meanLeftoverAgainQueueAtEnd": 0.14,
+        "meanRepeatedTurnsPerLevel": 1.4
+      },
+      "R1_strict_no_repeat": {
+        "pValve1plusPct": 0,
+        "pValve2plusPct": 0,
+        "meanOutOfTagCardsPerLevel": 0,
+        "meanLeftoverAgainQueueAtEnd": 1.49,
+        "meanRepeatedTurnsPerLevel": 0
+      }
+    }
+  }
+}
