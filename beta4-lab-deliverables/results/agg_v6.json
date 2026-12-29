@@ -1,0 +1,92 @@
+{
+  "base": {
+    "meanScore": 3,
+    "meanCatSum": 22,
+    "meanCats": {
+      "place_tag_conflict": 3,
+      "fidget_vs_speech": 2,
+      "choice_outcome_mismatch": 2,
+      "object_personification_or_selfref": 2.33,
+      "foreign_fixture_or_absent_person": 2.67,
+      "opening_action_contradiction": 1.33,
+      "quiz_nonsequitur": 2.67,
+      "motivation_or_goal_disconnect": 2,
+      "possession_or_continuity": 2,
+      "other": 2
+    },
+    "meanMoves": 11.33,
+    "valveTotal": 0
+  },
+  "sa": {
+    "meanScore": 3,
+    "meanCatSum": 19.67,
+    "meanCats": {
+      "place_tag_conflict": 3,
+      "fidget_vs_speech": 2,
+      "choice_outcome_mismatch": 0,
+      "object_personification_or_selfref": 1.67,
+      "foreign_fixture_or_absent_person": 2.67,
+      "opening_action_contradiction": 1.33,
+      "quiz_nonsequitur": 2.67,
+      "motivation_or_goal_disconnect": 2,
+      "possession_or_continuity": 2.33,
+      "other": 2
+    },
+    "meanMoves": 11.67,
+    "valveTotal": 0
+  },
+  "optB": {
+    "meanScore": 3.67,
+    "meanCatSum": 16.33,
+    "meanCats": {
+      "place_tag_conflict": 1.33,
+      "fidget_vs_speech": 2,
+      "choice_outcome_mismatch": 2,
+      "object_personification_or_selfref": 1.33,
+      "foreign_fixture_or_absent_person": 1,
+      "opening_action_contradiction": 1,
+      "quiz_nonsequitur": 2.33,
+      "motivation_or_goal_disconnect": 2,
+      "possession_or_continuity": 2,
+      "other": 1.33
+    },
+    "meanMoves": 13,
+    "valveTotal": 0
+  },
+  "cr_nl": {
+    "meanScore": 4,
+    "meanCatSum": 12,
+    "meanCats": {
+      "place_tag_conflict": 1,
+      "fidget_vs_speech": 2,
+      "choice_outcome_mismatch": 0,
+      "object_personification_or_selfref": 0.33,
+      "foreign_fixture_or_absent_person": 1,
+      "opening_action_contradiction": 0.67,
+      "quiz_nonsequitur": 1.67,
+      "motivation_or_goal_disconnect": 1.67,
+      "possession_or_continuity": 2,
+      "other": 1.67
+    },
+    "meanMoves": 13.67,
+    "valveTotal": 0
+  },
+  "cs_guided": {
+    "meanScore": 4.33,
+    "meanCatSum": 11,
+    "meanCats": {
+      "place_tag_conflict": 0.33,
+      "fidget_vs_speech": 2.33,
+      "choice_outcome_mismatch": 0.33,
+      "object_personification_or_selfref": 0.67,
+      "foreign_fixture_or_absent_person": 0,
+      "opening_action_contradiction": 0,
+      "quiz_nonsequitur": 2,
+      "motivation_or_goal_disconnect": 2,
+      "possession_or_continuity": 2,
+      "other": 1.33
+    },
+    "meanMoves": 10,
+    "valveTotal": 0
+  }
+}

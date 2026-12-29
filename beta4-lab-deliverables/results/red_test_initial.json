@@ -1,0 +1,767 @@
+{
+  "results": [
+    {
+      "lid": "lvl_039",
+      "seed": 101,
+      "stats": {
+        "lekMoves": 8,
+        "frcTurns": 8,
+        "quizzes": 8,
+        "valveToasts": 0,
+        "valveCards": 0,
+        "againRatings": 1,
+        "stageClears": 3,
+        "wrongPairClues": 0,
+        "fails": 5,
+        "completed": true,
+        "frcGoalWon": true,
+        "repeatedTurnIds": 1
+      },
+      "path": "/mnt/agents/work/b4/transcripts/baseline_lvl_039_s101.md",
+      "blind": {
+        "coherence_score": 3,
+        "verdict": "incoherent",
+        "issues": [
+          {
+            "severity": "high",
+            "quote": "Lek selects B: \"The printout stays with you, folded where it was folded.\"\n\nKWANG: You take the mattress printout to Kwang at the copying glass and turn it over. Her thumb comes down on the beach photograph at the back, all at once. \"Here,\" she says, not looking up. \"Your edge is off. Run it through again.\" The sheet goes into the lid and out again, flat and bright, and Kwang pockets it.",
+            "explanation": "The player chose to keep the printout, but the narration has Lek hand it over, Kwang copy it, and pocket it. The action and its outcome directly contradict each other.",
+            "issue_kind": "choice-outcome contradiction",
+            "quoteVerified": true
+          },
+          {
+            "severity": "high",
+            "quote": "Lek selects B: \"The keys stay on the wire in your hand, cold, while she waits.\"\n\nKWANG: You take the two keys off the wire ring, unlock Khun Sanga's stamp drawer, and take the stamp out.",
+            "explanation": "The selected option explicitly says the keys stay in hand, yet the very next line has Lek unlocking the drawer and taking the stamp. This is a direct negation of the player's choice.",
+            "issue_kind": "choice-outcome contradiction",
+            "quoteVerified": true
+          },
+          {
+            "severity": "high",
+            "quote": "NARRATOR: The attempt fails — trying the stamp-drawer keys on Kwang comes to nothing. Lek gets no further with it.",
+            "explanation": "The action button was 'Give Kwang the stamp-drawer keys and ask nothing for it,' but the failure text describes 'trying the stamp-drawer keys on Kwang' as if the keys were a tool applied to a person. The phrasing is nonsensical and breaks the fiction.",
+            "issue_kind": "nonsensical action phrasing",
+            "quoteVerified": true
+          },
+          {
+            "severity": "high",
+            "quote": "NARRATOR: The attempt fails — nothing comes of trying the brand look-book toward the out-tray counter. The jammed stapler is with the out-tray counter tonight, and working around it runs 1 point harder while it sits there — never impossible. Note shifts it around on their turns, and the paperwork piles up around it like water around a stone.",
+            "explanation": "The failure text suddenly explains a game mechanic (the jammed stapler penalty) in the middle of a scene, and refers to 'their turns' — meta-language that has no place in a stage play. It also contradicts the earlier stage movement that moved the stapler to Note.",
+            "issue_kind": "meta-mechanic intrusion",
+            "quoteVerified": true
+          },
+          {
+            "severity": "high",
+            "quote": "*Note sits on the clinic bench with his foot propped, taps the microSD card against his knee while the nurse tapes his ankle, then turns and says to her.\n\nNOTE: I twisted it on the wet step by the out-tray counter. Tape it and I'll walk it off — but tell me straight, how many days before I can stand on the shop floor again?",
+            "explanation": "The scene abruptly teleports to a clinic with a nurse and an ankle injury that was never established. The setting is supposed to be Khun Sanga's copy shop, and no transition or cause for the injury is given.",
+            "issue_kind": "setting teleport / unestablished event",
+            "quoteVerified": false
+          },
+          {
+            "severity": "high",
+            "quote": "*Note waits at the laundromat holding the incense packet, sitting on his basket of clothes beside the machines, glancing at the queue and speaking to the woman ahead of him.\n\nNOTE: I've been stood here with one basket since six. My incense packet's already gone cold in my pocket — how many loads are ahead of me on this machine?",
+            "explanation": "Another sudden location jump to a laundromat with a queue and a basket of clothes, none of which exist in the single-location shop state. The incense packet is described as 'gone cold in my pocket' while he is holding it.",
+            "issue_kind": "setting teleport / prop contradiction",
+            "quoteVerified": false
+          },
+          {
+            "severity": "high",
+            "quote": "[Flashcard quiz — tag \"Clinic injury\" | Front (eng-thai): (I) had a bad dream.]",
+            "explanation": "The quiz tag says 'Clinic injury' but the flashcard content is about having a bad dream. The tag and the language exercise are unrelated, making the quiz feel randomly attached to the scene.",
+            "issue_kind": "quiz-scene mismatch",
+            "quoteVerified": false
+          },
+          {
+            "severity": "high",
+            "quote": "[Flashcard quiz — tag \"Clinic injury\" | Front (eng-thai): I can’t remember my password!]",
+            "explanation": "Again the 'Clinic injury' tag is paired with a flashcard about forgetting a password, which has nothing to do with the clinic scene or the ankle injury. The quiz content is disconnected from the dramatic moment.",
+            "issue_kind": "quiz-scene mismatch",
+            "quoteVerified": true
+          },
+          {
+            "severity": "medium",
+            "quote": "[Flashcard quiz — tag \"soi odds and ends\" | Front (thai-eng): (ควาย)กินอาหารได้เรื่อยๆ]",
+            "explanation": "The flashcard about water buffalo eating continuously has no connection to Note asking a clerk to hold the out-tray counter for ten minutes. The quiz interrupts the scene with an unrelated language drill.",
+            "issue_kind": "quiz-scene mismatch",
+            "quoteVerified": true
+          },
+          {
+            "severity": "medium",
+            "quote": "NOTE: The pen's gone, the dream's the usual, and the card's here if you want the file tonight — I don't ask what the dream was, I just ask if it left you tired.",
+            "explanation": "This line introduces a dream and a missing pen that are never mentioned again and have no setup. It reads as a non sequitur dropped into the scene.",
+            "issue_kind": "unmotivated non sequitur",
+            "quoteVerified": true
+          },
+          {
+            "severity": "medium",
+            "quote": "NOTE: Somebody at this table has been spending the day lying by omission. I've got the braided cable looped over my wrist like a count. Kwang, put the glass down and tell us what really happened at the shop today.",
+            "explanation": "This exact speech and stage direction appear twice (FRC moves #3 and #4) with no variation, making the scene repeat itself verbatim. It also accuses Kwang of lying without any prior setup.",
+            "issue_kind": "verbatim repetition",
+            "quoteVerified": true
+          },
+          {
+            "severity": "medium",
+            "quote": "[Stage movement (actual game state): brand look-book moved from Kwang to Lek.]",
+            "explanation": "The stage movement says the look-book moved from Kwang to Lek, but the preceding narration has Kwang pocketing the mattress printout, not the look-book. The prop tracking contradicts the prose.",
+            "issue_kind": "prop tracking contradiction",
+            "quoteVerified": true
+          },
+          {
+            "severity": "medium",
+            "quote": "NOTE: Note turns the phone back over and finds the bars again. Four. He runs the test once more and sends Kwang a screenshot of the result, a green tick, a clean line. Kwang does not open it, so Note sends it again, and again, until the file is on the phone that is lying face-down on the glass with the four bars still standing up behind it.",
+            "explanation": "The phone is described as face-down on the glass, yet Note 'turns the phone back over' and then the file ends up on the phone 'lying face-down' — a physical contradiction in the same paragraph.",
+            "issue_kind": "physical contradiction",
+            "quoteVerified": true
+          },
+          {
+            "severity": "low",
+            "quote": "[Quest log: stage 1 marked complete. New logbook: DONE — Kwang has the printout in her pocket, folded the way it was folded before. // CURRENT — a small book is read aloud to the tray, page by page // HIDDEN — ]",
+            "explanation": "The quest log says the printout is 'folded the way it was folded before,' but the narration had it run through the copier and come out 'flat and bright.' The log contradicts the scene's own description.",
+            "issue_kind": "log-narration contradiction",
+            "quoteVerified": true
+          }
+        ],
+        "strengths": [
+          "The opening image of the jammed stapler and the shop's habit of folding instead of binding is vivid and establishes a clear physical motif.",
+          "Kwang's menu-building goal and Note's line-checking goal are introduced clearly enough to give the scene initial stakes.",
+          "The final night tableau — Note proving the bars, Kwang photographing the shop — has a quiet, coherent visual rhythm that ties the two characters' obsessions together.",
+          "The Thai-English flashcard answers are consistently formatted and the player's correct/incorrect feedback is legible."
+        ],
+        "overall_assessment": "The script has a strong atmospheric opening and a clear central motif (the broken stapler, the shop that folds instead of binding), but it quickly collapses into engine-driven incoherence. Player choices are routinely contradicted by the narration — most glaringly when Lek chooses to keep the printout and the keys but the text has him hand them over and unlock the drawer anyway. The scene teleports to a clinic and a laundromat with no transition, introduces an ankle injury and a queue out of nowhere, and drops in flashcard quizzes whose tags and content have no relationship to the dramatic moment. Prop tracking contradicts the prose (the look-book moves from Kwang to Lek while the text describes the printout), and the same speech is repeated verbatim in consecutive FRC moves. The final tableau is genuinely evocative, but it arrives after so many non sequiturs and contradictions that the play reads as a series of disconnected engine outputs rather than a coherent stage scene.",
+        "mode": "blind",
+        "usage": {
+          "prompt_tokens": 4345,
+          "completion_tokens": 2209,
+          "total_tokens": 6554,
+          "cost": 0.001075256,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.001075256,
+            "upstream_inference_prompt_cost": 0.00042581,
+            "upstream_inference_completions_cost": 0.000649446
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "verifiedQuoteRatio": 0.7857142857142857
+      },
+      "rubric": {
+        "coherence_score": 3,
+        "verdict": "incoherent",
+        "categories": {
+          "place_tag_conflict": 3,
+          "fidget_vs_speech": 2,
+          "choice_outcome_mismatch": 3,
+          "object_personification_or_selfref": 2,
+          "foreign_fixture_or_absent_person": 3,
+          "opening_action_contradiction": 1,
+          "quiz_nonsequitur": 3,
+          "motivation_or_goal_disconnect": 3,
+          "possession_or_continuity": 3,
+          "other": 2
+        },
+        "issues": [
+          {
+            "category": "place_tag_conflict",
+            "severity": "high",
+            "quote": "*Note waits at the laundromat holding the incense packet, sitting on his basket of clothes beside the machines, glancing at the queue and speaking to the woman ahead of him.*",
+            "explanation": "The scene is set in Khun Sanga's copy shop, but the stage direction teleports Note to a laundromat with a basket of clothes and a queue of machines. This is a full venue change mid-scene with no transition.",
+            "quoteVerified": true
+          },
+          {
+            "category": "place_tag_conflict",
+            "severity": "high",
+            "quote": "*Note sits on the clinic bench with his foot propped, taps the microSD card against his knee while the nurse tapes his ankle, then turns and says to her.*",
+            "explanation": "The copy shop suddenly becomes a clinic with a nurse taping Note's ankle. The location and cast are from a different level entirely.",
+            "quoteVerified": true
+          },
+          {
+            "category": "foreign_fixture_or_absent_person",
+            "severity": "high",
+            "quote": "I twisted it on the wet step by the out-tray counter. Tape it and I'll walk it off — but tell me straight, how many days before I can stand on the shop floor again?",
+            "explanation": "Note addresses a nurse who is not in the scene's cast (only Lek, Note, Kwang are present), and the clinic bench/nurse fixture does not belong in the copy shop.",
+            "quoteVerified": true
+          },
+          {
+            "category": "choice_outcome_mismatch",
+            "severity": "high",
+            "quote": "Lek selects B: \"The printout stays with you, folded where it was folded.\"",
+            "explanation": "Lek chooses to keep the printout, but the very next narration has him hand it to Kwang, who pockets it. The literal meaning of the chosen button is directly contradicted.",
+            "quoteVerified": true
+          },
+          {
+            "category": "choice_outcome_mismatch",
+            "severity": "high",
+            "quote": "Lek selects B: \"The keys stay on the wire in your hand, cold, while she waits.\"",
+            "explanation": "Lek chooses to keep the keys and let Kwang wait, but the next line has him unlock the drawer and show her the stamp. The outcome is the opposite of the chosen action.",
+            "quoteVerified": true
+          },
+          {
+            "category": "choice_outcome_mismatch",
+            "severity": "medium",
+            "quote": "Lek selects B: \"The look-book goes into your own pocket, spine first.\"",
+            "explanation": "Lek chooses to pocket the look-book, but the attempt fails and the book is later moved from Lek to the out-tray counter. The button's literal promise is not honored.",
+            "quoteVerified": true
+          },
+          {
+            "category": "quiz_nonsequitur",
+            "severity": "high",
+            "quote": "[Flashcard quiz — tag \"Clinic injury\" | Front (eng-thai): I can’t remember my password!]",
+            "explanation": "The flashcard tests 'I can't remember my password!' immediately after Note asks a nurse how many days until he can stand on the shop floor. There is no connection between the line and the target phrase.",
+            "quoteVerified": true
+          },
+          {
+            "category": "quiz_nonsequitur",
+            "severity": "high",
+            "quote": "[Flashcard quiz — tag \"soi odds and ends\" | Front (thai-eng): (ควาย)กินอาหารได้เรื่อยๆ]",
+            "explanation": "The card tests 'Water buffalo eat continuously' after Note asks a counter clerk to hold the out-tray for ten minutes. The phrase is unrelated to the errand-holding speech.",
+            "quoteVerified": true
+          },
+          {
+            "category": "quiz_nonsequitur",
+            "severity": "medium",
+            "quote": "[Flashcard quiz — tag \"Laundromat queue\" | Front (eng-thai): Can I get a bit more detergent?]",
+            "explanation": "The card asks for detergent, but Note's line is about how many loads are ahead of him in the queue. The target phrase is only tangentially related to the laundromat setting, not to what he said.",
+            "quoteVerified": true
+          },
+          {
+            "category": "fidget_vs_speech",
+            "severity": "medium",
+            "quote": "*Note jams the microSD card against his thigh at the gate while the missed call counts up, then moves the heavy binder from the voucher tray to the counter in front of him.*",
+            "explanation": "Note fidgets with a microSD card against his thigh while his spoken line is about a dropped call, a heavy binder, and the weather. The physical action and the speech are unrelated topic chunks stitched together.",
+            "quoteVerified": true
+          },
+          {
+            "category": "fidget_vs_speech",
+            "severity": "medium",
+            "quote": "*Note pockets the incense packet while the call dies on the condo gate intercom, then counts the argument through the grille at Lek.*",
+            "explanation": "The stage direction has Note pocketing incense while a condo gate intercom call dies and he counts an argument through a grille. The object fidget and the speech about a dropped call are disconnected.",
+            "quoteVerified": true
+          },
+          {
+            "category": "object_personification_or_selfref",
+            "severity": "medium",
+            "quote": "B. \"Keep the stamp-drawer keys in his pocket — the out-tray counter can wait\"",
+            "explanation": "The button treats the out-tray counter as a person who can 'wait'. An inanimate counter cannot wait.",
+            "quoteVerified": true
+          },
+          {
+            "category": "object_personification_or_selfref",
+            "severity": "medium",
+            "quote": "NOTE: Note sets the incense packet down beside Lek and watches what shifts.",
+            "explanation": "Note sets the packet down beside Lek and then 'watches what shifts' — a vague, self-referential stage direction with no clear physical referent.",
+            "quoteVerified": true
+          },
+          {
+            "category": "possession_or_continuity",
+            "severity": "high",
+            "quote": "[Stage movement (actual game state): brand look-book moved from Kwang to Lek.]",
+            "explanation": "The game state moves the brand look-book from Kwang to Lek, but the narration has Lek handing the printout to Kwang and Kwang pocketing it. The item movement contradicts the described action and the possession notes.",
+            "quoteVerified": true
+          },
+          {
+            "category": "possession_or_continuity",
+            "severity": "high",
+            "quote": "[FRC goal payoff fired: Note now visibly holds reward object braided charging cable; Lek's quest stage is still 2/3]",
+            "explanation": "The FRC goal payoff grants Note the braided charging cable, but Note already had it from the start and had laid it across the table earlier. The reward is a continuity error, not a new acquisition.",
+            "quoteVerified": true
+          },
+          {
+            "category": "motivation_or_goal_disconnect",
+            "severity": "high",
+            "quote": "KWANG: You take the mattress printout to Kwang at the copying glass and turn it over. Her thumb comes down on the beach photograph at the back, all at once. \"Here,\" she says, not looking up. \"Your edge is off. Run it through again.\" The sheet goes into the lid and out again, flat and bright, and Kwang pockets it.",
+            "explanation": "Lek chose to keep the printout, yet Kwang takes it and pockets it. The quest log then says 'Kwang has the printout in her pocket, folded the way it was folded before' — a direct contradiction of the chosen action and the stated goal.",
+            "quoteVerified": true
+          }
+        ],
+        "strengths": [
+          "The opening stage direction establishes a clear, concrete physical detail (the jammed stapler) that recurs throughout the scene.",
+          "The final night tableau with Note and Kwang each 'getting it true' has a coherent visual symmetry.",
+          "The logbook entries are formatted consistently and track quest stages clearly, even when their content contradicts the action."
+        ],
+        "overall_assessment": "The transcript is a machine-generated collage of unrelated venue tags (laundromat, clinic, condo gate) stitched into a copy-shop scene, with quiz cards that have no connection to the preceding lines. Choice buttons are routinely contradicted by the outcome narration, and item movements in the game state contradict the described actions. The scene does not hold together as a stage play.",
+        "mode": "rubric",
+        "usage": {
+          "prompt_tokens": 5610,
+          "completion_tokens": 2010,
+          "total_tokens": 7620,
+          "cost": 0.0010827,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0010827,
+            "upstream_inference_prompt_cost": 0.0008415,
+            "upstream_inference_completions_cost": 0.0002412
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "verifiedQuoteRatio": 1
+      }
+    },
+    {
+      "lid": "lvl_001",
+      "seed": 118,
+      "stats": {
+        "lekMoves": 11,
+        "frcTurns": 11,
+        "quizzes": 11,
+        "valveToasts": 0,
+        "valveCards": 0,
+        "againRatings": 0,
+        "stageClears": 3,
+        "wrongPairClues": 1,
+        "fails": 7,
+        "completed": true,
+        "frcGoalWon": true,
+        "repeatedTurnIds": 2
+      },
+      "path": "/mnt/agents/work/b4/transcripts/baseline_lvl_001_s118.md",
+      "blind": null,
+      "rubric": {
+        "coherence_score": 3,
+        "verdict": "incoherent",
+        "categories": {
+          "place_tag_conflict": 3,
+          "fidget_vs_speech": 2,
+          "choice_outcome_mismatch": 3,
+          "object_personification_or_selfref": 3,
+          "foreign_fixture_or_absent_person": 3,
+          "opening_action_contradiction": 2,
+          "quiz_nonsequitur": 3,
+          "motivation_or_goal_disconnect": 2,
+          "possession_or_continuity": 2,
+          "other": 2
+        },
+        "issues": [
+          {
+            "category": "place_tag_conflict",
+            "severity": "high",
+            "quote": "*At the soi entrance Note raises a hand for the motorbike taxi and shows the microSD card to the driver.*",
+            "explanation": "The scene is set in Khun Sanga's copy shop, but the stage direction teleports Note to a soi entrance to hail a motorbike taxi. The location changes with no transition.",
+            "quoteVerified": true
+          },
+          {
+            "category": "place_tag_conflict",
+            "severity": "high",
+            "quote": "*At the som tam cart Note sets the incense packet on the cart's side table, weighted under a plastic cup.*",
+            "explanation": "The copy shop scene suddenly moves to a som tam cart, with Note ordering food and sticky rice. This is a different venue from the stated setting.",
+            "quoteVerified": true
+          },
+          {
+            "category": "place_tag_conflict",
+            "severity": "high",
+            "quote": "*At the wat Note pockets the microSD card and folds his hands before the monk, then reaches for the jammed stapler on the offering table.*",
+            "explanation": "The scene jumps to a temple (wat) with a monk and an offering table, none of which exist in the copy shop. The location and cast are contradicted.",
+            "quoteVerified": true
+          },
+          {
+            "category": "foreign_fixture_or_absent_person",
+            "severity": "high",
+            "quote": "*At the wat Note pockets the microSD card and folds his hands before the monk, then reaches for the jammed stapler on the offering table.*",
+            "explanation": "A monk and an offering table appear in the copy shop scene, though the cast is only Lek, Note, and Kwang. The monk is an absent person and the offering table a foreign fixture.",
+            "quoteVerified": true
+          },
+          {
+            "category": "foreign_fixture_or_absent_person",
+            "severity": "high",
+            "quote": "*Note moves the jammed stapler off the desk to the back edge, thumbing the bent staple flat, and greets the relatives over the living room table.*",
+            "explanation": "Relatives and a living room table are introduced in the copy shop, but no relatives are in the cast and there is no living room. This is a foreign fixture and absent people.",
+            "quoteVerified": true
+          },
+          {
+            "category": "choice_outcome_mismatch",
+            "severity": "high",
+            "quote": "Lek selects B: \"You keep the permit photo in your hand and leave the side table bare.\"",
+            "explanation": "Lek chooses to keep the permit photo in hand and leave the side table bare, but the next narration says he carries it out and lays it on the side table. The outcome directly contradicts the chosen button.",
+            "quoteVerified": true
+          },
+          {
+            "category": "choice_outcome_mismatch",
+            "severity": "high",
+            "quote": "Lek selects A: \"Give Note the biscuit tin of ledgers and ask nothing for it\"",
+            "explanation": "Lek chooses to give Note the biscuit tin, but Kwang responds that trying it on Note doesn't work and asks for the tin herself. The chosen action is contradicted and the tin is not given to Note.",
+            "quoteVerified": true
+          },
+          {
+            "category": "object_personification_or_selfref",
+            "severity": "high",
+            "quote": "B. \"Keep the laminated score report in his pocket — the cart's side table can wait\"",
+            "explanation": "The button treats the cart's side table as a person who can wait. This is object personification.",
+            "quoteVerified": true
+          },
+          {
+            "category": "object_personification_or_selfref",
+            "severity": "high",
+            "quote": "NOTE: Note turns the incense packet over near Note, testing the angle.",
+            "explanation": "Note is said to turn the packet near Note, which is self-referential spatial nonsense. He is placing it near himself with no reason.",
+            "quoteVerified": true
+          },
+          {
+            "category": "quiz_nonsequitur",
+            "severity": "high",
+            "quote": "[Flashcard quiz — tag \"Motorbike taxi\" | Front (thai-eng): ไปเที่ยวทะเลกันดีมั้ย / ไปเที่ยวทะเลดีไหม]",
+            "explanation": "The flashcard asks about going to the seaside, but the preceding line is about a motorbike taxi, a microSD card, and a jammed stapler. The quiz has no connection to the scene beyond a forced tag.",
+            "quoteVerified": true
+          },
+          {
+            "category": "quiz_nonsequitur",
+            "severity": "high",
+            "quote": "[Flashcard quiz — tag \"Wat merit\" | Front (thai-eng): (เพื่อน)แนะนำให้รู้จักกัน]",
+            "explanation": "The card means '(A friend) introduced us,' but the line is about making merit, a monk, and fixing a stapler. The target phrase's meaning is never expressed.",
+            "quoteVerified": true
+          },
+          {
+            "category": "fidget_vs_speech",
+            "severity": "medium",
+            "quote": "*Note winds the braided charging cable around his wrist, sets it on the cart's side table, and speaks low so the argument across the table doesn't pull him in.*",
+            "explanation": "Note fidgets with the charging cable while his spoken line is about an argument at a table and letting rice go cold. The physical action and speech are unrelated.",
+            "quoteVerified": true
+          },
+          {
+            "category": "opening_action_contradiction",
+            "severity": "medium",
+            "quote": "*The permit photo arrives folded in a camp envelope, a passport face stapled to the province line, and Note's phone rings before the ink is dry. He picks up on the second ring and says the line stands up.*",
+            "explanation": "The opening establishes an urgent permit photo and a ringing phone, but the next beat has Note showing a microSD card to a motorbike taxi driver at a soi entrance. The urgent situation is ignored and contradicted.",
+            "quoteVerified": true
+          },
+          {
+            "category": "motivation_or_goal_disconnect",
+            "severity": "medium",
+            "quote": "[FRC goal payoff fired: Note now visibly holds reward object braided charging cable; Lek's quest stage is still 2/3]",
+            "explanation": "The FRC goal payoff fires and Note holds the charging cable, but the preceding action was Note leaving the cable on the side table. The payoff has no causal link to the action.",
+            "quoteVerified": true
+          },
+          {
+            "category": "possession_or_continuity",
+            "severity": "medium",
+            "quote": "[Stage movement (actual game state): permit photo moved from out-tray counter to Lek.]",
+            "explanation": "The permit photo moves from the out-tray counter to Lek, but the narration says Lek set the laminated score report on the counter. The item movement contradicts the narration and no giving action occurred.",
+            "quoteVerified": true
+          },
+          {
+            "category": "other",
+            "severity": "medium",
+            "quote": "NARRATOR: The attempt fails — nothing comes of trying the laminated score report toward the out-tray counter. The jammed stapler is with the out-tray counter tonight, and working around it runs 1 point harder while it sits there — never impossible. Note shifts it around on their turns, and the paperwork piles up around it like water around a stone.",
+            "explanation": "The narration is repetitive and uses an absurd simile ('paperwork piles up around it like water around a stone') that makes no physical sense. The same failure text repeats across multiple moves, destroying the scene.",
+            "quoteVerified": true
+          }
+        ],
+        "strengths": [
+          "The quest log updates are consistent with the stated stage completions, even when the narration contradicts them.",
+          "The final victory screen ties together the three ledgers and the dented lid in a coherent closing image.",
+          "Some individual lines, such as Note's phone call about the dropped call, are internally sensible in isolation."
+        ],
+        "overall_assessment": "The transcript is incoherent as a stage play. The scene constantly teleports between the copy shop, a som tam cart, a temple, a laundromat, and a living room, introducing absent people and foreign fixtures. Lek's chosen actions are repeatedly contradicted by the outcomes, objects are personified, and the flashcards are non sequiturs. While a few local lines make sense, the pervasive location and causality failures break the scene.",
+        "mode": "rubric",
+        "usage": {
+          "prompt_tokens": 6870,
+          "completion_tokens": 1984,
+          "total_tokens": 8854,
+          "cost": 0.00109446,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.00109446,
+            "upstream_inference_prompt_cost": 0.0006183,
+            "upstream_inference_completions_cost": 0.00047616
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "verifiedQuoteRatio": 1
+      }
+    },
+    {
+      "lid": "lvl_019",
+      "seed": 135,
+      "stats": {
+        "lekMoves": 11,
+        "frcTurns": 11,
+        "quizzes": 11,
+        "valveToasts": 0,
+        "valveCards": 0,
+        "againRatings": 1,
+        "stageClears": 3,
+        "wrongPairClues": 1,
+        "fails": 7,
+        "completed": true,
+        "frcGoalWon": true,
+        "repeatedTurnIds": 2
+      },
+      "path": "/mnt/agents/work/b4/transcripts/baseline_lvl_019_s135.md",
+      "blind": null,
+      "rubric": {
+        "coherence_score": 3,
+        "verdict": "incoherent",
+        "categories": {
+          "place_tag_conflict": 3,
+          "fidget_vs_speech": 2,
+          "choice_outcome_mismatch": 3,
+          "object_personification_or_selfref": 2,
+          "foreign_fixture_or_absent_person": 3,
+          "opening_action_contradiction": 2,
+          "quiz_nonsequitur": 3,
+          "motivation_or_goal_disconnect": 2,
+          "possession_or_continuity": 2,
+          "other": 2
+        },
+        "issues": [
+          {
+            "category": "place_tag_conflict",
+            "severity": "high",
+            "quote": "Bank moves the last lime to the back of the basket at the side table, turns the jacket collar up, and watches the queue lights of the laundromat through the glass front.",
+            "explanation": "The scene is Pa Yong's open-air som tam cart, but Bank is watching a laundromat queue through a glass front and the flashcard is tagged 'Laundromat queue'. The venue has teleported to a laundromat.",
+            "quoteVerified": true
+          },
+          {
+            "category": "place_tag_conflict",
+            "severity": "high",
+            "quote": "Bank kneels at the wat's merit table with the green rider jacket over his forearm, looking toward the ring light.",
+            "explanation": "The stage direction places Bank at a temple (wat) merit table, and the quiz is tagged 'Wat merit', while the scene is still the som tam cart. This is a second venue teleport.",
+            "quoteVerified": true
+          },
+          {
+            "category": "foreign_fixture_or_absent_person",
+            "severity": "high",
+            "quote": "He shifts the jacket to a chair back and points through the doorway at the blank wall behind him.",
+            "explanation": "A chair back, a doorway, and a blank wall are introduced at an open-air cart; the cart has no such fixtures. The stage direction imports a room from another venue.",
+            "quoteVerified": true
+          },
+          {
+            "category": "foreign_fixture_or_absent_person",
+            "severity": "high",
+            "quote": "He lifts the lime's wire basket off the sink ledge and sets it by the plug, as if moving weather across the room.",
+            "explanation": "A sink ledge and a plug are not part of the som tam cart's stated fixtures; the basket is supposed to be in the wire basket by the pestle. The action also addresses an absent 'auntie' in the next line.",
+            "quoteVerified": true
+          },
+          {
+            "category": "choice_outcome_mismatch",
+            "severity": "high",
+            "quote": "Lek selects B: \"Leave the mortar where it is; the queue can wait.\"",
+            "explanation": "Lek chooses to leave the mortar where it is, but the very next narration says he hauls the mortar across the boards and sets it on the side table. The chosen button is directly contradicted by the outcome.",
+            "quoteVerified": true
+          },
+          {
+            "category": "choice_outcome_mismatch",
+            "severity": "high",
+            "quote": "Lek selects B: \"Leave the ring light folded against the cart.\"",
+            "explanation": "Lek chooses to leave the ring light folded, but the next line says he unfolds the tripod and stands the ring light on the side table. The outcome is the opposite of the button.",
+            "quoteVerified": true
+          },
+          {
+            "category": "choice_outcome_mismatch",
+            "severity": "high",
+            "quote": "Lek selects C: \"Sort the keys on the wire ring before handing them over.\"",
+            "explanation": "Lek chooses to sort the keys before handing them over, but the narration says he presses the keys into Bank's hand 'wire ring first' — the sorting is skipped and the handover happens anyway. The button's literal meaning is not honored.",
+            "quoteVerified": true
+          },
+          {
+            "category": "object_personification_or_selfref",
+            "severity": "medium",
+            "quote": "B. \"Keep the granite mortar in his pocket — Bank can wait\"",
+            "explanation": "The button treats Bank as an object that can wait, and the mortar as something that can be kept in a pocket. It also personifies the queue in 'the queue can wait'.",
+            "quoteVerified": true
+          },
+          {
+            "category": "object_personification_or_selfref",
+            "severity": "medium",
+            "quote": "Bank turns the green rider jacket over near Bank, testing the angle.",
+            "explanation": "Bank is turning the jacket over 'near Bank' — i.e., next to himself — which is spatial nonsense with no reason. The same self-referential phrasing recurs.",
+            "quoteVerified": true
+          },
+          {
+            "category": "opening_action_contradiction",
+            "severity": "high",
+            "quote": "He has four deliveries due before the market closes and one hand free to eat standing. He asks the cart's side table for a plastic bag and does not look at the light.",
+            "explanation": "The opening establishes an urgent delivery situation (engine running, four orders due, pings counting up), but Bank immediately asks an inanimate side table for a plastic bag and ignores the light. The urgent premise is contradicted by the next beat.",
+            "quoteVerified": true
+          },
+          {
+            "category": "quiz_nonsequitur",
+            "severity": "high",
+            "quote": "[Flashcard quiz — tag \"Condo neighbour\" | Front (eng-thai): Does my next-door neighbor keep a dog?]",
+            "explanation": "The preceding line is about a drying lime and a fan; the flashcard asks about a next-door neighbor's dog. There is no connection beyond a forced keyword.",
+            "quoteVerified": true
+          },
+          {
+            "category": "quiz_nonsequitur",
+            "severity": "high",
+            "quote": "[Flashcard quiz — tag \"Relationship drama (variant)\" | Front (eng-thai): You’re gonna be sorry for (leaving me). / You’ll regret that you (dumped me).]",
+            "explanation": "The line before is about a breakup and a neighbor's door, but the card is a relationship-drama phrase that does not match the som tam cart's action. The quiz is propped up by a pun on 'breakup' rather than the scene's meaning.",
+            "quoteVerified": true
+          },
+          {
+            "category": "motivation_or_goal_disconnect",
+            "severity": "medium",
+            "quote": "The attempt fails — trying the granite mortar on Bank comes to nothing. Lek gets no further with it.",
+            "explanation": "Lek's goal is to get the cart back on schedule, but the action 'put the granite mortar to work for Bank' has no causal link to that goal, and the failure gives no reason. The FRC's stated payoff (phone mount) also has no causal link to the ring-light action that triggered it.",
+            "quoteVerified": true
+          },
+          {
+            "category": "possession_or_continuity",
+            "severity": "medium",
+            "quote": "[Stage movement (actual game state): mattress ad printout moved from offstage to Lek.]",
+            "explanation": "A mattress ad printout appears from offstage and is moved to Lek with no prior mention or giving action. The item teleports into the scene and contradicts the stated possessions.",
+            "quoteVerified": true
+          },
+          {
+            "category": "possession_or_continuity",
+            "severity": "medium",
+            "quote": "Bank now visibly holds reward object phone mount; Lek's quest stage is still 2/3",
+            "explanation": "The phone mount was already with Bank at the start, and the FRC payoff says Bank now holds it, but the stage movement earlier had Bank jog the phone mount off the bike and set it on the shrine steps. The item's location is inconsistent.",
+            "quoteVerified": true
+          },
+          {
+            "category": "other",
+            "severity": "medium",
+            "quote": "The last lime ends up beside Je Fah, and the night bends around it.",
+            "explanation": "This line repeats verbatim after almost every FRC move, regardless of what happened, and often contradicts the actual stage movement (e.g., the lime is moved to the side table but the line says beside Je Fah). The repetition destroys the scene's causal flow.",
+            "quoteVerified": true
+          }
+        ],
+        "strengths": [
+          "The opening narration establishes a clear, vivid premise: one lime, a queue, a filming crew, and a rider behind schedule.",
+          "The logbook entries at the end of each stage are coherent and reflect the completed actions (mortar on the side table, ring light lit, keys with Bank).",
+          "The final victory screen ties the keys changing hands to the bike already running, giving a satisfying closing image."
+        ],
+        "overall_assessment": "The scene is riddled with venue teleports (laundromat, temple, sink ledge, doorway), choice outcomes that directly contradict the selected button, quizzes that are non sequiturs, and a repeated 'night bends around it' line that overrides actual stage movement. The opening's urgent delivery premise is immediately undercut by Bank asking a side table for a bag. While the logbook and final image show some coherence, the playthrough as a stage script does not hold together physically or causally.",
+        "mode": "rubric",
+        "usage": {
+          "prompt_tokens": 6462,
+          "completion_tokens": 2024,
+          "total_tokens": 8486,
+          "cost": 0.00103113,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.00103113,
+            "upstream_inference_prompt_cost": 0.00048465,
+            "upstream_inference_completions_cost": 0.00054648
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "verifiedQuoteRatio": 1
+      }
+    }
+  ],
+  "greenJudge": {
+    "coherence_score": 6,
+    "verdict": "mixed",
+    "categories": {
+      "place_tag_conflict": 0,
+      "fidget_vs_speech": 0,
+      "choice_outcome_mismatch": 1,
+      "object_personification_or_selfref": 0,
+      "foreign_fixture_or_absent_person": 0,
+      "opening_action_contradiction": 0,
+      "quiz_nonsequitur": 2,
+      "motivation_or_goal_disconnect": 1,
+      "possession_or_continuity": 1,
+      "other": 0
+    },
+    "issues": [
+      {
+        "category": "quiz_nonsequitur",
+        "severity": "medium",
+        "quote": "[Flashcard quiz — tag \"Explaining a problem\" | Front (eng-thai): It isn't working.]",
+        "explanation": "The card 'It isn't working' is tested immediately after Note asks whether Kwang's camera can write to a USB stick, a question about capability rather than a reported malfunction. The following line about the stapler being jammed only weakly props up the card.",
+        "quoteVerified": true
+      },
+      {
+        "category": "quiz_nonsequitur",
+        "severity": "medium",
+        "quote": "[Flashcard quiz — tag \"Copy shop counter\" | Front (eng-thai): Please print two copies.]",
+        "explanation": "The card 'Please print two copies' appears right after Note sets down the microSD card and says he will leave it while they work. Nothing in that beat requests printing, and Note's follow-up about 'two copies of the list' is a forced keyword echo.",
+        "quoteVerified": true
+      },
+      {
+        "category": "choice_outcome_mismatch",
+        "severity": "low",
+        "quote": "A. \"Lek puts the brass key ring on the out-tray counter\" (6/10 chance)  B. \"Lek asks Note about the brass key ring\" (5/10 chance)  C. \"Lek uses the brass key ring on the out-tray counter\" (5/10 chance)",
+        "explanation": "The three buttons are near-synonymous variations on the same action, so the choice carries no real distinction. The selected 'puts' option is then immediately followed by Note picking the ring up and using it, which makes Lek's action feel like a handoff rather than the stated placement.",
+        "quoteVerified": true
+      },
+      {
+        "category": "motivation_or_goal_disconnect",
+        "severity": "low",
+        "quote": "KWANG: \"I can use the stiff edge of this receipt to poke the bent staple out — there. The jaw closes cleanly now. Thanks, Lek.\"",
+        "explanation": "Lek's second quest stage is to unjam the stapler, but the winning action is giving Kwang a folded receipt with no prior setup that a receipt is needed. The causal link between the receipt and the stapler repair is invented on the spot.",
+        "quoteVerified": true
+      },
+      {
+        "category": "possession_or_continuity",
+        "severity": "low",
+        "quote": "[Stage movement (actual game state): brass key ring moved from Lek to the out-tray counter.]",
+        "explanation": "The state note says the brass key ring moved to the out-tray counter, but the narration has Note immediately pick it up and fit a key into the stapler. The ring's location is left ambiguous between the counter and Note's hand.",
+        "quoteVerified": true
+      }
+    ],
+    "strengths": [
+      "The scene stays consistently in the copy shop; no foreign fixtures or absent characters appear.",
+      "The opening establishes a clear physical problem (jammed stapler, card reader) that the characters actually work on.",
+      "Stage directions and dialogue are mostly physically plausible: Note sets down and retrieves the microSD card, and Kwang uses the receipt edge on the staple.",
+      "The finale resolves the stated goal: the stapler is fixed and the memory card upload completes."
+    ],
+    "overall_assessment": "A mostly coherent single-location scene with a clear throughline: fix the stapler so Kwang can print and Note can upload. The main weaknesses are two flashcards that are only loosely connected to the preceding beats and a second quest stage whose receipt-to-stapler logic is invented rather than set up. The choice buttons are also near-synonymous, and the key ring's location is briefly ambiguous after Lek puts it down.",
+    "mode": "rubric",
+    "usage": {
+      "prompt_tokens": 2559,
+      "completion_tokens": 964,
+      "total_tokens": 3523,
+      "cost": 0.000452205,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.000452205,
+        "upstream_inference_prompt_cost": 0.000191925,
+        "upstream_inference_completions_cost": 0.00026028
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "verifiedQuoteRatio": 1
+  }
+}

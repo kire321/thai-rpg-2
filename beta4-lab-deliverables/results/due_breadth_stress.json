@@ -1,0 +1,18 @@
+{
+  "beta3_orig": {
+    "meanDistinctDueVocabReviewedIn14Rounds": 13.76,
+    "meanValveRedirectsIn14": 0
+  },
+  "optA_mod": {
+    "meanDistinctDueVocabReviewedIn14Rounds": 13.04,
+    "meanValveRedirectsIn14": 0
+  },
+  "optA_strict": {
+    "meanDistinctDueVocabReviewedIn14Rounds": 10.89,
+    "meanValveRedirectsIn14": 2.05
+  },
+  "optB_nonloc": {
+    "meanDistinctDueVocabReviewedIn14Rounds": 13.82,
+    "meanValveRedirectsIn14": 0
+  }
+}

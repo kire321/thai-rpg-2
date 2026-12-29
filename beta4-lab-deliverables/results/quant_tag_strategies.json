@@ -1,0 +1,42 @@
+{
+  "beta3_orig": {
+    "meanTurnPoolSize": 24,
+    "meanDistinctTagsInTurns": 24,
+    "meanTagPoolTotal": 33,
+    "valveRedirectQuizzesOutOf14": 0,
+    "levelsWithAnyValveRedirectPct": 0,
+    "meanUniqueFrcActionsIn14": 12.59,
+    "meanMaxRepeatsOfOneAction": 1.848,
+    "initDueCoveredByLevelTagsPct": 90.4
+  },
+  "optA_mod": {
+    "meanTurnPoolSize": 7.157,
+    "meanDistinctTagsInTurns": 7.157,
+    "meanTagPoolTotal": 33,
+    "valveRedirectQuizzesOutOf14": 0.019,
+    "levelsWithAnyValveRedirectPct": 0.01,
+    "meanUniqueFrcActionsIn14": 6.481,
+    "meanMaxRepeatsOfOneAction": 3.529,
+    "initDueCoveredByLevelTagsPct": 51.2
+  },
+  "optA_strict": {
+    "meanTurnPoolSize": 1.743,
+    "meanDistinctTagsInTurns": 1.743,
+    "meanTagPoolTotal": 33,
+    "valveRedirectQuizzesOutOf14": 6.233,
+    "levelsWithAnyValveRedirectPct": 0.933,
+    "meanUniqueFrcActionsIn14": 1.743,
+    "meanMaxRepeatsOfOneAction": 10.576,
+    "initDueCoveredByLevelTagsPct": 19.9
+  },
+  "optB_nonloc": {
+    "meanTurnPoolSize": 24,
+    "meanDistinctTagsInTurns": 20,
+    "meanTagPoolTotal": 53,
+    "valveRedirectQuizzesOutOf14": 0,
+    "levelsWithAnyValveRedirectPct": 0,
+    "meanUniqueFrcActionsIn14": 10.795,
+    "meanMaxRepeatsOfOneAction": 2.2,
+    "initDueCoveredByLevelTagsPct": 100
+  }
+}
