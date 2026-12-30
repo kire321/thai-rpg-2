@@ -319,12 +319,13 @@ const QuizCard: React.FC<{
   showingAnswer: boolean;
   schedulePreview: any;
   currentActTag: string | null;
+  b4TagChips?: Array<{ label: string; kind: string; tagId?: string }> | null;
   quizCardDueDate: string | null;
   onShowAnswer: () => void;
   onRateCard: (cardId: string, quality: number) => void;
   onSpeakThai: (text: string) => void;
   onSpeakCard: () => void;
-}> = ({ currentCard, showingAnswer, schedulePreview, currentActTag, quizCardDueDate, onShowAnswer, onRateCard, onSpeakThai, onSpeakCard }) => {
+}> = ({ currentCard, showingAnswer, schedulePreview, currentActTag, b4TagChips, quizCardDueDate, onShowAnswer, onRateCard, onSpeakThai, onSpeakCard }) => {
   if (!currentCard) {
     return (
       <div className="text-center p-8">
@@ -356,7 +357,20 @@ const QuizCard: React.FC<{
             <Volume2 className="w-4 h-4 text-slate-600 dark:text-slate-400" />
           </button>
           <div className="flex items-center gap-2">
-            {currentActTag && showingAnswer && (
+            {showingAnswer && b4TagChips && b4TagChips.length > 0 && (
+              <span data-testid="b4-card-tag-chips" className="inline-flex flex-wrap items-center justify-end gap-1 max-w-[70%]">
+                {b4TagChips.map((ch, ci) => (
+                  <span
+                    key={ci}
+                    data-testid={`b4-tag-chip-${ci}`}
+                    data-chip-kind={ch.kind}
+                    title={ch.kind === 'action' ? 'Action tag' : ch.kind === 'triplet' ? 'Card tag' : 'Shared tag'}
+                    className={`text-[10px] px-1.5 py-0.5 rounded ${ch.kind === 'action' ? 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300' : 'bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300'}`}
+                  >{ch.label}</span>
+                ))}
+              </span>
+            )}
+            {showingAnswer && !(b4TagChips && b4TagChips.length > 0) && currentActTag && (
               <span className="text-[10px] px-1.5 py-0.5 bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 rounded">{currentActTag}</span>
             )}
             {quizCardDueDate && (
@@ -985,6 +999,51 @@ const B2QuestLog: React.FC<{ quest: any }> = ({ quest }) => {
   void _current; // WIP placeholder read (concurrent session's P5 logbook work)
   const clues = quest.clues || [];
   const latest = clues.length ? clues[clues.length - 1] : quest.statement;
+  if (quest.isB4Logbook) {
+    const outerLabel = (quest.rows && quest.rows[0] && quest.rows[0].label) || quest.statement;
+    return (
+      <div data-testid="b4-nested-logbook" className="mb-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-300 dark:border-amber-800 rounded-xl overflow-hidden">
+        <button onClick={() => setOpen(!open)} aria-expanded={open} data-testid="b4-logbook-toggle"
+          className="w-full flex items-center gap-2 p-3 text-left hover:bg-amber-100/60 dark:hover:bg-amber-900/30 transition-colors">
+          <BookOpen className="w-4 h-4 shrink-0 text-amber-700 dark:text-amber-400" />
+          <span className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed flex-1 min-w-0">
+            <b className="text-amber-700 dark:text-amber-400">Outer want — </b>
+            <span className="italic">{outerLabel}</span>
+          </span>
+          {open ? <ChevronUp className="w-4 h-4 shrink-0 text-amber-700 dark:text-amber-400" /> : <ChevronDown className="w-4 h-4 shrink-0 text-amber-700 dark:text-amber-400" />}
+        </button>
+        {open && (
+          <div className="px-3 pb-3 space-y-1.5">
+            {(quest.rows || []).map((r: any, i: number) => (
+              <p
+                key={i}
+                data-testid={`b4-log-row-${i}`}
+                data-done={r.done ? 'true' : 'false'}
+                data-revealed={r.revealed ? 'true' : 'false'}
+                className={`text-xs leading-relaxed ${i === 1 ? 'pl-4' : i === 2 ? 'pl-8' : ''} ${r.done ? 'text-slate-500 dark:text-slate-400' : r.revealed ? 'text-slate-900 dark:text-white font-medium' : 'text-slate-400 dark:text-slate-500 italic'}`}
+              >
+                {r.done ? '✓ ' : r.revealed ? '▸ ' : '↳ '}
+                {r.revealed ? r.label : '(undiscovered step)'}
+              </p>
+            ))}
+            {quest.frcGoal && (
+              <p className={`text-[11px] pt-1 ${quest.frcGoal.met ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'}`}>
+                {quest.frcGoal.who}'s own want: {quest.frcGoal.objective} {quest.frcGoal.met ? `— settled${quest.frcGoal.rewardName ? ` (reward: ${quest.frcGoal.rewardName})` : ''}.` : ''}
+              </p>
+            )}
+            {clues.length > 0 && (
+              <div className="mt-2 pt-2 border-t border-amber-200 dark:border-amber-800">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-amber-600 dark:text-amber-500">Clues gathered</p>
+                <ul className="mt-0.5 space-y-0.5">
+                  {clues.map((c: string, i: number) => <li key={i} className="text-xs italic text-slate-600 dark:text-slate-300 leading-relaxed">— {c}</li>)}
+                </ul>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    );
+  }
   return (
     <div className="mb-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-300 dark:border-amber-800 rounded-xl overflow-hidden">
       <button onClick={() => setOpen(!open)} aria-expanded={open}
@@ -1025,6 +1084,28 @@ const LevelLineCard: React.FC<{ name: string; picture?: string | null; line: any
   </div>
 );
 
+
+const B4BeatsBlock: React.FC<{ beats: any[]; placePicture?: string | null }> = ({ beats, placePicture }) => (
+  <div data-testid="b4-beats" className="bg-white dark:bg-slate-900 rounded-2xl shadow p-4 space-y-3">
+    {placePicture && imgUrl(placePicture) && (
+      <div className="w-full h-48 md:h-64 overflow-hidden rounded-xl">
+        <img src={imgUrl(placePicture)!} alt="" className="w-full h-full object-cover" />
+      </div>
+    )}
+    {beats.map((b: any, i: number) => b.type === 'sd' ? (
+      <p key={i} className="text-sm italic text-teal-700 dark:text-teal-300 leading-relaxed">*{b.text}*</p>
+    ) : (
+      <div key={i} className="flex items-start gap-3">
+        {thumbUrl(b.speakerPicture) && <img src={thumbUrl(b.speakerPicture)!} alt="" className="w-10 h-10 rounded-lg object-cover shrink-0 mt-0.5" />}
+        <div className="min-w-0">
+          {b.speakerName && <p className="text-xs font-semibold text-amber-700 dark:text-amber-400">{b.speakerName}</p>}
+          <p className="text-slate-800 dark:text-slate-100 text-base md:text-lg leading-relaxed">{b.text}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+);
+
 // ---------- BETA-2: container scene, footer Lek, drawer, FAB ----------
 
 // Long-press/tap split (same 450ms contract as LongPressCard).
@@ -1042,9 +1123,9 @@ const useLongPress = (onTap: () => void, onLongPress: () => void) => {
 // A badge chip (object inside a container, or in Lek's pockets). Slate ring
 // = read-only (inside containers); indigo ring = selectable (Lek's pocket).
 const B2Badge: React.FC<{
-  o: any; selectable: boolean; selected: boolean; disabled: boolean; highlighted?: boolean;
+  o: any; selectable: boolean; selected: boolean; disabled: boolean; highlighted?: boolean; tile?: boolean;
   onTap: () => void; onInspect: () => void;
-}> = ({ o, selectable, selected, disabled, highlighted, onTap, onInspect }) => {
+}> = ({ o, selectable, selected, disabled, highlighted, tile, onTap, onInspect }) => {
   const lp = useLongPress(disabled ? () => {} : onTap, onInspect);
   const isSelected = !!(selectable && selected);
   // Normal: light bg + dark text (dark mode: dark bg + light text). Selected
@@ -1054,6 +1135,26 @@ const B2Badge: React.FC<{
     : highlighted
       ? 'bg-indigo-600 text-white border-indigo-500 ring-2 ring-indigo-500/60'
       : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+  if (tile) {
+    return (
+      <span {...lp}
+        data-object-id={o.id}
+        data-location={o.location || ''}
+        data-selected={isSelected ? 'true' : 'false'}
+        data-frc-highlight={highlighted ? 'true' : 'false'}
+        data-tile="true"
+        title={o.penalty ? 'distracting — working near this makes the check harder' : undefined}
+        className={`relative inline-flex flex-col items-center justify-start w-[84px] min-h-[84px] rounded-lg border px-1 pt-1.5 pb-1 text-[10px] leading-tight transition-all ${tone} ${isSelected ? 'border-indigo-700' : o.penalty && !highlighted ? '!border-red-400 dark:!border-red-600' : selectable && !isSelected ? 'border-indigo-200 dark:border-indigo-800' : highlighted ? 'border-indigo-500' : 'border-slate-300 dark:border-slate-600'} ${disabled && !highlighted && !isSelected ? 'opacity-50' : ''}`}>
+        {thumbUrl(o.picture) && <img src={thumbUrl(o.picture)!} alt="" className="w-10 h-10 rounded object-cover mb-1" draggable={false} />}
+        <span className="line-clamp-2 text-center w-full break-words">{o.name}</span>
+        {(o.penalty || o.modifier < 0) ? (
+          <span title="container penalty — working near this makes the check harder" className="absolute -top-1 -right-1 inline-flex items-center justify-center w-4 h-4 rounded-full bg-red-500 text-white text-[9px] font-bold leading-none">−{Math.abs(o.modifier || 1)}</span>
+        ) : o.modifier > 0 ? (
+          <span title="object bonus — this helps the work" className="absolute -top-1 -right-1 inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-500 text-white text-[9px] font-bold leading-none">+{o.modifier}</span>
+        ) : null}
+      </span>
+    );
+  }
   return (
     <span {...lp}
       data-object-id={o.id}
@@ -1079,9 +1180,9 @@ const B2Badge: React.FC<{
 // of what a container HOLDS are slate — they can be read, not chosen.
 const B2ContainerRow: React.FC<{
   c: any; selected: boolean; disabled: boolean; highlighted: boolean; targetHighlighted?: boolean;
-  highlightedObjectIds?: string[];
+  highlightedObjectIds?: string[]; tileObjects?: boolean;
   onTap: () => void; onInspect: () => void; onInspectObject: (id: string) => void;
-}> = ({ c, selected, disabled, highlighted, targetHighlighted, highlightedObjectIds, onTap, onInspect, onInspectObject }) => {
+}> = ({ c, selected, disabled, highlighted, targetHighlighted, highlightedObjectIds, tileObjects, onTap, onInspect, onInspectObject }) => {
   const lp = useLongPress(disabled ? () => {} : onTap, onInspect);
   const hlIds = highlightedObjectIds || [];
   const rowTone = selected
@@ -1107,6 +1208,7 @@ const B2ContainerRow: React.FC<{
           <div className="flex flex-wrap gap-1 mt-1.5">
             {c.objects.map((o: any) => (
               <B2Badge key={o.id} o={o} selectable={false} selected={false} disabled={disabled}
+                tile={tileObjects}
                 highlighted={hlIds.includes(o.id)}
                 onTap={() => {}} onInspect={() => onInspectObject(o.id)} />
             ))}
@@ -1125,8 +1227,8 @@ const B2ContainerRow: React.FC<{
 // item — same look as a list row, but pinned to the bottom of the screen.
 const B2Scene: React.FC<{
   move: any; getHandler: (name: string) => (...args: any[]) => void;
-  disabled?: boolean; frcHighlight?: any;
-}> = ({ move, getHandler, disabled, frcHighlight }) => {
+  disabled?: boolean; frcHighlight?: any; tileObjects?: boolean;
+}> = ({ move, getHandler, disabled, frcHighlight, tileObjects }) => {
   const targetId = frcHighlight ? frcHighlight.containerId : null;
   const useCtnId = frcHighlight ? frcHighlight.useContainerId : null;
   const hlIds = frcHighlight ? [...new Set([frcHighlight.objectId, frcHighlight.targetObjectId, ...(frcHighlight.moveObjectIds || [])].filter(Boolean))] : [];
@@ -1135,7 +1237,7 @@ const B2Scene: React.FC<{
     <>
       <div className="space-y-2 pb-28">
         {move.containers.map((c: any) => (
-          <B2ContainerRow key={c.id} c={c} disabled={!!disabled}
+          <B2ContainerRow key={c.id} c={c} disabled={!!disabled} tileObjects={tileObjects}
             selected={move.selectedScene === c.id}
             highlighted={targetId === c.id || useCtnId === c.id}
             targetHighlighted={targetId === c.id}
@@ -1151,10 +1253,10 @@ const B2Scene: React.FC<{
           {thumbUrl(move.footer.picture) && <img src={thumbUrl(move.footer.picture)!} alt="" className="w-14 h-14 rounded-lg object-cover shrink-0" draggable={false} />}
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{move.footer.name}</p>
-            <div className="flex flex-wrap gap-1 mt-1.5">
+            <div className={`flex flex-wrap ${tileObjects ? 'gap-1.5' : 'gap-1'} mt-1.5`}>
               {move.footer.objects.length === 0 && !(Array.isArray(move.footer.powerUps) && move.footer.powerUps.some((x: any) => x.count > 0)) && <span className="text-[10px] italic text-slate-400">pockets empty</span>}
               {move.footer.objects.map((o: any) => (
-                <B2Badge key={o.id} o={o} selectable selected={move.selectedItem === o.id} disabled={!!disabled}
+                <B2Badge key={o.id} o={o} selectable selected={move.selectedItem === o.id} disabled={!!disabled} tile={tileObjects}
                   highlighted={hlIds.includes(o.id)}
                   onTap={() => getHandler('onSelectInventoryCard')(o.id)}
                   onInspect={() => getHandler('onLevelExpandCard')(o.id)} />
@@ -1282,8 +1384,9 @@ const B2ChoicesDrawer: React.FC<{
 const LevelScreen: React.FC<{
   level: any; getHandler: (name: string) => (...args: any[]) => void;
   currentCard: any; showingAnswer: boolean; schedulePreview: any; quizCardDueDate: any; currentActTag: string | null;
+  b4TagChips?: any;
   onSpeakThai: (text: string) => void;
-}> = ({ level, getHandler, currentCard, showingAnswer, schedulePreview, quizCardDueDate, currentActTag, onSpeakThai }) => {
+}> = ({ level, getHandler, currentCard, showingAnswer, schedulePreview, quizCardDueDate, currentActTag, b4TagChips, onSpeakThai }) => {
   if (!level || level.phase === 'missing') {
     return <div className="max-w-md mx-auto text-center p-8 text-slate-500">The night ledger failed to load. Check your connection and retry.</div>;
   }
@@ -1303,7 +1406,9 @@ const LevelScreen: React.FC<{
 
       {level.phase === 'charTurn' && level.turn && (
         <>
-          <LevelLineCard name={level.turn.speakerName} picture={level.turn.speakerPicture} line={level.turn} placePicture={level.placePicture} />
+          {level.beta4 && level.turn.b4Beats && level.turn.b4Beats.length > 0
+            ? <B4BeatsBlock beats={level.turn.b4Beats} placePicture={level.placePicture} />
+            : <LevelLineCard name={level.turn.speakerName} picture={level.turn.speakerPicture} line={level.turn} placePicture={level.placePicture} />}
           {level.turn.thai && (
             <div className="mt-2 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl p-3 text-sm text-amber-900 dark:text-amber-200">{level.turn.thai}</div>
           )}
@@ -1321,7 +1426,7 @@ const LevelScreen: React.FC<{
           <button onClick={getHandler('onLevelCharTurnDone')} className={btn}>{level.turn.speakerName ? level.turn.speakerName + ' acts' : 'She acts'} — continue <ChevronRight className="w-5 h-5" /></button>
           {isB2 && level.move && (
             <div className="opacity-90 mt-3">
-              <B2Scene move={level.move} getHandler={getHandler} disabled frcHighlight={level.frcHighlight} />
+              <B2Scene move={level.move} getHandler={getHandler} disabled frcHighlight={level.frcHighlight} tileObjects={!!level.beta4} />
             </div>
           )}
         </>
@@ -1331,7 +1436,7 @@ const LevelScreen: React.FC<{
         <>
           <div className="text-center mb-3"><p className="text-xs text-blue-600 dark:text-blue-400 uppercase tracking-wider">Vocab Review</p></div>
           <QuizCard currentCard={currentCard} showingAnswer={showingAnswer} schedulePreview={schedulePreview}
-            currentActTag={currentActTag} quizCardDueDate={quizCardDueDate}
+            currentActTag={level.beta4 ? null : currentActTag} b4TagChips={level.beta4 ? b4TagChips : null} quizCardDueDate={quizCardDueDate}
             onShowAnswer={getHandler('onShowAnswer')} onRateCard={(id: string, q: number) => getHandler('onLevelRateCard')(id, q)}
             onSpeakThai={onSpeakThai} onSpeakCard={getHandler('onSpeakCard')} />
         </>
@@ -1339,7 +1444,9 @@ const LevelScreen: React.FC<{
 
       {level.phase === 'result' && level.result && (
         <>
-          <LevelLineCard name={level.result.speakerName} picture={level.result.speakerPicture} line={{ dialogue: level.result.line }} placePicture={level.placePicture} />
+          {level.beta4 && level.result.b4Beats && level.result.b4Beats.length > 0
+            ? <B4BeatsBlock beats={level.result.b4Beats} placePicture={level.placePicture} />
+            : <LevelLineCard name={level.result.speakerName} picture={level.result.speakerPicture} line={{ dialogue: level.result.line }} placePicture={level.placePicture} />}
           {level.result.bubble && <div className="mt-3 bg-emerald-950/40 border border-emerald-800 rounded-xl p-3 text-sm text-emerald-200">{level.result.bubble}</div>}
           {level.result.powerUpAward && (
             <div data-testid="powerup-award" className="mt-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700 rounded-xl p-3 text-sm font-semibold text-amber-900 dark:text-amber-100">
@@ -1355,7 +1462,7 @@ const LevelScreen: React.FC<{
           )}
           {isB2 && level.move && (
             <div className="opacity-90 mt-3">
-              <B2Scene move={level.move} getHandler={getHandler} disabled frcHighlight={level.frcHighlight} />
+              <B2Scene move={level.move} getHandler={getHandler} disabled frcHighlight={level.frcHighlight} tileObjects={!!level.beta4} />
             </div>
           )}
         </>
@@ -1371,7 +1478,7 @@ const LevelScreen: React.FC<{
             </div>
           )}
           <p className={secLabel}>The scene — tap a person or container, hold to inspect</p>
-          <B2Scene move={level.move} getHandler={getHandler} />
+          <B2Scene move={level.move} getHandler={getHandler} tileObjects={!!level.beta4} />
         </>
       )}
 
@@ -1410,7 +1517,7 @@ const LevelScreen: React.FC<{
 
       {level.phase === 'choices' && level.choices && isB2 && (
         <>
-          {level.move && <div className="mt-3"><B2Scene move={level.move} getHandler={getHandler} disabled frcHighlight={level.frcHighlight} /></div>}
+          {level.move && <div className="mt-3"><B2Scene move={level.move} getHandler={getHandler} disabled frcHighlight={level.frcHighlight} tileObjects={!!level.beta4} /></div>}
           <B2ChoicesDrawer choices={level.choices} getHandler={getHandler} />
         </>
       )}
@@ -1594,9 +1701,9 @@ const ViewInner: React.FC<ViewProps> = (props) => {
                   sat here since v1 — removed; the mural welcome art stays. */}
               <div className="grid grid-cols-2 gap-3 mb-3">
                 <button onClick={getHandler('onStartBeta3Episode')} className="px-4 py-3 bg-amber-600 hover:bg-amber-700 text-white font-semibold rounded-xl transition-colors">Beta 3<span className="block text-xs font-normal opacity-80 mt-1">chances — quiz before result</span></button>
-                <button onClick={getHandler('onStartBeta2Episode')} className="px-4 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl transition-colors">Beta 2<span className="block text-xs font-normal opacity-80 mt-1">previous beta — unchanged</span></button>
+                <button onClick={getHandler('onStartBeta4Episode')} data-testid="welcome-beta4-button" className="px-4 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl transition-colors">Beta 4<span className="block text-xs font-normal opacity-80 mt-1">call stack — non-location tags</span></button>
               </div>
-              <p className="text-xs text-slate-500 mb-2">Progress syncs both ways — a card reviewed in Beta 3 or Beta 2 is scheduled correctly in the other.</p>
+              <p className="text-xs text-slate-500 mb-2">Progress syncs both ways — a card reviewed in Beta 3 or Beta 4 is scheduled correctly in the other.</p>
               <p className="text-sm text-slate-500 mt-2">{leftCount} cards ready to learn</p>
             </div>
           </div>
@@ -1606,6 +1713,7 @@ const ViewInner: React.FC<ViewProps> = (props) => {
           <LevelScreen level={props.level} getHandler={getHandler}
             currentCard={currentCard} showingAnswer={showingAnswer} schedulePreview={schedulePreview}
             quizCardDueDate={props.quizCardDueDate || null} currentActTag={props.currentActTag || null}
+            b4TagChips={props.level?.b4TagChips || null}
             onSpeakThai={onSpeakThai} />
         )}
 

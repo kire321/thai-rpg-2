@@ -11,6 +11,12 @@ export interface Content {
   tagMeta?: Record<string, { name: string; description?: string; picture?: string }>;
   level?: any;
   levels?: Record<string, any>;
+  b4Levels?: Record<string, any>;
+  b4Episodes?: any[];
+  b4TagMap?: Record<string, string[]>;
+  b4TagMeta?: Record<string, any>;
+  b4TripletsByKey?: Record<string, any>;
+  b4TripletsByCard?: Record<string, any>;
 }
 
 export interface Time {

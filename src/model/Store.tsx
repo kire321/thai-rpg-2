@@ -1099,6 +1099,13 @@ export class Store extends Component<{}, StoreState> {
     // D2: the turn-based demo level is bundled content at the same URL
     // (single-source hosting: frontend + content updated by one button).
     const levelResult = await this.fetchFromCMS('level.json');
+    let b4Bundle: any = null;
+    try {
+      const b4Res = await this.fetchFromCMS('b4/bundle.json');
+      b4Bundle = b4Res.data || (await this.cacheGet('b4/bundle.json'));
+    } catch (e) {
+      b4Bundle = await this.cacheGet('b4/bundle.json');
+    }
     let levelData = levelResult.data;
     if (!levelData) levelData = this.state.level || existing?.level || null;
     const levelsMap = await this.loadLevelsMap(levelData);
@@ -1160,6 +1167,14 @@ export class Store extends Component<{}, StoreState> {
     prodEnv.loadContent = () => vocabItems;
     prodEnv.content.level = levelData;
     prodEnv.content.levels = levelsMap;
+    if (b4Bundle && b4Bundle.levels) {
+      prodEnv.content.b4Levels = b4Bundle.levels;
+      prodEnv.content.b4Episodes = b4Bundle.episodes || [];
+      prodEnv.content.b4TagMap = b4Bundle.tagMap || {};
+      prodEnv.content.b4TagMeta = b4Bundle.tagMeta || {};
+      prodEnv.content.b4TripletsByKey = b4Bundle.tripletsByKey || {};
+      prodEnv.content.b4TripletsByCard = b4Bundle.tripletsByCard || {};
+    }
 
     // Merge stats with any new cards. Fresh players (no local progress, seed
     // not yet consumed) start the demo with the bundled seed — the attached
@@ -1194,7 +1209,20 @@ export class Store extends Component<{}, StoreState> {
       levels: levelsMap,
       againQueue: seededAgain !== null ? seededAgain : (this.state.againQueue || []),
       seedApplied: freshPlayer ? true : (this.state.seedApplied || false),
+      ...(b4Bundle && b4Bundle.levels ? {
+        b4Levels: b4Bundle.levels,
+        b4Episodes: b4Bundle.episodes || [],
+        b4TagMap: b4Bundle.tagMap || {},
+        b4TagMetaMap: b4Bundle.tagMeta || {},
+        b4TripletsByKey: b4Bundle.tripletsByKey || {},
+        b4TripletsByCard: b4Bundle.tripletsByCard || {},
+      } : {}),
     };
+    // If the app reloaded mid-Beta-4-level, keep nonloc tags merged for quiz picking.
+    if (b4Bundle && b4Bundle.tagMap && (this.state.betaVersion === 4 || updates.betaVersion === 4)) {
+      updates.tags = { ...tagsMap, ...(b4Bundle.tagMap || {}) };
+      updates.tagMeta = { ...tagsMeta, ...(b4Bundle.tagMeta || {}) };
+    }
 
     // Show toast when any CMS fetch fell back to cache
     if (cachedFiles.length > 0) {
@@ -1713,6 +1741,7 @@ export class Store extends Component<{}, StoreState> {
       this.cacheGet('tags.json'),
       this.cacheGet('level.json'),
     ]);
+    const b4Cached: any = await this.cacheGet('b4/bundle.json');
 
     const hasContent = vocabItems && Array.isArray(vocabItems) && vocabItems.length > 0
                     && episodes && Array.isArray(episodes) && episodes.length > 0;
@@ -1746,6 +1775,14 @@ export class Store extends Component<{}, StoreState> {
     };
     prodEnv.loadContent = () => vocabItems;
     prodEnv.content.level = levelCached || lightweight.level || null;
+    if (b4Cached && b4Cached.levels) {
+      prodEnv.content.b4Levels = b4Cached.levels;
+      prodEnv.content.b4Episodes = b4Cached.episodes || [];
+      prodEnv.content.b4TagMap = b4Cached.tagMap || {};
+      prodEnv.content.b4TagMeta = b4Cached.tagMeta || {};
+      prodEnv.content.b4TripletsByKey = b4Cached.tripletsByKey || {};
+      prodEnv.content.b4TripletsByCard = b4Cached.tripletsByCard || {};
+    }
     const cachedLevelForMap: any = levelCached || lightweight.level || null;
     const levelsMap = await this.loadLevelsMap(cachedLevelForMap, true);
     prodEnv.content.levels = levelsMap;
@@ -1769,10 +1806,18 @@ export class Store extends Component<{}, StoreState> {
       characters: charactersMap,
       places: placesMap,
       attributes: attributesMap,
-      tags: tagsMap,
-      tagMeta: tagsMeta,
+      tags: (lightweight.betaVersion === 4 && b4Cached && b4Cached.tagMap) ? { ...tagsMap, ...b4Cached.tagMap } : tagsMap,
+      tagMeta: (lightweight.betaVersion === 4 && b4Cached && b4Cached.tagMeta) ? { ...tagsMeta, ...b4Cached.tagMeta } : tagsMeta,
       cards,
       cardStats,
+      ...(b4Cached && b4Cached.levels ? {
+        b4Levels: b4Cached.levels,
+        b4Episodes: b4Cached.episodes || [],
+        b4TagMap: b4Cached.tagMap || {},
+        b4TagMetaMap: b4Cached.tagMeta || {},
+        b4TripletsByKey: b4Cached.tripletsByKey || {},
+        b4TripletsByCard: b4Cached.tripletsByCard || {},
+      } : {}),
       level: levelCached || lightweight.level || null,
       levels: levelsMap,
       againQueue: seededAgain !== null ? seededAgain : (lightweight.againQueue || []),
@@ -1813,7 +1858,7 @@ export class Store extends Component<{}, StoreState> {
 
   private saveState() {
     try {
-      const { isLoading, loadError, toast, vocabItems, episodes, characters, places, attributes, tags, cards, levels, level, tagMeta, ...lightweight } = this.state as any;
+      const { isLoading, loadError, toast, vocabItems, episodes, characters, places, attributes, tags, cards, levels, level, tagMeta, b4Levels, b4Episodes, b4TripletsByKey, b4TripletsByCard, b4TagMap, b4TagMetaMap, ...lightweight } = this.state as any;
       const json = JSON.stringify(lightweight);
       this.persistStateJson(json);
       console.log('[Store] State saved:', Math.round(json.length / 1024) + 'KB');
@@ -1825,7 +1870,7 @@ export class Store extends Component<{}, StoreState> {
   componentDidUpdate() {
     // Backup: save lightweight state on any render
     try {
-      const { isLoading, loadError, toast, vocabItems, episodes, characters, places, attributes, tags, cards, levels, level, tagMeta, ...lightweight } = this.state as any;
+      const { isLoading, loadError, toast, vocabItems, episodes, characters, places, attributes, tags, cards, levels, level, tagMeta, b4Levels, b4Episodes, b4TripletsByKey, b4TripletsByCard, b4TagMap, b4TagMetaMap, ...lightweight } = this.state as any;
       this.persistStateJson(JSON.stringify(lightweight));
     } catch (e) {
       // Silent — explicit saveState is the primary path

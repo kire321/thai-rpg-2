@@ -318,9 +318,10 @@ await page.waitForSelector('button:has-text("Beta 3")', { timeout: 30000 });
 await page.waitForTimeout(800);
 const doorBtns = await page.evaluate(() => [...document.querySelectorAll('button')].map((b) => b.textContent));
 const hasB3 = doorBtns.some((t) => t.startsWith('Beta 3'));
+const hasB4 = doorBtns.some((t) => t.startsWith('Beta 4'));
 const hasB2 = doorBtns.some((t) => t.startsWith('Beta 2'));
 const hasB1 = doorBtns.some((t) => t.startsWith('Beta 1'));
-check('welcome shows Beta 3 and Beta 2 and NO Beta 1', hasB3 && hasB2 && !hasB1, JSON.stringify(doorBtns));
+check('welcome shows Beta 3 and Beta 4 and NO Beta 2 / NO Beta 1', hasB3 && hasB4 && !hasB2 && !hasB1, JSON.stringify(doorBtns));
 
 // Enter Beta 3 (persisted betaVersion was 2 — must be overridden to 3).
 await page.click('button:has-text("Beta 3")');
@@ -392,37 +393,107 @@ check('Beta 3 power-up button shows positive +1 chance and boosted value',
 check('Beta 3 modifier table has ONLY container + phase rows and NO explanatory note',
   !b3Drawer.drawerNote && !b3Drawer.hasPowerRow && b3Drawer.hasContainerRow && b3Drawer.hasPhaseRow, JSON.stringify(b3Drawer));
 
-// Close drawer via scrim click, Home, enter Beta 2 (firewall: 3 -> 2).
+// Close drawer via scrim click, Home, enter Beta 4 (firewall: 3 -> 4).
 await page.evaluate(() => {
   const el = [...document.querySelectorAll('div.fixed.inset-0.z-50 > div')][0];
   if (el) el.click();
 });
 await page.waitForTimeout(500);
 await goHome();
-await page.click('button:has-text("Beta 2")');
+await page.click('button:has-text("Beta 4")');
 await page.waitForTimeout(1200);
-const door2Ver = await page.evaluate(() => JSON.parse(localStorage.getItem('thai-rpg-2-state')).betaVersion);
-check('tapping Beta 2 sets betaVersion 2 over persisted 3 (firewall)', door2Ver === 2, String(door2Ver));
+const door4Ver = await page.evaluate(() => JSON.parse(localStorage.getItem('thai-rpg-2-state')).betaVersion);
+check('tapping Beta 4 sets betaVersion 4 over persisted 3 (firewall)', door4Ver === 4, String(door4Ver));
 
-for (let i = 0; i < 40; i++) {
-  if (await page.$('text=The scene')) break;
+// Beta 4 loop: tile objects (not chips), inside-out nested logbook, card-back-only clutch chips.
+let b4SawTiles = false, b4SawLogbook = false, b4SawFrontNoChips = false, b4SawBackChips = false, b4ChipCounts = new Set();
+for (let i = 0; i < 60; i++) {
+  const tileCount = await page.evaluate(() => document.querySelectorAll('[data-tile="true"]').length);
+  if (tileCount > 0) b4SawTiles = true;
+  const logToggle = await page.$('[data-testid="b4-logbook-toggle"]');
+  if (logToggle) {
+    if (!b4SawLogbook) {
+      await logToggle.click();
+      await page.waitForTimeout(250);
+      const rows = await page.evaluate(() => [0, 1, 2].map((r) => !!document.querySelector(`[data-testid="b4-log-row-${r}"]`)));
+      check('Beta 4 nested inside-out logbook renders 3 rows when expanded', rows.every(Boolean), JSON.stringify(rows));
+      await logToggle.click();
+      await page.waitForTimeout(200);
+    }
+    b4SawLogbook = true;
+  }
   const show = await page.$('button:has-text("Show Answer")');
-  if (show) { await show.click(); await page.waitForTimeout(400); continue; }
-  const good = await page.$('button:has-text("Good")');
-  if (good) { await good.click(); await page.waitForTimeout(700); continue; }
+  if (show) {
+    b4SawFrontNoChips = !(await page.$('[data-testid="b4-card-tag-chips"]'));
+    await show.click();
+    await page.waitForTimeout(450);
+    const chipInfo = await page.evaluate(() => {
+      const root = document.querySelector('[data-testid="b4-card-tag-chips"]');
+      if (!root) return null;
+      return [...root.querySelectorAll('[data-chip-kind]')].map((el) => el.getAttribute('data-chip-kind'));
+    });
+    if (chipInfo) {
+      b4SawBackChips = true;
+      b4ChipCounts.add(chipInfo.length);
+      check('Beta 4 back chips: single match chip or ordered [action, triplet] pair',
+        (chipInfo.length === 1 && chipInfo[0] === 'match') || (chipInfo.length === 2 && chipInfo[0] === 'action' && chipInfo[1] === 'triplet'),
+        JSON.stringify(chipInfo));
+    }
+    const good = await page.$('button:has-text("Good")');
+    if (good) { await good.click(); await page.waitForTimeout(650); continue; }
+    const again = await page.$('button:has-text("Again")');
+    if (again) { await again.click(); await page.waitForTimeout(650); continue; }
+  }
   const resBtn = await page.$('[data-testid="result-continue"]');
-  if (resBtn) { await resBtn.click(); await page.waitForTimeout(700); continue; }
-  const actsBtn = await page.$('button:has-text("acts")');
-  if (actsBtn) { await actsBtn.click(); await page.waitForTimeout(700); continue; }
+  if (resBtn) { await resBtn.click(); await page.waitForTimeout(600); continue; }
+  const actsBtn = await page.$('button:has-text("continue")');
+  if (actsBtn && (await page.$('text=Vocab Review')) === null) {
+    // avoid clicking choice buttons; only click FRC charTurn continue
+    const inCharTurn = await page.$('[data-testid="b4-beats"]');
+    if (inCharTurn) { await actsBtn.click(); await page.waitForTimeout(650); continue; }
+  }
   const nextB = await page.$('button:has-text("Next")');
-  if (nextB) { await nextB.click(); await page.waitForTimeout(600); continue; }
-  break;
+  if (nextB) { await nextB.click(); await page.waitForTimeout(500); continue; }
+  if (b4SawTiles && b4SawLogbook && b4SawFrontNoChips && b4SawBackChips) break;
+  // On playerMove pick stage 0 known pair or any item+container to exercise outcome turns
+  const sceneClick = await page.$('[data-container-id="char_lek"] [data-object-id]');
+  if (sceneClick) {
+    await sceneClick.click();
+    await page.waitForTimeout(200);
+    const conts = await page.$$('[data-container-id]:not([data-container-id="char_lek"])');
+    if (conts.length) { await conts[0].click(); await page.waitForTimeout(350); }
+    const choiceBtn = await page.$('button:has-text("Gives")') || await page.$('button:has-text("Arranges")') || await page.$('button:has-text("Lends")');
+    if (choiceBtn) { await choiceBtn.click(); await page.waitForTimeout(700); continue; }
+    // close drawer via scrim if choice not clicked
+    await page.evaluate(() => { const el = document.querySelector('div.fixed.inset-0.z-50 > div'); if (el) el.click(); });
+    await page.waitForTimeout(300);
+  }
+  await page.waitForTimeout(400);
 }
+check('Beta 4 browser renders object TILES (wider tiles with data-tile)', b4SawTiles);
+check('Beta 4 browser renders inside-out logbook', b4SawLogbook);
+check('Beta 4 card FRONT shows zero tag chips (card-back only)', b4SawFrontNoChips);
+check('Beta 4 card BACK renders clutch chips', b4SawBackChips, 'chip counts seen: ' + JSON.stringify([...b4ChipCounts]));
+
+// Beta 3 chip check (Beta 3 unchanged chips, zero tiles): seed into Beta 3 playerMove
+await seedAndReload({
+  pageIndex: 0, isSettingsOpen: false, currentView: 'level', currentEpisodeId: 'lvl_001',
+  dateshift: 0, toast: null, betaVersion: 3, lvlPhase: 'playerMove', lvlQuestStage: 0,
+}, BASE + '/');
+await page.waitForSelector('[data-container-id="char_lek"]', { timeout: 30000 });
+await page.waitForTimeout(800);
+check('Beta 3 scene uses original chips and ZERO tiles', (await page.evaluate(() => document.querySelectorAll('[data-tile="true"]').length)) === 0);
+
+// Seed into legacy Beta 2 playerMove (door button replaced on welcome; legacy engine still verified)
+await seedAndReload({
+  pageIndex: 0, isSettingsOpen: false, currentView: 'level', currentEpisodeId: 'lvl_001',
+  dateshift: 0, toast: null, betaVersion: 2, lvlPhase: 'playerMove', lvlQuestStage: 0,
+}, BASE + '/');
+await page.waitForSelector('[data-container-id="char_lek"]', { timeout: 30000 });
+await page.waitForTimeout(800);
 const b2FooterPuCount = await page.evaluate(() => document.querySelectorAll('[data-powerup-inventory="true"]').length);
 check('Beta 2 footer has NO power-up inventory badges (Beta 2 UI unchanged)', b2FooterPuCount === 0);
-const curLidB2 = await page.evaluate(() => JSON.parse(localStorage.getItem('thai-rpg-2-state')).currentEpisodeId);
-const levelIdB2 = (epList.find((e) => e.id === curLidB2) || { level: curLidB2 }).level;
-const saB2 = cms('levels/' + levelIdB2 + '.json').quest.stages[0];
+const saB2 = cms('levels/lvl_001.json').quest.stages[0];
 await page.click(`[data-container-id="char_lek"] [data-object-id="${saB2.item}"]`);
 await page.waitForTimeout(300);
 await page.click(`[data-container-id="${saB2.target}"]`);

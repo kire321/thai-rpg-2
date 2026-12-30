@@ -2,8 +2,8 @@
 // BUILD_VERSION: 2026-11-12-01 — D2: turn-based demo level bundled at /cms (single-URL content), level engine in controller, new brand — 'today' flips at LOCAL midnight (daysSinceEpochLocal); header counters refresh on foreground return;
 // version-tolerant image cache serving (ignoreSearch fallback);
 // exact-version CACHE_URLS refresh; no churn on unchanged content (fingerprint-gated version bumps in Store)
-const CACHE_NAME = 'lek2-2026-12-28-paksoi-b3v4';
-const CONTENT_CACHE_NAME = 'lek2-2026-12-28-paksoi-b3v4';
+const CACHE_NAME = 'lek2-2026-12-30-paksoi-b4v1';
+const CONTENT_CACHE_NAME = 'lek2-2026-12-30-paksoi-b4v1';
 
 // Assets to cache on install. Each is cached INDIVIDUALLY so one failure
 // doesn't block the others. Missing files are skipped gracefully.
@@ -13,7 +13,7 @@ const STATIC_ASSETS = [
   'app.html',
   'manifest.json',
   'icon-192x192.png', 'icon-512x512.png', 'icon-512x512-maskable.png', 'favicon.ico',
-  'cms/level.json', 'cms/vocab_items.json', 'cms/tags.json', 'cms/characters.json', 'cms/places.json', 'cms/episodes.json', 'cms/attributes.json', 'cms/seed.json',
+  'cms/b4/bundle.json', 'cms/level.json', 'cms/vocab_items.json', 'cms/tags.json', 'cms/characters.json', 'cms/places.json', 'cms/episodes.json', 'cms/attributes.json', 'cms/seed.json',
   'cms/levels/lvl_001.json',
   'cms/levels/lvl_002.json',
   'cms/levels/lvl_003.json',
@@ -271,7 +271,7 @@ self.addEventListener('fetch', (event) => {
     url.pathname.includes('content') || url.pathname.includes('episodes') ||
     url.pathname.includes('vocab') || url.pathname.includes('characters') ||
     url.pathname.includes('places') || url.pathname.includes('tags') ||
-    url.pathname.includes('attributes')
+    url.pathname.includes('attributes') || url.pathname.includes('b4/bundle')
   )) {
     // Normalize: cache under the URL WITHOUT the ?t= cache-buster
     const cleanUrl = url.origin + url.pathname;

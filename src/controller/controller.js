@@ -1,4 +1,5 @@
 // controller.js - Plain JavaScript, no compilation needed
+import { initB4, b4ChooseTurn, b4GetLevelChoices, b4LogbookProps, b4OnCharTurnDone, b4OnRateCard, b4OnChooseAction, b4InitialFields, b4StartEpisodeHandler, b4OnTapNextScenario, b4TagRestorePatch } from './beta4.js';
 // Business logic for Thai RPG PWA with SM-2 Spaced Repetition
 
 // =====================
@@ -1335,6 +1336,8 @@ const Handlers = {
   // This handler is the seam — it shares ALL progress state (cardStats,
   // queues, episodePlays) with beta 1, so review sync between the versions
   // is automatic: one scheduler, two doors. Only betaVersion differs.
+  onStartBeta4Episode: (state, env) => b4StartEpisodeHandler(state, env),
+
   onStartBeta2Episode: (state, env) => {
     const nextEpisode = resolveStartableEpisode(state, env);
     if (!nextEpisode) {
@@ -1377,6 +1380,7 @@ const Handlers = {
   },
 
   onTapNextScenario: (state, env) => {
+    if (state.betaVersion === 4) return b4OnTapNextScenario(state, env);
     // Record play count for current episode before skipping
     const episodePlays = { ...(state.episodePlays || {}) };
     const episodesPlayedToday = [...getEpisodesPlayedToday(state, env)];
@@ -1824,6 +1828,10 @@ const Handlers = {
 // fall back to the single bundled level). Unknown id → first available level.
 function getLevel(state) {
   if (!state) return null;
+  if (state.betaVersion === 4) {
+    const bm = state.b4Levels || {};
+    return (state.lvlB4LevelId && bm[state.lvlB4LevelId]) || bm[Object.keys(bm)[0]] || null;
+  }
   const levels = state.levels || null;
   if (levels && Object.keys(levels).length) {
     const ep = (state.episodes || []).find((e) => e.id === state.currentEpisodeId);
@@ -1847,6 +1855,12 @@ function allLevelObjects(state) {
     const rec = levels[lid] && levels[lid].objects;
     if (rec && typeof rec === 'object') Object.assign(merged, rec);
   });
+  if (state.betaVersion === 4 && state.b4Levels) {
+    Object.keys(state.b4Levels).forEach((lid) => {
+      const rec = state.b4Levels[lid] && state.b4Levels[lid].objects;
+      if (rec && typeof rec === 'object') Object.assign(merged, rec);
+    });
+  }
   return merged;
 }
 
@@ -1892,7 +1906,7 @@ const LEK_STANCES = [
 // The two diverge ONLY in quiz timing (Beta 3 quizzes between the FRC's
 // action and its result) and how check numbers are displayed (chances).
 function isB2Family(state) {
-  return !!state && (state.betaVersion === 2 || state.betaVersion === 3);
+  return !!state && (state.betaVersion === 2 || state.betaVersion === 3 || state.betaVersion === 4);
 }
 function levelCastIds(state) {
   const L = getLevel(state);
@@ -2371,7 +2385,7 @@ function startLevelState(state, episode) {
   // in state, and the returned patch swaps it afterwards. Reading getLevel off
   // the old id dealt the previous level's inventory (2026-11-26: a fresh start
   // into lvl_005 opened with lvl_001's pocket items).
-  const L = getLevel({ ...state, currentEpisodeId: episode.id });
+  const L = getLevel({ ...state, ...(state.betaVersion === 4 ? { lvlB4LevelId: episode.level || state.lvlB4LevelId } : {}), currentEpisodeId: episode.id });
   const opening = L ? L.opening : [{ character: null, place: null, dialogue: 'The level content failed to load.' }];
   const baseInv = L ? (L.lekInventory || []) : [];
   const draft = isB2Family(state) ? computeInitialItemLocations({
@@ -2428,6 +2442,17 @@ function startLevelState(state, episode) {
     vocabReviewCardId: null,
     showingAnswer: false,
     episodePlays: { ...(state.episodePlays || {}), [episode.id]: ((state.episodePlays || {})[episode.id] || 0) + 1 },
+    ...(state.betaVersion === 4 ? {
+      betaVersion: 4,
+      ...(state.b4Levels ? { b4Levels: state.b4Levels } : {}),
+      ...b4InitialFields(state, L),
+      ...(state.b4TagMap ? {
+        tags: { ...(state.b4DefaultTags || state.tags || {}), ...state.b4TagMap },
+        tagMeta: { ...(state.b4DefaultTagMeta || state.tagMeta || {}), ...(state.b4TagMetaMap || {}) },
+        b4DefaultTags: state.b4DefaultTags || state.tags,
+        b4DefaultTagMeta: state.b4DefaultTagMeta || state.tagMeta,
+      } : {}),
+    } : (state.b4DefaultTags ? { tags: state.b4DefaultTags, tagMeta: state.b4DefaultTagMeta } : {})),
   };
 }
 
@@ -2533,6 +2558,7 @@ function pickDirectDueCardForTag(state, env, tagId) {
 // (new cards if the valve is closed, or valve-served global due cards if the
 // level's own due tags are exhausted).
 function chooseLevelTurn(state, env) {
+  if (state.betaVersion === 4) return b4ChooseTurn(state, env);
   const turns = (getLevel(state) || {}).turns || (getLevel(state) || {}).noiTurns || [];
   if (turns.length === 0) return { turn: null, nextIndex: (state.lvlTurnIndex || 0) + 1 };
   const start = (state.lvlTurnIndex || 0) % turns.length;
@@ -2581,11 +2607,13 @@ function chooseLevelTurn(state, env) {
 // Consumption wrapper: takes the chosen turn AND records it in the cycle.
 // Every site that enters a charTurn uses this.
 function takeLevelTurn(state, env) {
-  const { turn, nextIndex } = chooseLevelTurn(state, env);
+  const res = chooseLevelTurn(state, env) || {};
+  const { turn, nextIndex } = res;
   return {
     turn,
     nextIndex,
     used: [...(state.lvlTurnsUsed || []), turn ? turn.id : null].filter(Boolean),
+    ...(res.b4Patch ? { b4Patch: res.b4Patch } : {}),
   };
 }
 
@@ -2664,6 +2692,7 @@ function pickLevelQuizCard(state, env, tagId) {
 // advances the quest. Quest stages carry bespoke labels for their own pair —
 // the written moral dilemma; every other pair uses the canonical templates.
 function getLevelChoices(state, scene, item) {
+  if (state.betaVersion === 4) return b4GetLevelChoices(state, scene, item);
   const L = getLevel(state) || {};
   const chars = state.characters || {};
   const objs = levelObjects(state);
@@ -2745,6 +2774,7 @@ function buildLevelProps(state, env) {
       met: (fg.needsStages || []).every((sid) => doneIds.includes(sid)),
     } : null,
   };
+  if (state.betaVersion === 4) p.quest = b4LogbookProps(state, L);
   // Place art for the level's location — shown large on dialogue screens so
   // the generated place murals are actually visible during play (2026-11-23
   // user feedback: place art never appeared in the level flow).
@@ -2772,6 +2802,7 @@ function buildLevelProps(state, env) {
       speakerName: (chars[t.speaker] || chars[(L || {}).frc] || {}).name || '???',
       speakerPicture: pic((chars[t.speaker] || chars[(L || {}).frc] || {}).picture),
     };
+    if (state.betaVersion === 4) { p.turn.b4Beats = (state.lvlB4PreBeats || []).map((b) => ({ ...b, speakerName: b.speaker && state.characters[b.speaker] ? state.characters[b.speaker].name : null, speakerPicture: b.speaker && state.characters[b.speaker] ? state.characters[b.speaker].picture : null })); p.turn.actionTag = t.actionTag || null; }
   }
   if (state.lvlPhase === 'playerMove') {
     const sceneCards = [
@@ -2875,6 +2906,7 @@ function buildLevelProps(state, env) {
       // 2026-12-15: the continue button names whose move comes NEXT.
       resultSource: state.lvlResultSource,
       powerUpAward: isB2Family(state) ? (state.lvlLastPowerUpAward || null) : null,
+      ...(state.betaVersion === 4 ? { b4Beats: (r.b4Beats || null) ? r.b4Beats.map((b) => ({ ...b, speakerName: b.speaker && state.characters[b.speaker] ? state.characters[b.speaker].name : null, speakerPicture: b.speaker && state.characters[b.speaker] ? state.characters[b.speaker].picture : null })) : null } : {}),
     };
   }
   if (state.lvlPhase === 'won') {
@@ -2958,6 +2990,7 @@ function buildLevelProps(state, env) {
   if (isB2Family(state)) {
     p.beta2 = true;
     if (state.betaVersion === 3) p.beta3 = true;
+    if (state.betaVersion === 4) { p.beta4 = true; p.b4TagChips = state.lvlB4Chips || null; }
     p.whoseTurn = (state.lvlPhase === 'charTurn' || state.lvlPhase === 'quiz' ||
       (state.lvlPhase === 'result' && state.lvlResultSource === 'frc')) ? 'frc' : 'lek';
     // The header names her, never the role: "Note's move", not "FRC's move".
@@ -2987,6 +3020,7 @@ function buildLevelProps(state, env) {
     const o = objs[state.lvlExpandedItem];
     p.expandedItem = { id: state.lvlExpandedItem, name: o.name, picture: o.picture, description: o.description || '' };
   }
+  if (state.betaVersion === 4) { p.beta4 = true; p.b4TagChips = state.lvlB4Chips || null; }
   return p;
 }
 
@@ -3093,8 +3127,8 @@ Object.assign(Handlers, {
       return { lvlPhase: 'won', lvlNarratorQueue: [], lvlCurrentTurn: null,
         episodesPlayedToday, episodesPlayedTodayDay: getEffectiveDay(env, state.dateshift || 0) };
     }
-    const { turn, nextIndex, used } = takeLevelTurn(state, env);
-    return { lvlPhase: 'charTurn', lvlNarratorQueue: [], lvlCurrentTurn: turn, lvlTurnIndex: nextIndex, lvlTurnsUsed: used };
+    const { turn, nextIndex, used, b4Patch } = takeLevelTurn(state, env);
+    return { lvlPhase: 'charTurn', lvlNarratorQueue: [], lvlCurrentTurn: turn, lvlTurnIndex: nextIndex, lvlTurnsUsed: used, ...(b4Patch || {}) };
   },
 
   // FRC acts: her action carries its situation tag into the quiz picker.
@@ -3102,6 +3136,7 @@ Object.assign(Handlers, {
     if (state.currentView !== 'level' || state.lvlPhase !== 'charTurn') return {};
     const turn = state.lvlCurrentTurn;
     if (!turn) return { lvlPhase: 'playerMove' };
+    if (state.betaVersion === 4) return b4OnCharTurnDone(state, env);
     const L = getLevel(state) || {};
     const fg = L.frcGoal || null;
     // The night's arc latch: once a turn AT or AFTER the FRC's goal turn has
@@ -3164,6 +3199,7 @@ Object.assign(Handlers, {
   // back to the turn loop with the FRC's action result (step 4).
   onLevelRateCard: (state, env, cardId, quality) => {
     if (state.currentView !== 'level' || state.lvlPhase !== 'quiz') return {};
+    if (state.betaVersion === 4) return b4OnRateCard(state, env, cardId, quality);
     const base = Handlers.onRateCard(state, env, cardId, quality);
     // BETA-2: the FRC's result already played before this quiz — rating
     // returns straight to Lek's move.
@@ -3208,11 +3244,11 @@ Object.assign(Handlers, {
     }
     if (state.lvlResultSource === 'lek') {
       // The player's action resolved — the turn passes to the FRC (GOTO 2).
-      const { turn, nextIndex, used } = takeLevelTurn(state, env);
+      const { turn, nextIndex, used, b4Patch } = takeLevelTurn(state, env);
       return {
         lvlPhase: 'charTurn', lvlCurrentTurn: turn, lvlTurnIndex: nextIndex, lvlTurnsUsed: used,
         lvlResult: null, lvlResultSource: null,
-        lvlSelectedScene: null, lvlSelectedItem: null,
+        lvlSelectedScene: null, lvlSelectedItem: null, ...(b4Patch || {}),
       };
     }
     // BETA-2: the FRC's result has been revealed (FAB) — NOW the quiz fires,
@@ -3259,7 +3295,7 @@ Object.assign(Handlers, {
     if (state.currentView !== 'level' || state.lvlPhase !== 'playerMove') return {};
     // Beta 3 shows power-ups in Lek's footer inventory grayed out — even a
     // stray programmatic call must never select one for an action.
-    if (state.betaVersion === 3 && POWER_UP_OBJECTS.some((pu) => pu.id === id)) return {};
+    if ((state.betaVersion === 3 || state.betaVersion === 4) && POWER_UP_OBJECTS.some((pu) => pu.id === id)) return {};
     const lvlSelectedItem = state.lvlSelectedItem === id ? null : id;
     if (isB2Family(state) && state.lvlSelectedScene && lvlSelectedItem) {
       return { lvlSelectedItem, lvlPhase: 'choices' };
@@ -3285,8 +3321,8 @@ Object.assign(Handlers, {
   // arrive. Outcomes stay deterministic: waiting only spends the round.
   onLevelWait: (state, env) => {
     if (state.currentView !== 'level' || state.lvlPhase !== 'playerMove') return {};
-    const { turn, nextIndex, used } = takeLevelTurn(state, env);
-    return { lvlPhase: 'charTurn', lvlCurrentTurn: turn, lvlTurnIndex: nextIndex, lvlTurnsUsed: used, lvlResult: null, lvlResultSource: null, lvlSelectedScene: null, lvlSelectedItem: null };
+    const { turn, nextIndex, used, b4Patch } = takeLevelTurn(state, env);
+    return { lvlPhase: 'charTurn', lvlCurrentTurn: turn, lvlTurnIndex: nextIndex, lvlTurnsUsed: used, lvlResult: null, lvlResultSource: null, lvlSelectedScene: null, lvlSelectedItem: null, ...(b4Patch || {}) };
   },
   onLevelBackToMove: (state, env) => {
     if (state.currentView !== 'level') return {};
@@ -3308,6 +3344,7 @@ Object.assign(Handlers, {
   // Outcomes depend only on visible state (stage index, attempts, scene).
   onLevelChooseAction: (state, env, choiceIndex, usePowerUp = false) => {
     if (state.currentView !== 'level' || state.lvlPhase !== 'choices') return {};
+    if (state.betaVersion === 4) return b4OnChooseAction(state, env, choiceIndex, usePowerUp);
     const scene = state.lvlSelectedScene;
     const item = state.lvlSelectedItem;
     const L = getLevel(state) || {};
@@ -3484,6 +3521,7 @@ Object.assign(Handlers, {
         lvlNarratorQueue: [],
         lvlCurrentTurn: null,
         lvlResult: null,
+        ...(state.betaVersion === 4 ? b4TagRestorePatch(state) : {}),
       };
     }
     const episodesPlayedToday = [...getEpisodesPlayedToday(state, env)];
@@ -3498,6 +3536,7 @@ Object.assign(Handlers, {
       lvlResult: null,
       episodesPlayedToday,
       episodesPlayedTodayDay: getEffectiveDay(env, state.dateshift || 0),
+      ...(state.betaVersion === 4 ? b4TagRestorePatch(state) : {}),
     };
   },
 
@@ -3507,6 +3546,14 @@ Object.assign(Handlers, {
   // its transient state exactly like leaving after victory — keepsakes and
   // episode completion already granted stay granted.
   onLevelHome: (state, env) => Handlers.onLevelLeave(state, env),
+});
+
+initB4({
+  getLevel, getItemLocations, getItemLocation, syncLocationFields, validContainerIds, levelObjects, levelCastIds,
+  beta2ActionInfo, pickLevelQuizCard, pickDirectDueCardForTag, turnTagUrgency, calculateCounters, containerRecord,
+  powerUpList, drawPowerUpCount, formatPowerUpLabel, POWER_UP_BY_STANCE, GLOBAL_QUIZ_COOLDOWN,
+  startLevelState, getEpisodesPlayedToday, getEffectiveDay, gaussDraw, NSD,
+  onRateCardBase: (s, e, id, q) => Handlers.onRateCard(s, e, id, q),
 });
 
 export { POWER_UP_OBJECTS, drawPowerUpCount, isB2Family, getContents, getItemLocations, getItemLocation, getLevel, levelObjects, beta2ActionInfo, getProps, Handlers, sm2Schedule, generateCards, shuffleArray, mergeStats, getMostOverdueCardInfo, getNextEpisodeInfo, formatDueDate, getCardDueDate, getNextEpisode, getQuizCardForTag, countDueCardsInEpisode, normalizeLine, getActTags, getVirtualAct, getVirtualActCount, getTotalVirtualActs, getActAtIndex, daysSinceEpochLocal, chooseLevelTurn, pickLevelQuizCard, pickDirectDueCardForTag, getLevelChoices, episodeTags, turnTagUrgency, tagHasDueCard, tagHasNewCard, startLevelState };

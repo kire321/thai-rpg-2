@@ -1,0 +1,366 @@
+// test-beta4.mjs — Beta 4 door replaces Beta 2 on welcome (betaVersion === 4),
+// leaving Beta 3 (betaVersion === 3) and legacy Beta 2 engine branches untouched.
+import { readFileSync, readdirSync } from 'fs';
+import { fileURLToPath } from 'url';
+import { dirname, join } from 'path';
+import {
+  getProps, Handlers, generateCards, getLevelChoices, startLevelState,
+  getItemLocations, beta2ActionInfo, isB2Family, chooseLevelTurn,
+} from '../controller/controller.js';
+import { b4SimpleActionLabels } from '../controller/beta4.js';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const cms = (f) => JSON.parse(readFileSync(join(here, '../../public/cms', f), 'utf8'));
+const vocabItems = cms('vocab_items.json');
+const level = cms('level.json');
+const tagsArr = cms('tags.json');
+const charactersArr = cms('characters.json');
+const placesArr = cms('places.json');
+const episodes = cms('episodes.json');
+const seed = cms('seed.json');
+const levels = {};
+for (const f of readdirSync(join(here, '../../public/cms/levels')).filter((f) => f.endsWith('.json'))) {
+  const d = cms('levels/' + f);
+  levels[d.id] = d;
+}
+const tags = Object.fromEntries(tagsArr.map((t) => [t.id, t.vocab_item_ids]));
+const tagMeta = Object.fromEntries(tagsArr.map((t) => [t.id, { name: t.name, description: t.description, picture: t.picture }]));
+const characters = Object.fromEntries(charactersArr.map((c) => [c.id, c]));
+const places = Object.fromEntries(placesArr.map((p) => [p.id, p]));
+
+const bundle = cms('b4/bundle.json');
+const b4Levels = bundle.levels;
+const b4Episodes = bundle.episodes;
+const b4TagMap = bundle.tagMap;
+const b4TagMeta = bundle.tagMeta;
+const b4TripletsByKey = bundle.tripletsByKey;
+const b4TripletsByCard = bundle.tripletsByCard;
+
+const FIXED_DAY = 20810;
+let GAUSS = 3;
+const env = {
+  content: {
+    pageTitles: [], vocabItems, level, tags, characters, places, tagMeta, episodes, levels,
+    b4Levels, b4Episodes, b4TagMap, b4TagMeta, b4TripletsByKey, b4TripletsByCard,
+  },
+  time: { getTimestamp: () => FIXED_DAY * 86400000, getDayStart: () => FIXED_DAY * 86400000, getDaysSinceEpoch: () => FIXED_DAY },
+  downloadFile: () => {}, checkForUpdates: () => {}, loadContent: () => vocabItems, saveContent: () => {}, speakThai: () => {},
+  beta2Gauss: () => GAUSS, beta2PowerUpRng: () => 0.5,
+};
+
+let passed = 0, failed = 0;
+function assert(cond, msg) {
+  if (cond) passed++;
+  else { failed++; if (failed <= 50) console.error('FAIL:', msg); }
+}
+const apply = (s, u) => (u && Object.keys(u).length ? { ...s, ...u } : s);
+const play = (s, ev, ...a) => apply(s, Handlers[ev](s, env, ...a));
+
+function makeBase(overrides = {}) {
+  return {
+    vocabItems, cards: generateCards(vocabItems), tags, characters, places, tagMeta, episodes, level, levels,
+    currentView: 'welcome', attributeScores: {}, attributes: {}, episodePlays: {}, episodesPlayedToday: [], episodesPlayedTodayDay: FIXED_DAY,
+    cardStats: JSON.parse(JSON.stringify(seed.cardStats || {})), againQueue: [...(seed.againQueue || [])], againDelayCounter: 0,
+    newCardsRatedToday: 0, newCardsRatedTodayDay: FIXED_DAY, lastQuizCardIds: [], dateshift: 0,
+    lekPowerUps: { give: 2, keep: 2, work: 2 },
+    b4Levels, b4Episodes, b4TagMap, b4TagMetaMap: b4TagMeta, b4TripletsByKey, b4TripletsByCard,
+    ...overrides,
+  };
+}
+
+// Advance until a phase in `targets` is reached, rating quizzes and clicking narrator.
+function runUntil(s, targets, maxSteps = 80, rating = 4) {
+  let n = 0;
+  while (!targets.includes(s.lvlPhase) && s.currentView === 'level' && n++ < maxSteps) {
+    if (s.lvlPhase === 'narrator') s = play(s, 'onLevelNextLine');
+    else if (s.lvlPhase === 'charTurn') s = play(s, 'onLevelCharTurnDone');
+    else if (s.lvlPhase === 'quiz') {
+      s = apply(s, Handlers.onShowAnswer(s, env));
+      s = play(s, 'onLevelRateCard', s.vocabReviewCardId, rating);
+    } else if (s.lvlPhase === 'result') s = play(s, 'onLevelResultDone');
+    else break;
+  }
+  return s;
+}
+
+// 1. Simple action label contrast (moral attitudes, never put/set synonyms)
+{
+  const personL = b4SimpleActionLabels('a notebook', 'Note', 'character');
+  const ctnL = b4SimpleActionLabels('a notebook', 'the counter', 'container');
+  assert(new Set(personL.map((x) => x.label)).size === 3, 'person 3 labels distinct');
+  assert(personL[0].label.includes('Gives') && personL[1].label.includes('Lends') && personL[2].label.includes('Keeps hold of'), 'give / lend / keeps-hold verbs');
+  assert(!ctnL[0].label.includes('set') && !ctnL[1].label.includes('put'), 'no put/set synonym pair');
+  assert(ctnL[0].movesItem && ctnL[1].movesItem && !ctnL[2].movesItem, 'stance 0/1 move item, stance 2 keeps item');
+}
+
+// 2. All 27 stance sequences preserve pocket availability of link k's tool
+{
+  const seqs = [];
+  for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) for (let c = 0; c < 3; c++) seqs.push([a, b, c]);
+  for (const seq of seqs) {
+    for (const lid of ['b4_001', 'b4_039', 'b4_140']) {
+      const L = b4Levels[lid];
+      const ep = b4Episodes.find((e) => e.level === lid);
+      let s = makeBase();
+      s = apply(s, startLevelState({ ...s, betaVersion: 4, lvlB4LevelId: lid, b4Levels, b4TripletsByKey, b4TripletsByCard, b4TagMap, b4TagMetaMap: b4TagMeta }, ep));
+      GAUSS = 50; // guaranteed pass
+      for (let k = 0; k < 3; k++) {
+        s = runUntil(s, ['playerMove', 'choices'], 40);
+        assert(s.lvlPhase === 'playerMove' || s.lvlPhase === 'choices', `${lid} seq ${seq} link ${k} reached playerMove`);
+        const stage = L.quest.stages[k];
+        const locs = getItemLocations(s);
+        assert(locs[stage.item] === 'char_lek', `${lid} seq ${seq.join('')} link ${k}: stage tool in Lek's pocket before use (was ${locs[stage.item]})`);
+        const beforeLoc = getItemLocations(s)[stage.item];
+        s = play(s, 'onSelectInventoryCard', stage.item);
+        s = play(s, 'onSelectSceneCard', stage.target);
+        if (s.lvlPhase !== 'choices') s = apply(s, { lvlSelectedItem: stage.item, lvlSelectedScene: stage.target, lvlPhase: 'choices' });
+        s = play(s, 'onLevelChooseAction', seq[k], false);
+        assert((s.lvlQuestStage || 0) === k + 1, `${lid} seq ${seq.join('')} link ${k}: pass+match advances stage`);
+        const afterLoc = getItemLocations(s)[stage.item];
+        if (seq[k] === 2) assert(afterLoc === 'char_lek' && afterLoc === beforeLoc, `${lid} seq ${seq.join('')} link ${k}: guarded stance keeps item with Lek`);
+        else assert(afterLoc === stage.target, `${lid} seq ${seq.join('')} link ${k}: transfer stance moves item to target`);
+      }
+    }
+  }
+}
+
+// 3. Clue outcome matrix: roll-fail never clues; pass+wrong-pair gives c0 then c1 with real tried pair opener
+{
+  const L = b4Levels.b4_005;
+  const ep = b4Episodes.find((e) => e.id === 'b4ep_005');
+  for (let trial = 0; trial < 6; trial++) {
+    let s = apply(makeBase(), startLevelState({ ...makeBase(), betaVersion: 4, lvlB4LevelId: L.id, b4Levels, b4TripletsByKey, b4TripletsByCard, b4TagMap, b4TagMetaMap: b4TagMeta }, ep));
+    s = runUntil(s, ['playerMove'], 40);
+    const st = L.quest.stages[0];
+    // find a wrong pair from Lek pocket items / scene rows
+    const wrongItem = L.lekInventory.find((x) => x !== st.item);
+    const wrongScene = L.b4Media.candidates.find((x) => x !== st.target);
+    s = apply(s, { lvlSelectedItem: wrongItem, lvlSelectedScene: wrongScene, lvlPhase: 'choices' });
+    GAUSS = -50; // guaranteed fail
+    const cluesBefore = (s.lvlQuestClues || []).length;
+    const attBefore = s.lvlStageAttempts || 0;
+    s = play(s, 'onLevelChooseAction', 1, false);
+    assert(s.lvlPhase === 'result' && (s.lvlQuestClues || []).length === cluesBefore && (s.lvlStageAttempts || 0) === attBefore, `trial ${trial}: fail never gives clue or increments stage attempts`);
+    assert(!s.lvlResult.b4Beats && s.lvlResult.line.includes('fail'), `trial ${trial}: fail line is explicit failure`);
+
+    // Now pass on wrong pair -> c0 then c1
+    GAUSS = 50;
+    const s1 = play(s, 'onLevelResultDone'); // goes to FRC charTurn
+    assert(s1.lvlPhase === 'charTurn', `trial ${trial}: Lek result passes to FRC turn`);
+    const s2 = runUntil(s1, ['playerMove'], 40);
+    assert(s2.lvlPhase === 'playerMove', `trial ${trial}: FRC turn completes back to playerMove`);
+    const doWrongPass = (state, stanceIdx) => {
+      let t = apply(state, { lvlSelectedItem: wrongItem, lvlSelectedScene: wrongScene, lvlPhase: 'choices' });
+      GAUSS = 50;
+      return play(t, 'onLevelChooseAction', stanceIdx, false);
+    };
+    let a1 = doWrongPass(s2, 0);
+    assert((a1.lvlStageAttempts || 0) === 1 && a1.lvlPhase === 'result', `trial ${trial}: pass+wrong pair 1st gives clue tier c0 and increments attempts`);
+    assert(a1.lvlResult.line.includes('doesn\'t do it.') && a1.lvlResult.line.includes(st.clues[0]), `trial ${trial}: clue 1 uses c0 with tried-pair opener`);
+    const sAfter1 = runUntil(a1, ['playerMove'], 40);
+    let a2 = doWrongPass(sAfter1, 2);
+    assert((a2.lvlStageAttempts || 0) === 2 && a2.lvlResult.line.includes(st.clues[1]) && a2.lvlResult.line.includes(st.clues[1].slice(0, 25)), `trial ${trial}: clue 2 uses c1`);
+    break; // 1 full loop verified; loop covered again in fuzz below
+  }
+}
+
+// 4. Clutch chips: single matched chip vs two chips, back-only via getProps, goal actions vs due vocab
+{
+  let s = play(makeBase(), 'onStartBeta4Episode');
+  assert(s.betaVersion === 4 && s.currentView === 'level' && b4Levels[s.lvlB4LevelId], 'Beta 4 door starts Beta 4 level');
+  assert(s.episodes && s.episodes.length === 70, 'state.episodes remains Beta 3 70 episodes during Beta 4');
+  assert(Object.keys(s.tags).length === 33 + 20, 'nonloc tags merged during Beta 4 (33 + 20 = 53)');
+
+  let sawMatchChip = false, sawTwoChip = false, sawGoalTurn = false;
+  let guard = 0;
+  while (guard++ < 220 && !(sawMatchChip && sawTwoChip && sawGoalTurn)) {
+    if (s.lvlPhase === 'narrator') s = play(s, 'onLevelNextLine');
+    else if (s.lvlPhase === 'charTurn') {
+      const plan = s.lvlB4Plan;
+      s = play(s, 'onLevelCharTurnDone');
+      if (s.lvlPhase === 'quiz') {
+        const chips = s.lvlB4Chips || [];
+        const actionTag = s.lvlB4ActionTag, tripletTag = s.lvlB4TripletTag;
+        if (actionTag === tripletTag) {
+          assert(chips.length === 1 && chips[0].kind === 'match', 'clutch engaged: single match chip');
+          sawMatchChip = true;
+        } else {
+          assert(chips.length === 2 && chips[0].kind === 'action' && chips[1].kind === 'triplet' && chips[0].tagId === actionTag && chips[1].tagId === tripletTag, `clutch disengaged: two chips [action, triplet] (${actionTag} vs ${tripletTag})`);
+          sawTwoChip = true;
+        }
+        if (plan && plan.frcGoalAction !== 'none') sawGoalTurn = true;
+      }
+    } else if (s.lvlPhase === 'quiz') {
+      const pFront = getProps(s, env);
+      assert(pFront.showingAnswer === false, 'quiz front showingAnswer false');
+      s = apply(s, Handlers.onShowAnswer(s, env));
+      const pBack = getProps(s, env);
+      assert(pBack.level.b4TagChips && pBack.level.b4TagChips.length === s.lvlB4Chips.length, 'quiz back exposes b4TagChips to View');
+      s = play(s, 'onLevelRateCard', s.vocabReviewCardId, 4);
+    } else if (s.lvlPhase === 'result') {
+      s = play(s, 'onLevelResultDone');
+    } else if (s.lvlPhase === 'playerMove') {
+      // Mix wrong pair and goal-directed play; occasionally move FRC's goal prop toward FRC via world? Use Lek actions
+      const L = b4Levels[s.lvlB4LevelId];
+      const st = L.quest.stages[Math.min(s.lvlQuestStage || 0, 2)];
+      const locs = getItemLocations(s);
+      // Pick an item Lek actually holds
+      const lekItems = Object.keys(locs).filter((k) => locs[k] === 'char_lek');
+      const item = lekItems.length ? lekItems[guard % lekItems.length] : st.item;
+      const tgt = guard % 4 === 0 ? st.target : L.b4Media.candidates[(guard + 1) % 3];
+      GAUSS = guard % 3 === 0 ? 40 : -40;
+      s = apply(s, { lvlSelectedItem: item, lvlSelectedScene: tgt, lvlPhase: 'choices' });
+      s = play(s, 'onLevelChooseAction', guard % 3, false);
+    } else if (s.lvlPhase === 'won') break;
+    else break;
+  }
+  assert(sawMatchChip, 'observed single-chip matched clutch turns');
+  assert(sawTwoChip, 'observed two-chip disengaged clutch turns');
+}
+
+// 5. FRC two-clock goal lifecycle: G2 acquire (never from Lek) -> G1 convert (after >=1 Lek move window) -> G3 post-win non-chasing
+{
+  let foundConvert = false;
+  for (let epIdx = 0; epIdx < 30 && !foundConvert; epIdx++) {
+    let s = play({ ...makeBase(), lvlB4LastStartIndex: epIdx - 1 }, 'onStartBeta4Episode');
+    const L = b4Levels[s.lvlB4LevelId];
+    const goalProp = L.b4Frc.goalPropId, rewardId = L.b4Frc.rewardId;
+    assert(!Object.keys(s.lvlItemLocations || {}).includes(rewardId) || !getItemLocations(s)[rewardId], 'reward not initially in item locations');
+    GAUSS = -40; // Lek mostly fails so quest doesn't end before FRC goal
+    let guard = 0, acquireSeen = false, convertSeen = false;
+    while (guard++ < 120 && s.lvlPhase !== 'won') {
+      if (s.lvlPhase === 'narrator') s = play(s, 'onLevelNextLine');
+      else if (s.lvlPhase === 'charTurn') {
+        const kind = s.lvlB4Plan && s.lvlB4Plan.frcGoalAction;
+        const propLocBeforeDone = getItemLocations(s)[goalProp];
+        if (kind === 'acquire') {
+          acquireSeen = true;
+          assert(propLocBeforeDone === L.frc, 'acquire SD turn entry already moved goal prop to FRC');
+        }
+        s = play(s, 'onLevelCharTurnDone');
+        if (s.lvlPhase === 'quiz') s = play(s, 'onLevelRateCard', s.vocabReviewCardId, 4);
+      } else if (s.lvlPhase === 'result') {
+        const prevPhaseGoalWon = s.csFrcWon;
+        if (prevPhaseGoalWon) {
+          convertSeen = true;
+          const locs = getItemLocations(s);
+          assert(locs[rewardId] === L.frc, 'after conversion reward belongs to FRC');
+          assert(locs[goalProp] === L.frc, 'after conversion goal prop stays with FRC');
+          assert(locs[rewardId] !== 'char_lek', 'FRC reward is non-persistent personality reward, never given to Lek');
+        }
+        s = play(s, 'onLevelResultDone');
+      } else if (s.lvlPhase === 'playerMove') {
+        // Lek intentionally acts on unrelated wrong pair (fail) so FRC holds prop for >=1 Lek move
+        const wrongItem = L.lekInventory.find((x) => x !== L.quest.stages[s.lvlQuestStage || 0]?.item) || L.lekInventory[0];
+        const wrongTgt = L.b4Media.candidates.find((x) => x !== L.quest.stages[s.lvlQuestStage || 0]?.target);
+        GAUSS = -40;
+        s = apply(s, { lvlSelectedItem: wrongItem, lvlSelectedScene: wrongTgt, lvlPhase: 'choices' });
+        s = play(s, 'onLevelChooseAction', 2, false);
+      } else break;
+    }
+    if (convertSeen) {
+      assert(acquireSeen, 'G2 acquire preceded conversion in observed FRC goal run');
+      // Run 3 post-win turns and verify FRC never chases goal prop or gives away reward
+      let postTurns = 0, g2 = 0;
+      while (postTurns < 3 && g2++ < 80 && s.lvlPhase !== 'won') {
+        if (s.lvlPhase === 'playerMove') {
+          const locs = getItemLocations(s);
+          assert(locs[rewardId] === L.frc, 'post-win reward never leaves FRC');
+          const wrongItem = L.lekInventory.find((x) => locs[x] === 'char_lek') || L.lekInventory[0];
+          s = apply(s, { lvlSelectedItem: wrongItem, lvlSelectedScene: L.containers[0].id, lvlPhase: 'choices' });
+          GAUSS = -40;
+          s = play(s, 'onLevelChooseAction', 2, false);
+        } else if (s.lvlPhase === 'charTurn') {
+          assert(s.lvlB4Plan.frcGoalAction === 'postWin' || s.lvlB4Plan.frcGoalAction === 'none', 'post-win FRC turn is postWin/routine, not goal chase');
+          postTurns++;
+          s = play(s, 'onLevelCharTurnDone');
+        } else if (s.lvlPhase === 'quiz') s = play(s, 'onLevelRateCard', s.vocabReviewCardId, 4);
+        else if (s.lvlPhase === 'result') s = play(s, 'onLevelResultDone');
+        else if (s.lvlPhase === 'narrator') s = play(s, 'onLevelNextLine');
+        else break;
+      }
+      foundConvert = true;
+    }
+  }
+  assert(foundConvert, 'at least one full G2->G1->G3 FRC goal lifecycle observed');
+}
+
+// 6. Routine physical action IDs do not repeat while unused valid pool remains; pronoun-correct SD strings
+{
+  // Directly exercise b4ChooseTurn via chooseLevelTurn with goal pursuit disabled (csFrcWon=true, frcPhase='postWin' and reward not yet with FRC -> routine branch)
+  let s = play(makeBase(), 'onStartBeta4Episode');
+  const L = b4Levels[s.lvlB4LevelId];
+  s = apply(s, { csFrcWon: true, frcPhase: 'routineTest' });
+  const usedIds = [];
+  let lastCardSeen = null, backToBackSame = 0;
+  for (let i = 0; i < 18; i++) {
+    // Clear locations side-effects so place idempotency doesn't block all slots artificially:
+    const res = chooseLevelTurn(s, env);
+    const t = res.turn;
+    if (s.lvlB4Plan && s.lvlB4Plan.turnId === t.id) { /* not yet patched */ }
+    s = apply(s, res.b4Patch);
+    s = apply(s, { lvlCurrentTurn: t, lvlPhase: 'charTurn' });
+    if (s.lvlB4Plan.frcGoalAction === 'none') {
+      // Extract action id from turn.id pattern b4vt_<round>_<tag>_as_<k>
+      const m = t.id.match(/_(as_\d+)$/);
+      if (m) usedIds.push(m[1]);
+    }
+    const sdText = (s.lvlB4PreBeats || []).map((b) => b.text).join(' ');
+    assert(!/Note[^.]*\bher (palm|hand)\b/.test(sdText) && !/\bchar_|\bobj_|\bas_\d/.test(sdText), `turn ${i}: SD text has no raw IDs and no hardcoded gender mismatch on Note`);
+    s = apply(s, { lvlPhase: 'playerMove' });
+  }
+  assert(new Set(usedIds).size === usedIds.length, `routine action slot IDs never repeat across sampled routine turns (${usedIds.length} distinct of ${usedIds.length})`);
+}
+
+// 7. All 140 Beta 4 levels: startLevelState + getProps view-model build cleanly (every level reachable and renderable)
+{
+  for (const ep of b4Episodes) {
+    const s0 = makeBase();
+    let s = apply(s0, startLevelState({ ...s0, betaVersion: 4, lvlB4LevelId: ep.level, b4Levels, b4TripletsByKey, b4TripletsByCard, b4TagMap, b4TagMetaMap: b4TagMeta, tags: { ...tags, ...b4TagMap }, tagMeta: { ...tagMeta, ...b4TagMeta } }, ep));
+    const p1 = getProps(s, env);
+    assert(p1.level && p1.level.beta4 === true && p1.level.phase === 'narrator', `${ep.id}: narrator props build`);
+    assert(isB2Family(s) === true, `${ep.id}: betaVersion 4 belongs to isB2Family`);
+    // Get to playerMove once and build choices/logbook
+    GAUSS = 50;
+    s = runUntil(s, ['playerMove'], 30);
+    if (s.lvlPhase === 'playerMove') {
+      const p2 = getProps(s, env);
+      assert(p2.level.quest && p2.level.quest.isB4Logbook === true && p2.level.quest.rows.length === 3, `${ep.id}: B4 nested logbook props present`);
+      assert(p2.level.move && p2.level.move.beta2 === true, `${ep.id}: B2Scene container props active for Beta 4`);
+      const st = b4Levels[ep.level].quest.stages[0];
+      s = apply(s, { lvlSelectedItem: st.item, lvlSelectedScene: st.target, lvlPhase: 'choices' });
+      const p3 = getProps(s, env);
+      assert(p3.level.choices && p3.level.choices.options && p3.level.choices.options.length === 3, `${ep.id}: choices drawer builds 3 options`);
+      assert(typeof p3.level.choices.options[0].difficulty === 'number' && typeof p3.level.choices.options[0].powerUp.difficulty === 'number', `${ep.id}: difficulty and -1 power-up props match Beta 2/3 drawer`);
+    }
+    // Content Browser prop must build without throwing even with nonloc tags present
+    const cb = getProps(s, env).contentBrowser;
+    assert(cb && Array.isArray(cb.levels), `${ep.id}: contentBrowser builds on Beta 4 state`);
+  }
+}
+
+// 8. Door isolation: Beta 4 -> Beta 3 restores 33 tags and Beta 3 level set; legacy Beta 2 untouched; SM-2 progress shared
+{
+  let s = makeBase();
+  s = play(s, 'onStartBeta4Episode');
+  s = runUntil(s, ['quiz'], 30);
+  const quizCardId = s.vocabReviewCardId;
+  const beforeStats = JSON.stringify(s.cardStats[quizCardId] || null);
+  s = apply(s, Handlers.onShowAnswer(s, env));
+  s = play(s, 'onLevelRateCard', quizCardId, 3);
+  assert(s.cardStats[quizCardId] && JSON.stringify(s.cardStats[quizCardId]) !== beforeStats, 'Beta 4 rating updates shared SM-2 cardStats');
+  s = play(s, 'onLevelLeave');
+  assert(s.currentView === 'welcome' && Object.keys(s.tags).length === 33 && !Object.keys(s.tags).some((k) => k.startsWith('tag_pn_')), 'leaving Beta 4 restores 33-tag map on state');
+
+  const sB3 = play(s, 'onStartBeta3Episode');
+  assert(sB3.betaVersion === 3 && Object.keys(sB3.tags).length === 33, 'Beta 3 start after Beta 4 restores clean tags and betaVersion 3');
+  assert(sB3.currentEpisodeId && !sB3.currentEpisodeId.startsWith('b4ep_'), 'Beta 3 starts a Beta 3 episode id');
+  const L3 = getProps(sB3, env);
+  assert(L3.level && L3.level.beta4 !== true, 'Beta 3 level props do not carry beta4 flag');
+
+  let sB2 = play(s, 'onStartBeta2Episode');
+  assert(sB2.betaVersion === 2 && Object.keys(sB2.tags).length === 33, 'legacy internal Beta 2 start still works with clean tags');
+}
+
+console.log(`test-beta4: ${passed} passed, ${failed} failed`);
+process.exit(failed ? 1 : 0);
