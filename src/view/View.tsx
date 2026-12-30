@@ -1285,7 +1285,7 @@ const B2Scene: React.FC<{
   );
 };
 
-// The beta-2 stance drawer: slides from the right when a pair is selected.
+// Container-scene stance drawer (Beta 3 & Beta 4 chances display): slides from the right when a pair is selected.
 // Tapping outside (or the system back button) deselects and closes.
 // Median-modifier anatomy: two factor rows (container penalty, phase penalty)
 // and the median modifier at the bottom. Positive = green circle with an
@@ -1338,7 +1338,7 @@ const B2ChoicesDrawer: React.FC<{
         </p>
         <div className="mt-3 space-y-2 flex-1">
           {choices.options.map((o: any, i: number) => {
-            const pu = o.powerUp || { name: 'power-up', count: 0, difficulty: o.difficulty, label: 'power-up' };
+            const pu = o.powerUp || { name: 'power-up', count: 0, label: 'power-up' };
             const canUse = (pu.count || 0) > 0;
             return (
               <div key={i} className="flex items-stretch gap-1.5">
@@ -1347,11 +1347,7 @@ const B2ChoicesDrawer: React.FC<{
                   className="flex-1 min-w-0 text-left bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 hover:border-indigo-500 transition-colors">
                   <span className="flex items-center justify-between gap-1.5">
                     <span className="text-sm text-slate-800 dark:text-slate-100">{o.label}</span>
-                    {o.chance != null ? (
-                      <span data-testid={`chance-badge-${i}`} title="chances — higher is easier" className="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">{o.chance}</span>
-                    ) : o.difficulty != null && (
-                      <span className="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300" title="difficulty — lower is easier">{o.difficulty}</span>
-                    )}
+                    <span data-testid={`chance-badge-${i}`} title="chances — higher is easier" className="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">{o.chance}</span>
                   </span>
                   <span className="block text-xs italic text-slate-400 mt-1">— {o.stance}</span>
                 </button>
@@ -1359,16 +1355,10 @@ const B2ChoicesDrawer: React.FC<{
                   onClick={() => getHandler('onLevelChooseAction')(i, true)}
                   disabled={!canUse}
                   data-testid={`powerup-button-${i}`}
-                  title={o.chance != null
-                    ? (canUse ? `Use 1 ${pu.name} (+1 bonus: chances increase by 1)` : `No ${pu.name} left — win a quest to earn more`)
-                    : (canUse ? `Use 1 ${pu.name} (+1 bonus: difficulty drops by 1)` : `No ${pu.name} left — win a quest to earn more`)}
+                  title={canUse ? `Use 1 ${pu.name} (+1 bonus: chances increase by 1)` : `No ${pu.name} left — win a quest to earn more`}
                   className="shrink-0 w-24 text-center rounded-xl border p-2 transition-colors flex flex-col items-center justify-center gap-0.5 enabled:bg-amber-50 enabled:border-amber-300 enabled:text-amber-900 enabled:hover:border-amber-500 dark:enabled:bg-amber-950/40 dark:enabled:border-amber-700 dark:enabled:text-amber-200 disabled:bg-slate-100 disabled:border-slate-200 disabled:text-slate-400 dark:disabled:bg-slate-800 dark:disabled:border-slate-700 dark:disabled:text-slate-500 disabled:opacity-60 disabled:cursor-not-allowed">
                   <span className="text-[11px] font-bold leading-tight">{canUse ? pu.label : pu.name}</span>
-                  {o.chance != null ? (
-                    <span data-testid={`powerup-effect-${i}`} className="text-[10px] font-semibold leading-tight">+1 chance{pu.chance != null ? ` (${pu.chance})` : ''}</span>
-                  ) : (
-                    <span className="text-[10px] font-semibold leading-tight">−1 diff{pu.difficulty != null ? ` (${pu.difficulty})` : ''}</span>
-                  )}
+                  <span data-testid={`powerup-effect-${i}`} className="text-[10px] font-semibold leading-tight">+1 chance{pu.chance != null ? ` (${pu.chance})` : ''}</span>
                 </button>
               </div>
             );

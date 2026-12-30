@@ -9,12 +9,12 @@
 //  2. RENDERED DECODE: drive a level into narrator → FRC turn → playerMove
 //     and assert every <img> in the DOM actually decoded (no broken-image
 //     icons), exactly what the user's screenshots showed.
-//  3. BETA-2 RESULT LAYOUT: park a persisted beta-2 state on the FRC-result
+//  3. CONTAINER-SCENE RESULT LAYOUT: park a persisted Beta 3 state on the FRC-result
 //     screen and measure geometry — the acknowledge FAB must not overlap any
 //     fixed footer, the dialogue must precede the scene in DOM order, and
 //     the header pill must name the FRC (2026-12-08 user report).
-//  4. BROWSER-LEVEL FIREWALL: with persisted betaVersion=2, tapping Beta 3
-//     must render the beta-1 layout (no Lek footer, no beta-2 FAB).
+//  4. BROWSER-LEVEL FIREWALL: tapping Beta 3 and Beta 4 sets explicit betaVersion
+//     uses the container-scene result layout (in-flow continue button).
 //
 // Setup:
 //   python3 -m http.server 8088 --bind 127.0.0.1 --directory dist
@@ -149,13 +149,13 @@ check('quiz back shows the situation tag', tagChipBack !== null);
 broken = await brokenImgs();
 check('move screen: every image decoded', broken.length === 0, broken.join(', '));
 
-// ---- LAYER 3: beta-2 result layout (2026-12-08 bug report) -----------------
-console.log('LAYER 3: beta-2 result layout — button clears footer, dialogue above scene, header names FRC');
+// ---- LAYER 3: container-scene result layout (ported from Beta 2 to Beta 3) ---
+console.log('LAYER 3: result layout — button clears footer, dialogue above scene, header names FRC');
 
-// Park a persisted beta-2 state on the FRC-result screen of lvl_001.
+// Park a persisted Beta 3 state on the FRC-result screen of lvl_001.
 await seedAndReload({
   pageIndex: 0, isSettingsOpen: false, currentView: 'level', currentEpisodeId: 'lvl_001',
-  dateshift: 0, toast: null, betaVersion: 2,
+  dateshift: 0, toast: null, betaVersion: 3,
   lvlPhase: 'result', lvlResultSource: 'frc', lvlQuestStage: 0,
   lvlInventory: [], lvlTurnIndex: 0, lvlTurnsTaken: 1,
   lvlResult: { speaker: lvl1Fixture.frc, line: 'LAYOUT MARKER — the retender counts what the night sent back.', bubble: '' },
@@ -196,7 +196,7 @@ console.log('LAYER 5: FRC turn — FRC row highlights at full brightness, others
   const lvl1 = lvl1Fixture;
   await seedAndReload({
     pageIndex: 0, isSettingsOpen: false, currentView: 'level', currentEpisodeId: 'lvl_001',
-    dateshift: 0, toast: null, betaVersion: 2,
+    dateshift: 0, toast: null, betaVersion: 3,
     lvlPhase: 'charTurn', lvlCurrentTurn: lvl1.turns[0], lvlQuestStage: 0,
     lvlInventory: [], lvlTurnIndex: 0, lvlTurnsTaken: 1,
   });
@@ -223,7 +223,7 @@ console.log('LAYER 5: FRC turn — FRC row highlights at full brightness, others
 
   await seedAndReload({
     pageIndex: 0, isSettingsOpen: false, currentView: 'level', currentEpisodeId: 'lvl_001',
-    dateshift: 0, toast: null, betaVersion: 2,
+    dateshift: 0, toast: null, betaVersion: 3,
     lvlPhase: 'charTurn', lvlCurrentTurn: lvl1.turns[3], lvlQuestStage: 0,
     lvlInventory: [], lvlTurnIndex: 3, lvlTurnsTaken: 4,
   });
@@ -234,13 +234,13 @@ console.log('LAYER 5: FRC turn — FRC row highlights at full brightness, others
   check('turn 4 FRC used-object badge highlighted by id', hlBadgeIds.includes(lvl1.turns[3].uses), JSON.stringify(hlBadgeIds));
 }
 
-// ---- LAYER 6: Beta 2 unchanged — single −1 chip, inversion, power-ups, labels ----
-console.log('LAYER 6: Beta 2 unchanged — single −1 chip, color inversion, continue labels, power-up buttons');
+// ---- LAYER 6: container scene badges, inversion, chance power-up drawer (Beta 3) ----
+console.log('LAYER 6: single −1 chip, color inversion, chance power-up buttons, continue labels (Beta 3)');
 {
   const penSel = '[data-object-id="' + penId + '"]';
   await seedAndReload({
     pageIndex: 0, isSettingsOpen: false, currentView: 'level', currentEpisodeId: 'lvl_001',
-    dateshift: 0, toast: null, betaVersion: 2, lvlPhase: 'playerMove', lvlQuestStage: 0,
+    dateshift: 0, toast: null, betaVersion: 3, lvlPhase: 'playerMove', lvlQuestStage: 0,
   });
   await page.waitForSelector('[data-container-id]', { timeout: 30000 });
   await page.waitForTimeout(1000);
@@ -272,7 +272,7 @@ console.log('LAYER 6: Beta 2 unchanged — single −1 chip, color inversion, co
 
   await seedAndReload({
     pageIndex: 0, isSettingsOpen: false, currentView: 'level', currentEpisodeId: 'lvl_001',
-    dateshift: 0, toast: null, betaVersion: 2, lvlPhase: 'playerMove', lvlQuestStage: 0,
+    dateshift: 0, toast: null, betaVersion: 3, lvlPhase: 'playerMove', lvlQuestStage: 0,
     lekPowerUps: { give: 2, keep: 0, work: 1 },
   });
   await page.waitForSelector('[data-container-id="char_lek"] [data-object-id]', { timeout: 30000 });
@@ -286,12 +286,12 @@ console.log('LAYER 6: Beta 2 unchanged — single −1 chip, color inversion, co
     const b = document.querySelector(`[data-testid="powerup-button-${i}"]`);
     return { disabled: b.disabled, text: b.textContent };
   }));
-  check('Beta 2 drawer has 3 power-up buttons with −1 diff labels', puBtns.every((b) => b.text.includes('−1 diff')), JSON.stringify(puBtns));
-  check('Beta 2 power-up button disabled at 0 copies, enabled at 2', puBtns[1].disabled === true && puBtns[0].disabled === false, JSON.stringify(puBtns));
+  check('Beta 3 drawer has 3 power-up buttons with +1 chance labels', puBtns.every((b) => b.text.includes('+1 chance')), JSON.stringify(puBtns));
+  check('Beta 3 power-up button disabled at 0 copies, enabled at 2', puBtns[1].disabled === true && puBtns[0].disabled === false, JSON.stringify(puBtns));
 
   await seedAndReload({
     pageIndex: 0, isSettingsOpen: false, currentView: 'level', currentEpisodeId: 'lvl_001',
-    dateshift: 0, toast: null, betaVersion: 2, lvlPhase: 'result', lvlResultSource: 'lek', lvlQuestStage: 0,
+    dateshift: 0, toast: null, betaVersion: 3, lvlPhase: 'result', lvlResultSource: 'lek', lvlQuestStage: 0,
     lvlResult: { speaker: null, line: 'LEK RESULT MARKER', bubble: '' },
   });
   await page.waitForSelector('[data-testid="result-continue"]', { timeout: 30000 });
@@ -299,8 +299,8 @@ console.log('LAYER 6: Beta 2 unchanged — single −1 chip, color inversion, co
   check('Lek result continue button names FRC turn', lekContText === `continue to ${frcName}'s turn`, lekContText);
 }
 
-// ---- LAYER 7: Beta 3 browser UI, quiz-before-result, and Beta 3 / Beta 2 firewall ----
-console.log('LAYER 7: Beta 3 chances UI, quiz-before-result, footer power-ups, firewall with Beta 2');
+// ---- LAYER 7: Beta 3 browser UI, quiz-before-result, and Beta 3 / Beta 4 firewall ----
+console.log('LAYER 7: Beta 3 chances UI, quiz-before-result, footer power-ups, firewall with Beta 4');
 const goHome = async () => {
   for (let i = 0; i < 6; i++) {
     try { await page.click('button[aria-label="Home — leave the night"]', { timeout: 4000 }); break; }
@@ -310,7 +310,7 @@ const goHome = async () => {
 };
 
 await seedAndReload({
-  pageIndex: 0, isSettingsOpen: false, currentView: 'welcome', betaVersion: 2,
+  pageIndex: 0, isSettingsOpen: false, currentView: 'welcome', betaVersion: 3,
   dateshift: 0, toast: null, lekPowerUps: { give: 2, keep: 0, work: 1 },
 }, BASE + '/');
 await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
@@ -323,11 +323,11 @@ const hasB2 = doorBtns.some((t) => t.startsWith('Beta 2'));
 const hasB1 = doorBtns.some((t) => t.startsWith('Beta 1'));
 check('welcome shows Beta 3 and Beta 4 and NO Beta 2 / NO Beta 1', hasB3 && hasB4 && !hasB2 && !hasB1, JSON.stringify(doorBtns));
 
-// Enter Beta 3 (persisted betaVersion was 2 — must be overridden to 3).
+// Enter Beta 3 (persisted betaVersion — must be set to 3).
 await page.click('button:has-text("Beta 3")');
 await page.waitForTimeout(1200);
 const door3Ver = await page.evaluate(() => JSON.parse(localStorage.getItem('thai-rpg-2-state')).betaVersion);
-check('tapping Beta 3 sets betaVersion 3 over persisted 2', door3Ver === 3, String(door3Ver));
+check('tapping Beta 3 sets betaVersion 3 explicitly', door3Ver === 3, String(door3Ver));
 
 let sawQuizBeforeFrcResult = false, quizFollowedAction = false, lastPhaseWasCharTurn = false;
 for (let i = 0; i < 40; i++) {
@@ -528,24 +528,6 @@ await page.waitForSelector('[data-container-id="char_lek"]', { timeout: 30000 })
 await page.waitForTimeout(800);
 check('Beta 3 scene uses original chips and ZERO tiles', (await page.evaluate(() => document.querySelectorAll('[data-tile="true"]').length)) === 0);
 
-// Seed into legacy Beta 2 playerMove (door button replaced on welcome; legacy engine still verified)
-await seedAndReload({
-  pageIndex: 0, isSettingsOpen: false, currentView: 'level', currentEpisodeId: 'lvl_001',
-  dateshift: 0, toast: null, betaVersion: 2, lvlPhase: 'playerMove', lvlQuestStage: 0,
-}, BASE + '/');
-await page.waitForSelector('[data-container-id="char_lek"]', { timeout: 30000 });
-await page.waitForTimeout(800);
-const b2FooterPuCount = await page.evaluate(() => document.querySelectorAll('[data-powerup-inventory="true"]').length);
-check('Beta 2 footer has NO power-up inventory badges (Beta 2 UI unchanged)', b2FooterPuCount === 0);
-const saB2 = cms('levels/lvl_001.json').quest.stages[0];
-await page.click(`[data-container-id="char_lek"] [data-object-id="${saB2.item}"]`);
-await page.waitForTimeout(300);
-await page.click(`[data-container-id="${saB2.target}"]`);
-await page.waitForSelector('[data-testid="powerup-button-0"]', { timeout: 10000 });
-const b2DiffText = await page.evaluate(() => document.body.innerText);
-check('Beta 2 drawer still shows −1 diff power-up label', b2DiffText.includes('−1 diff'));
-check('Beta 2 drawer still shows difficulty badges', (await page.$('[title="difficulty — lower is easier"]')) !== null);
-
 // ---- LAYER 8: b3v4 Content Browser current-level tab, action labels, no FRC acronym ----
 console.log('LAYER 8: Content Browser current-level tab and dynamic-order labels');
 // Close the open choice drawer via its scrim, then open settings -> Browse content.
@@ -575,7 +557,7 @@ check('switching away and back to Current level tab restores current level detai
 
 // Leave to Home while browser is open via state-driven seedAndReload (clean welcome).
 await seedAndReload({
-  pageIndex: 0, isSettingsOpen: false, showContentBrowser: false, currentView: 'welcome', betaVersion: 2,
+  pageIndex: 0, isSettingsOpen: false, showContentBrowser: false, currentView: 'welcome', betaVersion: 3,
   dateshift: 0, toast: null, lekPowerUps: { give: 0, keep: 0, work: 0 },
 }, BASE + '/');
 await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});

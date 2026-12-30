@@ -658,6 +658,8 @@ const loadState = () => {
     if (saved) {
       const parsed = JSON.parse(saved);
       delete parsed.cachedContent;
+      // Legacy Beta 2 removed: migrate any stale persisted betaVersion 2 session to Beta 3.
+      if (parsed.betaVersion === 2) parsed.betaVersion = 3;
       return parsed;
     }
   } catch (e) {

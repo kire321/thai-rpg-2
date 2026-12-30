@@ -1,5 +1,5 @@
 // validate-b3v3-content.mjs — content + engine invariants for the 70-level set
-// (supersedes the 7-level charger-coupled validate-beta2-content.mjs).
+// (supersedes the retired pre-b3v3 content validator).
 // Run: node tools/validate-b3v3-content.mjs   (or `npm run validate:content`)
 
 import { readFileSync, readdirSync, existsSync } from 'fs';
@@ -54,7 +54,7 @@ console.log('validate-b3v3-content: manifest, episodes, SW cache & art version..
   const m1 = sw.match(/const CACHE_NAME = '([^']+)'/);
   const m2 = sw.match(/const CONTENT_CACHE_NAME = '([^']+)'/);
   assert(m1 && m2 && m1[1] === m2[1], 'sw.js CACHE_NAME === CONTENT_CACHE_NAME');
-  assert(sw.includes('2026-12-30-paksoi-b4v2'), 'sw.js cache bumped to b3v4');
+  assert(sw.includes('2026-12-30-paksoi-b4v3'), 'sw.js cache bumped to b3v4');
   for (const id of ids) assert(sw.includes(`${id}.json`), `${id} precached/referenced in sw.js`);
 }
 

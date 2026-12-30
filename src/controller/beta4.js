@@ -1,5 +1,5 @@
 // Beta 4 controller logic (door replaces Beta 2 on welcome: betaVersion === 4).
-// Beta 3 (betaVersion === 3) and legacy Beta 2 (betaVersion === 2) branches are untouched.
+// Beta 3 (betaVersion === 3) branches are untouched; legacy Beta 2 was removed.
 // Dependency-injected from controller.js via initB4(deps) — zero circular init hazards.
 
 let D = null;

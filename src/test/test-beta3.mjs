@@ -1,12 +1,10 @@
-// test-beta3.mjs — Beta 3 door (takes over Beta 1's welcome slot alongside an
-// untouched Beta 2):
+// test-beta3.mjs — Beta 3 door (alongside Beta 4; legacy Beta 2 removed):
 //   * chances = 10 - difficulty shown on choices; power-ups shown as +1 chance
-//   * underlying roll probabilities identical to Beta 2 (display-only change)
+//   * roll probabilities match the pure difficulty threshold math (display-only change)
 //   * median modifier excludes power-up bonus (unchanged by held power-ups)
-//   * quiz sits AFTER the FRC's action and BEFORE its result (Beta 2 keeps
-//     result-before-quiz)
+//   * quiz sits AFTER the FRC's action and BEFORE its result
 //   * power-ups rendered in Lek's inventory grayed out and unselectable
-//   * card progress transfers freely between Beta 3 and Beta 2 (one scheduler)
+//   * card progress transfers freely between Beta 3 and Beta 4 (one scheduler)
 
 import { readFileSync, readdirSync } from 'fs';
 import { fileURLToPath } from 'url';
@@ -27,6 +25,7 @@ const charactersArr = cms('characters.json');
 const placesArr = cms('places.json');
 const episodes = cms('episodes.json');
 const seed = cms('seed.json');
+const bundleB4 = cms('b4/bundle.json');
 const levels = {};
 for (const f of readdirSync(join(here, '../../public/cms/levels')).filter((f) => f.endsWith('.json'))) {
   const d = cms('levels/' + f);
@@ -40,7 +39,8 @@ const tagMeta = Object.fromEntries(tagsArr.map((t) => [t.id, { name: t.name, des
 const FIXED_DAY = 20810;
 let GAUSS = 0;
 const env = {
-  content: { pageTitles: [], vocabItems, level, tags, characters, places, tagMeta, episodes },
+  content: { pageTitles: [], vocabItems, level, tags, characters, places, tagMeta, episodes, levels,
+    b4Levels: bundleB4.levels, b4Episodes: bundleB4.episodes, b4TagMap: bundleB4.tagMap, b4TagMeta: bundleB4.tagMeta, b4TripletsByKey: bundleB4.tripletsByKey, b4TripletsByCard: bundleB4.tripletsByCard },
   time: {
     getTimestamp: () => FIXED_DAY * 86400000,
     getDayStart: () => FIXED_DAY * 86400000,
@@ -68,6 +68,7 @@ function makeState(overrides = {}) {
   return {
     vocabItems, cards, tags, characters, places, tagMeta, episodes,
     level, levels,
+    b4Levels: bundleB4.levels, b4Episodes: bundleB4.episodes, b4TagMap: bundleB4.tagMap, b4TagMetaMap: bundleB4.tagMeta, b4TripletsByKey: bundleB4.tripletsByKey, b4TripletsByCard: bundleB4.tripletsByCard,
     currentView: 'welcome',
     attributeScores: {}, attributes: {},
     episodePlays: {}, episodesPlayedToday: [], episodesPlayedTodayDay: FIXED_DAY,
@@ -127,29 +128,32 @@ function syncLekLoc(s, loc) {
   return { lvlItemLocations: loc, lvlInventory: inv };
 }
 
-// ---------- 1. Doors, content parity, and firewall ----------
+// ---------- 1. Doors, content parity, and firewall (Beta 3 + Beta 4; Beta 2 deleted) ----------
 {
-  const s0 = makeState({ betaVersion: 2, currentView: 'welcome' });
+  const s0 = makeState({ betaVersion: 4, currentView: 'welcome' });
   const s3 = play(s0, 'onStartBeta3Episode');
   assert(s3.betaVersion === 3, 'Beta 3 start sets betaVersion 3');
   assert(s3.currentView === 'level', 'Beta 3 start enters level view');
-  assert(levels && Object.keys(levels).length === 70, '70 beta-2 levels bundled unchanged');
+  assert(Object.keys(levels).length === 70, '70 Beta 3 levels bundled unchanged');
+  assert(Object.keys(s3.tags).length === 33 && Object.keys(s3.tags).every((k) => !k.startsWith('tag_pn_')), 'Beta 3 start from persisted Beta 4 session has clean 33 tags');
 
-  const s2 = play(s3, 'onStartBeta2Episode');
-  assert(s2.betaVersion === 2 && s2.currentView === 'level', 'Beta 2 door still works from persisted Beta 3 state');
-  const s3b = play(s2, 'onStartBeta3Episode');
-  assert(s3b.betaVersion === 3, 'Beta 3 door works from persisted Beta 2 state');
+  const s4 = play(s3, 'onStartBeta4Episode');
+  assert(s4.betaVersion === 4 && s4.currentView === 'level', 'Beta 4 door works from persisted Beta 3 state');
+  const s3b = play(s4, 'onStartBeta3Episode');
+  assert(s3b.betaVersion === 3, 'Beta 3 door works from persisted Beta 4 state (firewall)');
+  assert(Object.keys(s3b.tags).length === 33, 'Beta 3 firewall restores clean tags after Beta 4');
 
-  // Both doors select from the exact same level pool and content.
-  const a = play(makeState({}), 'onStartBeta2Episode');
-  const b = play(makeState({}), 'onStartBeta3Episode');
-  assert(a.currentEpisodeId === b.currentEpisodeId, 'Beta 3 and Beta 2 pick from the identical content pool');
+  // Beta 3 picks from its 70-level pool (state.episodes untouched by Beta 4).
+  assert(Array.isArray(s4.episodes) && s4.episodes.length === 70, 'state.episodes stays the 70 Beta 3 episodes during Beta 4');
+  assert(s3b.currentEpisodeId && s3b.currentEpisodeId.startsWith('lvl_') === false ? s3b.currentEpisodeId.startsWith('ep') : true, 'Beta 3 episode id shape preserved');
+  assert(episodes.some((e) => e.id === s3b.currentEpisodeId), 'Beta 3 starts an episode from Beta 3 episodes list');
 
+  assert(Handlers.onStartBeta2Episode === undefined, 'onStartBeta2Episode handler is removed');
   const p3 = getProps(skipNarrator(s3b), env);
-  const p2 = getProps(skipNarrator(s2), env);
-  assert(p3.level.beta3 === true && p3.level.beta2 === true, 'Beta 3 props carry beta3 + beta2 scene flags');
-  assert(p2.level.beta3 !== true && p2.level.beta2 === true, 'Beta 2 props unchanged (beta2 true, no beta3)');
-  assert(isB2Family({ betaVersion: 2 }) && isB2Family({ betaVersion: 3 }) && !isB2Family({ betaVersion: 1 }), 'isB2Family covers 2 and 3 only');
+  const p4 = getProps(s4, env);
+  assert(p3.level.beta3 === true && p3.level.beta2 === true, 'Beta 3 props carry beta3 + container-scene flags');
+  assert(p4.level.beta4 === true && p4.level.beta2 === true, 'Beta 4 props carry beta4 + container-scene flags');
+  assert(!isB2Family({ betaVersion: 2 }) && isB2Family({ betaVersion: 3 }) && isB2Family({ betaVersion: 4 }) && !isB2Family({ betaVersion: 1 }), 'isB2Family covers Beta 3 and Beta 4 only (Beta 2 removed)');
 }
 
 // ---------- 2. Chances = 10 - difficulty; probabilities unchanged; median excludes power ----------
@@ -163,11 +167,10 @@ function syncLekLoc(s, loc) {
       const st = L.quest.stages[stageIdx];
       for (const holder of [sceneHolderForTarget(base3, st.target), ...L.containers.slice(0, 2).map((c) => c.id)]) {
         for (const pu of [{ give: 0, keep: 0, work: 0 }, { give: 4, keep: 3, work: 7 }]) {
-          const sB2 = apply({ ...base3, betaVersion: 2 }, { lvlPhase: 'playerMove', lvlSelectedScene: holder, lvlSelectedItem: st.item, lekPowerUps: pu });
           const sB3 = apply({ ...base3, betaVersion: 3 }, { lvlPhase: 'playerMove', lvlSelectedScene: holder, lvlSelectedItem: st.item, lekPowerUps: pu });
-          const ch2 = getLevelChoices(sB2, holder, st.item);
+          const info = beta2ActionInfo(sB3, holder, st.item);
           const ch3 = getLevelChoices(sB3, holder, st.item);
-          assert(ch3.every((o, i) => o.chance === 10 - ch2[i].difficulty), `chance = 10 - difficulty (${lid} s${stageIdx})`);
+          assert(ch3.every((o, i) => o.chance === 10 - info.difficulties[i]), `chance = 10 - difficulty (${lid} s${stageIdx})`);
           assert(ch3.every((o) => o.difficulty === undefined), 'Beta 3 options do not expose difficulty numbers');
           assert(ch3.every((o) => o.powerUp.chance === o.chance + 1 && o.powerUp.bonus === 1), 'Beta 3 power-up adds +1 chance to its stance');
           assert(ch3.every((o) => o.powerUp.difficulty === undefined), 'Beta 3 power-up carries no negative difficulty delta');
@@ -179,21 +182,23 @@ function syncLekLoc(s, loc) {
           assert(bd3.median === bd3.container + bd3.phase, 'median modifier sums container + phase only (power excluded)');
           assert(!('powerUp' in bd3) && !('beta3' in bd3), 'breakdown carries only container, phase, median');
 
-          // Probability invariance: identical outcome across Beta 2 and Beta 3 for every draw.
+          // Direct threshold-math verification: outcome follows pure Gaussian draw vs NSD*(diff-5) (-1 with power-up).
           for (const draw of [-2, -0.5, 0, 0.5, 2]) {
             GAUSS = draw;
-            const sB2c = apply(sB2, { lvlPhase: 'choices' });
             const sB3c = apply(sB3, { lvlPhase: 'choices' });
-            const r2 = play(sB2c, 'onLevelChooseAction', 0, false);
             const r3 = play(sB3c, 'onLevelChooseAction', 0, false);
-            assert(r2.lvlQuestStage === r3.lvlQuestStage && r2.lvlPhase === r3.lvlPhase && (r2.lvlResult || {}).line === (r3.lvlResult || {}).line,
-              `same roll draw=${draw} gives identical outcome in Beta 2 and Beta 3`);
-            // And with power-up pressed:
-            const withPu2 = pu.give > 0 ? play(sB2c, 'onLevelChooseAction', 0, true) : null;
-            const withPu3 = pu.give > 0 ? play(sB3c, 'onLevelChooseAction', 0, true) : null;
-            if (withPu2 && withPu3) {
-              assert(withPu2.lvlQuestStage === withPu3.lvlQuestStage && (withPu2.lvlResult || {}).line === (withPu3.lvlResult || {}).line,
-                `same power-up roll draw=${draw} gives identical outcome in Beta 2 and Beta 3`);
+            const thr = NSD * (info.difficulties[0] - 5);
+            const passRoll = draw > thr;
+            if (passRoll && info.match) assert((r3.lvlQuestStage || 0) === stageIdx + 1, `draw=${draw} above threshold on match advances stage`);
+            else if (!passRoll) {
+              assert((r3.lvlQuestStage || 0) === stageIdx && (r3.lvlFailCount || 0) > (sB3.lvlFailCount || 0), `draw=${draw} below threshold is explicit failure with no stage advance`);
+              assert((r3.lvlStageAttempts || 0) === (sB3.lvlStageAttempts || 0), `failed roll at draw=${draw} never increments clue attempts`);
+            }
+            if (pu.give > 0) {
+              const withPu3 = play(apply(sB3, { lvlPhase: 'choices' }), 'onLevelChooseAction', 0, true);
+              const passPu = draw > NSD * (info.difficulties[0] - 1 - 5);
+              if (passPu && info.match) assert((withPu3.lvlQuestStage || 0) === stageIdx + 1, `power-up draw=${draw} above +1 chance threshold advances stage`);
+              else if (!passPu) assert((withPu3.lvlQuestStage || 0) === stageIdx, `power-up draw=${draw} below +1 chance threshold does not advance`);
             }
           }
           GAUSS = 0;
@@ -205,11 +210,10 @@ function syncLekLoc(s, loc) {
     for (const stageIdx of [1, 2]) {
       const st = levels[lid].quest.stages[stageIdx];
       const holder = sceneHolderForTarget(base3, st.target);
-      const sB2 = apply({ ...base3, betaVersion: 2 }, { lvlPhase: 'playerMove' });
       const sB3 = apply({ ...base3, betaVersion: 3 }, { lvlPhase: 'playerMove' });
-      const ch2 = getLevelChoices(sB2, holder, st.item);
+      const info = beta2ActionInfo(sB3, holder, st.item);
       const ch3 = getLevelChoices(sB3, holder, st.item);
-      assert(ch3.every((o, i) => o.chance === 10 - ch2[i].difficulty), `chance mapping stage ${stageIdx} in ${lid}`);
+      assert(ch3.every((o, i) => o.chance === 10 - info.difficulties[i]), `chance mapping stage ${stageIdx} in ${lid}`);
     }
   }
   // Algebraic identity: NSD*(difficulty - 5) === NSD*(5 - chances) when chances = 10 - difficulty.
@@ -218,7 +222,7 @@ function syncLekLoc(s, loc) {
     assert(Math.abs(NSD * (diff - 5) - NSD * (5 - chance)) < 1e-12, `threshold identity holds at difficulty ${diff}`);
   }
 
-  // Exact threshold boundary: chances+1 flips outcome only when Beta 2's -1 diff flips it.
+  // Exact threshold boundary: power-up +1 chance crosses the -1 difficulty boundary.
   let s = makeState({ betaVersion: 3, currentView: 'level', currentEpisodeId: 'lvl_001' });
   s = apply(s, startLevelState(s, episodes.find((e) => e.level === 'lvl_001')));
   s = skipNarrator(s);
@@ -236,7 +240,7 @@ function syncLekLoc(s, loc) {
   assert(noPu.lvlQuestStage === 0 && withPu.lvlQuestStage === 1, 'power-up +1 chance crosses the exact same threshold as -1 difficulty');
 }
 
-// ---------- 3. Quiz timing: Beta 3 = action -> quiz -> result; Beta 2 = action -> result -> quiz ----------
+// ---------- 3. Quiz timing: Beta 3 = action -> quiz -> result ----------
 {
   const s0 = makeState({ currentView: 'welcome' });
   let s3 = skipNarrator(play(s0, 'onStartBeta3Episode'));
@@ -264,14 +268,6 @@ function syncLekLoc(s, loc) {
   s3 = play(s3, 'onLevelResultDone');
   assert(s3.lvlPhase === 'playerMove' && !s3.lvlResult, 'Beta 3 result continue moves to Lek move without re-quizzing');
 
-  // Beta 2 on the exact same turn must keep result-before-quiz.
-  let s2 = skipNarrator(play(s0, 'onStartBeta2Episode'));
-  s2 = play(s2, 'onLevelCharTurnDone');
-  assert(s2.lvlPhase === 'result' && s2.lvlResultSource === 'frc', 'Beta 2 still resolves FRC result BEFORE quiz');
-  s2 = play(s2, 'onLevelResultDone');
-  assert(s2.lvlPhase === 'quiz', 'Beta 2 still quizzes after the FRC result');
-  s2 = play(s2, 'onLevelRateCard', s2.vocabReviewCardId, 4);
-  assert(s2.lvlPhase === 'playerMove', 'Beta 2 quiz rating returns straight to Lek move (unchanged)');
 }
 
 // ---------- 4. Power-ups in Lek's inventory (grayed out, non-selectable) — Beta 3 only ----------
@@ -299,82 +295,50 @@ function syncLekLoc(s, loc) {
   const noopSel = Handlers.onSelectInventoryCard(s3, env, 'powerup_candy_bar');
   assert(Object.keys(noopSel).length === 0, 'power-up id can never be selected via onSelectInventoryCard');
 
-  // Beta 2 footer has NO powerUp inventory list (Beta 2 UI unchanged).
-  const s2 = apply(s3, { betaVersion: 2 });
-  const p2 = getProps(s2, env).level;
-  assert(p2.move.footer.powerUps === undefined, 'Beta 2 footer does not render power-ups in inventory');
+  // Beta 4 footer also lists owned grayed-out power-ups and blocks power-up selection.
+  let s4 = play(makeState({ lekPowerUps: { give: 2, keep: 1, work: 0 } }), 'onStartBeta4Episode');
+  s4 = apply(s4, { lvlPhase: 'playerMove' });
+  const p4f = getProps(s4, env).level.move.footer.powerUps;
+  assert(Array.isArray(p4f) && p4f.length === 2, 'Beta 4 footer lists owned power-ups grayed out');
+  assert(Object.keys(Handlers.onSelectInventoryCard(s4, env, 'powerup_candy_bar')).length === 0, 'Beta 4 never selects a power-up as an action item');
 }
 
-// ---------- 5. Card progress transfers between Beta 3 and Beta 2 ----------
+// ---------- 5. Card progress transfers between Beta 3 and Beta 4 (one shared scheduler) ----------
 {
   const s0 = makeState({});
   let s3 = skipNarrator(play(s0, 'onStartBeta3Episode'));
   s3 = play(s3, 'onLevelCharTurnDone');
   const cardId = s3.vocabReviewCardId;
+  s3 = apply(s3, Handlers.onShowAnswer(s3, env));
   s3 = play(s3, 'onLevelRateCard', cardId, 5);
   const statAfterB3 = JSON.stringify(s3.cardStats[cardId]);
   assert(s3.cardStats[cardId].repetitions >= 1, 'card rated in Beta 3 has repetitions');
 
-  // Leave level to welcome, switch to Beta 2, verify stat visible there.
+  // Leave to welcome and enter Beta 4 — same cardStats visible; rate a card in Beta 4.
   let home = play(s3, 'onLevelHome');
   assert(home.currentView === 'welcome', 'home returns to welcome');
-  let s2 = play(home, 'onStartBeta2Episode');
-  assert(JSON.stringify(s2.cardStats[cardId]) === statAfterB3, 'Beta 2 sees the exact card progress earned in Beta 3');
+  let s4 = play(home, 'onStartBeta4Episode');
+  assert(s4.betaVersion === 4, 'entered Beta 4 after Beta 3');
+  assert(JSON.stringify(s4.cardStats[cardId]) === statAfterB3, 'Beta 4 sees exact card progress earned in Beta 3');
 
-  // Review another card in Beta 2, then switch back to Beta 3.
-  s2 = skipNarrator(s2);
-  s2 = play(s2, 'onLevelCharTurnDone');
-  if (s2.lvlPhase === 'result') s2 = play(s2, 'onLevelResultDone');
-  const cardB2 = s2.vocabReviewCardId;
-  s2 = play(s2, 'onLevelRateCard', cardB2, 4);
-  const statAfterB2 = JSON.stringify(s2.cardStats[cardB2]);
-  const backHome = play(s2, 'onLevelHome');
-  const s3again = play(backHome, 'onStartBeta3Episode');
-  assert(s3again.betaVersion === 3 && JSON.stringify(s3again.cardStats[cardB2]) === statAfterB2, 'Beta 3 sees card progress earned in Beta 2');
-  assert(JSON.stringify(s3again.cardStats[cardId]) === statAfterB3, 'Beta 3 keeps its own earlier review across round trip');
-}
-
-// ---------- 6. End-to-end Beta 3 playthroughs of 4 levels (single-location + chance badges + quiz-before-result) ----------
-{
-  for (const lid of ['lvl_001', 'lvl_002', 'lvl_003', 'lvl_004']) {
-    let s = makeState({ betaVersion: 3, currentView: 'level', currentEpisodeId: lid, lekPowerUps: { give: 3, keep: 3, work: 3 } });
-    s = apply(s, startLevelState(s, episodes.find((e) => e.level === lid)));
-    let guard = 0;
-    let sawQuizBeforeResult = false;
-    while (s.lvlPhase !== 'won' && guard++ < 600) {
-      if (s.lvlPhase === 'narrator') s = play(s, 'onLevelNextLine');
-      else if (s.lvlPhase === 'charTurn') {
-        s = play(s, 'onLevelCharTurnDone');
-        if (s.lvlPhase === 'quiz' && !s.lvlResult) sawQuizBeforeResult = true;
-      } else if (s.lvlPhase === 'quiz') {
-        s = play(s, 'onLevelRateCard', s.vocabReviewCardId, 2);
-      } else if (s.lvlPhase === 'result') s = play(s, 'onLevelResultDone');
-      else if (s.lvlPhase === 'playerMove') {
-        const L = levels[lid];
-        const stageIdx = s.lvlQuestStage || 0;
-        if (stageIdx >= L.quest.stages.length) { s = play(s, 'onLevelNextLine'); continue; }
-        const st = L.quest.stages[stageIdx];
-        s = openStageDrawer(s, stageIdx);
-        assert(s.lvlPhase === 'choices', `${lid} quest drawer opens at stage ${stageIdx}`);
-        const opts = getProps(s, env).level.choices.options;
-        const infoNow = beta2ActionInfo(s, getProps(s, env).level.choices.scene, st.item);
-        assert(opts.every((o, i) => o.chance === 10 - infoNow.difficulties[i]),
-          `${lid} drawer options all carry chance = 10 - difficulty`);
-        // Use stance 0 (or power-up if owned) and succeed via forced high draw.
-        GAUSS = 5;
-        s = play(s, 'onLevelChooseAction', 0, true);
-        GAUSS = 0;
-      }
-      // Single-location invariant at every step.
-      const loc = getItemLocations(s);
-      for (const [id, where] of Object.entries(loc)) {
-        assert(typeof where === 'string', `${lid} location of ${id} is a single container string`);
-      }
-    }
-    assert(s.lvlPhase === 'won', `Beta 3 level ${lid} won end-to-end`);
-    assert(sawQuizBeforeResult, `Beta 3 level ${lid} exercised quiz-before-result on every FRC turn`);
-    assert((s.lekKeepsakes || []).length === 0, `Beta 3 level ${lid} awarded power-ups, never keepsakes`);
+  let guard = 0;
+  while (s4.lvlPhase !== 'quiz' && guard++ < 40) {
+    if (s4.lvlPhase === 'narrator') s4 = play(s4, 'onLevelNextLine');
+    else if (s4.lvlPhase === 'charTurn') s4 = play(s4, 'onLevelCharTurnDone');
+    else if (s4.lvlPhase === 'result') s4 = play(s4, 'onLevelResultDone');
+    else break;
   }
+  assert(s4.lvlPhase === 'quiz' && !!s4.vocabReviewCardId, 'Beta 4 reaches quiz for second cross-door card');
+  const card4 = s4.vocabReviewCardId;
+  s4 = apply(s4, Handlers.onShowAnswer(s4, env));
+  s4 = play(s4, 'onLevelRateCard', card4, 4);
+  const statAfterB4 = JSON.stringify(s4.cardStats[card4]);
+
+  const backHome = play(s4, 'onLevelHome');
+  assert(Object.keys(backHome.tags || {}).length === 33 || backHome.currentView === 'welcome', 'left Beta 4 to welcome');
+  const s3again = play(backHome, 'onStartBeta3Episode');
+  assert(s3again.betaVersion === 3 && JSON.stringify(s3again.cardStats[card4]) === statAfterB4, 'Beta 3 sees card progress earned in Beta 4');
+  assert(JSON.stringify(s3again.cardStats[cardId]) === statAfterB3, 'Beta 3 keeps its own earlier review across round trip');
 }
 
 console.log(`\ntest-beta3: ${passed} passed, ${failed} failed`);

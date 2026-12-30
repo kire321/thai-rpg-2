@@ -129,8 +129,8 @@ const makeState = (over = {}) => ({
   assert(remainingDirect.length === 0, 'no direct due cards remain after Good ratings');
 }
 
-// ---------- 1b. Real-handler FRC loop across all 70 levels in Beta 2 AND Beta 3 ----------
-for (const betaVersion of [2, 3]) {
+// ---------- 1b. Real-handler FRC loop across all 70 levels in Beta 3 ----------
+for (const betaVersion of [3]) {
   let totalRounds = 0, valveViolations = 0, mismatchPicks = 0;
   for (const ep of episodes) {
     const L = levels[ep.level];
@@ -168,7 +168,6 @@ for (const betaVersion of [2, 3]) {
       const directForChosen = pickDirectDueCardForTag(s, env, turn.tag);
       if (anyDirect && !directForChosen) mismatchPicks++;
       s = play(s, 'onLevelCharTurnDone');
-      if (s.lvlPhase === 'result' && betaVersion === 2) s = play(s, 'onLevelResultDone');
       if (s.lvlPhase === 'quiz') {
         const card = s.cards.find((c) => c.id === s.vocabReviewCardId);
         const inTag = (tags[turn.tag] || []).includes(card && card.vocabId);

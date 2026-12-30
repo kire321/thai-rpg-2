@@ -42,9 +42,9 @@ try {
   // Two online loads: the second routes the shell through the SW so the app
   // can boot offline, and guarantees the page is SW-controlled.
   await page.goto(BASE + '/', { waitUntil: 'load', timeout: 60000 });
-  await page.waitForSelector('text=Start Episode', { timeout: 90000 });
+  await page.waitForSelector('button:has-text("Beta 3")', { timeout: 90000 });
   await page.reload({ waitUntil: 'load' });
-  await page.waitForSelector('text=Start Episode', { timeout: 90000 });
+  await page.waitForSelector('button:has-text("Beta 3")', { timeout: 90000 });
   await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 30000 });
 
   // Seed the legacy state: image present ONLY in the old cache name.

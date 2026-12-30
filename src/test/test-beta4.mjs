@@ -1,5 +1,5 @@
 // test-beta4.mjs — Beta 4 door replaces Beta 2 on welcome (betaVersion === 4),
-// leaving Beta 3 (betaVersion === 3) and legacy Beta 2 engine branches untouched.
+// leaving Beta 3 (betaVersion === 3) untouched; legacy Beta 2 removed.
 import { readFileSync, readdirSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
@@ -397,8 +397,7 @@ function runUntil(s, targets, maxSteps = 80, rating = 4) {
   const L3 = getProps(sB3, env);
   assert(L3.level && L3.level.beta4 !== true, 'Beta 3 level props do not carry beta4 flag');
 
-  let sB2 = play(s, 'onStartBeta2Episode');
-  assert(sB2.betaVersion === 2 && Object.keys(sB2.tags).length === 33, 'legacy internal Beta 2 start still works with clean tags');
+  assert(Handlers.onStartBeta2Episode === undefined && !isB2Family({ betaVersion: 2 }), 'legacy Beta 2 handler and family membership removed');
 }
 
 console.log(`test-beta4: ${passed} passed, ${failed} failed`);

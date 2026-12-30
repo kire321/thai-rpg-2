@@ -32,7 +32,8 @@ const SRC_DIST = process.argv[2] || new URL('../../dist', import.meta.url).pathn
 const STAGE = '/tmp/fresh-dist';
 const PORT = 8097;
 const BASE = `http://127.0.0.1:${PORT}`;
-const NEW_STAMP = '2026-12-15-fresh9';
+const CURRENT_STAMP = fs.readFileSync(new URL('../../src/artVersion.ts', import.meta.url).pathname, 'utf8').match(/ART_VERSION\s*=\s*'([^']+)'/)[1];
+const NEW_STAMP = CURRENT_STAMP + '-fresh9';
 let failures = 0;
 const check = (name, cond, extra = '') => {
   console.log(`${cond ? 'PASS' : 'FAIL'}  ${name}${extra ? ' — ' + extra : ''}`);
@@ -63,14 +64,13 @@ function deployArtUpdate() {
   // old cache's copy of the module wins via the SW's legacy fallback and
   // the new page silently runs the PREVIOUS build (found 2026-12-16).
   fs.writeFileSync(path.join(STAGE, 'cms/img/narrator.jpg'), realNarrator);
-  const assetsDir = path.join(STAGE, 'assets');
+  const assetsDir = STAGE; // Vite emits chunks flat into dist/ root
   let oldName = null, newName = null;
-  for (const f of fs.readdirSync(assetsDir)) {
-    if (!f.endsWith('.js')) continue;
+  for (const f of fs.readdirSync(assetsDir).filter((n) => n.endsWith('.js'))) {
     const p = path.join(assetsDir, f);
     let src = fs.readFileSync(p, 'utf8');
-    if (src.includes('2026-12-15-a')) {
-      src = src.split('2026-12-15-a').join(NEW_STAMP);
+    if (src.includes(CURRENT_STAMP) && !src.includes('self.addEventListener')) {
+      src = src.split(CURRENT_STAMP).join(NEW_STAMP);
       oldName = f;
       newName = f.replace(/\.js$/, '.fresh9.js');
       fs.writeFileSync(path.join(assetsDir, newName), src);
@@ -79,8 +79,11 @@ function deployArtUpdate() {
     }
   }
   if (oldName && newName) {
-    const idxP = path.join(STAGE, 'index.html');
-    fs.writeFileSync(idxP, fs.readFileSync(idxP, 'utf8').split(oldName).join(newName));
+    for (const htmlName of fs.readdirSync(STAGE).filter((n) => n.endsWith('.html'))) {
+      const hp = path.join(STAGE, htmlName);
+      const txt = fs.readFileSync(hp, 'utf8');
+      if (txt.includes(oldName)) fs.writeFileSync(hp, txt.split(oldName).join(newName));
+    }
   }
   const swP = path.join(STAGE, 'sw.js');
   fs.writeFileSync(swP, fs.readFileSync(swP, 'utf8').replace(/lek2-[^']+/, (m) => m + '-fresh9'));
@@ -234,12 +237,14 @@ try {
   // bundle bytes. Keep this as a log line, not a gate.
   // Served-bytes cross-check: the module the SW hands out must also be fresh9.
   const bundleStamp = await page.evaluate(async () => {
-    const name = performance.getEntriesByType('resource')
-      .map((e) => e.name).find((n) => n.includes('/assets/') && n.endsWith('.js'));
-    if (!name) return 'no-resource-entry';
-    const t = await (await fetch(name)).text();
-    const m = t.match(/2026-12-15-[a-z0-9]+/);
-    return m ? m[0] : 'no-stamp-found';
+    const names = performance.getEntriesByType('resource')
+      .map((e) => e.name).filter((n) => n.endsWith('.js') && !n.endsWith('sw.js'));
+    for (const name of names) {
+      const t = await (await fetch(name)).text();
+      const m = t.match(/2026-\d\d-\d\d-[a-z0-9-]+/);
+      if (m) return m[0];
+    }
+    return 'no-stamp-found';
   });
   console.log('   [stage] served bundle stamp:', bundleStamp);
   check('served bundle carries the fresh9 stamp', bundleStamp === NEW_STAMP, bundleStamp);

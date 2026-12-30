@@ -1315,9 +1315,8 @@ const Handlers = {
     }
     if (nextEpisode.level) {
       // D2 turn-based demo level: enter the turn loop instead of script acts.
-      // BETA-2 FIREWALL: a beta-1 start must clear any persisted betaVersion
-      // (2026-12-08 user report: after playing beta 2, the beta-1 button kept
-      // rendering beta-2 — beta-1 was "totally overwritten").
+      // A beta-1 start must explicitly set betaVersion 1 (never inherit
+      // a persisted newer-door betaVersion).
       return { ...startLevelState({ ...state, betaVersion: 1 }, nextEpisode), betaVersion: 1 };
     }
     return {
@@ -1331,35 +1330,11 @@ const Handlers = {
     };
   },
 
-  // BETA-2 ENTRY POINT. Beta 2 is a new phase: the container/drawer scene
-  // model, probabilistic outcomes, and FRC symmetry land in later sessions.
-  // This handler is the seam — it shares ALL progress state (cardStats,
-  // queues, episodePlays) with beta 1, so review sync between the versions
-  // is automatic: one scheduler, two doors. Only betaVersion differs.
+  // BETA-4 ENTRY POINT (replaces Beta 2 on welcome; Beta 2 implementation removed).
   onStartBeta4Episode: (state, env) => b4StartEpisodeHandler(state, env),
 
-  onStartBeta2Episode: (state, env) => {
-    const nextEpisode = resolveStartableEpisode(state, env);
-    if (!nextEpisode) {
-      return { currentView: 'welcome', betaVersion: 2, debugMessage: 'No episodes found' };
-    }
-    if (nextEpisode.level) {
-      return { ...startLevelState({ ...state, betaVersion: 2 }, nextEpisode), betaVersion: 2 };
-    }
-    return {
-      currentView: 'episode',
-      currentEpisodeId: nextEpisode.id,
-      currentActIndex: 0,
-      currentLineIndex: 0,
-      actPhase: 'lines_before',
-      showingAnswer: false,
-      betaVersion: 2,
-    };
-  },
-
-  // BETA-3 ENTRY POINT. Takes over Beta 1's old welcome slot. Shares all
-  // card progress (cardStats, againQueue, scheduler) and all beta-2 content
-  // with Beta 2 — one scheduler, three doors (Beta 3 + Beta 2 on screen).
+  // BETA-3 ENTRY POINT. Shares all card progress (cardStats, againQueue,
+  // scheduler) with Beta 4 — one scheduler, two active doors (Beta 3 + Beta 4).
   onStartBeta3Episode: (state, env) => {
     const nextEpisode = resolveStartableEpisode(state, env);
     if (!nextEpisode) {
@@ -1902,11 +1877,11 @@ const LEK_STANCES = [
 // D6 cast visibility: levels declare `cast` (only the characters the story
 // needs); the hidden/added lists move characters in and out of the scene as
 // quest stages complete — visible arrivals/departures instead of flags.
-// Beta 3 shares Beta 2's container/single-location/power-up world model.
-// The two diverge ONLY in quiz timing (Beta 3 quizzes between the FRC's
-// action and its result) and how check numbers are displayed (chances).
+// Container-scene / single-location / power-up world model shared by the live
+// doors: Beta 3 and Beta 4 (legacy Beta 2 implementation removed). They share
+// container scene props and power-up economy; Beta 4 overrides turn flow via beta4.js.
 function isB2Family(state) {
-  return !!state && (state.betaVersion === 2 || state.betaVersion === 3 || state.betaVersion === 4);
+  return !!state && (state.betaVersion === 3 || state.betaVersion === 4);
 }
 function levelCastIds(state) {
   const L = getLevel(state);
@@ -2716,22 +2691,16 @@ function getLevelChoices(state, scene, item) {
     label: fill((bespoke && bespoke[st.key]) || tplFor(st)),
     stance: st.name,
   }));
-  // BETA-2 / BETA-3: three stance modifiers on the same underlying check.
-  // Beta 2 displays difficulty (lower = easier); Beta 3 displays chances =
-  // 10 - difficulty (higher = easier), and power-ups as +1 chance on that one
-  // stance. Internal difficulties are untouched so probabilities never move.
+  // Beta 3 / Beta 4: three stance modifiers on the same underlying check,
+  // displayed as chances = 10 - difficulty (higher = easier) and power-ups as
+  // +1 chance on that stance. Internal difficulties are untouched.
   if (isB2Family(state)) {
     const info = beta2ActionInfo(state, scene, item);
     const pu = powerUpList(state.lekPowerUps);
     options.forEach((o, i) => {
-      if (state.betaVersion === 3) {
-        const chance = 10 - info.difficulties[i];
-        o.chance = chance;
-        o.powerUp = { ...pu[i], chance: chance + 1, bonus: 1, label: pu[i].count > 0 ? pu[i].label : pu[i].name };
-      } else {
-        o.difficulty = info.difficulties[i];
-        o.powerUp = { ...pu[i], difficulty: info.difficulties[i] - 1, label: pu[i].count > 0 ? pu[i].label : pu[i].name };
-      }
+      const chance = 10 - info.difficulties[i];
+      o.chance = chance;
+      o.powerUp = { ...pu[i], chance: chance + 1, bonus: 1, label: pu[i].count > 0 ? pu[i].label : pu[i].name };
     });
   }
   return options;
@@ -2863,7 +2832,7 @@ function buildLevelProps(state, env) {
       objects: objectsIn('char_lek'),
     }, state);
     p.move.powerUps = powerUpList(state.lekPowerUps);
-    if (state.betaVersion === 3) {
+    if (isB2Family(state)) {
       // Grayed-out power-up badges for Lek's inventory footer — ONLY power-ups
       // Lek actually owns (count > 0). Kept out of objects/objectIds/locations
       // so they can never be picked for actions.
@@ -3152,22 +3121,6 @@ Object.assign(Handlers, {
       goalPassed = gi >= 0 && ti >= gi;
     }
     const card = pickLevelQuizCard(state, env, turn.tag);
-    // BETA-2 turn symmetry: the FRC's action resolves FIRST (the FAB reveals
-    // its result), and the quiz is triggered by the RESULT, not the action.
-    // So the beta-2 path goes straight to the result phase; the quiz is
-    // offered from onLevelResultDone.
-    if (state.betaVersion === 2) {
-      const patch = {
-        lvlPhase: 'result',
-        lvlResult: levelTurnResult(state, turn),
-        lvlResultSource: 'frc',
-        lvlTurnsTaken: (state.lvlTurnsTaken || 0) + 1,
-        ...(goalPassed ? { lvlFrcGoalPassed: true } : {}),
-        ...turnResultEffects(state, turn),
-        lvlLastPowerUpAward: null,
-      };
-      return patch;
-    }
     if (!card) {
       return { lvlPhase: 'result', lvlResult: levelTurnResult(state, turn), lvlResultSource: 'frc', toast: 'No cards to review — the story moves on.', lvlTurnsTaken: (state.lvlTurnsTaken || 0) + 1, ...(goalPassed ? { lvlFrcGoalPassed: true } : {}), ...turnResultEffects(state, turn) };
     }
@@ -3201,19 +3154,6 @@ Object.assign(Handlers, {
     if (state.currentView !== 'level' || state.lvlPhase !== 'quiz') return {};
     if (state.betaVersion === 4) return b4OnRateCard(state, env, cardId, quality);
     const base = Handlers.onRateCard(state, env, cardId, quality);
-    // BETA-2: the FRC's result already played before this quiz — rating
-    // returns straight to Lek's move.
-    if (state.betaVersion === 2) {
-      return {
-        ...base,
-        lvlPhase: 'playerMove',
-        lvlResult: null,
-        lvlResultSource: null,
-        lvlQuizTag: null,
-        vocabReviewCardId: null,
-        showingAnswer: false,
-      };
-    }
     return {
       ...base,
       lvlPhase: 'result',
@@ -3251,34 +3191,6 @@ Object.assign(Handlers, {
         lvlSelectedScene: null, lvlSelectedItem: null, ...(b4Patch || {}),
       };
     }
-    // BETA-2: the FRC's result has been revealed (FAB) — NOW the quiz fires,
-    // triggered by the result. No cards left → straight back to Lek's move.
-    if (state.betaVersion === 2) {
-      const turn = state.lvlCurrentTurn;
-      if (turn && turn.tag) {
-        const card = pickLevelQuizCard(state, env, turn.tag);
-        if (card) {
-          let toast;
-          const counters = calculateCounters(state, env);
-          if (counters.due > counters.new) {
-            const tagVocab = new Set((state.tags || {})[turn.tag] || []);
-            if (!tagVocab.has(card.vocabId)) {
-              toast = `The backlog valve is open — ${counters.due} cards are due against ${counters.new} new, so the oldest due card comes first.`;
-            }
-          }
-          return {
-            lvlPhase: 'quiz',
-            lvlQuizTag: turn.tag,
-            vocabReviewCardId: card.id,
-            showingAnswer: false,
-            lastQuizCardIds: [card.id, ...(state.lastQuizCardIds || [])].slice(0, GLOBAL_QUIZ_COOLDOWN),
-            lvlResult: null, lvlResultSource: null,
-            ...(toast ? { toast } : {}),
-          };
-        }
-      }
-      return { lvlPhase: 'playerMove', lvlResult: null, lvlResultSource: null, lvlSelectedScene: null, lvlSelectedItem: null };
-    }
     return { lvlPhase: 'playerMove', lvlResult: null, lvlResultSource: null, lvlSelectedScene: null, lvlSelectedItem: null };
   },
 
@@ -3295,7 +3207,7 @@ Object.assign(Handlers, {
     if (state.currentView !== 'level' || state.lvlPhase !== 'playerMove') return {};
     // Beta 3 shows power-ups in Lek's footer inventory grayed out — even a
     // stray programmatic call must never select one for an action.
-    if ((state.betaVersion === 3 || state.betaVersion === 4) && POWER_UP_OBJECTS.some((pu) => pu.id === id)) return {};
+    if (isB2Family(state) && POWER_UP_OBJECTS.some((pu) => pu.id === id)) return {};
     const lvlSelectedItem = state.lvlSelectedItem === id ? null : id;
     if (isB2Family(state) && state.lvlSelectedScene && lvlSelectedItem) {
       return { lvlSelectedItem, lvlPhase: 'choices' };

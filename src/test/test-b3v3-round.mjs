@@ -73,9 +73,9 @@ function findWrongTarget(L, st, exclude) {
   return null;
 }
 
-console.log('test-b3v3-round: outcome matrix on lvl_039 and sample levels (Beta 3 + Beta 2)...');
+console.log('test-b3v3-round: outcome matrix on lvl_039 and sample levels (Beta 3)...');
 const checkLevels = ['lvl_039', 'lvl_001', 'lvl_007', 'lvl_023', 'lvl_050'];
-for (const bv of [3, 2]) {
+for (const bv of [3]) {
   for (const lid of checkLevels) {
     const L = levels[lid];
     const st0 = L.quest.stages[0];
