@@ -475,6 +475,50 @@ check('Beta 4 browser renders inside-out logbook', b4SawLogbook);
 check('Beta 4 card FRONT shows zero tag chips (card-back only)', b4SawFrontNoChips);
 check('Beta 4 card BACK renders clutch chips', b4SawBackChips, 'chip counts seen: ' + JSON.stringify([...b4ChipCounts]));
 
+// Beta 4 choices drawer uses Beta 3 chances badges and +1 chance power-ups (and NO difficulty badges)
+await seedAndReload({
+  pageIndex: 0, isSettingsOpen: false, currentView: 'welcome', betaVersion: 3,
+  dateshift: 0, toast: null, lekPowerUps: { give: 2, keep: 2, work: 2 },
+}, BASE + '/');
+await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
+await page.waitForSelector('button:has-text("Beta 4")', { timeout: 30000 });
+await page.click('button:has-text("Beta 4")');
+await page.waitForTimeout(1200);
+let b4ChanceDrawer = null;
+for (let i = 0; i < 50 && !b4ChanceDrawer; i++) {
+  if (await page.$('[data-testid="stance-button-0"]')) {
+    b4ChanceDrawer = await page.evaluate(() => {
+      const badge = document.querySelector('[data-testid="chance-badge-0"]');
+      const puEff = document.querySelector('[data-testid="powerup-effect-0"]');
+      const diffBadges = document.querySelectorAll('[title="difficulty — lower is easier"]').length;
+      const rows = ['container', 'phase'].map((k) => !!document.querySelector(`[data-testid="modifier-row-${k}"]`));
+      return { chanceText: badge ? badge.textContent.trim() : null, puText: puEff ? puEff.textContent : null, diffBadges, rows, bodyHasPowerRow: !!document.querySelector('[data-testid="modifier-row-power-up"]') };
+    });
+    break;
+  }
+  const inMove = await page.$('[data-testid="b4-logbook-toggle"]');
+  const it = inMove ? await page.$('[data-container-id="char_lek"] [data-object-id]') : null;
+  if (it) {
+    await it.click(); await page.waitForTimeout(200);
+    const cs = await page.$$('[data-container-id]:not([data-container-id="char_lek"])');
+    if (cs.length) { await cs[0].click(); await page.waitForTimeout(500); continue; }
+  }
+  const show = await page.$('button:has-text("Show Answer")');
+  if (show) { await show.click(); await page.waitForTimeout(300); const g = await page.$('button:has-text("Good")'); if (g) { await g.click(); await page.waitForTimeout(500); continue; } }
+  const acts = await page.$('button:has-text("acts")');
+  if (acts) { await acts.click(); await page.waitForTimeout(500); continue; }
+  const resBtn = await page.$('[data-testid="result-continue"]');
+  if (resBtn) { await resBtn.click(); await page.waitForTimeout(450); continue; }
+  const nextB = await page.$('button:has-text("Next")');
+  if (nextB) { await nextB.click(); await page.waitForTimeout(400); continue; }
+  await page.waitForTimeout(300);
+}
+check('Beta 4 drawer renders Beta 3 chance badge and +1 chance power-up (zero difficulty badges)',
+  !!(b4ChanceDrawer && /^\d+$/.test(b4ChanceDrawer.chanceText || '') && b4ChanceDrawer.puText && b4ChanceDrawer.puText.startsWith('+1 chance') && b4ChanceDrawer.diffBadges === 0),
+  JSON.stringify(b4ChanceDrawer));
+check('Beta 4 drawer modifier table has container + phase rows and no power-up row',
+  !!(b4ChanceDrawer && b4ChanceDrawer.rows.every(Boolean) && !b4ChanceDrawer.bodyHasPowerRow), JSON.stringify(b4ChanceDrawer));
+
 // Beta 3 chip check (Beta 3 unchanged chips, zero tiles): seed into Beta 3 playerMove
 await seedAndReload({
   pageIndex: 0, isSettingsOpen: false, currentView: 'level', currentEpisodeId: 'lvl_001',

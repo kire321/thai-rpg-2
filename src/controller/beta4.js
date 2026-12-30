@@ -41,12 +41,17 @@ export function b4GetLevelChoices(state, scene, item) {
   const labels = b4SimpleActionLabels(itemName, targetName, targetKind);
   const info = D.beta2ActionInfo(state, scene, item);
   const pu = D.powerUpList(state.lekPowerUps);
-  return labels.map((l, i) => ({
-    label: l.label,
-    stance: l.moral,
-    difficulty: info.difficulties[i], // real Beta 3 difficulties — unchanged probabilities, zero match leak
-    powerUp: { ...pu[i], difficulty: info.difficulties[i] - 1, label: pu[i].count > 0 ? pu[i].label : pu[i].name },
-  }));
+  // Beta 3 chances system copied over: chance = 10 - difficulty (higher = easier),
+  // power-up shown as +1 chance on that stance; internal difficulties & roll thresholds untouched.
+  return labels.map((l, i) => {
+    const chance = 10 - info.difficulties[i];
+    return {
+      label: l.label,
+      stance: l.moral,
+      chance, // real Beta 3 chances — higher = easier, zero match leak (identical formula to Beta 3)
+      powerUp: { ...pu[i], chance: chance + 1, bonus: 1, label: pu[i].count > 0 ? pu[i].label : pu[i].name },
+    };
+  });
 }
 
 // --- Nested inside-out logbook view model ---

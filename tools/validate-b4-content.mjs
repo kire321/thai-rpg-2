@@ -30,7 +30,7 @@ assert(baseEpisodes.length === 70 && baseEpisodes.every((e) => !e.id.startsWith(
 const sw = fs.readFileSync(path.join(ROOT, 'public/sw.js'), 'utf8');
 const m1 = sw.match(/const CACHE_NAME = '([^']+)'/);
 const m2 = sw.match(/const CONTENT_CACHE_NAME = '([^']+)'/);
-assert(m1 && m2 && m1[1] === m2[1] && m1[1].includes('paksoi-b4v1'), `sw.js CACHE_NAME === CONTENT_CACHE_NAME with paksoi-b4v1 (${m1 && m1[1]})`);
+assert(m1 && m2 && m1[1] === m2[1] && m1[1].includes('paksoi-b4v2'), `sw.js CACHE_NAME === CONTENT_CACHE_NAME with paksoi-b4v2 (${m1 && m1[1]})`);
 assert(sw.includes("'cms/b4/bundle.json'"), 'sw.js precaches cms/b4/bundle.json');
 
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));

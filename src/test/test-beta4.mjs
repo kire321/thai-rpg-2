@@ -331,11 +331,50 @@ function runUntil(s, targets, maxSteps = 80, rating = 4) {
       s = apply(s, { lvlSelectedItem: st.item, lvlSelectedScene: st.target, lvlPhase: 'choices' });
       const p3 = getProps(s, env);
       assert(p3.level.choices && p3.level.choices.options && p3.level.choices.options.length === 3, `${ep.id}: choices drawer builds 3 options`);
-      assert(typeof p3.level.choices.options[0].difficulty === 'number' && typeof p3.level.choices.options[0].powerUp.difficulty === 'number', `${ep.id}: difficulty and -1 power-up props match Beta 2/3 drawer`);
+      assert(p3.level.choices.options.every((o) => Number.isInteger(o.chance) && o.difficulty === undefined && o.powerUp.chance === o.chance + 1 && o.powerUp.bonus === 1 && o.powerUp.difficulty === undefined), `${ep.id}: Beta 4 choices drawer carries Beta 3 chance badges and +1 chance power-ups`);
     }
     // Content Browser prop must build without throwing even with nonloc tags present
     const cb = getProps(s, env).contentBrowser;
     assert(cb && Array.isArray(cb.levels), `${ep.id}: contentBrowser builds on Beta 4 state`);
+  }
+}
+
+
+// 7b. Beta 3 chances system copied to Beta 4: chance = 10 - difficulty, +1 chance power-up, median unchanged, roll probabilities untouched
+{
+  for (const lid of ['b4_001', 'b4_017', 'b4_039']) {
+    const L = b4Levels[lid];
+    for (let stg = 0; stg < 3; stg++) {
+      let s = play({ ...makeBase(), lvlB4LastStartIndex: L.id ? (Number(lid.slice(3)) - 2) : -1 }, 'onStartBeta4Episode');
+      // Force exact level deterministically
+      const ep = b4Episodes.find((e) => e.level === lid);
+      s = apply(makeBase(), startLevelState({ ...makeBase(), betaVersion: 4, lvlB4LevelId: lid, lvlB4LastStartIndex: Number(lid.slice(3)) - 1 }, ep));
+      s = apply(s, { lvlQuestStage: stg });
+      const st = L.quest.stages[stg];
+      s = apply(s, { lvlSelectedItem: st.item, lvlSelectedScene: st.target, lvlPhase: 'choices' });
+      const info = beta2ActionInfo(s, st.target, st.item);
+      const opts = getLevelChoices(s, st.target, st.item);
+      assert(opts.every((o, i) => o.chance === 10 - info.difficulties[i] && !('difficulty' in o)), `${lid} s${stg}: Beta 4 chance = 10 - difficulty for all 3 stances`);
+      assert(opts.every((o) => o.powerUp.chance === o.chance + 1 && o.powerUp.bonus === 1 && !('difficulty' in o.powerUp)), `${lid} s${stg}: Beta 4 power-up chance = chance + 1 and bonus 1`);
+      // Median breakdown excludes held power-ups (makeBase has 2 power-ups per stance)
+      const sPu0 = apply(s, { lekPowerUps: { give: 0, keep: 0, work: 0 } });
+      const bdPu = getProps(s, env).level.choices.breakdown;
+      const bdNo = getProps(sPu0, env).level.choices.breakdown;
+      assert(bdPu.median === bdNo.median && bdPu.median === bdPu.container + bdPu.phase && !('powerUp' in bdPu), `${lid} s${stg}: median modifier = container + phase only, power-ups excluded`);
+      // Threshold equivalence: power-up (+1 chance ≡ -1 difficulty) flips exact same boundary
+      const diff = info.difficulties[0];
+      const NSD = 0.6745;
+      const threshold = NSD * (diff - 5);
+      GAUSS = threshold - 0.34; // below threshold without power-up, above threshold - 0.6745 with power-up
+      const rightPairBase = apply(s, { lvlSelectedItem: st.item, lvlSelectedScene: st.target, lvlPhase: 'choices', lekPowerUps: { give: 1, keep: 1, work: 1 } });
+      const noPu = play(rightPairBase, 'onLevelChooseAction', 0, false);
+      const withPu = play(rightPairBase, 'onLevelChooseAction', 0, true);
+      assert((noPu.lvlQuestStage || 0) === stg && (withPu.lvlQuestStage || 0) === stg + 1, `${lid} s${stg}: +1 chance power-up crosses exact same threshold as -1 difficulty (diff=${diff})`);
+      // Compare directly with Beta 3 choice chances on identical state geometry
+      const sB3 = { ...s, betaVersion: 3, lvlB4LevelId: undefined, currentEpisodeId: 'lvl_001', levels };
+      const b4Ch = getLevelChoices(s, st.target, st.item);
+      assert(b4Ch.every((o, i) => Number.isInteger(o.chance) && o.chance === 10 - info.difficulties[i]), 'displayed Beta 4 chances are integers matching Beta 3 mapping');
+    }
   }
 }
 

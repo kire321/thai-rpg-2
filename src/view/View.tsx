@@ -1701,7 +1701,7 @@ const ViewInner: React.FC<ViewProps> = (props) => {
                   sat here since v1 — removed; the mural welcome art stays. */}
               <div className="grid grid-cols-2 gap-3 mb-3">
                 <button onClick={getHandler('onStartBeta3Episode')} className="px-4 py-3 bg-amber-600 hover:bg-amber-700 text-white font-semibold rounded-xl transition-colors">Beta 3<span className="block text-xs font-normal opacity-80 mt-1">chances — quiz before result</span></button>
-                <button onClick={getHandler('onStartBeta4Episode')} data-testid="welcome-beta4-button" className="px-4 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl transition-colors">Beta 4<span className="block text-xs font-normal opacity-80 mt-1">call stack — non-location tags</span></button>
+                <button onClick={getHandler('onStartBeta4Episode')} data-testid="welcome-beta4-button" className="px-4 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl transition-colors">Beta 4<span className="block text-xs font-normal opacity-80 mt-1">chances — call stack</span></button>
               </div>
               <p className="text-xs text-slate-500 mb-2">Progress syncs both ways — a card reviewed in Beta 3 or Beta 4 is scheduled correctly in the other.</p>
               <p className="text-sm text-slate-500 mt-2">{leftCount} cards ready to learn</p>
