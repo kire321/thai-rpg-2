@@ -1,4 +1,4 @@
-// Unified test runner for the maintained Beta 3 + Beta 4 suite (Beta 2 removed).
+// Unified test runner for the maintained Beta 3 + Beta 4 suite (Beta 1 and Beta 2 removed).
 // Runs content validators, unit/integration node suites, and maintained browser
 // suites against a fresh production build. Exits non-zero on any failure.
 import { spawn } from 'node:child_process';
@@ -51,7 +51,6 @@ if (!results[0].ok) {
 
 for (const f of [
   'test.mjs',
-  'test-multilevel.mjs',
   'test-beta3.mjs',
   'test-b3v3-round.mjs',
   'test-b3v4-round.mjs',

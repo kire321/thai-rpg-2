@@ -153,7 +153,9 @@ function syncLekLoc(s, loc) {
   const p4 = getProps(s4, env);
   assert(p3.level.beta3 === true && p3.level.beta2 === true, 'Beta 3 props carry beta3 + container-scene flags');
   assert(p4.level.beta4 === true && p4.level.beta2 === true, 'Beta 4 props carry beta4 + container-scene flags');
-  assert(!isB2Family({ betaVersion: 2 }) && isB2Family({ betaVersion: 3 }) && isB2Family({ betaVersion: 4 }) && !isB2Family({ betaVersion: 1 }), 'isB2Family covers Beta 3 and Beta 4 only (Beta 2 removed)');
+  assert(isB2Family({ betaVersion: 3 }) && isB2Family({ betaVersion: 4 }), 'container model unconditional for Beta 3 and Beta 4');
+  assert(Handlers.onStartEpisode === undefined && Handlers.onLevelEnterChoices === undefined, 'Beta 1 handlers onStartEpisode and onLevelEnterChoices removed');
+  assert(startLevelState({ ...s3b, betaVersion: 1 }, episodes.find(e => e.level)).betaVersion === 3 && !!startLevelState({ ...s3b, betaVersion: 1 }, episodes.find(e => e.level)).lvlItemLocations, 'legacy betaVersion 1 start normalizes to Beta 3 container state');
 }
 
 // ---------- 2. Chances = 10 - difficulty; probabilities unchanged; median excludes power ----------

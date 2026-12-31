@@ -658,8 +658,14 @@ const loadState = () => {
     if (saved) {
       const parsed = JSON.parse(saved);
       delete parsed.cachedContent;
-      // Legacy Beta 2 removed: migrate any stale persisted betaVersion 2 session to Beta 3.
-      if (parsed.betaVersion === 2) parsed.betaVersion = 3;
+      // Legacy Beta 1 / Beta 2 removed: migrate stale door versions to Beta 3;
+      // a legacy level session without container locations restarts from welcome.
+      if (parsed.betaVersion === 1 || parsed.betaVersion === 2) {
+        parsed.betaVersion = 3;
+        if (parsed.currentView === 'level' && !parsed.lvlItemLocations) {
+          parsed.currentView = 'welcome';
+        }
+      }
       return parsed;
     }
   } catch (e) {

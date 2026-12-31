@@ -925,26 +925,6 @@ const thumbUrl = (picture: string | null | undefined) => {
   return full.replace('/img/', '/img/thumbs/');
 };
 
-const LongPressCard: React.FC<{
-  selected: boolean; kind: string; name: string; picture?: string;
-  onTap: () => void; onLongPress: () => void;
-}> = ({ selected, kind, name, picture, onTap, onLongPress }) => {
-  const timer = useRef<number | null>(null);
-  const start = () => { timer.current = window.setTimeout(onLongPress, 450); };
-  const cancel = () => { if (timer.current) { window.clearTimeout(timer.current); timer.current = null; } };
-  return (
-    <button
-      onClick={onTap}
-      onTouchStart={start} onTouchEnd={cancel} onTouchMove={cancel}
-      onMouseDown={start} onMouseUp={cancel} onMouseLeave={cancel}
-      className={`relative flex flex-col items-center p-2 rounded-xl border-2 transition-all ${selected ? 'border-amber-500 -translate-y-0.5 shadow-md shadow-amber-500/20' : 'border-slate-200 dark:border-slate-700'}`}
-    >
-      <span className="absolute top-1 left-2 text-[9px] uppercase tracking-wider text-slate-400">{kind}</span>
-      {thumbUrl(picture) && <img src={thumbUrl(picture)!} alt="" className="w-16 h-16 rounded-lg object-cover" draggable={false} />}
-      <span className="text-xs mt-1 text-slate-800 dark:text-slate-200 text-center">{name}</span>
-    </button>
-  );
-};
 
 // D6 quest log: the explicit objective, always visible during the player's
 // move. Current stage highlighted, completed stages ticked, collected clues
@@ -1382,7 +1362,6 @@ const LevelScreen: React.FC<{
   }
   const btn = 'w-full py-3 mt-4 bg-amber-600 hover:bg-amber-700 text-white font-semibold rounded-xl transition-colors flex items-center justify-center gap-2';
   const secLabel = 'text-xs uppercase tracking-wider text-slate-400 mb-1';
-  const isB2 = level.beta2 === true;
 
   return (
     <div className="max-w-2xl mx-auto">
@@ -1403,18 +1382,10 @@ const LevelScreen: React.FC<{
             <div className="mt-2 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl p-3 text-sm text-amber-900 dark:text-amber-200">{level.turn.thai}</div>
           )}
           {/* 2026-12-13 user report: no mechanical chips under her dialogue
-              in BETA-2 — her action shows IN the scene as the same indigo
-              highlight as Lek's selection (p.frcHighlight). Beta 1 keeps the
-              chips: it has no scene behind the dialogue to highlight. */}
-          {!isB2 && (
-            <div className="flex flex-wrap gap-2 mt-3">
-              <span className="text-xs bg-slate-200 dark:bg-slate-800 rounded-lg px-2 py-1 text-slate-600 dark:text-slate-300">target <b className="text-slate-900 dark:text-white">{level.turn.targetName}</b></span>
-              <span className="text-xs bg-slate-200 dark:bg-slate-800 rounded-lg px-2 py-1 text-slate-600 dark:text-slate-300">uses <b className="text-slate-900 dark:text-white">{level.turn.usesName}</b></span>
-              <span className="text-xs bg-slate-200 dark:bg-slate-800 rounded-lg px-2 py-1 text-slate-600 dark:text-slate-300">situation <b className="text-amber-700 dark:text-amber-400">{level.turn.tagName}</b></span>
-            </div>
-          )}
+              her action shows IN the scene as the same indigo highlight as
+              Lek's selection (p.frcHighlight). */}
           <button onClick={getHandler('onLevelCharTurnDone')} className={btn}>{level.turn.speakerName ? level.turn.speakerName + ' acts' : 'She acts'} — continue <ChevronRight className="w-5 h-5" /></button>
-          {isB2 && level.move && (
+          {level.move && (
             <div className="opacity-90 mt-3">
               <B2Scene move={level.move} getHandler={getHandler} disabled frcHighlight={level.frcHighlight} tileObjects={!!level.beta4} />
             </div>
@@ -1443,14 +1414,12 @@ const LevelScreen: React.FC<{
               Power-up prize: {level.result.powerUpAward.label}
             </div>
           )}
-          {isB2 ? (
+          {(
             <button onClick={getHandler('onLevelResultDone')} data-testid="result-continue" className={btn}>
               {level.result.resultSource === 'frc' ? "continue to Lek's turn" : `continue to ${level.frcName}'s turn`} <ChevronRight className="w-5 h-5" />
             </button>
-          ) : (
-            <button onClick={getHandler('onLevelResultDone')} className={btn}>{level.result.won ? 'See what comes next' : 'Your move'} <ChevronRight className="w-5 h-5" /></button>
           )}
-          {isB2 && level.move && (
+          {level.move && (
             <div className="opacity-90 mt-3">
               <B2Scene move={level.move} getHandler={getHandler} disabled frcHighlight={level.frcHighlight} tileObjects={!!level.beta4} />
             </div>
@@ -1458,7 +1427,7 @@ const LevelScreen: React.FC<{
         </>
       )}
 
-      {level.phase === 'playerMove' && level.move && level.move.beta2 && (
+      {level.phase === 'playerMove' && level.move && (
         <>
           {level.quest && <B2QuestLog quest={level.quest} />}
           {level.placePicture && imgUrl(level.placePicture) && (
@@ -1472,77 +1441,27 @@ const LevelScreen: React.FC<{
         </>
       )}
 
-      {level.phase === 'playerMove' && level.move && !level.move.beta2 && (
-        <>
-          {level.quest && <QuestLogCard quest={level.quest} />}
-          {level.placePicture && imgUrl(level.placePicture) && (
-            <div className="w-full h-44 md:h-56 overflow-hidden rounded-xl mb-3 relative">
-              <img src={imgUrl(level.placePicture)!} alt="" className="w-full h-full object-cover" />
-              {level.placeName && <span className="absolute bottom-2 left-2 text-xs bg-black/60 text-white px-2 py-1 rounded-md">{level.placeName}</span>}
-            </div>
-          )}
-          <p className={secLabel}>The scene — tap to select, hold to inspect</p>
-          <div className="grid grid-cols-3 gap-2">
-            {level.move.sceneCards.map((c: any) => (
-              <LongPressCard key={c.id} kind={c.kind} name={c.name} picture={c.picture}
-                selected={level.move.selectedScene === c.id}
-                onTap={() => getHandler('onSelectSceneCard')(c.id)}
-                onLongPress={() => getHandler('onLevelExpandCard')(c.id)} />
-            ))}
-          </div>
-          <p className={`${secLabel} mt-4`}>Lek's pockets</p>
-          <div className="grid grid-cols-3 gap-2">
-            {level.move.inventoryCards.length === 0 && <p className="text-xs text-slate-400 col-span-3">empty</p>}
-            {level.move.inventoryCards.map((c: any) => (
-              <LongPressCard key={c.id} kind={c.kind} name={c.name} picture={c.picture}
-                selected={level.move.selectedItem === c.id}
-                onTap={() => getHandler('onSelectInventoryCard')(c.id)}
-                onLongPress={() => getHandler('onLevelExpandCard')(c.id)} />
-            ))}
-          </div>
-          <button onClick={getHandler('onLevelEnterChoices')} disabled={!level.move.canChoose} className={`${btn} disabled:opacity-40`}>Choose an action <ChevronRight className="w-5 h-5" /></button>
-          <button onClick={getHandler('onLevelWait')} className="w-full mt-2 py-2 text-slate-500 dark:text-slate-400 text-sm hover:text-slate-700 dark:hover:text-slate-200 transition-colors">Let the night move on — wait</button>
-        </>
-      )}
 
-      {level.phase === 'choices' && level.choices && isB2 && (
+      {level.phase === 'choices' && level.choices && (
         <>
           {level.move && <div className="mt-3"><B2Scene move={level.move} getHandler={getHandler} disabled frcHighlight={level.frcHighlight} tileObjects={!!level.beta4} /></div>}
           <B2ChoicesDrawer choices={level.choices} getHandler={getHandler} />
         </>
       )}
 
-      {level.phase === 'choices' && level.choices && !isB2 && (
-        <>
-          <p className="text-sm text-slate-500 dark:text-slate-400 text-center">
-            Lek, with <b className="text-slate-800 dark:text-slate-100">{level.choices.itemName}</b>{' '}
-            {level.choices.sceneKind === 'character' ? <>to <b className="text-slate-800 dark:text-slate-100">{level.choices.sceneName}</b></> : <>toward <b className="text-slate-800 dark:text-slate-100">{level.choices.sceneName}</b></>}:
-          </p>
-          {level.choices.options.map((o: any, i: number) => (
-            <button key={i} onClick={() => getHandler('onLevelChooseAction')(i)}
-              className="w-full text-left bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-4 mt-3 hover:border-amber-500 transition-colors">
-              <span className="text-slate-800 dark:text-slate-100">{o.label}</span>
-              <span className="block text-xs italic text-slate-400 mt-1">— {o.stance}</span>
-            </button>
-          ))}
-          <button onClick={getHandler('onLevelBackToMove')} className="w-full mt-4 py-2 text-slate-500 text-sm">Back</button>
-        </>
-      )}
 
       {level.phase === 'won' && level.won && (
         <div className="text-center mt-6">
           {level.won.reward?.picture && <img src={imgUrl(level.won.reward.picture)!} alt="" className="w-32 h-32 rounded-2xl mx-auto border-2 border-amber-500" />}
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mt-4">{level.won.headline || 'The story moves on.'}</h2>
           <p className="text-slate-600 dark:text-slate-400 mt-2 text-sm">{level.won.line || (level.won.reward ? `Lek has ${level.won.reward.name} — it stays in his pocket into whatever story comes next.` : 'Lek keeps what the night gave him.')}</p>
-          {isB2 && level.won.powerUpAward && (
+          {level.won.powerUpAward && (
             <div className="mt-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700 rounded-xl p-3 text-sm font-semibold text-amber-900 dark:text-amber-100">
               Power-up prize: {level.won.powerUpAward.label}
             </div>
           )}
-          {isB2 ? (
+          {(
             <p className="text-xs text-slate-400 mt-3">Lek's power-ups: {level.won.powerUps && level.won.powerUps.some((x: any) => x.count > 0) ? level.won.powerUps.filter((x: any) => x.count > 0).map((x: any) => x.label).join(', ') : 'none yet'}</p>
-          ) : (
-            <p className="text-xs text-slate-400 mt-3">In Lek's pockets: {level.won.inventory.join(', ')}</p>
           )}
           {level.won.stances && level.won.stances.length > 0 && (
             <p className="text-xs italic text-slate-500 dark:text-slate-400 mt-1.5">
@@ -1715,7 +1634,7 @@ const ViewInner: React.FC<ViewProps> = (props) => {
               </div>
               <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Loading Episode...</h2>
               <p className="text-slate-600 dark:text-slate-400 text-sm">Episode data is being loaded. Please wait a moment.</p>
-              <button onClick={getHandler('onStartEpisode')} className="mt-4 px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-lg transition-colors">Retry</button>
+              <button onClick={getHandler('onStartBeta3Episode')} className="mt-4 px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-lg transition-colors">Retry</button>
             </div>
           </div>
         )}

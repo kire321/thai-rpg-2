@@ -397,7 +397,7 @@ function runUntil(s, targets, maxSteps = 80, rating = 4) {
   const L3 = getProps(sB3, env);
   assert(L3.level && L3.level.beta4 !== true, 'Beta 3 level props do not carry beta4 flag');
 
-  assert(Handlers.onStartBeta2Episode === undefined && !isB2Family({ betaVersion: 2 }), 'legacy Beta 2 handler and family membership removed');
+  assert(Handlers.onStartBeta2Episode === undefined && Handlers.onStartEpisode === undefined, 'legacy Beta 1 and Beta 2 start handlers removed');
 }
 
 console.log(`test-beta4: ${passed} passed, ${failed} failed`);
