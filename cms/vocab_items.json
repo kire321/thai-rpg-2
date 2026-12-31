@@ -1,0 +1,926 @@
+[
+ {
+  "id": "441-12.",
+  "thai": "ไปเที่ยวทะเลกันดีมั้ย / ไปเที่ยวทะเลดีไหม",
+  "phonetics": "bpai-tîao tá-lee gan dii mái / bpai-tîao tá-lee dii mǎi",
+  "english": "Shall we go to the seaside? / Do you wanna do to the beach?"
+ },
+ {
+  "id": "441-15.",
+  "thai": "(สำหรับ)คนชอบผจญภัย",
+  "phonetics": "(sǎm-ràp) kon chɔ̂ɔp pà-jon-pai",
+  "english": "(For) the adventurous. / (For) those who love adventure."
+ },
+ {
+  "id": "439-2.",
+  "thai": "(เธอ)คงจะไม่มา",
+  "phonetics": "(təə) kong-jà mâi maa",
+  "english": "(She) probably won’t come. / (She) probably won’t be coming."
+ },
+ {
+  "id": "431-8.",
+  "thai": "(เดิน)ตรงไปอีกนิด",
+  "phonetics": "(dəən) dtrong-bpai ìik nít",
+  "english": "Go a bit further. / Walk a bit further. (giving directions)"
+ },
+ {
+  "id": "446-10.",
+  "thai": "เราสงสัยจริงๆว่า...",
+  "phonetics": "rao sǒng-sǎi jing-jing wâa...",
+  "english": "I really wonder…"
+ },
+ {
+  "id": "409-6.",
+  "thai": "(มัน)ไม่ใช่ปัญหาหรอก(ครับ)",
+  "phonetics": "(man) mâi-châi bpan-hǎa lɔ̀k (khráp)",
+  "english": "That’s no problem. / It’s not a problem."
+ },
+ {
+  "id": "415-14.",
+  "thai": "มาถ่ายรูปด้วยกันนะ / มาถ่ายรูปด้วยกันสิ",
+  "phonetics": "maa tàai-rûup dûai-gan ná / maa tàai-rûup dûai-gan sì",
+  "english": "Come and take a picture with us. / Come and take a picture together."
+ },
+ {
+  "id": "450-14.",
+  "thai": "(ควาย)กินอาหารได้เรื่อยๆ",
+  "phonetics": "(kwaai) gin-aa-hǎan dâi-rʉ̂ai-rʉ̂ai",
+  "english": "(Water buffalo) eat continuously. / (Water buffalo) eat constantly."
+ },
+ {
+  "id": "439-19.",
+  "thai": "(คุณ)ควรพักผ่อนบ้าง",
+  "phonetics": "(kun) kuan pák-pɔ̀n bâang",
+  "english": "(You) should get some rest."
+ },
+ {
+  "id": "446-20.",
+  "thai": "แฟนผมหึง",
+  "phonetics": "fɛɛn pǒm hʉ̌ng",
+  "english": "My girlfriend gets jealous. / My girlfriend is jealous."
+ },
+ {
+  "id": "441-16.",
+  "thai": "ทำไมไม่โทรมาบอกก่อน",
+  "phonetics": "tam-mai mâi too-maa bɔ̀ɔk gɔ̀ɔn",
+  "english": "Why didn’t you call me first? (before coming over, etc.)"
+ },
+ {
+  "id": "446-3.",
+  "thai": "ผมข้อเท้าแพลง",
+  "phonetics": "pǒm kɔ̂ɔ-táao-pleeng",
+  "english": "I sprained my ankle."
+ },
+ {
+  "id": "412-10.",
+  "thai": "คุณคิดอย่างไรกับ...",
+  "phonetics": "kun kít yàang-rai gàp…",
+  "english": "What do you think about…"
+ },
+ {
+  "id": "448-5.",
+  "thai": "เขาเพิ่งอกหักมา",
+  "phonetics": "kǎo pə̂ng òk-hàk maa",
+  "english": "He just had his heart broken."
+ },
+ {
+  "id": "409-4.",
+  "thai": "เราไม่ได้ติดต่อกัน",
+  "phonetics": "rao mâi-dâi dtìt-dtɔ̀ɔ gan",
+  "english": "We don’t stay in touch."
+ },
+ {
+  "id": "443-1.",
+  "thai": "อันนี้เรียกว่าอะไร / อันนี้เขาเรียกว่าอะไร",
+  "phonetics": "an-níi rîak wâa à-rai / an-níi kǎo rîak wâa à-rai",
+  "english": "What’s this called? / What do they call this?"
+ },
+ {
+  "id": "431-17.",
+  "thai": "อย่าบอกเขา(นะ)(ครับ)",
+  "phonetics": "yàa bɔ̀ɔk kǎo (ná) (kráp)",
+  "english": "Don’t tell him. / Don’t tell her."
+ },
+ {
+  "id": "429-15.",
+  "thai": "มีผู้ชายโทรมาหา(ครับ)",
+  "phonetics": "mii pûu-chaai too-maa hǎa (khráp)",
+  "english": "A man called you (…) / A man called (…)"
+ },
+ {
+  "id": "433-20.",
+  "thai": "กลับดึกจังเลย",
+  "phonetics": "glàp dʉ̀k jang ləəi",
+  "english": "You’re home so late! / You’re back late!"
+ },
+ {
+  "id": "448-9.",
+  "thai": "เรา(จะ)ต้องทำอะไรบางอย่าง(แล้ว)",
+  "phonetics": "rao (jà) dtɔ̂ng tam à-rai baang-yàang (lɛ́ɛo)",
+  "english": "We have to do something!"
+ },
+ {
+  "id": "402-15.",
+  "thai": "ผมคิดว่าไม่เป็นไร",
+  "phonetics": "pǒm kít-wâa mâi-bpen-rai",
+  "english": "I thought it was okay. / I think it’s alright."
+ },
+ {
+  "id": "409-1.",
+  "thai": "ผมกำลังจะออกไป",
+  "phonetics": "phǒm gam-lang jà ɔ̀ɔk-bpai",
+  "english": "I’m on my way out. / I’m heading out now."
+ },
+ {
+  "id": "433-19.",
+  "thai": "ในนั้นมีอะไร(บ้าง)",
+  "phonetics": "nai nán mii à-rai (bâang)",
+  "english": "What’s in there? / What do they have in there?"
+ },
+ {
+  "id": "405-12.",
+  "thai": "หยุดก่อน",
+  "phonetics": "STRONG/URGENT yùt gɔ̀ɔn",
+  "english": "Stop! / Stop it!"
+ },
+ {
+  "id": "412-12.",
+  "thai": "(เขา)สนใจแค่ว่า...",
+  "phonetics": "(kǎo) sǒn-jai kɛ̂ɛ wâa...",
+  "english": "(He)’s only interested in…"
+ },
+ {
+  "id": "415-13.",
+  "thai": "ยังเล่าไม่จบ",
+  "phonetics": "yang lâo mâi jòp",
+  "english": "(I)’m not finished yet! / (I)’m not done with what I was telling you! (so don’t interrupt, etc.)"
+ },
+ {
+  "id": "405-2.",
+  "thai": "กลับไม่ไหว",
+  "phonetics": "glàp mâi-wǎi",
+  "english": "I can’t make it back! (drunk and can’t drive home, etc.)"
+ },
+ {
+  "id": "439-4.",
+  "thai": "เราเบื่อมากจริงๆ",
+  "phonetics": "rao bʉ̀a mâak jing-jing",
+  "english": "We were so bored! / I was so bored!"
+ },
+ {
+  "id": "446-2.",
+  "thai": "คงงั้นแหละ(ครับ)",
+  "phonetics": "kong ngán lɛ̀ (kráp)",
+  "english": "That’s probably right. / I guess so. / Probably."
+ },
+ {
+  "id": "412-15.",
+  "thai": "คุณจะเสียใจที่(ทิ้งผม)",
+  "phonetics": "kun jà sǐa-jai tîi (tíng phǒm)",
+  "english": "You’re gonna be sorry for (leaving me). / You’ll regret that you (dumped me)."
+ },
+ {
+  "id": "424-8.",
+  "thai": "ทำไมไปนานจัง(เลย)",
+  "phonetics": "tam-mai bpai naan jang (ləəi)",
+  "english": "Why were you gone so long? / What took you so long?"
+ },
+ {
+  "id": "431-18.",
+  "thai": "(รบกวน)ช่วยเขียนให้ดูหน่อยได้ไหมครับ",
+  "phonetics": "POLITE (róp-guan) chûai kǐan hâi duu nɔ̀i dâi-mǎi kráp",
+  "english": "Could you please write it down for me?"
+ },
+ {
+  "id": "431-19.",
+  "thai": "(เขา)พูดจริงนะ",
+  "phonetics": "(kǎo) pûut jing ná",
+  "english": "(He) means means it! / (He) means what he says! / (He)’s serious!"
+ },
+ {
+  "id": "415-17.",
+  "thai": "ทุกอย่างเรียบร้อยดีใช่ไหม",
+  "phonetics": "túk-yàang rîap-rɔ́ɔi-dii châi-mǎi",
+  "english": "Is everything under control? / Is everything all right?"
+ },
+ {
+  "id": "429-18.",
+  "thai": "(บ้าน)เราอยู่ใกล้กัน",
+  "phonetics": "(bâan) rao yùu glâi-gan",
+  "english": "We live near each other."
+ },
+ {
+  "id": "450-4.",
+  "thai": "(ผม)ยังทำไม่เสร็จ",
+  "phonetics": "(phǒm) yang tam mâi sèt",
+  "english": "(I)’m not finished yet. / (I)’m not done."
+ },
+ {
+  "id": "448-14.",
+  "thai": "มันไม่จำเป็นว่า...",
+  "phonetics": "man mâi-jam-bpen wâa...",
+  "english": "It’s not necessary that… / It’s not necessary to…"
+ },
+ {
+  "id": "441-19.",
+  "thai": "ฟังทันไหมคะ / ฟังทันมั้ย",
+  "phonetics": "fang tan mǎi ká / fang tan mái",
+  "english": "Can you catch it? / Are you with me? / Can you catch what they are saying"
+ },
+ {
+  "id": "435-15.",
+  "thai": "คุณดูโทรม / คุณดูโทรมๆ",
+  "phonetics": "kun duu soom / kun duu soom-soom",
+  "english": "You look run down. / You look tired."
+ },
+ {
+  "id": "412-19.",
+  "thai": "เขาวางสายไปแล้ว",
+  "phonetics": "kǎo waang-sǎai bpai lɛ́ɛo",
+  "english": "He hung up."
+ },
+ {
+  "id": "424-7.",
+  "thai": "(หัวหิน)อยู่จังหวัดอะไร",
+  "phonetics": "(hǔa-hǐn) yùu jang-wàt à-rai",
+  "english": "What province is (Hua Hin) in?"
+ },
+ {
+  "id": "412-14.",
+  "thai": "ผมว่าน่าจะใช่นะ / คิดว่าน่าจะใช่",
+  "phonetics": "phǒm wâa nâa-jà châi ná / kít-wâa nâa-jà châi",
+  "english": "I think that’s right. / I think that’s the one. / I think so. / I think it is."
+ },
+ {
+  "id": "429-20.",
+  "thai": "เธอจะไปหรือเปล่า / เธอจะไปรึเปล่า",
+  "phonetics": "təə jà bpai rʉ̌ʉ-bplàao / təə jà bpai rʉ́-bplàao",
+  "english": "Are you going (or not)?"
+ },
+ {
+  "id": "433-2.",
+  "thai": "พูดไทยไม่เป็น",
+  "phonetics": "pûut tai mâi-bpen",
+  "english": "I can’t speak Thai. / She can’t speak Thai."
+ },
+ {
+  "id": "444-2.",
+  "thai": "(เขา)แก่ลงไปมาก / (เขา)แก่ลงไปเยอะ",
+  "phonetics": "(kǎo) gɛ̀ɛ-long bpai mâak / (kǎo) gɛ̀ɛ-long bpai yə́",
+  "english": "(He)’s really aged. / (He)’s gotten a lot older."
+ },
+ {
+  "id": "402-1.",
+  "thai": "มีเรื่องจะบอก(นะ)",
+  "phonetics": "mii rʉ̂ang jà bɔ̀ɔk (ná)",
+  "english": "I have something to tell you."
+ },
+ {
+  "id": "402-2.",
+  "thai": "จะลองดู(ครับ)",
+  "phonetics": "jà lɔɔng-duu (khráp)",
+  "english": "I’ll try it."
+ },
+ {
+  "id": "402-3.",
+  "thai": "ทุกคนรู้จักมัน / ทุกคนรู้จักเขา",
+  "phonetics": "túk-kon rúu-jàk man / túk-kon rúu-jàk kǎo",
+  "english": "Everyone knows it! / Everyone knows him!"
+ },
+ {
+  "id": "402-4.",
+  "thai": "อาจจะเปลี่ยนใจก็ได้",
+  "phonetics": "àat-jà bplìan-jai gɔ̂ɔ-dâi",
+  "english": "You might change your mind. / I might change my mind."
+ },
+ {
+  "id": "402-5.",
+  "thai": "(ผม)ไม่เห็นด้วยกับ(เขา)",
+  "phonetics": "(phǒm) mâi-hěn-dûai gàp (kǎo)",
+  "english": "(I) don’t agree with (him). / (I) disagree with (him)."
+ },
+ {
+  "id": "402-6.",
+  "thai": "ไม่เหนื่อยเหรอ",
+  "phonetics": "mâi-nʉ̀ai rə̌ə",
+  "english": "Aren’t you tired?"
+ },
+ {
+  "id": "402-8.",
+  "thai": "ไม่อยากได้",
+  "phonetics": "-REFUSING SOMETHING mâi-yàak dâi",
+  "english": "I don’t want it."
+ },
+ {
+  "id": "402-9.",
+  "thai": "คุณนี่เอง",
+  "phonetics": "kun nîi eeng",
+  "english": "Oh, it’s you!"
+ },
+ {
+  "id": "402-10.",
+  "thai": "(…)เป็นวิธีที่ดีที่สุด",
+  "phonetics": "(...) bpen wí-tii tîi dii-tîi-sùt",
+  "english": "(…) it’s the best way. / (…) this is the best way."
+ },
+ {
+  "id": "402-11.",
+  "thai": "ตอนนี้ผมรู้แล้วว่า...",
+  "phonetics": "dtɔɔn-níi phǒm rúu lɛ́ɛo wâa...",
+  "english": "Now I know… / I now know…"
+ },
+ {
+  "id": "402-12.",
+  "thai": "มีโอกาสสูง",
+  "phonetics": "mii oo-gàat sǔung",
+  "english": "There’s a high chance."
+ },
+ {
+  "id": "402-14.",
+  "thai": "(ผม)รู้สึกไม่เหมือนเดิม",
+  "phonetics": "(phǒm) rúu-sʉ̀k mâi mʉ̌an-dəəm",
+  "english": "(I) don’t feel the same (as before)."
+ },
+ {
+  "id": "402-16.",
+  "thai": "ผมมีงานทำ",
+  "phonetics": "phǒm mii ngaan tam",
+  "english": "I have work to do. / I have work I have to do."
+ },
+ {
+  "id": "402-17.",
+  "thai": "ผมได้คำตอบแล้ว",
+  "phonetics": "pǒm dâi kam-dtɔ̀ɔp lɛ́ɛo",
+  "english": "I got the answer now. / I got my answer."
+ },
+ {
+  "id": "402-18.",
+  "thai": "คุณสัญญากับผมได้ไหม / คุณสัญญากับผมได้มั้ย",
+  "phonetics": "kun sǎn-yaa-gàp pǒm dâi-mǎi / kun sǎn-yaa-gàp pǒm dâi-mái",
+  "english": "Can you promise me?"
+ },
+ {
+  "id": "402-19.",
+  "thai": "ไม่ต้องเปลี่ยนเรื่อง / ไม่ต้องมาเปลี่ยนเรื่องเลย",
+  "phonetics": "mâi-dtɔ̂ng bplìan-rʉ̂ang / mâi-dtɔ̂ng maa bplìan-rʉ̂ang ləəi",
+  "english": "Don’t change the subject!"
+ },
+ {
+  "id": "402-20.",
+  "thai": "เขาเป็นคนใจดี",
+  "phonetics": "kǎo bpen kon jai-dii",
+  "english": "He’s a nice person. / He’s a nice guy."
+ },
+ {
+  "id": "405-1.",
+  "thai": "ได้ยินหมดแล้ว",
+  "phonetics": "dâi-yin mòt lɛ́ɛo",
+  "english": "(I) heard everything!"
+ },
+ {
+  "id": "405-3.",
+  "thai": "กำลังจะเรียนจบ",
+  "phonetics": "gam-lang jà rian jòp",
+  "english": "I’m about to graduate. / He’s going to graduate soon."
+ },
+ {
+  "id": "405-4.",
+  "thai": "ผมไม่เข้าใจอะไรเลย",
+  "phonetics": "phǒm mâi-kâo-jai à-rai ləəi",
+  "english": "I don’t understand anything!"
+ },
+ {
+  "id": "405-5.",
+  "thai": "ช่วยบอกทางไป(โรงแรมดุสิต)หน่อยได้ไหม / ช่วยบอกทางไป (โรงแรมดุสิต)หน่อย(ครับ)",
+  "phonetics": "POLITE chûai bɔ̀ɔk-taang bpai (roong-rɛɛm dù-sìt) nɔ̀i dâi-mǎi / chûai bɔ̀ɔk-taang bpai (roong-rɛɛm dù-sìt) nɔ̀i (kráp)",
+  "english": "Could you tell me how to get to (the Dusit Hotel)?"
+ },
+ {
+  "id": "405-7.",
+  "thai": "(มัน)ก็น่าคิดนะ",
+  "phonetics": "(man) gɔ̂ɔ nâa-kít ná",
+  "english": "(It)’s something to think about."
+ },
+ {
+  "id": "405-8.",
+  "thai": "แค่นี้ใช่ไหม(คะ) / แค่นี้ใช่มั้ย",
+  "phonetics": "kɛ̂ɛ-níi châi-mǎi (ká) / kɛ̂ɛ-níi châi-mái",
+  "english": "That’s all, isn’t it? / That’s it, right?"
+ },
+ {
+  "id": "405-9.",
+  "thai": "ต้องรักตัวเอง",
+  "phonetics": "dtɔ̂ng rák dtua-eeng",
+  "english": "You need to love yourself. / You have to love yourself."
+ },
+ {
+  "id": "405-11.",
+  "thai": "ลองถามดูก็ได้(ครับ)",
+  "phonetics": "lɔɔng tǎam duu gɔ̂ɔ-dâi (khráp)",
+  "english": "You can ask. / You can try asking him."
+ },
+ {
+  "id": "405-13.",
+  "thai": "(เขา)ยังโสดอยู่ใช่ไหม",
+  "phonetics": "(kǎo) yang sòot yùu châi-mǎi",
+  "english": "He’s still single, isn’t he? / She’s still single, isn’t she?"
+ },
+ {
+  "id": "405-14.",
+  "thai": "ผมทราบแล้ว(ครับ)",
+  "phonetics": "FORMAL pǒm sâap lɛ́ɛo (kráp)",
+  "english": "I know. / I already know that."
+ },
+ {
+  "id": "405-15.",
+  "thai": "อย่าให้เขาเห็น",
+  "phonetics": "yàa hâi kǎo hěn",
+  "english": "Don’t let him see you! / Don’t let them see you!"
+ },
+ {
+  "id": "405-16.",
+  "thai": "ไม่น่ากลัวสักนิด",
+  "phonetics": "mâi nâa-glua sák-nít",
+  "english": "It’s not scary at all! / That’s not scary at all!"
+ },
+ {
+  "id": "405-17.",
+  "thai": "(มัน)เป็นประสบการณ์ที่ดี",
+  "phonetics": "(man) bpen bprà-sòp-gaan tîi dii",
+  "english": "It was a good experience."
+ },
+ {
+  "id": "405-18.",
+  "thai": "ผมจำรหัสไม่ได้",
+  "phonetics": "phǒm jam rá-hàt mâi-dâi",
+  "english": "I can’t remember my password!"
+ },
+ {
+  "id": "405-19.",
+  "thai": "เดี๋ยวผมดูให้ / ผมดูให้",
+  "phonetics": "dǐao phǒm duu hâi / phǒm duu hâi",
+  "english": "I’ll have a look. / I’ll look at it for you."
+ },
+ {
+  "id": "405-20.",
+  "thai": "ชอบแบบไหน",
+  "phonetics": "chɔ̂ɔp bɛ̀ɛp nǎi",
+  "english": "What kind do you like? / What style do you prefer?"
+ },
+ {
+  "id": "409-5.",
+  "thai": "มีอะไรเข้าตา",
+  "phonetics": "mii à-rai kâo dtaa",
+  "english": "There’s something in my eye. / Something went into my eye."
+ },
+ {
+  "id": "409-7.",
+  "thai": "ท้องเริ่มร้องแล้ว",
+  "phonetics": "tɔ́ɔng rə̂əm rɔ́ɔng lɛ́ɛo",
+  "english": "My stomach is starting to growl! / I’m starting to get hungry!"
+ },
+ {
+  "id": "409-14.",
+  "thai": "(พี่)จะรีบไปเดี๋ยวนี้",
+  "phonetics": "(pîi) jà rîip bpai dǐao-níi",
+  "english": "(I)’m gonna rush off right now. / (I)’m going to hurry off."
+ },
+ {
+  "id": "409-16.",
+  "thai": "(ผม)ฝันไม่ดีเลย",
+  "phonetics": "(nǔu) fǎn mâi-dii ləəi",
+  "english": "(I) had a bad dream."
+ },
+ {
+  "id": "412-1.",
+  "thai": "ไม่ค่อยมีเพื่อน",
+  "phonetics": "mâi-kɔ̂i mii pʉ̂an",
+  "english": "He doesn’t have many friends. / I don’t have many friends."
+ },
+ {
+  "id": "412-2.",
+  "thai": "นิสัยเขาเป็นยังไง",
+  "phonetics": "ní-sǎi kǎo bpen-yang-ngai",
+  "english": "What’s she like? / What’s her personality like?"
+ },
+ {
+  "id": "412-6.",
+  "thai": "ราตรีสวัสดิ์",
+  "phonetics": "FORMAL raa-dtrii sà-wàt",
+  "english": "Good night."
+ },
+ {
+  "id": "412-8.",
+  "thai": "หายปวดแล้ว",
+  "phonetics": "hǎai bpùat lɛ́ɛo",
+  "english": "The pain is gone. / It doesn’t hurt anymore."
+ },
+ {
+  "id": "412-9.",
+  "thai": "มาถึงแล้วเหรอ",
+  "phonetics": "maa-tʉ̌ng lɛ́ɛo rə̌ə",
+  "english": "(Oh), you’re here? / You’ve arrived? (visitor came to"
+ },
+ {
+  "id": "415-2.",
+  "thai": "ตื่นเต้นจังเลย",
+  "phonetics": "dtʉ̀ʉn-dtên jang ləəi",
+  "english": "I’m so excited! / I’m thrilled!"
+ },
+ {
+  "id": "424-5.",
+  "thai": "ทำไมไม่ได้(ไป)",
+  "phonetics": "tam-mai mâi-dâi (bpai)",
+  "english": "Why didn’t you (go)?"
+ },
+ {
+  "id": "429-1.",
+  "thai": "เริ่มทำเลย(ครับ)",
+  "phonetics": "rə̂əm tam ləəi (kráp)",
+  "english": "Let’s do it! / Let’s get to it."
+ },
+ {
+  "id": "429-10.",
+  "thai": "อยากถามอะไรหน่อย(...)",
+  "phonetics": "yàak tǎam à-rai nɔ̀i (...)",
+  "english": "(I) wanna ask you something… / (I) want to ask you a few questions."
+ },
+ {
+  "id": "431-10.",
+  "thai": "ไม่ใช่ว่า...",
+  "phonetics": "mâi-châi wâa...",
+  "english": "It’s not that… / Not that…"
+ },
+ {
+  "id": "431-3.",
+  "thai": "(เพื่อน)แนะนำให้รู้จักกัน",
+  "phonetics": "(pʉ̂an) nɛ́-nam hâi rúu-jàk gan",
+  "english": "(A friend) introduced us. / (A friend) introduced him to me."
+ },
+ {
+  "id": "431-9.",
+  "thai": "พอถึง(สีแยก)... / เมื่อถึง(สีแยก)...",
+  "phonetics": "pɔɔ tʉ̌ng (sǐi-yɛ̂ɛk)... / mʉ̂a tʉ̌ng (sǐi-yɛ̂ɛk)...",
+  "english": "When you reach (the intersection)…"
+ },
+ {
+  "id": "433-10.",
+  "thai": "สู้ไม่ได้(หรอก)",
+  "phonetics": "sûu mâi-dâi (lɔ̀k)",
+  "english": "I’m no match for him! / It can’t compare to… / It can’t beat…"
+ },
+ {
+  "id": "433-16.",
+  "thai": "ผมสายตาไม่ดี",
+  "phonetics": "nǔu sǎai-dtaa mâi-dii",
+  "english": "I have bad eyesight. / I have bad vision."
+ },
+ {
+  "id": "433-18.",
+  "thai": "ผมเปิดเอง",
+  "phonetics": "pǒm bpə̀ət eeng",
+  "english": "I’ll get it. / I’ll open it for you. / I opened it by myself."
+ },
+ {
+  "id": "433-3.",
+  "thai": "อยู่ตรงนี้เอง",
+  "phonetics": "yùu dtrong-níi eeng",
+  "english": "(It)’s right here."
+ },
+ {
+  "id": "433-8.",
+  "thai": "คุณจะไปนานเท่าไหร่ / ไปนานเท่าไหร่",
+  "phonetics": "kun jà bpai naan tâo-rài / bpai naan tâo-rài",
+  "english": "How long are you going for?"
+ },
+ {
+  "id": "435-18.",
+  "thai": "(มัน)สนุกกว่าเยอะ",
+  "phonetics": "(man) sà-nùk gwàa yə́",
+  "english": "(It)’s a lot more fun."
+ },
+ {
+  "id": "435-4.",
+  "thai": "(พ่อ)ไม่หายใจแล้ว",
+  "phonetics": "(pɔ̂ɔ) mâi hǎai-jai lɛ́ɛo",
+  "english": "(He) stopped breathing! / (Dad)’s not breathing anymore!"
+ },
+ {
+  "id": "439-13.",
+  "thai": "(เขา)ไม่ได้เป็นคนทำ",
+  "phonetics": "(kǎo) mâi-dâi bpen kon tam",
+  "english": "(He)’s not the one who did it."
+ },
+ {
+  "id": "441-1.",
+  "thai": "ขอดูใบขับขี่ด้วยครับ",
+  "phonetics": "kɔ̌ɔ duu bai-kàp-kìi dûai kráp",
+  "english": "May I see your driver’s license?"
+ },
+ {
+  "id": "441-10.",
+  "thai": "ผมเป็นคนที่โชคดีที่สุด",
+  "phonetics": "phǒm bpen kon tîi chôok-dii tîi-sùt",
+  "english": "I’m such a lucky gal! / I’m the luckiest person alive!"
+ },
+ {
+  "id": "441-9.",
+  "thai": "ขอเมนูด้วย(ครับ)",
+  "phonetics": "kɔ̌ɔ mee-nuu dûai (kráp)",
+  "english": "Can I have a menu? / May I have a menu?"
+ },
+ {
+  "id": "443-14.",
+  "thai": "อย่าเพิ่งทิ้ง(เลย)",
+  "phonetics": "yàa pə̂ng tíng (ləəi)",
+  "english": "Don’t throw it away!"
+ },
+ {
+  "id": "443-7.",
+  "thai": "เขาเป็นคนใจแคบ",
+  "phonetics": "kǎo bpen kon jai-kɛ̂ɛp",
+  "english": "He’s narrow-minded. / He a narrow-minded person."
+ },
+ {
+  "id": "446-12.",
+  "thai": "ดีใจที่รู้ว่า...",
+  "phonetics": "dii-jai tîi rúu wâa...",
+  "english": "(I)’m glad to know (that)…"
+ },
+ {
+  "id": "446-7.",
+  "thai": "(จะ)เสิร์ฟพร้อมกับ(สลัดแตงกวาและข้าว)",
+  "phonetics": "(jà) sèep prɔ́ɔm-gàp (sà-làt dtɛɛng-gwaa lɛ́ kâao)",
+  "english": "It comes with (cucumber salad and rice). / It’s served with (cucumber salad and rice)."
+ },
+ {
+  "id": "448-1.",
+  "thai": "ผมไม่เจ้าชู้ / ผมไม่ใช่คนเจ้าชู้",
+  "phonetics": "pǒm mâi jâo-chúu / pǒm mâi-châi kon-jâo-chúu",
+  "english": "I’m not a playboy!"
+ },
+ {
+  "id": "448-13.",
+  "thai": "แอบได้ยินมาว่า... / แอบได้ยินว่า...",
+  "phonetics": "ɛ̀ɛp dâi-yin maa wâa... / ɛ̀ɛp dâi-yin wâa...",
+  "english": "I overheard him (say) that… / She overheard that…"
+ },
+ {
+  "id": "448-4.",
+  "thai": "(ผม)ต้องทำได้ดีกว่านี้",
+  "phonetics": "(pǒm) dtɔ̂ng tam dâi dii-gwàa níi",
+  "english": "(I) have to do better! / (I) have to do a better job!"
+ },
+ {
+  "id": "450-13.",
+  "thai": "(ความดันโลหิต)จะขึ้นๆ ลงๆ",
+  "phonetics": "(kwaam-dan-loo-hìt) jà kʉ̂n-kʉ̂n long-long",
+  "english": "(His blood pressure) would keep going up and down. / (His blood pressure) would go up and down."
+ },
+ {
+  "id": "450-18.",
+  "thai": "คิดว่าไม่นะ",
+  "phonetics": "kít wâa mâi ná",
+  "english": "I don’t think so."
+ },
+ {
+  "id": "b2-001",
+  "thai": "ฝากดูร้านแป๊บนะ",
+  "phonetics": "fàak duu ráan bpɛ́ɛp ná",
+  "english": "Watch my shop for a sec, yeah?"
+ },
+ {
+  "id": "b2-002",
+  "thai": "ขอยืมปากกาหน่อยได้มั้ย",
+  "phonetics": "kɔ̌ɔ yʉʉm bpàak-gaa nɔ̀i dâi mái",
+  "english": "Can I borrow a pen?"
+ },
+ {
+  "id": "b2-003",
+  "thai": "เครื่องซักผ้าเต็มหมดเลย",
+  "phonetics": "krʉ̂ang sák pâa dtem mòt ləəi",
+  "english": "All the washing machines are taken."
+ },
+ {
+  "id": "b2-004",
+  "thai": "อีกกี่นาทีจะเสร็จนะ",
+  "phonetics": "ìik gìi naa-tii jà sèt ná",
+  "english": "How many more minutes till it's done?"
+ },
+ {
+  "id": "b2-005",
+  "thai": "ช่วยหยอดเหรียญให้หน่อยได้มั้ย",
+  "phonetics": "chûai yɔ̀ɔt rĭan hâi nɔ̀i dâi mái",
+  "english": "Could you drop the coins in for me?"
+ },
+ {
+  "id": "b2-006",
+  "thai": "ขอน้ำยาซักผ้าเพิ่มหน่อยสิ",
+  "phonetics": "kɔ̌ɔ náam-yaa sák-pâa pə̂əm nɔ̀i sì",
+  "english": "Can I get a bit more detergent?"
+ },
+ {
+  "id": "b2-007",
+  "thai": "ผ้าหายไปตัวนึงอ่ะ",
+  "phonetics": "pâa hǎai bpai dtua nʉng à",
+  "english": "One of my clothes went missing."
+ },
+ {
+  "id": "b2-008",
+  "thai": "นี่ของพี่รึเปล่าคะ",
+  "phonetics": "nîi kɔ̌ɔng pîi rʉ́-bplào ká",
+  "english": "Is this yours, elder?"
+ },
+ {
+  "id": "b2-009",
+  "thai": "ถ่ายเอกสารสองชุดนะ",
+  "phonetics": "tàai èek-ga-sǎan sɔ̌ɔng chút ná",
+  "english": "Two copies, please."
+ },
+ {
+  "id": "b2-010",
+  "thai": "ขยายใหญ่ขึ้นอีกนิดได้มั้ย",
+  "phonetics": "kà-yǎai yài kʉ̂n ìik nít dâi mái",
+  "english": "Could you enlarge it a bit more?"
+ },
+ {
+  "id": "b2-011",
+  "thai": "พิมพ์ผิด ขอใหม่ได้มั้ยครับ",
+  "phonetics": "pim pìt kɔ̌ɔ mài dâi mái kráp",
+  "english": "It printed wrong—can I get a redo?"
+ },
+ {
+  "id": "b2-012",
+  "thai": "รอสักครู่เดียวนะ",
+  "phonetics": "rɔɔ sàk krûu diao ná",
+  "english": "Just a moment, okay?"
+ },
+ {
+  "id": "b2-013",
+  "thai": "คิดเท่าไหร่ครับ",
+  "phonetics": "kít tâo-rài kráp",
+  "english": "How much is it?"
+ },
+ {
+  "id": "b2-014",
+  "thai": "ลดให้หน่อยได้มั้ยพี่",
+  "phonetics": "lót hâi nɔ̀i dâi mái pîi",
+  "english": "Can you knock a bit off, elder?"
+ },
+ {
+  "id": "b2-015",
+  "thai": "เอาอันนี้สองที่ครับ",
+  "phonetics": "ao an níi sɔ̌ɔng tîi kráp",
+  "english": "Two of this one, please."
+ },
+ {
+  "id": "b2-016",
+  "thai": "ใส่น้ำปลาเยอะๆ นะ",
+  "phonetics": "sài náam-bplaa yə́-yə́ ná",
+  "english": "Lots of fish sauce, yeah."
+ },
+ {
+  "id": "b2-017",
+  "thai": "ไม่เผ็ดเลยนะครับ",
+  "phonetics": "mâi pèt ləəi ná kráp",
+  "english": "Not spicy at all, please."
+ },
+ {
+  "id": "b2-018",
+  "thai": "ห่อกลับบ้านให้หน่อย",
+  "phonetics": "hɔ̀ɔ glàp bâan hâi nɔ̀i",
+  "english": "Wrap it to take home, please."
+ },
+ {
+  "id": "b2-019",
+  "thai": "ข้าวหมดแล้วเหรอ",
+  "phonetics": "kâao mòt lɛ́ɛo rə̌ə",
+  "english": "Is the rice all gone already?"
+ },
+ {
+  "id": "b2-020",
+  "thai": "วันนี้ร้านปิดเหรอ",
+  "phonetics": "wan-níi ráan bpìt rə̌ə",
+  "english": "Is the shop closed today?"
+ },
+ {
+  "id": "b2-021",
+  "thai": "ไปตลาดด้วยกันมั้ย",
+  "phonetics": "bpai dtà-làat dûai gan mái",
+  "english": "Wanna go to the market together?"
+ },
+ {
+  "id": "b2-022",
+  "thai": "เจอกันหน้าเซเว่นนะ",
+  "phonetics": "jəə gan nâa see-wên ná",
+  "english": "Let's meet in front of 7-Eleven, okay?"
+ },
+ {
+  "id": "b2-023",
+  "thai": "อีกสิบนาทีถึงนะ",
+  "phonetics": "ìik sìp naa-tii tʉ̌ng ná",
+  "english": "I'll be there in ten minutes."
+ },
+ {
+  "id": "b2-024",
+  "thai": "อดข้าวหรือยัง",
+  "phonetics": "òt kâao rʉ̌ʉ yang",
+  "english": "Have you eaten yet?"
+ },
+ {
+  "id": "b2-025",
+  "thai": "ร้อนมากเลยวันนี้",
+  "phonetics": "rɔ́ɔn mâak ləəi wan-níi",
+  "english": "It's so hot today."
+ },
+ {
+  "id": "b2-026",
+  "thai": "ฝนจะตกอีกแล้วมั้ง",
+  "phonetics": "fǒn jà dtòk ìik lɛ́ɛo mâng",
+  "english": "Looks like it's gonna rain again, huh."
+ },
+ {
+  "id": "b2-027",
+  "thai": "ช่วยยกของขึ้นชั้นบนหน่อยได้มั้ย",
+  "phonetics": "chûai yók kɔ̌ɔng kʉ̂n chán bon nɔ̀i dâi mái",
+  "english": "Could you help carry stuff upstairs?"
+ },
+ {
+  "id": "b2-028",
+  "thai": "เปิดประตูให้หน่อยครับ",
+  "phonetics": "bpə̀ət bprà-dtuu hâi nɔ̀i kráp",
+  "english": "Please open the door for me."
+ },
+ {
+  "id": "b2-029",
+  "thai": "ขอยืมโทรศัพท์แป๊บนึงได้มั้ย",
+  "phonetics": "kɔ̌ɔ yʉʉm too-rá-sàp bpɛ́ɛp nʉng dâi mái",
+  "english": "Could I borrow your phone for a sec?"
+ },
+ {
+  "id": "b2-030",
+  "thai": "มอ'ไซค์ว่างมั้ยครับ",
+  "phonetics": "mɔɔ-sâi wâang mái kráp",
+  "english": "Is the motorbike taxi free?"
+ },
+ {
+  "id": "b2-031",
+  "thai": "ไปซอยสี่เท่าไหร่",
+  "phonetics": "bpai sɔɔi sìi tâo-rài",
+  "english": "How much to Soi Four?"
+ },
+ {
+  "id": "b2-032",
+  "thai": "ไม่รีบ ขี่ดีๆ นะ",
+  "phonetics": "mâi rîip kìi dii-dii ná",
+  "english": "No rush—ride carefully, okay?"
+ },
+ {
+  "id": "b2-033",
+  "thai": "จอดตรงปากซอยนะ",
+  "phonetics": "jɔ̀ɔt dtrong bpàak sɔɔi ná",
+  "english": "Drop me at the soi entrance, okay?"
+ },
+ {
+  "id": "b2-034",
+  "thai": "พี่ข้างห้องเลี้ยงหมาเหรอ",
+  "phonetics": "pîi kâang hɔ̂ng líaŋ mǎa rə̌ə",
+  "english": "Does my next-door neighbor keep a dog?"
+ },
+ {
+  "id": "b2-035",
+  "thai": "เมื่อคืนเสียงดังมากเลย",
+  "phonetics": "mʉ̂a-kʉʉn sǐang dang mâak ləəi",
+  "english": "Last night was really loud."
+ },
+ {
+  "id": "b2-036",
+  "thai": "ช่วยเบาเสียงหน่อยได้มั้ยคะ",
+  "phonetics": "chûai bao sǐang nɔ̀i dâi mái ká",
+  "english": "Could you keep it down a bit?"
+ },
+ {
+  "id": "b2-037",
+  "thai": "ได้ยินข่าวหรือยัง",
+  "phonetics": "dâi-yin kàao rʉ̌ʉ yang",
+  "english": "Have you heard the news yet?"
+ },
+ {
+  "id": "b2-038",
+  "thai": "จริงเหรอ โห ไม่น่าเชื่อเลย",
+  "phonetics": "jing rə̌ə hǒo mâi nâa chʉ̂a ləəi",
+  "english": "Really? Wow, unbelievable."
+ },
+ {
+  "id": "b2-039",
+  "thai": "โชคดีนะ ขอให้ขายดีๆ",
+  "phonetics": "chôok-dii ná kɔ̌ɔ hâi kǎai dii-dii",
+  "english": "Good luck—hope business goes well."
+ },
+ {
+  "id": "b2-040",
+  "thai": "ไว้เจอกันใหม่นะ",
+  "phonetics": "wái jəə gan mài ná",
+  "english": "See you around, okay?"
+ }
+]

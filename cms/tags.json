@@ -1,0 +1,526 @@
+[
+ {
+  "id": "tag_laundromat_queue",
+  "name": "Laundromat queue",
+  "description": "Said when waiting for a washing machine at the soi laundromat, holding a basket of clothes.",
+  "picture": null,
+  "vocab_item_ids": [
+   "b2-003",
+   "b2-004",
+   "b2-005",
+   "b2-006",
+   "b2-007",
+   "b2-012",
+   "b2-029",
+   "409-6."
+  ]
+ },
+ {
+  "id": "tag_copy_shop_counter",
+  "name": "Copy shop counter",
+  "description": "Said when ordering photocopies, enlargements, and reprints at the soi copy shop counter.",
+  "picture": null,
+  "vocab_item_ids": [
+   "b2-008",
+   "b2-009",
+   "b2-010",
+   "b2-011",
+   "b2-013",
+   "b2-014",
+   "b2-015",
+   "431-18."
+  ]
+ },
+ {
+  "id": "tag_somtam_order",
+  "name": "Som tam cart order",
+  "description": "Said when ordering som tam and sticky rice from the cart at the soi corner.",
+  "picture": null,
+  "vocab_item_ids": [
+   "b2-016",
+   "b2-017",
+   "b2-018",
+   "b2-019",
+   "b2-020",
+   "441-9.",
+   "446-7.",
+   "405-20."
+  ]
+ },
+ {
+  "id": "tag_market_plan",
+  "name": "Market plan",
+  "description": "Said when arranging a morning trip to the market with a neighbour in the soi.",
+  "picture": null,
+  "vocab_item_ids": [
+   "b2-021",
+   "b2-022",
+   "b2-023",
+   "b2-024",
+   "b2-025",
+   "b2-026",
+   "b2-037",
+   "b2-039"
+  ]
+ },
+ {
+  "id": "tag_motorbike_taxi",
+  "name": "Motorbike taxi",
+  "description": "Said when flagging a motorbike taxi at the soi entrance and giving a destination.",
+  "picture": null,
+  "vocab_item_ids": [
+   "b2-030",
+   "b2-031",
+   "b2-032",
+   "b2-033",
+   "431-8.",
+   "431-9.",
+   "441-12.",
+   "433-8."
+  ]
+ },
+ {
+  "id": "tag_condo_neighbour",
+  "name": "Condo neighbour",
+  "description": "Said when a neighbour knocks on your door complaining about noise or asking a favour.",
+  "picture": null,
+  "vocab_item_ids": [
+   "b2-034",
+   "b2-035",
+   "b2-036",
+   "b2-027",
+   "b2-028",
+   "b2-038",
+   "b2-040",
+   "402-6."
+  ]
+ },
+ {
+  "id": "tag_shop_watch",
+  "name": "Watching the shop",
+  "description": "Said when asking a neighbour to mind your shop or stall for a few minutes.",
+  "picture": null,
+  "vocab_item_ids": [
+   "b2-001",
+   "b2-002",
+   "429-1.",
+   "429-10.",
+   "405-11.",
+   "405-19.",
+   "402-1.",
+   "402-18."
+  ]
+ },
+ {
+  "id": "tag_win_rank",
+  "name": "Win rank",
+  "description": "Said when you lose the lottery draw at the soi shrine and discuss the numbers.",
+  "picture": null,
+  "vocab_item_ids": [
+   "441-10.",
+   "402-12.",
+   "402-17.",
+   "446-2.",
+   "412-14.",
+   "450-18.",
+   "448-4.",
+   "439-19."
+  ]
+ },
+ {
+  "id": "tag_last_rai_party",
+  "name": "Last rai party",
+  "description": "Said when the construction camp throws a farewell party for a worker leaving the soi.",
+  "picture": null,
+  "vocab_item_ids": [
+   "441-15.",
+   "415-2.",
+   "415-13.",
+   "415-17.",
+   "439-4.",
+   "405-17.",
+   "450-4.",
+   "431-19."
+  ]
+ },
+ {
+  "id": "tag_phone_call_trouble",
+  "name": "Phone call trouble",
+  "description": "Said when a call drops or a partner fails to answer at the worst moment.",
+  "picture": null,
+  "vocab_item_ids": [
+   "412-19.",
+   "424-5.",
+   "424-8.",
+   "441-16.",
+   "429-15.",
+   "409-4.",
+   "433-18.",
+   "405-5."
+  ]
+ },
+ {
+  "id": "tag_relationship_drama",
+  "name": "Relationship drama",
+  "description": "Said when a friend confides in the soi about a breakup and jealousy at home.",
+  "picture": null,
+  "vocab_item_ids": [
+   "448-14.",
+   "446-20.",
+   "448-5.",
+   "412-15.",
+   "402-3.",
+   "402-14.",
+   "412-1.",
+   "402-20."
+  ]
+ },
+ {
+  "id": "tag_clinic_injury",
+  "name": "Clinic injury",
+  "description": "Said at the soi clinic when you twist an ankle and need the nurse's advice.",
+  "picture": null,
+  "vocab_item_ids": [
+   "446-3.",
+   "412-8.",
+   "435-15.",
+   "405-18.",
+   "405-9.",
+   "405-16.",
+   "402-2.",
+   "409-16."
+  ]
+ },
+ {
+  "id": "tag_hunger_stomach",
+  "name": "Hunger stomach",
+  "description": "Said when your stomach growls mid-afternoon and you raid the fridge at home.",
+  "picture": null,
+  "vocab_item_ids": [
+   "409-7.",
+   "409-5.",
+   "450-13.",
+   "435-4.",
+   "409-14.",
+   "409-1.",
+   "402-16.",
+   "402-8."
+  ]
+ },
+ {
+  "id": "tag_family_visit",
+  "name": "Family visit",
+  "description": "Said when relatives arrive too late and everyone catches up in the living room.",
+  "picture": null,
+  "vocab_item_ids": [
+   "433-20.",
+   "429-18.",
+   "412-9.",
+   "433-19.",
+   "444-2.",
+   "402-9.",
+   "439-2.",
+   "402-4."
+  ]
+ },
+ {
+  "id": "tag_home_truth",
+  "name": "Home truth",
+  "description": "Said when a family argument erupts over someone hiding the truth at the dinner table.",
+  "picture": null,
+  "vocab_item_ids": [
+   "431-17.",
+   "405-15.",
+   "405-13.",
+   "405-14.",
+   "405-8.",
+   "439-13.",
+   "405-1.",
+   "402-19."
+  ]
+ },
+ {
+  "id": "tag_wat_merit",
+  "name": "Wat merit",
+  "description": "Said while making merit at the soi wat and asking the monk about life.",
+  "picture": null,
+  "vocab_item_ids": [
+   "412-10.",
+   "412-12.",
+   "412-6.",
+   "441-1.",
+   "431-10.",
+   "431-3.",
+   "405-7.",
+   "405-12."
+  ]
+ },
+ {
+  "id": "tag_drunk_return",
+  "name": "Drunk return",
+  "description": "Said when you are too drunk to drive home after a night out and need help.",
+  "picture": null,
+  "vocab_item_ids": [
+   "405-2.",
+   "405-4.",
+   "433-10.",
+   "433-16.",
+   "405-3.",
+   "402-5.",
+   "402-10.",
+   "402-11."
+  ]
+ },
+ {
+  "id": "tag_lost_soi",
+  "name": "Lost in the soi",
+  "description": "Said when you are lost in the soi and ask a stranger for directions and names.",
+  "picture": null,
+  "vocab_item_ids": [
+   "443-1.",
+   "424-7.",
+   "443-7.",
+   "443-14.",
+   "415-17.",
+   "405-8.",
+   "402-6.",
+   "402-15."
+  ]
+ },
+ {
+  "id": "tag_laundromat_queue_v2",
+  "name": "Laundromat queue (variant)",
+  "description": "Said when the laundromat queue mixes with a som tam order and street chat.",
+  "picture": null,
+  "vocab_item_ids": [
+   "b2-003",
+   "b2-004",
+   "441-9.",
+   "b2-013",
+   "b2-025",
+   "b2-038",
+   "405-20.",
+   "402-6."
+  ]
+ },
+ {
+  "id": "tag_copy_shop_counter_v2",
+  "name": "Copy shop counter (variant)",
+  "description": "Said when the copy shop chatter turns into a neighbour's complaint and lottery talk.",
+  "picture": null,
+  "vocab_item_ids": [
+   "b2-009",
+   "b2-010",
+   "b2-011",
+   "b2-035",
+   "441-10.",
+   "402-12.",
+   "429-10.",
+   "405-11."
+  ]
+ },
+ {
+  "id": "tag_motorbike_taxi_v2",
+  "name": "Motorbike taxi (variant)",
+  "description": "Said when the motorbike taxi ride overlaps with a late-night call about a missing friend.",
+  "picture": null,
+  "vocab_item_ids": [
+   "b2-030",
+   "b2-031",
+   "b2-032",
+   "b2-033",
+   "441-16.",
+   "424-8.",
+   "433-20.",
+   "409-14."
+  ]
+ },
+ {
+  "id": "tag_somtam_order_v2",
+  "name": "Som tam cart order (variant)",
+  "description": "Said when the som tam order drifts into spicy small talk and a photo request.",
+  "picture": null,
+  "vocab_item_ids": [
+   "b2-016",
+   "b2-017",
+   "b2-018",
+   "b2-019",
+   "415-14.",
+   "405-16.",
+   "402-2.",
+   "415-17."
+  ]
+ },
+ {
+  "id": "tag_market_plan_v2",
+  "name": "Market plan (variant)",
+  "description": "Said when the market plan turns into gossip about a neighbour's dog and loud party.",
+  "picture": null,
+  "vocab_item_ids": [
+   "b2-021",
+   "b2-022",
+   "b2-023",
+   "b2-024",
+   "b2-034",
+   "b2-036",
+   "b2-037",
+   "b2-039"
+  ]
+ },
+ {
+  "id": "tag_condo_neighbour_v2",
+  "name": "Condo neighbour (variant)",
+  "description": "Said when the neighbour's complaint escalates into a phone call and a relationship warning.",
+  "picture": null,
+  "vocab_item_ids": [
+   "b2-035",
+   "b2-036",
+   "b2-027",
+   "b2-028",
+   "412-19.",
+   "446-20.",
+   "412-15.",
+   "405-15."
+  ]
+ },
+ {
+  "id": "tag_shop_watch_v2",
+  "name": "Watching the shop (variant)",
+  "description": "Said when watching the shop turns into a debt argument and a wager on the draw.",
+  "picture": null,
+  "vocab_item_ids": [
+   "b2-001",
+   "b2-002",
+   "402-18.",
+   "429-1.",
+   "405-19.",
+   "433-10.",
+   "441-10.",
+   "448-4."
+  ]
+ },
+ {
+  "id": "tag_win_rank_v2",
+  "name": "Win rank (variant)",
+  "description": "Said when the win rank crowd trades lottery gossip with a som tam snack break.",
+  "picture": null,
+  "vocab_item_ids": [
+   "402-12.",
+   "402-17.",
+   "446-2.",
+   "412-14.",
+   "b2-016",
+   "b2-019",
+   "b2-025",
+   "441-12."
+  ]
+ },
+ {
+  "id": "tag_last_rai_party_v2",
+  "name": "Last rai party (variant)",
+  "description": "Said when the farewell party spills into a late-night ride home and a friend's breakup.",
+  "picture": null,
+  "vocab_item_ids": [
+   "441-15.",
+   "415-2.",
+   "415-13.",
+   "439-4.",
+   "448-5.",
+   "405-2.",
+   "433-20.",
+   "409-14."
+  ]
+ },
+ {
+  "id": "tag_phone_call_trouble_v2",
+  "name": "Phone call trouble (variant)",
+  "description": "Said when the dropped call turns into a jealously charged argument at the condo gate.",
+  "picture": null,
+  "vocab_item_ids": [
+   "424-5.",
+   "424-8.",
+   "441-16.",
+   "429-15.",
+   "409-4.",
+   "446-20.",
+   "412-15.",
+   "431-17."
+  ]
+ },
+ {
+  "id": "tag_relationship_drama_v2",
+  "name": "Relationship drama (variant)",
+  "description": "Said when the breakup confession is interrupted by a neighbour's noise complaint.",
+  "picture": null,
+  "vocab_item_ids": [
+   "448-14.",
+   "446-20.",
+   "448-5.",
+   "412-15.",
+   "b2-035",
+   "b2-036",
+   "402-3.",
+   "405-1."
+  ]
+ },
+ {
+  "id": "tag_clinic_injury_v2",
+  "name": "Clinic injury (variant)",
+  "description": "Said when the clinic visit turns into a chat about work, a bad dream, and a missing pen.",
+  "picture": null,
+  "vocab_item_ids": [
+   "446-3.",
+   "412-8.",
+   "435-15.",
+   "409-16.",
+   "b2-002",
+   "b2-029",
+   "402-2.",
+   "405-18."
+  ]
+ },
+ {
+  "id": "tag_lost_soi_v2",
+  "name": "Lost in the soi (variant)",
+  "description": "Said when getting lost in the soi leads to a copy shop stop and a bus-fare haggling.",
+  "picture": null,
+  "vocab_item_ids": [
+   "443-1.",
+   "424-7.",
+   "431-9.",
+   "431-8.",
+   "b2-009",
+   "b2-013",
+   "b2-014",
+   "405-8."
+  ]
+ },
+ {
+  "id": "tag_overflow_31",
+  "name": "soi odds and ends",
+  "description": "Said when the soi's errands tangle into one small odd job.",
+  "picture": null,
+  "vocab_item_ids": [
+   "412-2.",
+   "429-20.",
+   "433-2.",
+   "433-3.",
+   "435-18.",
+   "441-19.",
+   "446-10.",
+   "446-12."
+  ]
+ },
+ {
+  "id": "tag_overflow_32",
+  "name": "soi odds and ends",
+  "description": "Said when the soi's errands tangle into one small odd job.",
+  "picture": null,
+  "vocab_item_ids": [
+   "448-1.",
+   "448-13.",
+   "448-9.",
+   "450-14."
+  ]
+ }
+]

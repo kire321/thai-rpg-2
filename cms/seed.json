@@ -1,0 +1,796 @@
+{
+ "note": "Seed progress = per-card most-advanced union of: user's beta-1 state (2026-12-08), uploaded v1 state, stored v1-derived D5 seed. Due-in-next-week vocab (35 ported + 31 beta-1 + new b2-*) all carry situation tags. Applied only when no local progress exists.",
+ "cardStats": {
+  "card-415-14.-thai-eng": {
+   "repetitions": 1,
+   "interval": 1,
+   "ef": 2.5,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-443-1.-thai-eng": {
+   "repetitions": 2,
+   "interval": 6,
+   "ef": 2.6,
+   "lastReviewed": 20790,
+   "failedToday": false
+  },
+  "card-405-5.-thai-eng": {
+   "repetitions": 3,
+   "interval": 12,
+   "ef": 2.36,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-441-12.-eng-thai": {
+   "repetitions": 2,
+   "interval": 6,
+   "ef": 2.2199999999999998,
+   "lastReviewed": 20790,
+   "failedToday": false
+  },
+  "card-412-19.-thai-eng": {
+   "repetitions": 4,
+   "interval": 38,
+   "ef": 2.5,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-439-19.-eng-thai": {
+   "repetitions": 1,
+   "interval": 1,
+   "ef": 2.2199999999999998,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-441-16.-thai-eng": {
+   "repetitions": 4,
+   "interval": 36,
+   "ef": 2.36,
+   "lastReviewed": 20781,
+   "failedToday": false
+  },
+  "card-439-2.-eng-thai": {
+   "repetitions": 4,
+   "interval": 36,
+   "ef": 2.36,
+   "lastReviewed": 20785,
+   "failedToday": false
+  },
+  "card-431-19.-thai-eng": {
+   "repetitions": 3,
+   "interval": 21,
+   "ef": 2.6,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-409-4.-thai-eng": {
+   "repetitions": 4,
+   "interval": 36,
+   "ef": 2.36,
+   "lastReviewed": 20790,
+   "failedToday": false
+  },
+  "card-435-15.-thai-eng": {
+   "repetitions": 4,
+   "interval": 38,
+   "ef": 2.5,
+   "lastReviewed": 20785,
+   "failedToday": false
+  },
+  "card-402-20.-thai-eng": {
+   "repetitions": 1,
+   "interval": 1,
+   "ef": 2.5,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-439-2.-thai-eng": {
+   "repetitions": 4,
+   "interval": 38,
+   "ef": 2.5,
+   "lastReviewed": 20777,
+   "failedToday": false
+  },
+  "card-402-15.-eng-thai": {
+   "repetitions": 3,
+   "interval": 10,
+   "ef": 2.2199999999999998,
+   "lastReviewed": 20790,
+   "failedToday": false
+  },
+  "card-402-9.-thai-eng": {
+   "repetitions": 1,
+   "interval": 1,
+   "ef": 2.6,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-409-6.-eng-thai": {
+   "repetitions": 1,
+   "interval": 1,
+   "ef": 2.0799999999999996,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-402-8.-thai-eng": {
+   "repetitions": 1,
+   "interval": 1,
+   "ef": 2.6,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-429-18.-thai-eng": {
+   "repetitions": 3,
+   "interval": 15,
+   "ef": 2.5,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-441-15.-eng-thai": {
+   "repetitions": 4,
+   "interval": 36,
+   "ef": 2.36,
+   "lastReviewed": 20793,
+   "failedToday": false
+  },
+  "card-446-10.-thai-eng": {
+   "repetitions": 1,
+   "interval": 2,
+   "ef": 2.6,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-433-2.-eng-thai": {
+   "repetitions": 4,
+   "interval": 52,
+   "ef": 2.7,
+   "lastReviewed": 20787,
+   "failedToday": false
+  },
+  "card-415-17.-eng-thai": {
+   "repetitions": 4,
+   "interval": 23,
+   "ef": 2.2199999999999998,
+   "lastReviewed": 20785,
+   "failedToday": false
+  },
+  "card-450-4.-thai-eng": {
+   "repetitions": 4,
+   "interval": 36,
+   "ef": 2.36,
+   "lastReviewed": 20785,
+   "failedToday": false
+  },
+  "card-446-20.-thai-eng": {
+   "repetitions": 4,
+   "interval": 38,
+   "ef": 2.5,
+   "lastReviewed": 20790,
+   "failedToday": false
+  },
+  "card-412-12.-thai-eng": {
+   "repetitions": 3,
+   "interval": 15,
+   "ef": 2.36,
+   "lastReviewed": 20793,
+   "failedToday": false
+  },
+  "card-448-5.-thai-eng": {
+   "repetitions": 4,
+   "interval": 38,
+   "ef": 2.5,
+   "lastReviewed": 20781,
+   "failedToday": false
+  },
+  "card-409-1.-eng-thai": {
+   "repetitions": 4,
+   "interval": 19,
+   "ef": 2.0799999999999996,
+   "lastReviewed": 20790,
+   "failedToday": false
+  },
+  "card-415-14.-eng-thai": {
+   "repetitions": 2,
+   "interval": 6,
+   "ef": 2.36,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-448-14.-thai-eng": {
+   "repetitions": 2,
+   "interval": 6,
+   "ef": 2.5,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-431-8.-eng-thai": {
+   "repetitions": 3,
+   "interval": 15,
+   "ef": 2.5,
+   "lastReviewed": 20781,
+   "failedToday": false
+  },
+  "card-433-2.-thai-eng": {
+   "repetitions": 1,
+   "interval": 2,
+   "ef": 2.6,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-446-2.-eng-thai": {
+   "repetitions": 3,
+   "interval": 12,
+   "ef": 1.9399999999999997,
+   "lastReviewed": 20785,
+   "failedToday": false
+  },
+  "card-439-4.-eng-thai": {
+   "repetitions": 4,
+   "interval": 23,
+   "ef": 2.2199999999999998,
+   "lastReviewed": 20793,
+   "failedToday": false
+  },
+  "card-402-18.-eng-thai": {
+   "repetitions": 2,
+   "interval": 6,
+   "ef": 2.5,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-412-10.-eng-thai": {
+   "repetitions": 4,
+   "interval": 30,
+   "ef": 2.36,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-402-18.-thai-eng": {
+   "repetitions": 3,
+   "interval": 12,
+   "ef": 2.36,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-412-19.-eng-thai": {
+   "repetitions": 4,
+   "interval": 32,
+   "ef": 2.2199999999999998,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-412-10.-thai-eng": {
+   "repetitions": 3,
+   "interval": 21,
+   "ef": 2.6,
+   "lastReviewed": 20790,
+   "failedToday": false
+  },
+  "card-402-10.-thai-eng": {
+   "repetitions": 1,
+   "interval": 2,
+   "ef": 2.6,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-405-12.-eng-thai": {
+   "repetitions": 4,
+   "interval": 32,
+   "ef": 2.46,
+   "lastReviewed": 20773,
+   "failedToday": false
+  },
+  "card-433-19.-eng-thai": {
+   "repetitions": 3,
+   "interval": 12,
+   "ef": 2.2199999999999998,
+   "lastReviewed": 20793,
+   "failedToday": false
+  },
+  "card-441-19.-eng-thai": {
+   "repetitions": 4,
+   "interval": 36,
+   "ef": 2.36,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-450-14.-eng-thai": {
+   "repetitions": 3,
+   "interval": 12,
+   "ef": 2.36,
+   "lastReviewed": 20793,
+   "failedToday": false
+  },
+  "card-441-15.-thai-eng": {
+   "repetitions": 3,
+   "interval": 22,
+   "ef": 2.7,
+   "lastReviewed": 20781,
+   "failedToday": false
+  },
+  "card-402-14.-eng-thai": {
+   "repetitions": 1,
+   "interval": 1,
+   "ef": 2.5,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-415-13.-eng-thai": {
+   "repetitions": 1,
+   "interval": 1,
+   "ef": 2.5,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-412-14.-thai-eng": {
+   "repetitions": 4,
+   "interval": 38,
+   "ef": 2.5,
+   "lastReviewed": 20787,
+   "failedToday": false
+  },
+  "card-402-5.-eng-thai": {
+   "repetitions": 2,
+   "interval": 5,
+   "ef": 2.36,
+   "lastReviewed": 20793,
+   "failedToday": false
+  },
+  "card-431-18.-eng-thai": {
+   "repetitions": 4,
+   "interval": 23,
+   "ef": 2.2199999999999998,
+   "lastReviewed": 20785,
+   "failedToday": false
+  },
+  "card-444-2.-thai-eng": {
+   "repetitions": 4,
+   "interval": 38,
+   "ef": 2.5,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-446-3.-thai-eng": {
+   "repetitions": 2,
+   "interval": 6,
+   "ef": 2.5,
+   "lastReviewed": 20793,
+   "failedToday": false
+  },
+  "card-431-17.-eng-thai": {
+   "repetitions": 2,
+   "interval": 8,
+   "ef": 2.7,
+   "lastReviewed": 20790,
+   "failedToday": false
+  },
+  "card-405-5.-eng-thai": {
+   "repetitions": 2,
+   "interval": 5,
+   "ef": 2.2199999999999998,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-415-13.-thai-eng": {
+   "repetitions": 4,
+   "interval": 28,
+   "ef": 2.0799999999999996,
+   "lastReviewed": 20787,
+   "failedToday": false
+  },
+  "card-448-9.-eng-thai": {
+   "repetitions": 4,
+   "interval": 15,
+   "ef": 1.9399999999999997,
+   "lastReviewed": 20793,
+   "failedToday": false
+  },
+  "card-405-2.-thai-eng": {
+   "repetitions": 3,
+   "interval": 15,
+   "ef": 2.5,
+   "lastReviewed": 20793,
+   "failedToday": false
+  },
+  "card-429-20.-eng-thai": {
+   "repetitions": 3,
+   "interval": 18,
+   "ef": 2.56,
+   "lastReviewed": 20793,
+   "failedToday": false
+  },
+  "card-412-14.-eng-thai": {
+   "repetitions": 3,
+   "interval": 15,
+   "ef": 2.36,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-402-3.-thai-eng": {
+   "repetitions": 2,
+   "interval": 8,
+   "ef": 2.7,
+   "lastReviewed": 20793,
+   "failedToday": false
+  },
+  "card-405-12.-thai-eng": {
+   "repetitions": 4,
+   "interval": 52,
+   "ef": 2.7,
+   "lastReviewed": 20793,
+   "failedToday": false
+  },
+  "card-402-4.-thai-eng": {
+   "repetitions": 1,
+   "interval": 1,
+   "ef": 2.5,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-433-19.-thai-eng": {
+   "repetitions": 4,
+   "interval": 36,
+   "ef": 2.36,
+   "lastReviewed": 20793,
+   "failedToday": false
+  },
+  "card-429-15.-eng-thai": {
+   "repetitions": 2,
+   "interval": 5,
+   "ef": 2.0799999999999996,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-433-20.-eng-thai": {
+   "repetitions": 2,
+   "interval": 6,
+   "ef": 1.9399999999999997,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-402-5.-thai-eng": {
+   "repetitions": 2,
+   "interval": 6,
+   "ef": 2.6,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-402-1.-thai-eng": {
+   "repetitions": 3,
+   "interval": 15,
+   "ef": 2.5,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-405-8.-thai-eng": {
+   "repetitions": 1,
+   "interval": 1,
+   "ef": 2.5,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-424-8.-thai-eng": {
+   "repetitions": 3,
+   "interval": 15,
+   "ef": 2.5,
+   "lastReviewed": 20785,
+   "failedToday": false
+  },
+  "card-431-17.-thai-eng": {
+   "repetitions": 3,
+   "interval": 26,
+   "ef": 2.8000000000000003,
+   "lastReviewed": 20777,
+   "failedToday": false
+  },
+  "card-402-10.-eng-thai": {
+   "repetitions": 1,
+   "interval": 1,
+   "ef": 2.5,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-409-4.-eng-thai": {
+   "repetitions": 1,
+   "interval": 1,
+   "ef": 2.5,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-412-15.-eng-thai": {
+   "repetitions": 4,
+   "interval": 29,
+   "ef": 2.2199999999999998,
+   "lastReviewed": 20793,
+   "failedToday": false
+  },
+  "card-424-7.-eng-thai": {
+   "repetitions": 3,
+   "interval": 21,
+   "ef": 2.6,
+   "lastReviewed": 20785,
+   "failedToday": false
+  },
+  "card-446-10.-eng-thai": {
+   "repetitions": 2,
+   "interval": 6,
+   "ef": 1.9399999999999997,
+   "lastReviewed": 20793,
+   "failedToday": false
+  },
+  "card-441-19.-thai-eng": {
+   "repetitions": 4,
+   "interval": 38,
+   "ef": 2.5,
+   "lastReviewed": 20793,
+   "failedToday": false
+  },
+  "card-402-6.-thai-eng": {
+   "repetitions": 1,
+   "interval": 2,
+   "ef": 2.6,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-402-1.-eng-thai": {
+   "repetitions": 2,
+   "interval": 6,
+   "ef": 2.5,
+   "lastReviewed": 20794,
+   "failedToday": false
+  },
+  "card-431-10.-eng-thai": {
+   "repetitions": 1,
+   "interval": 1,
+   "ef": 2.36,
+   "lastReviewed": 20761,
+   "failedToday": false
+  },
+  "card-433-16.-eng-thai": {
+   "repetitions": 2,
+   "interval": 5,
+   "ef": 2.36,
+   "lastReviewed": 20759,
+   "failedToday": false
+  },
+  "card-433-3.-eng-thai": {
+   "repetitions": 3,
+   "interval": 15,
+   "ef": 2.5,
+   "lastReviewed": 20761,
+   "failedToday": false
+  },
+  "card-424-5.-eng-thai": {
+   "repetitions": 1,
+   "interval": 1,
+   "ef": 2.5,
+   "lastReviewed": 20761,
+   "failedToday": false
+  },
+  "card-435-4.-thai-eng": {
+   "repetitions": 2,
+   "interval": 5,
+   "ef": 2.36,
+   "lastReviewed": 20759,
+   "failedToday": false
+  },
+  "card-412-9.-eng-thai": {
+   "repetitions": 1,
+   "interval": 1,
+   "ef": 2.36,
+   "lastReviewed": 20761,
+   "failedToday": false
+  },
+  "card-431-10.-thai-eng": {
+   "repetitions": 1,
+   "interval": 1,
+   "ef": 2.5,
+   "lastReviewed": 20761,
+   "failedToday": false
+  },
+  "card-431-3.-eng-thai": {
+   "repetitions": 3,
+   "interval": 12,
+   "ef": 2.36,
+   "lastReviewed": 20758,
+   "failedToday": false
+  },
+  "card-433-18.-eng-thai": {
+   "repetitions": 2,
+   "interval": 5,
+   "ef": 2.2199999999999998,
+   "lastReviewed": 20758,
+   "failedToday": false
+  },
+  "card-409-16.-thai-eng": {
+   "repetitions": 3,
+   "interval": 18,
+   "ef": 2.6,
+   "lastReviewed": 20758,
+   "failedToday": false
+  },
+  "card-431-9.-thai-eng": {
+   "repetitions": 3,
+   "interval": 15,
+   "ef": 2.5,
+   "lastReviewed": 20759,
+   "failedToday": false
+  },
+  "card-446-7.-thai-eng": {
+   "repetitions": 2,
+   "interval": 6,
+   "ef": 2.5,
+   "lastReviewed": 20758,
+   "failedToday": false
+  },
+  "card-448-13.-thai-eng": {
+   "repetitions": 3,
+   "interval": 15,
+   "ef": 2.36,
+   "lastReviewed": 20761,
+   "failedToday": false
+  },
+  "card-441-9.-thai-eng": {
+   "repetitions": 2,
+   "interval": 8,
+   "ef": 2.7,
+   "lastReviewed": 20758,
+   "failedToday": false
+  },
+  "card-429-1.-thai-eng": {
+   "repetitions": 0,
+   "interval": 1,
+   "ef": 2.5,
+   "lastReviewed": 20762,
+   "failedToday": true
+  },
+  "card-448-1.-eng-thai": {
+   "repetitions": 3,
+   "interval": 15,
+   "ef": 2.5,
+   "lastReviewed": 20761,
+   "failedToday": false
+  },
+  "card-433-8.-thai-eng": {
+   "repetitions": 3,
+   "interval": 15,
+   "ef": 2.5,
+   "lastReviewed": 20761,
+   "failedToday": false
+  },
+  "card-412-6.-eng-thai": {
+   "repetitions": 3,
+   "interval": 18,
+   "ef": 2.6,
+   "lastReviewed": 20758,
+   "failedToday": false
+  },
+  "card-412-8.-thai-eng": {
+   "repetitions": 3,
+   "interval": 12,
+   "ef": 2.36,
+   "lastReviewed": 20759,
+   "failedToday": false
+  },
+  "card-443-7.-thai-eng": {
+   "repetitions": 2,
+   "interval": 5,
+   "ef": 2.36,
+   "lastReviewed": 20758,
+   "failedToday": false
+  },
+  "card-429-10.-thai-eng": {
+   "repetitions": 1,
+   "interval": 1,
+   "ef": 2.5,
+   "lastReviewed": 20761,
+   "failedToday": false
+  },
+  "card-439-13.-eng-thai": {
+   "repetitions": 2,
+   "interval": 5,
+   "ef": 2.2199999999999998,
+   "lastReviewed": 20758,
+   "failedToday": false
+  },
+  "card-450-13.-eng-thai": {
+   "repetitions": 3,
+   "interval": 9,
+   "ef": 2.0799999999999996,
+   "lastReviewed": 20759,
+   "failedToday": false
+  },
+  "card-412-1.-thai-eng": {
+   "repetitions": 2,
+   "interval": 6,
+   "ef": 2.5,
+   "lastReviewed": 20758,
+   "failedToday": false
+  },
+  "card-433-10.-eng-thai": {
+   "repetitions": 2,
+   "interval": 5,
+   "ef": 2.0799999999999996,
+   "lastReviewed": 20761,
+   "failedToday": false
+  },
+  "card-443-14.-eng-thai": {
+   "repetitions": 3,
+   "interval": 9,
+   "ef": 2.0799999999999996,
+   "lastReviewed": 20753,
+   "failedToday": false
+  },
+  "card-441-10.-eng-thai": {
+   "repetitions": 1,
+   "interval": 1,
+   "ef": 2.36,
+   "lastReviewed": 20761,
+   "failedToday": false
+  },
+  "card-412-2.-thai-eng": {
+   "repetitions": 3,
+   "interval": 15,
+   "ef": 2.5,
+   "lastReviewed": 20761,
+   "failedToday": false
+  },
+  "card-415-2.-thai-eng": {
+   "repetitions": 3,
+   "interval": 15,
+   "ef": 2.5,
+   "lastReviewed": 20758,
+   "failedToday": false
+  },
+  "card-448-4.-thai-eng": {
+   "repetitions": 2,
+   "interval": 5,
+   "ef": 2.2199999999999998,
+   "lastReviewed": 20761,
+   "failedToday": false
+  },
+  "card-450-18.-eng-thai": {
+   "repetitions": 3,
+   "interval": 10,
+   "ef": 2.2199999999999998,
+   "lastReviewed": 20759,
+   "failedToday": false
+  },
+  "card-446-12.-thai-eng": {
+   "repetitions": 3,
+   "interval": 16,
+   "ef": 2.6,
+   "lastReviewed": 20759,
+   "failedToday": false
+  },
+  "card-435-18.-eng-thai": {
+   "repetitions": 3,
+   "interval": 12,
+   "ef": 2.2199999999999998,
+   "lastReviewed": 20759,
+   "failedToday": false
+  },
+  "card-409-14.-eng-thai": {
+   "repetitions": 2,
+   "interval": 5,
+   "ef": 2.2199999999999998,
+   "lastReviewed": 20758,
+   "failedToday": false
+  },
+  "card-441-1.-eng-thai": {
+   "repetitions": 2,
+   "interval": 6,
+   "ef": 2.2199999999999998,
+   "lastReviewed": 20758,
+   "failedToday": false
+  }
+ },
+ "againQueue": [
+  "card-429-1.-thai-eng",
+  "card-435-15.-thai-eng",
+  "card-439-19.-eng-thai"
+ ],
+ "newCardsRatedToday": 0,
+ "newCardsRatedTodayDay": null
+}

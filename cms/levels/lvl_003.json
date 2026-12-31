@@ -1,0 +1,697 @@
+{
+  "id": "lvl_003",
+  "title": "the homework candle",
+  "location": "place_wat",
+  "episodeId": null,
+  "frc": "char_note",
+  "cast": [
+    "char_note",
+    "char_ko_naing"
+  ],
+  "reward": "obj_letter_washed",
+  "opening": [
+    {
+      "character": null,
+      "place": "place_wat",
+      "dialogue": "The merit table at Wat Khlong Bon holds a deed that lives in a rice bag, a candle that gutters sideways, and one help-desk boy who has decided the table is something to be fixed. Note sets his phone face-down on the wood and looks up at the bot on the pole."
+    },
+    {
+      "character": "char_ko_naing",
+      "place": "place_wat",
+      "dialogue": "Ko Naing lifts the merit candle's glass cup an inch off the table to look at the wick. 'Trimmed to do a job,' he says. He sets it back exactly where it was and nudges it a finger right. 'Stand near it and you'll be the north wall.'"
+    },
+    {
+      "character": "char_note",
+      "place": "place_wat",
+      "dialogue": "Note squints at the bot's status light and thumbs a note-to-self into his phone: check the wat's line before dawn. The merit table's candle blows sideways and gutters; Note steps behind the pole to get a cleaner angle on the light."
+    },
+    {
+      "character": null,
+      "place": "place_wat",
+      "dialogue": "The guttering candles bend toward whoever stands closest; people drift around the table, shielding a flame without noticing they do it. Note has found a stool by the robing hall, where the bars on his phone read full. He has not looked at the merit table in ten minutes."
+    }
+  ],
+  "turns": [
+    {
+      "id": "frc_turn_1",
+      "tag": "tag_win_rank",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note crouches at the merit table, pulling the microSD card from his shirt pocket and turning it over, thumbing the label he wrote on it in pen."
+      ],
+      "dialogue": "Three six nine and the card goes back in my pocket. Nobody at that shrine draws the numbers I key in all night, but I still stand there in the smoke every morning like it resets something.",
+      "uses": "obj_memory_card",
+      "target": {
+        "type": "container",
+        "id": "ctn_003_a"
+      }
+    },
+    {
+      "id": "frc_turn_2",
+      "tag": "tag_market_plan_v2",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note sets the incense packet on the table and straightens the plastic, mouth working the way it does when gossip lands better than a plan."
+      ],
+      "dialogue": "The plant's approved, the money's approved, and all anyone wants to talk about is the dog and the party. Fine — but tell the dog to howl away from the kitchen side, or the plan won't survive the first complaint.",
+      "uses": "obj_incense_pack",
+      "target": {
+        "type": "character",
+        "id": "char_note"
+      }
+    },
+    {
+      "id": "frc_turn_3",
+      "tag": "tag_copy_shop_counter_v2",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note slides the microSD card across the copy shop counter toward Lek, keeping one finger on paper until the card rests beside the stapler."
+      ],
+      "dialogue": "Auntie's picture came out sideways twice, so no need to pretend the complaint's about anything else. Also she wants the same numbers as last month, and the phone's still plugged into the wall and still not saving it for her.",
+      "uses": "obj_memory_card",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "frc_turn_4",
+      "tag": "tag_motorbike_taxi_v2",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note grips the bike rail with one hand, cable looped over his wrist, and squints at the number on his screen while the driver waits."
+      ],
+      "dialogue": "Bike, don't put the meter on until I know where my friend is. That call's still buffering, and I don't ride off leaving a phone ringing into somebody's empty room. My route's on paper; his isn't.",
+      "uses": "obj_usb_cable",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "frc_turn_5",
+      "tag": "tag_last_rai_party_v2",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note lifts the microSD from the table, turns toward the guttering merit candle, and nudges the glass cup two palms back until the flame stands upright again."
+      ],
+      "dialogue": "That wind's coming off the khlong again. There — bide there a minute, you guttering thing, all the smoke's going sideways and taking the numbers with it. Let it stand straight before somebody reads the wrong thing.",
+      "uses": "obj_memory_card",
+      "target": {
+        "type": "object",
+        "id": "obj_guttering_candle"
+      }
+    },
+    {
+      "id": "frc_turn_6",
+      "tag": "tag_motorbike_taxi",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note stands at the soi entrance with his phone up and the microSD pinched between thumb and finger, waiting to swap it when the driver stops."
+      ],
+      "dialogue": "Copy shop, the one with the stapler and the biscuit tin. Yes — the shop, not the shophouse behind it. Don't let my late-night message puff out, I've had enough darkness printing wrong things on my route today.",
+      "uses": "obj_memory_card",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "frc_turn_7",
+      "tag": "tag_condo_neighbour_v2",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note slips the charging cable from his wrist, sets the guttering candle glass back out of the breeze beside the merit table, and keeps his palm near it."
+      ],
+      "dialogue": "The neighbour's complaint can follow the wind somewhere else. I've moved this out of it — see, it stands, or you cover it with your hand. I already gave one answer to a warning today and my only line is that I was just shielding the light.",
+      "uses": "obj_usb_cable",
+      "target": {
+        "type": "object",
+        "id": "obj_guttering_candle"
+      }
+    },
+    {
+      "id": "frc_turn_8",
+      "tag": "tag_somtam_order",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note leans over the merit table, laying the incense packet beside the brass burner and tapping the sticks level with one finger."
+      ],
+      "dialogue": "Som tam, sticky rice, flowers, the stick, and the same size the aunts pay for their gold. I'll hold the smoke right here where the flame can stand up, and I'll pay however you count it.",
+      "uses": "obj_incense_pack",
+      "target": {
+        "type": "container",
+        "id": "ctn_003_a"
+      }
+    },
+    {
+      "id": "frc_turn_9",
+      "tag": "tag_wat_merit",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note crouches at the merit table, lifting a wick-straightened candle while batting at the sideways flame with the back of a phone case."
+      ],
+      "dialogue": "The breeze keeps shoving this flame sideways, and I keep moving the glass so it doesn't drown itself. Same as the bars in this soi.",
+      "uses": "obj_incense_pack",
+      "target": {
+        "type": "character",
+        "id": "char_note"
+      }
+    },
+    {
+      "id": "frc_turn_10",
+      "tag": "tag_lost_soi_v2",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note sets the braided charging cable on the merit table, winding the frayed end around two fingers to hold it still."
+      ],
+      "dialogue": "A cable ruined by a doorway is still a cable. This table can hold a thing flat, even when the socket over there won't.",
+      "uses": "obj_usb_cable",
+      "target": {
+        "type": "container",
+        "id": "ctn_003_a"
+      }
+    },
+    {
+      "id": "frc_turn_11",
+      "tag": "tag_somtam_order_v2",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note shields the guttering candle with a folded som tam leaf then tilts a phone toward the table's edge."
+      ],
+      "dialogue": "I'll hold the flame steady while the table gets the photo. Don't lean into the breeze, or the record shows a blur.",
+      "uses": "obj_incense_pack",
+      "target": {
+        "type": "character",
+        "id": "char_note"
+      }
+    },
+    {
+      "id": "frc_turn_12",
+      "tag": "tag_clinic_injury_v2",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note drops the microSD card beside the merit table's coin bowl, pressing a thumb over the contacts."
+      ],
+      "dialogue": "The card is dry and the table is dry, so why do I feel like this whole prayer is one foot in the khlong?",
+      "uses": "obj_memory_card",
+      "target": {
+        "type": "container",
+        "id": "ctn_003_a"
+      }
+    },
+    {
+      "id": "frc_turn_13",
+      "tag": "tag_win_rank_v2",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note leans over Ko Naing's shoulder at the win-rank board and taps the microSD against the wooden edge."
+      ],
+      "dialogue": "Ko, the weight of this card is nothing, so the number on it should sit just as light. It never does.",
+      "uses": "obj_memory_card",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    },
+    {
+      "id": "frc_turn_14",
+      "tag": "tag_relationship_drama",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note holds the incense packet in front of Ko Naing, lowering his voice as the guttering candle leans between them."
+      ],
+      "dialogue": "You and her both talk at once, and the line still cuts. I'm asking you plain: which of you hung up first?",
+      "uses": "obj_incense_pack",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    },
+    {
+      "id": "frc_turn_15",
+      "tag": "tag_phone_call_trouble_v2",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note palms the guttering merit candle and carries it to the condo gate, setting the glass cup down by the intercom."
+      ],
+      "dialogue": "The gate has its own wind, so I'm moving the flame here where the argument is. Let the whole soi watch it lean.",
+      "uses": "obj_memory_card",
+      "target": {
+        "type": "object",
+        "id": "obj_guttering_candle"
+      }
+    },
+    {
+      "id": "frc_turn_16",
+      "tag": "tag_lost_soi",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note sets the candle on the ledge of the clinic door and fusses its glass so the flame can't tilt in the direction of the guardrail."
+      ],
+      "dialogue": "I keep walking the soi to find one exact door and the one door is the one where nobody can say it right. Same sideways flame.",
+      "uses": "obj_usb_cable",
+      "target": {
+        "type": "object",
+        "id": "obj_guttering_candle"
+      }
+    },
+    {
+      "id": "frc_turn_17",
+      "tag": "tag_drunk_return",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note climbs the temple steps, pinches a few incense sticks from the packet, and sets them in the sand bowl.",
+        "He points toward the khlong path with his chin, where Ko Naing is pushing a cart of laundry bags."
+      ],
+      "dialogue": "You're not driving that cart home, Khun Naing — you smell like the whole night's bottles. Leave it by the merit table, I'll keep it till the morning sun dries you out.",
+      "uses": "obj_incense_pack",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    },
+    {
+      "id": "frc_turn_18",
+      "tag": "tag_hunger_stomach",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note crouches in the shade of the temple wall, thumbing the microSD card out of its sleeve.",
+        "He slots it into a card reader to check what's on it before his stomach complains again."
+      ],
+      "dialogue": "Three o'clock stomach, always the same. There's sticky rice in the temple kitchen I saved from the monks — let me just read this card first, then I'll eat standing up like everybody else.",
+      "uses": "obj_memory_card",
+      "target": {
+        "type": "character",
+        "id": "char_note"
+      }
+    },
+    {
+      "id": "frc_turn_19",
+      "tag": "tag_laundromat_queue_v2",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note crosses the temple yard to the merit table and lifts the guttering candle in its glass cup.",
+        "He shifts it to the windward side of a pillar, then cups it against the breeze with his whole hand."
+      ],
+      "dialogue": "That breeze is going to take this candle out again — the wick's trimmed sideways. Here, I'll stand it round the pillar where the laundromat crowd won't trip it, and mind the flame while the queue sorts itself.",
+      "uses": "obj_usb_cable",
+      "target": {
+        "type": "object",
+        "id": "obj_guttering_candle"
+      }
+    },
+    {
+      "id": "frc_turn_20",
+      "tag": "tag_overflow_31",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note pulls the incense packet from his jacket pocket and shakes one stick out onto his palm.",
+        "He walks it over to Lek, who is sitting with his word notebook open on his knee at the temple gate."
+      ],
+      "dialogue": "Lek, your errands all piled onto you again — the deed, the keys, somebody's rice bag. Take a stick of incense for the merit table and sit down one minute; the soi can wait while you breathe.",
+      "uses": "obj_incense_pack",
+      "target": {
+        "type": "character",
+        "id": "char_lek"
+      }
+    },
+    {
+      "id": "frc_turn_21",
+      "tag": "tag_phone_call_trouble",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note presses the phone to his ear, hearing the call cut off a third time, and taps the screen dead.",
+        "He counts the bars on the temple roof and then on the bell tower, as if the dropped call were a weather reading."
+      ],
+      "dialogue": "Dropped again — she's not picking up, and the bars are lying to both of us. Let me walk up the hill by the bell, maybe the signal stands up where the khlong doesn't eat it.",
+      "uses": "obj_incense_pack",
+      "target": {
+        "type": "character",
+        "id": "char_note"
+      }
+    },
+    {
+      "id": "frc_turn_22",
+      "tag": "tag_home_truth",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note hears the argument flaring at the temple picnic table and kneels to untangle the braided charging cable from his bag.",
+        "He plugs it into the temple's wall socket near Ko Naing's stool and holds the end out toward him."
+      ],
+      "dialogue": "Nobody talks to family at a temple table like that. Khun Naing, charge your phone on this cable first — when the words stop being loud, maybe the truth in your pocket gets said.",
+      "uses": "obj_usb_cable",
+      "target": {
+        "type": "character",
+        "id": "char_ko_naing"
+      }
+    },
+    {
+      "id": "frc_turn_23",
+      "tag": "tag_shop_watch_v2",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note steps between the two men arguing over the shop debt and lays a pinch of incense in the sand bowl by the merit table.",
+        "He lifts the guttering candle and moves it to the far edge of the table, out of the argument's reach."
+      ],
+      "dialogue": "Enough — the draw will say what it says. I'm shifting this candle to the far side before one of you knocks it flat; the wind and the mouths are the same here, guttering at everything.",
+      "uses": "obj_incense_pack",
+      "target": {
+        "type": "object",
+        "id": "obj_guttering_candle"
+      }
+    },
+    {
+      "id": "frc_turn_24",
+      "tag": "tag_clinic_injury",
+      "speaker": "char_note",
+      "stage_directions": [
+        "Note limps into the soi clinic with his ankle turning, and sets the microSD card on the nurse's tray beside the bandage roll.",
+        "He rescues the guttering merit candle from the clinic windowsill and sets it downwind behind the door frame."
+      ],
+      "dialogue": "Twisted it on the temple steps of all places. Nurse, the card's got the accident photos on it — just read it while she wraps this. And this candle, away from the door, or the draught kills it before anybody's merit lands.",
+      "uses": "obj_memory_card",
+      "target": {
+        "type": "object",
+        "id": "obj_guttering_candle"
+      }
+    }
+  ],
+  "finale": [
+    {
+      "character": null,
+      "place": "place_wat",
+      "dialogue": "The merit ledger is stamped and the count signed; the candle burns straight because Note is still standing in front of it. Ko Naing sets the rice bag down at the corner of the table, and the wind bends the flame toward him. Note steps half a pace to shield it. The bars on his phone have not moved all night."
+    }
+  ],
+  "turnResults": {
+    "frc_turn_1": {
+      "speaker": "char_note",
+      "line": "With the microSD card in hand, Note moves beside the merit table."
+    },
+    "frc_turn_2": {
+      "speaker": "char_note",
+      "line": "Note turns the incense packet over near Note, testing the angle."
+    },
+    "frc_turn_3": {
+      "speaker": "char_note",
+      "line": "Note sets the microSD card down beside Lek and watches what shifts."
+    },
+    "frc_turn_4": {
+      "speaker": "char_note",
+      "line": "Holding the braided charging cable steady, Note steps toward Lek."
+    },
+    "frc_turn_5": {
+      "speaker": "char_note",
+      "line": "Note works the microSD card carefully near the guttering merit candle."
+    },
+    "frc_turn_6": {
+      "speaker": "char_note",
+      "line": "Note puts the microSD card to work in front of Lek, and his attention stays on the job."
+    },
+    "frc_turn_7": {
+      "speaker": "char_note",
+      "line": "The guttering merit candle ends up beside Note, and the night bends around it.",
+      "moveItems": {
+        "obj_guttering_candle": "char_note"
+      }
+    },
+    "frc_turn_8": {
+      "speaker": "char_note",
+      "line": "Note turns the incense packet over near the merit table, testing the angle."
+    },
+    "frc_turn_9": {
+      "speaker": "char_note",
+      "line": "Note sets the incense packet down beside Note and watches what shifts."
+    },
+    "frc_turn_10": {
+      "speaker": "char_note",
+      "line": "Holding the braided charging cable steady, Note steps toward the merit table."
+    },
+    "frc_turn_11": {
+      "speaker": "char_note",
+      "line": "Note works the incense packet carefully near Note."
+    },
+    "frc_turn_12": {
+      "speaker": "char_note",
+      "line": "Note puts the microSD card to work in front of the merit table, and his attention stays on the job."
+    },
+    "frc_turn_13": {
+      "speaker": "char_note",
+      "line": "With the microSD card in hand, Note moves beside Ko Naing."
+    },
+    "frc_turn_14": {
+      "speaker": "char_note",
+      "line": "Note turns the incense packet over near Ko Naing, testing the angle."
+    },
+    "frc_turn_15": {
+      "speaker": "char_note",
+      "line": "The guttering merit candle ends up beside Note, and the night bends around it.",
+      "moveItems": {
+        "obj_guttering_candle": "char_note"
+      }
+    },
+    "frc_turn_16": {
+      "speaker": "char_note",
+      "line": "The guttering merit candle ends up beside Note, and the night bends around it.",
+      "moveItems": {
+        "obj_guttering_candle": "char_note"
+      }
+    },
+    "frc_turn_17": {
+      "speaker": "char_note",
+      "line": "Note works the incense packet carefully near Ko Naing."
+    },
+    "frc_turn_18": {
+      "speaker": "char_note",
+      "line": "Note puts the microSD card to work in front of Note, and his attention stays on the job."
+    },
+    "frc_turn_19": {
+      "speaker": "char_note",
+      "line": "With the braided charging cable in hand, Note moves beside the guttering merit candle."
+    },
+    "frc_turn_20": {
+      "speaker": "char_note",
+      "line": "Note turns the incense packet over near Lek, testing the angle."
+    },
+    "frc_turn_21": {
+      "speaker": "char_note",
+      "line": "Note sets the incense packet down beside Note and watches what shifts."
+    },
+    "frc_turn_22": {
+      "speaker": "char_note",
+      "line": "Holding the braided charging cable steady, Note steps toward Ko Naing."
+    },
+    "frc_turn_23": {
+      "speaker": "char_note",
+      "line": "The guttering merit candle ends up beside the merit table, and the night bends around it.",
+      "moveItems": {
+        "obj_guttering_candle": "ctn_003_a"
+      }
+    },
+    "frc_turn_24": {
+      "speaker": "char_note",
+      "line": "The guttering merit candle ends up beside the merit table, and the night bends around it.",
+      "moveItems": {
+        "obj_guttering_candle": "ctn_003_a"
+      }
+    }
+  },
+  "lekInventory": [
+    "obj_word_notebook",
+    "obj_score_report",
+    "obj_stamp_keys"
+  ],
+  "sceneObjects": [
+    "obj_guttering_candle"
+  ],
+  "quest": {
+    "statement": "Wat Khlong Bon wants its merit ledger signed off before the khlong water falls and the day ends, and the help desk boy is supposed to deliver the night's count. Whatever the soi hands over, he has to be somewhere he can check his phone the moment it changes hands.",
+    "stages": [
+      {
+        "id": "lvl_003_a",
+        "objective": "Put the clerk's own notebook into the help-desk boy's hands.",
+        "item": "obj_word_notebook",
+        "target": "char_note",
+        "gateTurns": false,
+        "clues": [
+          "What I need is the squared-paper notebook with the spine taped twice, filled with other people's words in small handwriting, a few pages still blank.",
+          "Bring it to me — I file it, then pull the corner straight, and I want the clerk's own notebook in my hands."
+        ],
+        "actions": {
+          "give": "Hand the word notebook to Note.",
+          "keep": "Shut the word notebook in the biscuit tin.",
+          "work": "Read an entry from the word notebook aloud, to whoever is near."
+        },
+        "speaker": "char_note",
+        "line": "You cross the wat's courtyard to the robing hall and hold out the word notebook. Note takes it without looking up, flips it open at the taped spine, and reads a page of somebody's rent notice aloud in his flat help-desk voice. 'You keep everyone's words except the ones you'd need at midnight,' he says, and hands it back with the corner straightened.",
+        "bubble": "He files it, then pulls the corner straight.",
+        "afterLine": "Note has read the notebook and heard that it is Lek's own; it lies closed beside him on the stool.",
+        "world": {
+          "addToLek": [
+            "obj_deed_bag"
+          ],
+          "setObjectDesc": {
+            "obj_deed_bag": "A rice bag folded twice and tied with string, the deed inside soft at the creases from being carried to the camp and back. Tonight it is in Lek's hands, passed over in plain sight."
+          }
+        }
+      },
+      {
+        "id": "lvl_003_b",
+        "objective": "Lay the rice-bag deed in front of the laundry driver.",
+        "item": "obj_deed_bag",
+        "target": "char_ko_naing",
+        "gateTurns": false,
+        "clues": [
+          "Honestly, I need the rice bag folded twice and tied with string, the deed inside soft at the creases from being carried to the camp and back.",
+          "Lay it in front of me — I'm the laundry driver, and I'll weigh what's inside like it's forty grams and no more."
+        ],
+        "actions": {
+          "give": "Give the deed in the rice bag to Ko Naing.",
+          "keep": "Keep the rice bag folded in the biscuit tin.",
+          "work": "Slip the deed out of the rice bag and compare it to the copy on the table."
+        },
+        "speaker": "char_ko_naing",
+        "line": "You walk the rice bag over to where Ko Naing is stacking baskets by the win queue. He balances it on his open palm, presses the creases flat with a thumb, and reads the deed's back aloud to the queue. 'Forty grams of paper, says here the land is three rai. The land doesn't care.' He sets the bag down and pins it against the rod with his elbow.",
+        "bubble": "Forty grams, he says, like the land would weigh more.",
+        "afterLine": "The rice bag is on the win side with Ko Naing, pressed flat under his palm; the deed is in his eyes now.",
+        "world": {
+          "removeFromLek": [
+            "obj_deed_bag"
+          ],
+          "giveCharObject": {
+            "char_ko_naing": "obj_deed_bag"
+          },
+          "setObjectDesc": {
+            "obj_deed_bag": "A rice bag folded twice and tied with string, the deed inside soft at the creases from being carried to the camp and back. Tonight Ko Naing holds it."
+          }
+        }
+      },
+      {
+        "id": "lvl_003_c",
+        "objective": "Leave Khun Sanga's stamp-drawer keys on the wat's merit table.",
+        "item": "obj_stamp_keys",
+        "target": "ctn_003_a",
+        "gateTurns": false,
+        "clues": [
+          "What I really need is the two brass keys on that bent wire ring, the ones that open the stamp drawer.",
+          "Set them down on the merit table, the low one with the candles and garlands and the cup of pins."
+        ],
+        "actions": {
+          "give": "Lay the stamp-drawer keys on the merit table.",
+          "keep": "Pocket the keys and leave the table bare.",
+          "work": "Try one brass key against the merit table's locked dowry box."
+        },
+        "speaker": "char_note",
+        "line": "You set the stamp-drawer keys on the merit table beside the guttering candle. The wire hook catches the candle's glass foot, and the brass ring lands with a small clean ring. Note looks over from his stool, and the merit candle gutters flat. He steps round the table to shield it and stays there, keys an inch from his hand.",
+        "bubble": "The candle gutters; he steps up, and stays.",
+        "afterLine": "The keys are on the merit table under Note's shadow; the candle burns straight now that nobody is moving.",
+        "world": {
+          "addToLek": [
+            "obj_letter_washed"
+          ],
+          "setObjectDesc": {
+            "obj_letter_washed": "Letter run through a machine, address blurred to a grey ghost, stamp still legible. It came to Lek's hands tonight, earned on the night's last thread."
+          }
+        }
+      }
+    ]
+  },
+  "frcGoal": {
+    "who": "char_note",
+    "objective": "Deliver the wat's night sheet and get its checksum to read clean.",
+    "needsStages": [
+      "lvl_003_a",
+      "lvl_003_b"
+    ],
+    "turn": "frc_turn_15",
+    "rewardObject": "obj_usb_cable",
+    "line": "I'm the one who keeps the soi's line up at this wat, and the wat's night sheet is going out with a discrepancy. I have until the khlong water falls. Fetch me the piece that fixes the count and I'll put it through the desk before the bell — one clean transmission, one honest bar on the phone, then I'm done for the night and the merit box is the merit box of a wat that got its numbers in.",
+    "rewardBubble": "Line's clean. Bars stand up."
+  },
+  "objects": {
+    "obj_incense_pack": {
+      "name": "the incense packet",
+      "description": "A cellophane packet of temple incense from Novice Toy's wat, half used. Note carries it beside the phone cables like part of the same toolkit.",
+      "picture": "/img/obj_incense_pack.jpg"
+    },
+    "obj_word_notebook": {
+      "name": "the word notebook",
+      "description": "Squared-paper notebook, spine taped twice, filled with other people's words in Lek's small handwriting and a few pages left blank.",
+      "picture": "/img/obj_word_notebook.jpg"
+    },
+    "obj_share_envelope": {
+      "name": "the circle envelope",
+      "description": "Brown paper envelope with the share circle's payout inside, counted twice, short by one member's share, kept under Mae Tim's counter.",
+      "picture": "/img/obj_share_envelope.jpg"
+    },
+    "obj_letter_washed": {
+      "name": "the washed letter",
+      "description": "Letter run through a machine, address blurred to a grey ghost, stamp still legible.",
+      "picture": "/img/obj_letter_washed.jpg"
+    },
+    "obj_memory_card": {
+      "name": "the microSD card",
+      "description": "A microSD card in a chipped plastic case, holding still frames nobody has backed up yet. Note labels the case with the date and who is missing from the shot.",
+      "picture": "/img/obj_memory_card.jpg"
+    },
+    "obj_usb_cable": {
+      "name": "the braided charging cable",
+      "description": "A braided charging cable with a frayed cuff and three owners' initials in marker. Note can coax a charge out of it that a shop charger refuses.",
+      "picture": "/img/obj_usb_cable.jpg"
+    },
+    "obj_deed_bag": {
+      "name": "the deed in the rice bag",
+      "description": "A rice bag folded twice and tied with string, the deed inside soft at the creases from being carried to the camp and back.",
+      "picture": "/img/obj_deed_bag.jpg"
+    },
+    "obj_guttering_candle": {
+      "name": "the guttering merit candle",
+      "description": "A thick merit candle in a glass cup, its wick trimmed wrong, guttering sideways whenever the khlong breeze finds it. Whoever stands nearest ends up shielding it.",
+      "picture": "/img/obj_guttering_candle.jpg",
+      "penalty": true,
+      "penaltyLine": "The guttering merit candle is with {holder} tonight, and working around it runs 1 point harder while it sits there — never impossible. {frc} shifts it around on their turns, and the flame leans after them like it has somewhere to be."
+    },
+    "obj_score_report": {
+      "name": "the laminated score report",
+      "description": "Exam score slip, laminated against rain, three points short in red, kept in Lek's breast pocket since the second failure.",
+      "picture": "/img/obj_score_report.jpg"
+    },
+    "obj_stamp_keys": {
+      "name": "the stamp-drawer keys",
+      "description": "Two brass keys on a wire ring, worn smooth, for the stamp drawer at Khun Sanga's shop; the wire has been bent back into shape many times.",
+      "picture": "/img/obj_stamp_keys.jpg"
+    }
+  },
+  "containers": [
+    {
+      "id": "ctn_003_a",
+      "name": "the merit table",
+      "description": "A low table of offerings and change — candles, garlands, a cup of pins, and whatever the morning's merit weighed.",
+      "objectIds": [
+        "obj_guttering_candle"
+      ],
+      "picture": "/img/ctn_merit_table.jpg"
+    }
+  ],
+  "misfit": "char_note",
+  "readings": {
+    "objectId": "obj_deed_bag",
+    "lek": "I read it aloud at the table before anyone signs: what the deed says is what the land is, and a word that has been read is a word that has arrived.",
+    "frc": "Paper at the wat is a thing that gets weighed. Ko Naing's thumb finds the crease, a coin never lies, and a deed that has been carried forty grams of land back and forth is a deed that is already on the list.",
+    "frcWho": "char_note"
+  },
+  "charInventory": {
+    "char_note": [
+      "obj_usb_cable",
+      "obj_incense_pack",
+      "obj_memory_card",
+      "obj_deed_bag"
+    ],
+    "char_ko_naing": [
+      "obj_share_envelope",
+      "obj_letter_washed",
+      "obj_word_notebook"
+    ]
+  }
+}
