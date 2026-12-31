@@ -918,6 +918,13 @@ const imgUrl = (picture: string | null | undefined) => {
 // highlights that alias into "sprinkled white pixels" when shrunk by the
 // browser. Pre-downscaled thumbs (public/cms/img/thumbs/) average that
 // detail away. Falls back to the full URL if no thumb exists.
+const onThumbFallback = (e: React.SyntheticEvent<HTMLImageElement>) => {
+  const el = e.currentTarget;
+  if (el.dataset.fallbackFull === '1') return;
+  const next = el.src.replace('/img/thumbs/', '/img/');
+  if (next !== el.src) { el.dataset.fallbackFull = '1'; el.src = next; }
+};
+
 const thumbUrl = (picture: string | null | undefined) => {
   const full = imgUrl(picture);
   if (!full) return null;
@@ -1011,6 +1018,11 @@ const B2QuestLog: React.FC<{ quest: any }> = ({ quest }) => {
                 {quest.frcGoal.who}'s own want: {quest.frcGoal.objective} {quest.frcGoal.met ? `— settled${quest.frcGoal.rewardName ? ` (reward: ${quest.frcGoal.rewardName})` : ''}.` : ''}
               </p>
             )}
+            {quest.clock && (
+              <p data-testid="b4-clock-caption" className="text-[11px] italic text-slate-400">
+                Their clock: goal item after {quest.clock.acquireAfterRounds} rounds · win after {quest.clock.targetRounds} rounds
+              </p>
+            )}
             {clues.length > 0 && (
               <div className="mt-2 pt-2 border-t border-amber-200 dark:border-amber-800">
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-amber-600 dark:text-amber-500">Clues gathered</p>
@@ -1053,7 +1065,7 @@ const LevelLineCard: React.FC<{ name: string; picture?: string | null; line: any
     )}
     <div className="flex items-center gap-3 mb-2">
       {picture && imgUrl(picture)
-        ? <img src={thumbUrl(picture)!} alt="" className="w-11 h-11 rounded-lg object-cover" />
+        ? <img onError={onThumbFallback} src={thumbUrl(picture)!} alt="" className="w-11 h-11 rounded-lg object-cover" />
         : <div className="w-11 h-11 rounded-lg bg-slate-200 dark:bg-slate-700" />}
       <span className="font-semibold text-amber-700 dark:text-amber-400">{name}</span>
     </div>
@@ -1076,7 +1088,7 @@ const B4BeatsBlock: React.FC<{ beats: any[]; placePicture?: string | null }> = (
       <p key={i} className="text-sm italic text-teal-700 dark:text-teal-300 leading-relaxed">*{b.text}*</p>
     ) : (
       <div key={i} className="flex items-start gap-3">
-        {thumbUrl(b.speakerPicture) && <img src={thumbUrl(b.speakerPicture)!} alt="" className="w-10 h-10 rounded-lg object-cover shrink-0 mt-0.5" />}
+        {thumbUrl(b.speakerPicture) && <img onError={onThumbFallback} src={thumbUrl(b.speakerPicture)!} alt="" className="w-10 h-10 rounded-lg object-cover shrink-0 mt-0.5" />}
         <div className="min-w-0">
           {b.speakerName && <p className="text-xs font-semibold text-amber-700 dark:text-amber-400">{b.speakerName}</p>}
           <p className="text-slate-800 dark:text-slate-100 text-base md:text-lg leading-relaxed">{b.text}</p>
@@ -1125,7 +1137,7 @@ const B2Badge: React.FC<{
         data-tile="true"
         title={o.penalty ? 'distracting — working near this makes the check harder' : undefined}
         className={`relative inline-flex flex-col items-center justify-start w-[84px] min-h-[84px] rounded-lg border px-1 pt-1.5 pb-1 text-[10px] leading-tight transition-all ${tone} ${isSelected ? 'border-indigo-700' : o.penalty && !highlighted ? '!border-red-400 dark:!border-red-600' : selectable && !isSelected ? 'border-indigo-200 dark:border-indigo-800' : highlighted ? 'border-indigo-500' : 'border-slate-300 dark:border-slate-600'} ${disabled && !highlighted && !isSelected ? 'opacity-50' : ''}`}>
-        {thumbUrl(o.picture) && <img src={thumbUrl(o.picture)!} alt="" className="w-10 h-10 rounded object-cover mb-1" draggable={false} />}
+        {thumbUrl(o.picture) && <img onError={onThumbFallback} src={thumbUrl(o.picture)!} alt="" className="w-10 h-10 rounded object-cover mb-1" draggable={false} />}
         <span className="line-clamp-2 text-center w-full break-words">{o.name}</span>
         {(o.penalty || o.modifier < 0) ? (
           <span title="container penalty — working near this makes the check harder" className="absolute -top-1 -right-1 inline-flex items-center justify-center w-4 h-4 rounded-full bg-red-500 text-white text-[9px] font-bold leading-none">−{Math.abs(o.modifier || 1)}</span>
@@ -1143,7 +1155,7 @@ const B2Badge: React.FC<{
       data-frc-highlight={highlighted ? 'true' : 'false'}
       title={o.penalty ? 'distracting — working near this makes the check harder' : undefined}
       className={`inline-flex items-center gap-1 rounded-md border pl-0.5 pr-1.5 py-0.5 text-[10px] transition-all ${tone} ${isSelected ? 'border-indigo-700' : o.penalty && !highlighted ? '!border-red-400 dark:!border-red-600' : selectable && !isSelected ? 'border-indigo-200 dark:border-indigo-800' : highlighted ? 'border-indigo-500' : 'border-slate-300 dark:border-slate-600'} ${disabled && !highlighted && !isSelected ? 'opacity-50' : ''}`}>
-      {thumbUrl(o.picture) && <img src={thumbUrl(o.picture)!} alt="" className="w-5 h-5 rounded object-cover" draggable={false} />}
+      {thumbUrl(o.picture) && <img onError={onThumbFallback} src={thumbUrl(o.picture)!} alt="" className="w-5 h-5 rounded object-cover" draggable={false} />}
       <span className="max-w-[7rem] truncate">{o.name}</span>
       {/* Exactly ONE penalty chip (the old duplicate −1 rendered two). */}
       {o.penalty || o.modifier < 0 ? (
@@ -1180,7 +1192,7 @@ const B2ContainerRow: React.FC<{
       className={`flex items-center gap-3 p-3 rounded-xl border-2 text-left transition-all w-full ${rowTone} ${disabled && !highlighted && !selected ? 'opacity-50' : 'cursor-pointer active:scale-[0.99]'}`}
     >
       {thumbUrl(c.picture)
-        ? <img src={thumbUrl(c.picture)!} alt="" className="w-14 h-14 rounded-lg object-cover shrink-0" draggable={false} />
+        ? <img onError={onThumbFallback} src={thumbUrl(c.picture)!} alt="" className="w-14 h-14 rounded-lg object-cover shrink-0" draggable={false} />
         : c.kind === 'container' && <span className={`w-14 h-14 rounded-lg flex items-center justify-center shrink-0 ${selected ? 'bg-slate-700 dark:bg-slate-200' : 'bg-slate-100 dark:bg-slate-800'}`}><Archive className={`w-7 h-7 ${selected ? 'text-white dark:text-slate-900' : 'text-slate-400'}`} /></span>}
       <div className="min-w-0 flex-1">
         <p className={`text-sm font-semibold truncate ${selected ? 'text-white dark:text-slate-900' : 'text-slate-800 dark:text-slate-100'}`}>{c.name}</p>
@@ -1230,7 +1242,7 @@ const B2Scene: React.FC<{
       <div data-container-id="char_lek" data-selected={move.selectedItem ? 'true' : 'false'} data-frc-highlight={footerHighlighted ? 'true' : 'false'}
         className={`fixed bottom-0 left-0 right-0 z-30 border-t-2 shadow-[0_-4px_16px_rgba(0,0,0,0.12)] ${footerHighlighted ? 'bg-indigo-50 border-indigo-500 dark:bg-indigo-950/60' : 'bg-white dark:bg-slate-900 border-indigo-200 dark:border-indigo-800'}`}>
         <div className="max-w-2xl mx-auto p-3 flex items-center gap-3">
-          {thumbUrl(move.footer.picture) && <img src={thumbUrl(move.footer.picture)!} alt="" className="w-14 h-14 rounded-lg object-cover shrink-0" draggable={false} />}
+          {thumbUrl(move.footer.picture) && <img onError={onThumbFallback} src={thumbUrl(move.footer.picture)!} alt="" className="w-14 h-14 rounded-lg object-cover shrink-0" draggable={false} />}
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{move.footer.name}</p>
             <div className={`flex flex-wrap ${tileObjects ? 'gap-1.5' : 'gap-1'} mt-1.5`}>

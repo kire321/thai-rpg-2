@@ -568,6 +568,72 @@ await page.click('button:has-text("Browse content")');
 await page.waitForTimeout(500);
 check('home screen content browser has NO Current level tab', (await page.$$('[data-testid="content-tab-current"]')).length === 0);
 
+// ---- LAYER 9: b4v5 Beta 4 content browser tabs & cross-links ----
+console.log('LAYER 9: Beta 4 Triplets, Action Slots, Containers, Beta 4 Levels, Vocab links');
+// Currently on welcome with content browser open from Layer 8
+await page.click('[data-testid="content-tab-Triplets"]');
+await page.waitForTimeout(400);
+check('Triplets tab renders searchable list with rows', !!(await page.$('[data-testid="triplets-search"]')) && (await page.$$('[data-testid="triplet-row"]')).length >= 50);
+await page.click('[data-testid="triplet-row"]');
+await page.waitForTimeout(300);
+const tripDetailText = await page.$eval('[data-testid="triplet-detail"]', (el) => el.innerText);
+check('Triplet detail shows s1, anchor, s2 lines', tripDetailText.includes('s1 (') && tripDetailText.includes('anchor (') && tripDetailText.includes('s2 ('));
+// Jump via tag chip to Beta 4 Tags detail
+await page.click('[data-testid="triplet-detail"] button');
+await page.waitForTimeout(300);
+check('Triplet tag chip navigates to Beta 4 Tags detail', !!(await page.$('[data-testid="entity-detail"]')));
+
+await page.click('[data-testid="content-tab-Action Slots"]');
+await page.waitForTimeout(400);
+check('Action Slots tab defaults to one level (24 slots)', (await page.$$('[data-testid="action-slot-row"]')).length === 24);
+await page.selectOption('[data-testid="action-slot-level-filter"]', '__all__');
+await page.waitForTimeout(300);
+const slotCountAll = await page.$$('[data-testid="action-slot-row"]');
+check('Action Slots All levels view caps list at 100 with count label', slotCountAll.length === 100);
+await page.fill('[data-testid="action-slot-search"]', 'the');
+await page.waitForTimeout(300);
+const filteredSlotRows = await page.$$('[data-testid="action-slot-row"]');
+if (filteredSlotRows.length) { await filteredSlotRows[0].click(); await page.waitForTimeout(300); }
+check('Action slot detail opens with spoken template and relation chips', !filteredSlotRows.length || !!(await page.$('[data-testid="action-slot-detail"]')));
+
+await page.click('[data-testid="content-tab-Beta 4 Tags"]');
+await page.waitForTimeout(300);
+await page.click('.grid.grid-cols-3 button');
+await page.waitForTimeout(300);
+const b4TagDetailText = await page.$eval('[data-testid="entity-detail"]', (el) => el.innerText).catch(() => '');
+check('Beta 4 Tag detail lists its vocab items', b4TagDetailText.toLowerCase().includes('vocab in this tag'));
+
+// Beta 4 in-level Current level tab + container unique art decode
+await seedAndReload({
+  pageIndex: 0, isSettingsOpen: false, showContentBrowser: false, currentView: 'welcome', betaVersion: 4,
+  dateshift: 0, toast: null, lekPowerUps: { give: 1, keep: 1, work: 1 },
+}, BASE + '/');
+await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
+await page.waitForSelector('[data-testid="welcome-beta4-button"]', { timeout: 30000 });
+await page.click('[data-testid="welcome-beta4-button"]');
+await page.waitForTimeout(1200);
+await page.click('button[aria-label="Open settings"]');
+await page.waitForTimeout(300);
+await page.click('button:has-text("Browse content")');
+await page.waitForTimeout(500);
+check('Beta 4 level has Current level tab in content browser', (await page.$$('[data-testid="content-tab-current"]')).length === 1);
+const curB4Text = await page.$eval('[data-testid="b4-level-detail"]', (el) => el.innerText).catch(() => '');
+check('Current level for Beta 4 defaults to Call stack detail (labels + abstract info + templates)', curB4Text.includes('Call stack') && !!(await page.$('[data-testid="b4-stage-1"]')));
+await page.click('[data-testid="b4ld-tab-frcgoal"]');
+await page.waitForTimeout(200);
+const fgText = await page.$eval('[data-testid="b4ld-frcgoal"]', (el) => el.innerText);
+check('Beta 4 FRC goal tab exposes acquire/convert/postWin lines and clock rule', fgText.toLowerCase().includes('acquire lines') && fgText.toLowerCase().includes('convert lines') && fgText.toLowerCase().includes('post-win lines'));
+await page.click('[data-testid="b4ld-tab-actions"]');
+await page.waitForTimeout(200);
+check('Beta 4 Actions tab renders 24 action slots with b4LineA lines', (await page.$$('[data-testid^="b4-action-slot-"]')).length === 24);
+await page.click('[data-testid="b4ld-tab-script"]');
+await page.waitForTimeout(300);
+const contImgsOk = await page.$$eval('[data-testid="b4ld-tab-script"]', () => true);
+const brokenCtn = await page.$$eval('.bg-slate-50 img', (imgs) => imgs.filter((im) => im.src.includes('/cms/img/') && !(im.complete && im.naturalWidth > 0)).map((im) => im.src));
+check('Beta 4 level container unique thumbnails decode in browser', contImgsOk && brokenCtn.length === 0, brokenCtn.slice(0, 3).join(','));
+const b4BrowserBody = await page.evaluate(() => (document.querySelector('.fixed') || document.body).innerText);
+check('Beta 4 content browser shows no FRC acronym', !/\bFRC\b/.test(b4BrowserBody));
+
 check('zero uncaught page errors', pageErrors.length === 0, pageErrors.slice(0, 2).join(' | '));
 await browser.close();
 

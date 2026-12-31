@@ -41,6 +41,11 @@ for (const lvlRef of levelIndex.levels || []) {
   for (const o of Object.values(lvl.objects || {})) addPic(o.picture);
 }
 for (const t of Object.values(tags)) addPic(t.picture);
+const b4Bundle = j('b4/bundle.json');
+for (const lvl of Object.values(b4Bundle.levels || {})) {
+  for (const o of Object.values(lvl.objects || {})) addPic(o.picture);
+  for (const c of (lvl.containers || [])) addPic(c.picture);
+}
 addPic('/img/narrator.jpg');
 addPic('/img/welcome.jpg');
 addPic('/img/thumbs/narrator.jpg');

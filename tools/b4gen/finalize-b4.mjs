@@ -681,11 +681,8 @@ function assembleLevelObject(sk, combined) {
   const rnRaw = String(combined.rewardName || 'a stamped keepsake').trim().replace(/^["']|["']$/g, '');
   const rewardName = rnRaw.split(/\s+/).length >= 2 && rnRaw.split(/\s+/).length <= 6 && !RAW_ID_RE.test(rnRaw) ? rnRaw : 'a stamped keepsake slip';
   const objectRecords = JSON.parse(JSON.stringify(sk.objects));
-  // Give reward a real existing prop picture different from Lek's 3 tools where possible
-  let rewardPic = '/img/narrator.jpg';
-  for (const [oid, rec] of Object.entries(sk.objects)) {
-    if (!sk.toolOrder.includes(oid) && rec.picture && fs.existsSync(`${ROOT}/public/cms${rec.picture}`)) { rewardPic = rec.picture; break; }
-  }
+  // Every new reward item gets its OWN dedicated unique image file (art pipeline writes /img/<rewardId>.jpg)
+  const rewardPic = `/img/${sk.rewardId}.jpg`;
   objectRecords[sk.rewardId] = { name: rewardName, description: `Personal reward won by ${sk.frcName} during this scene.`, picture: rewardPic, penalty: false };
 
   const labels = { outer: String(combined.outerLabel).trim(), mid: String(combined.midLabel).trim(), inner: String(combined.innerLabel).trim() };

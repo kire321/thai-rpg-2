@@ -68,6 +68,11 @@ function expectedPaths(root) {
     for (const o of Object.values(j(path.join('levels', `${id}.json`)).objects || {})) add(o.picture);
   }
   for (const t of Object.values(j('tags.json'))) add(t.picture);
+  const b4b = j('b4/bundle.json');
+  for (const L of Object.values(b4b.levels || {})) {
+    for (const o of Object.values(L.objects || {})) add(o.picture);
+    for (const c of (L.containers || [])) add(c.picture);
+  }
   add('/img/narrator.jpg'); add('/img/welcome.jpg'); add('/img/thumbs/narrator.jpg');
   return out;
 }

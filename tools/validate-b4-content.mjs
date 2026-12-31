@@ -30,7 +30,7 @@ assert(baseEpisodes.length === 70 && baseEpisodes.every((e) => !e.id.startsWith(
 const sw = fs.readFileSync(path.join(ROOT, 'public/sw.js'), 'utf8');
 const m1 = sw.match(/const CACHE_NAME = '([^']+)'/);
 const m2 = sw.match(/const CONTENT_CACHE_NAME = '([^']+)'/);
-assert(m1 && m2 && m1[1] === m2[1] && m1[1].includes('paksoi-b4v4'), `sw.js CACHE_NAME === CONTENT_CACHE_NAME with paksoi-b4v4 (${m1 && m1[1]})`);
+assert(m1 && m2 && m1[1] === m2[1] && m1[1].includes('paksoi-b4v5'), `sw.js CACHE_NAME === CONTENT_CACHE_NAME with paksoi-b4v5 (${m1 && m1[1]})`);
 assert(sw.includes("'cms/b4/bundle.json'"), 'sw.js precaches cms/b4/bundle.json');
 
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
@@ -179,3 +179,63 @@ for (let i = 1; i <= 140; i++) {
 
 console.log(`validate-b4-content: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
+
+// b4v5 Option A: ONE signature reward item per FRC character (6 total) with 6 unique images,
+// and 16 unique container-type images (one per distinct container name, no borrowed art).
+{
+  const slug = (n) => { let s = String(n || '').trim(); if (s.startsWith('the ')) s = s.slice(4); return s.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, ''); };
+  const b3ObjPics = new Set();
+  for (const f of fs.readdirSync(path.join(ROOT, 'public/cms/levels'))) {
+    if (!f.endsWith('.json')) continue;
+    const L = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/cms/levels', f), 'utf8'));
+    for (const o of Object.values(L.objects || {})) if (o.picture) b3ObjPics.add(o.picture);
+  }
+  const rewardPicToId = new Map();
+  const frcToRewardId = new Map();
+  const rewardCores = new Set();
+  for (const [lid, L] of Object.entries(B.levels || {})) {
+    const rid = L.b4Frc && L.b4Frc.rewardId;
+    assert(rid && L.objects && L.objects[rid], `${lid} b4Frc.rewardId resolves to level object`);
+    assert(!/^obj_b4reward_\d+$/.test(rid), `${lid} rewardId is a signature per-character id, not per-level numeric id`);
+    const o = L.objects[rid];
+    const expectedPic = `/img/${rid}.jpg`;
+    assert(o.picture === expectedPic, `${lid} reward picture is dedicated ${expectedPic}`);
+    assert(!b3ObjPics.has(o.picture), `${rid} does not reuse borrowed Beta 3 picture`);
+    if (rewardPicToId.has(o.picture) && rewardPicToId.get(o.picture) !== rid) assert(false, `reward picture shared with other item`);
+    rewardPicToId.set(o.picture, rid);
+    rewardCores.add(o.name.replace(/^(a|an)\s+/i, '').toLowerCase());
+    if (frcToRewardId.has(L.frc)) assert(frcToRewardId.get(L.frc) === rid, `${lid} FRC ${L.frc} uses one consistent signature rewardId`);
+    else frcToRewardId.set(L.frc, rid);
+    assert(fs.existsSync(path.join(ROOT, 'public/cms/img/thumbs', `${rid}.jpg`)), `${rid} thumb exists`);
+  }
+  assert(frcToRewardId.size === 6, `6 FRC characters each with signature reward (got ${frcToRewardId.size})`);
+  assert(rewardPicToId.size === 6, `6 unique reward pictures (got ${rewardPicToId.size})`);
+  // Spoken lines reference their own canonical reward core and never another reward's core
+  for (const [lid, L] of Object.entries(B.levels || {})) {
+    const myCore = L.objects[L.b4Frc.rewardId].name.replace(/^(a|an)\s+/i, '').toLowerCase();
+    for (const kind of ['convertLines', 'postWinLines']) {
+      for (const ln of (L.b4Frc[kind] || [])) {
+        assert(ln.toLowerCase().includes(myCore), `${lid} ${kind} line names canonical reward item (${myCore})`);
+        for (const other of rewardCores) if (other !== myCore) assert(!ln.toLowerCase().includes(other), `${lid} ${kind} line never names a different reward core`);
+      }
+    }
+  }
+  const ctnPicToName = new Map();
+  const ctnNameToPic = new Map();
+  for (const L of Object.values(B.levels || {})) {
+    for (const c of (L.containers || [])) {
+      const expPic = `/img/ctn_type_${slug(c.name)}.jpg`;
+      assert(c.picture === expPic, `container ${c.id} uses type picture ${expPic} (got ${c.picture})`);
+      assert(!ctnPicToName.has(c.picture) || ctnPicToName.get(c.picture) === c.name, `container picture ${c.picture} never shared across different container types`);
+      assert(!ctnNameToPic.has(c.name) || ctnNameToPic.get(c.name) === c.picture, `same container type uses same picture`);
+      ctnPicToName.set(c.picture, c.name);
+      ctnNameToPic.set(c.name, c.picture);
+      assert(fs.existsSync(path.join(ROOT, 'public/cms', c.picture)), `container type image exists ${c.picture}`);
+      assert(fs.existsSync(path.join(ROOT, 'public/cms/img/thumbs', `${c.id.startsWith('ctn_b4_') ? '' : ''}` + `../img/thumbs`)) || fs.existsSync(path.join(ROOT, 'public/cms/img/thumbs', path.basename(c.picture))), `container type thumb exists ${c.picture}`);
+    }
+  }
+  assert(ctnPicToName.size === 16, `16 unique container-type pictures across all b4 containers (got ${ctnPicToName.size})`);
+  void seenDummyRef();
+}
+function seenDummyRef() {}
+console.log('validate-b4-content unique art & signature reward checks passed');

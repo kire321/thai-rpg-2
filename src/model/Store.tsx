@@ -1365,6 +1365,23 @@ export class Store extends Component<{}, StoreState> {
     if (this.state.level && (this.state.level as any).id) {
       levelsAll[(this.state.level as any).id] = this.state.level;
     }
+    // Beta 4 levels live in b4Levels (public/cms/b4/bundle.json): prefetch their
+    // object and unique container art too, and protect them from the pruner.
+    const b4LevelsAll: Record<string, any> = { ...((this.state.b4Levels as Record<string, any>) || {}) };
+    for (const lvl of Object.values(b4LevelsAll)) {
+      for (const item of Object.values((lvl as any).objects || {})) {
+        if (item && (item as any).picture) {
+          const pic = stamp((item as any).picture);
+          urls.push(pic.startsWith('/') ? `${CMS_BASE}${pic}` : pic);
+        }
+      }
+      for (const c of (lvl as any).containers || []) {
+        if (c && c.picture) {
+          const pic = stamp(c.picture);
+          urls.push(pic.startsWith('/') ? `${CMS_BASE}${pic}` : pic);
+        }
+      }
+    }
     for (const lvl of Object.values(levelsAll)) {
       for (const item of Object.values((lvl as any).objects || {})) {
         if (item && (item as any).picture) {

@@ -230,6 +230,12 @@ async function runOtaUpdate(manual: boolean): Promise<OtaResult> {
         return { kind: 'installed', version: manifest.version };
       }
     } catch { /* nothing staged */ }
+    const prevSha: Record<string, string> = {};
+    try {
+      const prevRaw = await Filesystem.readFile({ path: 'ota/last-manifest.json', directory: Directory.Data, encoding: Encoding.UTF8 });
+      const prevM = JSON.parse(String(prevRaw.data));
+      if (Array.isArray(prevM.files)) for (const f of prevM.files) if (f && f.path && f.sha256) prevSha[f.path] = f.sha256;
+    } catch { /* first delta-capable update: download everything */ }
     const total = manifest.files.length;
     emitProgress({ phase: 'installing', done: 0, total, message: `Preparing v${manifest.version}` });
     await fsRemove(Filesystem, 'ota/next');
@@ -260,6 +266,16 @@ async function runOtaUpdate(manual: boolean): Promise<OtaResult> {
       while (nextIndex < files.length) {
         const i = nextIndex++;
         const file = files[i];
+        // Local delta reuse: if this exact file (by sha256) was already installed in
+        // ota/current, copy it natively instead of re-downloading it over mobile data.
+        if (prevSha[file.path] === file.sha256) {
+          try {
+            await Filesystem.copy({ from: `ota/current/${file.path}`, to: `ota/next/${file.path}`, directory: Directory.Data });
+            doneCount++;
+            emitProgress({ phase: 'downloading', done: doneCount, total, message: `Preparing update — ${doneCount}/${total} files` });
+            continue;
+          } catch { /* not present locally — fall back to download */ }
+        }
         // GitHub asset names are flat (no '/'); `asset` is the download name.
         const asset = file.asset || file.path;
         const url = `${RELEASE_BASE}/${asset}`;
@@ -294,6 +310,7 @@ async function runOtaUpdate(manual: boolean): Promise<OtaResult> {
       }
       await fsRemove(Filesystem, 'ota/next');
     }
+    await Filesystem.writeFile({ path: 'ota/last-manifest.json', data: JSON.stringify({ version: manifest.version, files: manifest.files }), directory: Directory.Data, encoding: Encoding.UTF8, recursive: true }).catch(() => {});
     await fsRemove(Filesystem, 'ota/attempted.json');
     await fsRemove(Filesystem, 'ota/confirmed.json');
     localStorage.setItem('ota-last-check', String(Date.now()));

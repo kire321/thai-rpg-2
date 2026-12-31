@@ -7,7 +7,7 @@ import {
   getProps, Handlers, generateCards, getLevelChoices, startLevelState,
   getItemLocations, beta2ActionInfo, isB2Family, chooseLevelTurn,
 } from '../controller/controller.js';
-import { b4SimpleActionLabels } from '../controller/beta4.js';
+import { b4SimpleActionLabels, b4ClockSpec } from '../controller/beta4.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const cms = (f) => JSON.parse(readFileSync(join(here, '../../public/cms', f), 'utf8'));
@@ -283,6 +283,58 @@ function runUntil(s, targets, maxSteps = 80, rating = 4) {
     }
   }
   assert(foundConvert, 'at least one full G2->G1->G3 FRC goal lifecycle observed');
+}
+
+// 5b. Clock pacing: prior level round count sets acquire at ceil(N/2) and win at N; fallback 14/7
+{
+  // First level with no prior history -> default 14 target, acquire after 7 rounds
+  let s0 = play({ ...makeBase(), lvlB4LastStartIndex: -1, lvlFrcCsRounds: 0, b4LastLevelRounds: null }, 'onStartBeta4Episode');
+  const spec0 = b4ClockSpec(s0);
+  assert(spec0.targetRounds === 14 && spec0.acquireAfterRounds === 7, `default clock 14 target / 7 acquire (got ${spec0.targetRounds}/${spec0.acquireAfterRounds})`);
+
+  // Prior level of 20 FRC rounds -> leave persists 20, next level locks target 20 and acquire after 10
+  let sLeft = apply(s0, { lvlFrcCsRounds: 20 });
+  sLeft = play(sLeft, 'onLevelLeave');
+  assert(sLeft.b4LastLevelRounds === 20 && sLeft.currentView === 'welcome', 'leaving Beta 4 level records b4LastLevelRounds = 20');
+  let sNext = play({ ...sLeft, currentView: 'welcome' }, 'onStartBeta4Episode');
+  const specN = b4ClockSpec(sNext);
+  assert(specN.targetRounds === 20 && specN.acquireAfterRounds === 10, `prior 20 rounds -> next clock target 20 / acquire 10 (got ${specN.targetRounds}/${specN.acquireAfterRounds})`);
+
+  // Odd prior rounds 15 -> acquire after ceil(15/2)=8, target 15
+  const specOdd = b4ClockSpec({ lvlB4ClockTarget: 15 });
+  assert(specOdd.targetRounds === 15 && specOdd.acquireAfterRounds === 8, 'odd target 15 -> acquire after 8 rounds');
+
+  // Runtime per-turn ladder respects clock boundaries on a level (Lek fails every action so level stays in play)
+  let sRun = play({ ...makeBase(), lvlB4LastStartIndex: -1, lvlFrcCsRounds: 0, b4LastLevelRounds: 12 }, 'onStartBeta4Episode');
+  const Lr = b4Levels[sRun.lvlB4LevelId];
+  const goalProp = Lr.b4Frc.goalPropId, rewardId = Lr.b4Frc.rewardId;
+  assert(sRun.lvlB4ClockTarget === 12, 'prior 12 rounds locks target 12');
+  let acqAt = null, convAt = null, guard = 0;
+  while (guard++ < 140 && convAt === null && sRun.lvlPhase !== 'won') {
+    if (sRun.lvlPhase === 'narrator') sRun = play(sRun, 'onLevelNextLine');
+    else if (sRun.lvlPhase === 'charTurn') {
+      const kind = sRun.lvlB4Plan && sRun.lvlB4Plan.frcGoalAction;
+      const rBefore = (sRun.lvlFrcCsRounds || 1) - 1; // turns completed before this turn (lvlFrcCsRounds is patched to current turn # at turn entry)
+      if (kind === 'acquire') {
+        if (acqAt === null) acqAt = rBefore;
+        assert(rBefore >= 6, `acquire never before half target (got after ${rBefore} rounds, need >=6)`);
+      } else if (kind === 'convert') {
+        assert(rBefore >= 12, `convert never before full target (got after ${rBefore} rounds, need >=12)`);
+        if (convAt === null) convAt = rBefore;
+      }
+      sRun = play(sRun, 'onLevelCharTurnDone');
+      if (sRun.lvlPhase === 'quiz') sRun = play(sRun, 'onLevelRateCard', sRun.vocabReviewCardId, 4);
+    } else if (sRun.lvlPhase === 'result') sRun = play(sRun, 'onLevelResultDone');
+    else if (sRun.lvlPhase === 'playerMove') {
+      const item = Lr.lekInventory[0];
+      sRun = apply(sRun, { lvlSelectedItem: item, lvlSelectedScene: Lr.containers[0].id, lvlPhase: 'choices' });
+      GAUSS = -40;
+      sRun = play(sRun, 'onLevelChooseAction', 0, false);
+    } else break;
+  }
+  assert(acqAt !== null && acqAt === 6, `acquire fired right after 6 of 12 rounds (got ${acqAt})`);
+  assert(convAt !== null && convAt >= 12, `convert fired after target 12 rounds (got ${convAt})`);
+  assert(sRun.csFrcWon === true && getItemLocations(sRun)[rewardId] === Lr.frc, 'after clock win FRC holds reward');
 }
 
 // 6. Routine physical action IDs do not repeat while unused valid pool remains; pronoun-correct SD strings

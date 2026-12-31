@@ -1,5 +1,6 @@
 // controller.js - Plain JavaScript, no compilation needed
 import { initB4, b4ChooseTurn, b4GetLevelChoices, b4LogbookProps, b4OnCharTurnDone, b4OnRateCard, b4OnChooseAction, b4InitialFields, b4StartEpisodeHandler, b4OnTapNextScenario, b4TagRestorePatch } from './beta4.js';
+import { buildB4BrowserContent } from './b4Browser.js';
 // Business logic for Thai RPG PWA with SM-2 Spaced Repetition
 
 // =====================
@@ -417,14 +418,22 @@ function buildContentBrowser(state) {
   const placesRef = state.places || {};
   const levelsRef = state.levels || null;
   const epsRef = state.episodes || [];
+  const b4LevelsRef = state.b4Levels || null;
+  const b4EpsRef = state.b4Episodes || null;
+  const b4TripsRef = state.b4TripletsByCard || null;
+  const b4TagMapRef = state.b4TagMap || null;
   const currentView = state.currentView || 'welcome';
   const curLevel = getLevel(state);
+  const curIsB4 = !!(curLevel && curLevel.b4);
   const currentLevelId = (curLevel && curLevel.id && !['welcome', 'home'].includes(currentView)) ? curLevel.id : null;
   const decorate = (p) => ({
     ...p,
     open: !!state.showContentBrowser,
     currentLevelId,
-    currentLevel: currentLevelId ? (p.levelDetails || []).find((d) => d && d.id === currentLevelId) || null : null,
+    currentLevelIsB4: curIsB4,
+    currentLevel: currentLevelId
+      ? ((curIsB4 ? (p.b4LevelDetails || []) : (p.levelDetails || [])).find((d) => d && d.id === currentLevelId) || null)
+      : null,
   });
   if (contentBrowserMemo &&
       contentBrowserMemo.levels === levelsRef &&
@@ -433,12 +442,16 @@ function buildContentBrowser(state) {
       contentBrowserMemo.tagMeta === tagMeta &&
       contentBrowserMemo.vocabItems === vocabItems &&
       contentBrowserMemo.characters === charsRef &&
-      contentBrowserMemo.places === placesRef) {
+      contentBrowserMemo.places === placesRef &&
+      contentBrowserMemo.b4Levels === b4LevelsRef &&
+      contentBrowserMemo.b4Eps === b4EpsRef &&
+      contentBrowserMemo.b4Trips === b4TripsRef &&
+      contentBrowserMemo.b4TagMap === b4TagMapRef) {
     return decorate(contentBrowserMemo.payload);
   }
   const vocabById = Object.fromEntries(vocabItems.map((v) => [v.id, v]));
-  const vocabTags = {}; // vocabId -> [tag names]
-  const vocabTagIds = {}; // vocabId -> [tag ids]
+  const vocabTags = {};
+  const vocabTagIds = {};
   for (const [tagId, vocabIds] of Object.entries(tags)) {
     const name = (tagMeta[tagId] || {}).name || tagId;
     for (const vid of vocabIds) {
@@ -448,36 +461,49 @@ function buildContentBrowser(state) {
   }
   const episodes = state.episodes || [];
   const L = getLevel(state);
-  // D5: the writer's view details EVERY bundled level (episode order), with
-  // the current level first for backward compatibility.
-  const levelsMap = state.levels || (L && L.id ? { [L.id]: L } : {});
+  const levelsMap = state.levels || (L && L.id && !curIsB4 ? { [L.id]: L } : {});
   const objects = {};
   for (const lvl of Object.values(levelsMap)) Object.assign(objects, lvl.objects || {});
-  if (L && L.objects) Object.assign(objects, L.objects);
+  if (L && L.objects && !curIsB4) Object.assign(objects, L.objects);
+  // Include Beta 4's unique objects (140 personal rewards + shared props) in Objects tab
+  for (const bL of Object.values(state.b4Levels || {})) {
+    for (const [oid, o] of Object.entries((bL && bL.objects) || {})) if (!objects[oid]) objects[oid] = o;
+  }
   const orderedIds = [];
   for (const e of episodes) {
     const ref = typeof e.level === 'string' ? e.level : (e.level && e.id) || null;
     if (ref && levelsMap[ref] && !orderedIds.includes(ref)) orderedIds.push(ref);
   }
   for (const id of Object.keys(levelsMap)) if (!orderedIds.includes(id)) orderedIds.push(id);
-  const levelDetails = orderedIds.map((id) => buildLevelDetail(state, levelsMap[id]));
+  const levelDetails = orderedIds.map((id) => buildLevelDetail(state, levelsMap[id])).filter(Boolean);
   const levelDetail = levelDetails[0] || null;
   const links = buildBrowserLinks(state, levelDetails);
+  const b4c = buildB4BrowserContent(state);
+  // Merge b4 object/character links into existing collections without overwriting b3 links
+  for (const [coll, map] of Object.entries(b4c.links)) {
+    if (coll === 'objects' || coll === 'characters' || coll === 'places') {
+      for (const [id, arr] of Object.entries(map)) links[coll][id] = [...(links[coll][id] || []), ...arr];
+    } else {
+      links[coll] = map;
+    }
+  }
   const payload = {
     characters: Object.values(state.characters || {}).map((c) => ({ id: c.id, name: c.name, description: c.description || '', picture: c.picture || null })),
     places: Object.values(state.places || {}).map((p) => ({ id: p.id, name: p.name, description: p.description || '', picture: p.picture || null })),
-    vocab: vocabItems.map((v) => ({ id: v.id, thai: v.thai, english: v.english, phonetics: v.phonetics || '', tags: vocabTags[v.id] || [], tagRefs: (vocabTagIds[v.id] || []).map((tid) => ({ id: tid, name: (tagMeta[tid] || {}).name || tid })) })),
+    vocab: vocabItems.map((v) => ({
+      id: v.id, thai: v.thai, english: v.english, phonetics: v.phonetics || '',
+      tags: vocabTags[v.id] || [],
+      tagRefs: (vocabTagIds[v.id] || []).map((tid) => ({ id: tid, name: (tagMeta[tid] || {}).name || tid })),
+      b4TagRefs: (b4c.vocabExtras[v.id] || {}).b4TagRefs || [],
+      tripletRefs: (b4c.vocabExtras[v.id] || {}).tripletRefs || [],
+    })),
     tags: Object.entries(tags).map(([id, vocabIds]) => ({
       id, name: (tagMeta[id] || {}).name || id,
       description: (tagMeta[id] || {}).description || '',
       vocab: vocabIds.map((vid) => (vocabById[vid] || {}).thai || vid),
       vocabRefs: vocabIds.map((vid) => ({ id: vid, thai: (vocabById[vid] || {}).thai || vid, english: (vocabById[vid] || {}).english || '' })),
     })),
-    // 2026-12-17: episode titles are stale beta-1 carryover (several even
-    // duplicated across episodes) — the LEVEL json is the authoritative
-    // title. Tile picture: episodes carry none; use the level's location
-    // place mural so the grid isn't a wall of gray placeholders.
-    levels: episodes.filter((e) => e.level).map((e) => {
+    levels: episodes.filter((e) => e.level && levelsMap[typeof e.level === 'string' ? e.level : (e.level && e.level.id) || e.id]).map((e) => {
       const ref = typeof e.level === 'string' ? e.level : (e.level && e.level.id) || null;
       const lvl = (ref && levelsMap[ref]) || levelsMap[e.id] || null;
       const placePic = lvl && lvl.location && (state.places || {})[lvl.location]
@@ -494,10 +520,17 @@ function buildContentBrowser(state) {
     levelDetail,
     levelDetails,
     links,
+    // Beta 4 content kinds & relations
+    b4Tags: b4c.b4Tags,
+    b4Triplets: b4c.b4Triplets,
+    containers: b4c.containers,
+    b4Levels: b4c.b4Levels,
+    b4LevelDetails: b4c.b4LevelDetails,
+    b4ActionSlots: b4c.b4ActionSlots,
   };
   contentBrowserMemo = {
     levels: levelsRef, episodes: epsRef, tags, tagMeta, vocabItems,
-    characters: charsRef, places: placesRef, payload,
+    characters: charsRef, places: placesRef, b4Levels: b4LevelsRef, b4Eps: b4EpsRef, b4Trips: b4TripsRef, b4TagMap: b4TagMapRef, payload,
   };
   return decorate(payload);
 }
@@ -1709,7 +1742,10 @@ const Handlers = {
     // BETA-2: content no longer ships inside the game state — exports carry
     // progress only (same keys the import path consumes) and use .json.
     const CONTENT_KEYS = ['vocabItems', 'episodes', 'characters', 'places', 'attributes',
-      'tags', 'tagMeta', 'cards', 'levels', 'level'];
+      'tags', 'tagMeta', 'cards', 'levels', 'level',
+      // Beta 4 bundle content is static content, not progress — including it made exports ~4 MB.
+      'b4Levels', 'b4Episodes', 'b4TripletsByKey', 'b4TripletsByCard',
+      'b4TagMap', 'b4TagMetaMap', 'b4DefaultTags', 'b4DefaultTagMeta'];
     const progress = { ...state };
     for (const k of CONTENT_KEYS) delete progress[k];
     const timestamp = env.time ? env.time.getTimestamp() : Date.now();
@@ -3233,6 +3269,7 @@ Object.assign(Handlers, {
     const L = getLevel(state);
     const stages = ((L && L.quest) || {}).stages || [];
     const complete = stages.length > 0 && (state.lvlQuestStage || 0) >= stages.length;
+    const b4ClockLeave = state.betaVersion === 4 && (state.lvlFrcCsRounds || 0) > 0 ? { b4LastLevelRounds: state.lvlFrcCsRounds } : {};
     if (!complete) {
       return {
         currentView: 'welcome',
@@ -3240,6 +3277,7 @@ Object.assign(Handlers, {
         lvlNarratorQueue: [],
         lvlCurrentTurn: null,
         lvlResult: null,
+        ...b4ClockLeave,
         ...(state.betaVersion === 4 ? b4TagRestorePatch(state) : {}),
       };
     }
@@ -3255,6 +3293,7 @@ Object.assign(Handlers, {
       lvlResult: null,
       episodesPlayedToday,
       episodesPlayedTodayDay: getEffectiveDay(env, state.dateshift || 0),
+      ...b4ClockLeave,
       ...(state.betaVersion === 4 ? b4TagRestorePatch(state) : {}),
     };
   },

@@ -138,9 +138,10 @@ function buildLevelSkeleton(index) {
 
   const cnames = VENUE_CONTAINERS[venueId];
   const containerPic = validPic((base.containers && base.containers[0] && base.containers[0].picture) || place.picture);
+  // Each container id gets its own unique image file (art pipeline produces /img/<id>.jpg)
   const containers = [
-    { id: `ctn_${id}_a`, name: cnames[0], description: `${cnames[0]} at ${place.name}.`, picture: containerPic, objectIds: [] },
-    { id: `ctn_${id}_b`, name: cnames[1], description: `${cnames[1]} at ${place.name}.`, picture: containerPic, objectIds: [] },
+    { id: `ctn_${id}_a`, name: cnames[0], description: `${cnames[0]} at ${place.name}.`, picture: `/img/ctn_${id}_a.jpg`, objectIds: [] },
+    { id: `ctn_${id}_b`, name: cnames[1], description: `${cnames[1]} at ${place.name}.`, picture: `/img/ctn_${id}_b.jpg`, objectIds: [] },
   ];
   containers[1].objectIds = penId ? [penId] : [];
 
@@ -148,7 +149,7 @@ function buildLevelSkeleton(index) {
 
   // L.objects = needed object records only (tools, routine props, frcPropId, penId, rewardId)
   const rewardId = `obj_b4reward_${index}`;
-  const rewardPlaceholder = { name: `a keepsake token ${index}`, description: 'Level-only reward won during this scene.', picture: '/img/narrator.jpg', penalty: false };
+  const rewardPlaceholder = { name: `a keepsake token ${index}`, description: 'Level-only reward won during this scene.', picture: `/img/${rewardId}.jpg`, penalty: false };
   const objects = {};
   for (const o of new Set([...tools, ...charInventory[frc], ...charInventory[otherChar], ...(penId ? [penId] : [])])) {
     const rec = { ...(baseObjs[o] || { name: o.replace(/^obj_/, '').replace(/_/g, ' '), description: '' }) };

@@ -54,6 +54,28 @@ export function b4GetLevelChoices(state, scene, item) {
   });
 }
 
+// --- Pacing clock (b4v5 user tweak): FRC gets its goal prop after HALF the rounds ---
+// played in the prior level, and wins (converts) after the SAME number of full
+// rounds played in the prior level. Default 14 when no prior level exists yet;
+// minimum target 4 so tiny accidental exits never trigger instant wins.
+export const B4_DEFAULT_CLOCK_ROUNDS = 14;
+export const B4_MIN_CLOCK_ROUNDS = 4;
+
+export function b4ClockSpec(state) {
+  const s = state || {};
+  const rawPrior = Number(s.b4LastLevelRounds || 0);
+  const locked = Number(s.lvlB4ClockTarget || 0);
+  const validLocked = locked >= B4_MIN_CLOCK_ROUNDS;
+  const target = validLocked ? locked : (rawPrior > 0 ? Math.max(B4_MIN_CLOCK_ROUNDS, Math.round(rawPrior)) : B4_DEFAULT_CLOCK_ROUNDS);
+  const acquireAfter = Math.max(1, Math.ceil(target / 2));
+  return {
+    targetRounds: target,
+    acquireAfterRounds: acquireAfter,
+    priorRounds: rawPrior > 0 ? rawPrior : (validLocked ? locked : null),
+    isFallback: !validLocked && !(rawPrior > 0),
+  };
+}
+
 // --- Nested inside-out logbook view model ---
 export function b4LogbookProps(state, L) {
   const stg = state.lvlQuestStage || 0;
@@ -81,6 +103,7 @@ export function b4LogbookProps(state, L) {
       rewardName: state.csFrcWon ? (D.levelObjects(state)[(L.b4Frc && L.b4Frc.rewardId)] || {}).name || '' : '',
     },
     rounds: { taken: state.lvlTurnsTaken || 0, total: ((L.turns || []).length) },
+    clock: b4ClockSpec(state),
     stages: [], // unused by B4 logbook renderer
   };
 }
@@ -237,8 +260,7 @@ export function b4ChooseTurn(state, env) {
   const locBefore = D.getItemLocations(state);
   const prop = b4Frc.goalPropId;
   const propLoc = prop ? locBefore[prop] : null;
-  const holdKnob = b4Frc.holdTurnsBeforeConvert ?? 3;
-  const acqAt = Number.isFinite(state.frcPropAcquiredAtLekMove) ? state.frcPropAcquiredAtLekMove : 0;
+  const clock = b4ClockSpec(state);
   const lekMoves = state.lvlB4LekMoves || 0;
   const inPursuit = !state.csFrcWon && state.frcPhase !== 'postWin';
 
@@ -246,7 +268,7 @@ export function b4ChooseTurn(state, env) {
   let turnEntryLocations = null;
   let chosenActionId = null;
 
-  if (inPursuit && prop && propLoc === frc && (lekMoves - acqAt) >= holdKnob) {
+  if (inPursuit && prop && propLoc === frc && (state.lvlFrcCsRounds || 0) >= clock.targetRounds) {
     // G1 CONVERT
     planKind = 'goal_convert'; goalAction = 'convert';
     const propName = (D.levelObjects(state)[prop] || {}).name || prop;
@@ -257,8 +279,8 @@ export function b4ChooseTurn(state, env) {
     planTargetId = frc; planTargetKind = 'character'; planUses = prop;
     planMoveItems = {};
     // prop stays with FRC; reward added after quiz on rate
-  } else if (inPursuit && prop && propLoc && propLoc !== 'char_lek' && propLoc !== frc && (state.lvlFrcCsRounds || 0) >= 1) {
-    // G2 ACQUIRE (from non-Lek NPC/container, at earliest FRC turn #2 — never guaranteed round 2)
+  } else if (inPursuit && prop && propLoc && propLoc !== 'char_lek' && propLoc !== frc && (state.lvlFrcCsRounds || 0) >= clock.acquireAfterRounds) {
+    // G2 ACQUIRE — clock: after half the prior level's rounds have elapsed (never from Lek)
     planKind = 'goal_acquire'; goalAction = 'acquire';
     const objs = D.levelObjects(state);
     const propName = (objs[prop] || {}).name || prop;
@@ -376,6 +398,7 @@ export function b4ChooseTurn(state, env) {
     previewCardId: cardPre ? cardPre.id : null,
     tripletTag, triplet: { ...triplet },
     frcGoalAction: goalAction, uses: turn.uses, lineA: planLineA, sdText: planSd,
+    clockTarget: clock.targetRounds, clockAcquireAfter: clock.acquireAfterRounds,
     gestureClass: triplet ? triplet.gestureClass : 'handle_calmly',
     preTurnLocOfUses: planUses ? locBefore[planUses] : null,
   };
@@ -391,7 +414,7 @@ export function b4ChooseTurn(state, env) {
     lvlB4LineCycle: (state.lvlB4LineCycle || 0) + (goalAction === 'convert' ? 1 : 0),
     lvlB4AcquireCycle: (state.lvlB4AcquireCycle || 0) + (goalAction === 'acquire' ? 1 : 0),
     lvlB4PostWinCycle: (state.lvlB4PostWinCycle || 0) + (goalAction === 'postWin' ? 1 : 0),
-    ...(goalAction === 'acquire' ? { frcPropAcquiredAtLekMove: lekMoves } : {}),
+    ...(goalAction === 'acquire' ? { frcPropAcquiredAtLekMove: lekMoves, frcPropAcquiredAtFrcRound: nextRound } : {}),
   };
   return { turn, nextIndex: ((state.lvlTurnIndex || 0) % Math.max(1, tagSlots.length)) + 1, used: [...(state.lvlTurnsUsed || []), turn.id], b4Patch };
 }
@@ -547,7 +570,14 @@ export function b4OnRateCard(state, env, cardId, quality) {
 
 // Initial state fields for a Beta 4 level start
 export function b4InitialFields(state, L) {
+  const curFrcRounds = Number(state.lvlFrcCsRounds || 0);
+  const prevSaved = Number(state.b4LastLevelRounds || 0);
+  const priorRounds = curFrcRounds > 0 ? curFrcRounds : (prevSaved > 0 ? prevSaved : 0);
+  const targetRounds = priorRounds > 0 ? Math.max(B4_MIN_CLOCK_ROUNDS, Math.round(priorRounds)) : B4_DEFAULT_CLOCK_ROUNDS;
   return {
+    b4LastLevelRounds: priorRounds > 0 ? priorRounds : null,
+    lvlB4ClockTarget: targetRounds,
+    frcPropAcquiredAtFrcRound: null,
     lvlB4LevelId: L ? L.id : null,
     lvlB4UsedActionIds: [],
     lvlB4TagCounts: {},

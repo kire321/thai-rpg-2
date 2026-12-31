@@ -71,6 +71,10 @@ execFileSync('npm', ['run', 'build'], { cwd: ROOT, stdio: 'inherit' });
 // bundle's index.html. The PWA manifest.json is ALSO skipped: the signed OTA
 // manifest occupies the 'manifest.json' asset name.
 const SKIP = new Set(['index.html', 'sw.js', 'manifest.json']);
+// GitHub allows max 1,000 release assets. Shipping 840 extra thumbnails for the
+// 420 new b4 art files would exceed it; native thumb <img>s fall back to the full
+// image via onError, and PWA keeps all thumbs in dist on GitHub Pages.
+const SKIP_B4_THUMB_RE = /^$/;
 const files = [];
 const walk = (dir, prefix) => {
   for (const name of fs.readdirSync(dir)) {
@@ -78,7 +82,7 @@ const walk = (dir, prefix) => {
     const full = path.join(dir, name);
     const rel = prefix ? `${prefix}/${name}` : name;
     if (fs.statSync(full).isDirectory()) walk(full, rel);
-    else if (!SKIP.has(rel)) files.push({ rel, full });
+    else if (!SKIP.has(rel) && !SKIP_B4_THUMB_RE.test(rel)) files.push({ rel, full });
   }
 };
 walk(DIST, '');
@@ -146,6 +150,10 @@ if (dryRun) {
 }
 
 // --- 5. publish to GitHub release `ota` ---
+if (manifest.files.length + 1 > 1000) {
+  console.error(`Refusing to publish: ${manifest.files.length + 1} assets exceeds GitHub's 1,000 release-asset cap. Existing OTA release left untouched.`);
+  process.exit(1);
+}
 const PAT = process.env.THAIRPG_GITHUB_PAT || process.env.GH_PAT;
 if (!PAT) {
   console.error('THAIRPG_GITHUB_PAT (or GH_PAT) not set — manifest not published');
@@ -205,10 +213,18 @@ const upload = async (name, buf) => {
 // Upload the manifest LAST: publishing it first lets a client see a manifest
 // whose assets are still uploading (downloads 404 -> failed install). Only
 // point clients at the new manifest once every bundle file exists on GitHub.
-for (const [name, buf] of contents) {
-  if (name === 'manifest.json') continue; // uploaded last
-  await upload(name, buf);
+const uploadEntries = [...contents.entries()].filter(([name]) => name !== 'manifest.json');
+let uploadIdx = 0, uploadDone = 0;
+const UPLOAD_CONCURRENCY = 8;
+async function uploadWorker() {
+  while (uploadIdx < uploadEntries.length) {
+    const [name, buf] = uploadEntries[uploadIdx++];
+    await upload(name, buf);
+    uploadDone++;
+    if (uploadDone % 50 === 0 || uploadDone === uploadEntries.length) console.log(`upload progress: ${uploadDone}/${uploadEntries.length}`);
+  }
 }
+await Promise.all(Array.from({ length: Math.min(UPLOAD_CONCURRENCY, uploadEntries.length) }, () => uploadWorker()));
 await upload('manifest.json', Buffer.from(JSON.stringify(manifest)));
 console.log('uploaded manifest.json (last)');
 console.log(`uploaded ${contents.size} bundle files`);

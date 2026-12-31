@@ -9,7 +9,7 @@
 import React from 'react';
 import { ChevronRight } from 'lucide-react';
 
-const CONTENT_SECTIONS = ['Characters', 'Places', 'Vocab', 'Tags', 'Objects', 'Levels'] as const;
+const CONTENT_SECTIONS = ['Characters', 'Places', 'Vocab', 'Tags', 'Beta 4 Tags', 'Triplets', 'Containers', 'Action Slots', 'Objects', 'Levels', 'Beta 4 Levels'] as const;
 type BrowserSection = (typeof CONTENT_SECTIONS)[number] | 'Current level';
 
 // Small chip that jumps to another entity's detail (cross-links).
@@ -220,9 +220,9 @@ const LevelDetail: React.FC<{ level: any; onNavigate: (s: BrowserSection, id?: s
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Win condition</p>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              All quest stages complete. Beta 2 removed the round-8 appearance gate: stage targets are
-              people or containers already in the scene, and stage items reach Lek's pockets on the
-              stage that precedes them — never after a forced wait.
+              All quest stages complete in the container model: stage targets are people or
+              containers already in the scene, and stage tools reach Lek's pockets on the
+              stage that precedes them.
             </p>
           </div>
         </div>
@@ -230,31 +230,277 @@ const LevelDetail: React.FC<{ level: any; onNavigate: (s: BrowserSection, id?: s
   );
 };
 
+const picUrl = (p: string | null | undefined) => (p ? (p.startsWith('/') ? `cms${p}` : p) : null);
+
+const targetNav = (t: any): { section: BrowserSection; id: string } => ({
+  section: (t && (t.type === 'character' || t.kind === 'character') ? 'Characters' : t && (t.type === 'object' || t.kind === 'object') ? 'Objects' : 'Containers'),
+  id: t && t.id,
+});
+
+const SmallThumb: React.FC<{ picture?: string | null; label: string }> = ({ picture, label }) => (
+  picUrl(picture)
+    ? <img src={picUrl(picture)!} alt="" className="w-12 h-12 rounded-lg object-cover flex-shrink-0" />
+    : <div className="w-12 h-12 rounded-lg bg-slate-100 dark:bg-slate-800 flex-shrink-0 flex items-center justify-center text-[10px] text-slate-400">{label}</div>
+);
+
+const B4LevelDetail: React.FC<{ level: any; onNavigate: (s: BrowserSection, id?: string) => void }> = ({ level, onNavigate }) => {
+  const [tab, setTab] = React.useState<'callstack' | 'frcgoal' | 'actions' | 'script'>('callstack');
+  const nav = (section: BrowserSection, id?: string) => onNavigate(section, id);
+  const fb = level.frcB4 || {};
+  return (
+    <div className="mx-4 mb-4" data-testid="b4-level-detail">
+      <div className="bg-white dark:bg-slate-900 border border-indigo-500 rounded-xl p-3">
+        <p className="font-semibold text-slate-900 dark:text-white">{level.title} <span className="text-xs font-normal text-indigo-500">Beta 4 · ({level.id})</span></p>
+        <div className="flex flex-wrap gap-1 mt-2">
+          {level.location && <LinkChip text={`location: ${level.location.name}`} onClick={() => nav('Places', level.location.id)} accent />}
+          {level.frc && <LinkChip text={`lead: ${level.frc.name}`} onClick={() => nav('Characters', level.frc.id)} accent />}
+          {fb.goalProp && <LinkChip text={`goal prop: ${fb.goalProp.name}`} onClick={() => nav('Objects', fb.goalProp.id)} />}
+          {fb.reward && <LinkChip text={`their reward: ${fb.reward.name}`} onClick={() => nav('Objects', fb.reward.id)} accent />}
+        </div>
+        <div className="flex gap-1.5 mt-3 overflow-x-auto">
+          {([['callstack', 'Call stack'], ['frcgoal', `${level.frc ? level.frc.name : 'Lead'}'s goal`], ['actions', 'Tags & actions'], ['script', 'Script & cast']] as const).map(([k, label]) => (
+            <button key={k} onClick={() => setTab(k)} data-testid={`b4ld-tab-${k}`}
+              className={`flex-1 px-2 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${tab === k ? 'bg-indigo-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'}`}>
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {tab === 'callstack' && (
+        <div className="mt-3 space-y-3" data-testid="b4ld-callstack">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Nested logbook labels (b4Labels) vs abstract informational payloads (b4Media.abstractInfo)</p>
+            {[
+              { key: 'outer', label: level.labels.outer, info: level.media.outerInfo, who: 'Outer want' },
+              { key: 'mid', label: level.labels.mid, info: level.media.midInfo, who: 'Mid step' },
+              { key: 'inner', label: level.labels.inner, info: level.media.innerInfo, who: 'Inner link' },
+            ].map((r) => (
+              <div key={r.key} className="mt-2 pt-2 border-t border-dashed border-slate-200 dark:border-slate-700">
+                <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">{r.who}: {r.label}</p>
+                <p className="text-xs italic text-indigo-700 dark:text-indigo-300 mt-0.5">Info payload: {r.info}</p>
+              </div>
+            ))}
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400 mt-3">Candidate media where the abstract info can live</p>
+            <div className="flex flex-wrap gap-1 mt-1">
+              {level.media.candidateRefs.map((c: any) => <LinkChip key={c.id} text={`${c.name} (${c.type})`} onClick={() => { const t = targetNav(c); nav(t.section, t.id); }} />)}
+            </div>
+          </div>
+
+          {level.stages.map((st: any) => (
+            <div key={st.id} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3" data-testid={`b4-stage-${st.index}`}>
+              <p className="text-xs font-semibold text-amber-700 dark:text-amber-400">Stage {st.index}: {st.objective}</p>
+              <div className="flex flex-wrap gap-1 mt-1.5">
+                <LinkChip text={`tool: ${st.item.name}`} onClick={() => nav('Objects', st.item.id)} />
+                <LinkChip text={`pair target: ${st.target.ref.name}`} onClick={() => { nav(st.target.kind === 'character' ? 'Characters' : st.target.kind === 'object' ? 'Objects' : 'Containers', st.target.ref.id); }} accent />
+                {st.mediaTargetRef && <LinkChip text={`info medium target: ${st.mediaTargetRef.name}`} onClick={() => { const t = targetNav(st.mediaTargetRef); nav(t.section, t.id); }} />}
+                {st.speaker && <LinkChip text={`speaker: ${st.speaker.name}`} onClick={() => nav('Characters', st.speaker.id)} />}
+              </div>
+              {st.abstractInfo && <p className="text-xs text-indigo-700 dark:text-indigo-300 mt-1.5">Abstract info for this link: {st.abstractInfo}</p>}
+              {st.clues.length > 0 && (
+                <div className="mt-1.5 space-y-1">
+                  {st.clues.map((cl: string, i: number) => <p key={i} className="text-xs text-slate-500 dark:text-slate-400 italic">Clue {i + 1}: {cl}</p>)}
+                </div>
+              )}
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400 mt-2">Moral outcome templates (b4Outcomes) with {'{obj}'} / {'{target}'} filled in below each</p>
+              {st.outcomes.map((o: any, i: number) => (
+                <div key={i} className="mt-1.5 bg-slate-50 dark:bg-slate-800/70 rounded-lg p-2">
+                  <p className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">{o.stance}</p>
+                  {o.template
+                    ? <p className="text-xs font-mono text-slate-600 dark:text-slate-300 mt-0.5 break-words">Template: {o.template}</p>
+                    : <p className="text-xs italic text-slate-400 mt-0.5">(no bespoke template — canonical label used)</p>}
+                  {o.template && <p className="text-xs text-emerald-700 dark:text-emerald-300 mt-0.5">Rendered: {o.preview}</p>}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {tab === 'frcgoal' && (
+        <div className="mt-3 space-y-3" data-testid="b4ld-frcgoal">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Two-clock ladder props &amp; tags</p>
+            <div className="flex flex-wrap gap-1 mt-1.5">
+              {fb.goalProp && <LinkChip text={`primary/goal prop: ${fb.goalProp.name}`} onClick={() => nav('Objects', fb.goalProp.id)} accent />}
+              {fb.reward && <LinkChip text={`win reward: ${fb.reward.name}`} onClick={() => nav('Objects', fb.reward.id)} accent />}
+            </div>
+            <div className="flex flex-wrap gap-1 mt-1.5">
+              {fb.goalPropTag && <LinkChip text={`goalPropTag: ${fb.goalPropTag.name}`} onClick={() => nav('Beta 4 Tags', fb.goalPropTag.id)} />}
+              {fb.acquireTag && <LinkChip text={`acquireTag: ${fb.acquireTag.name}`} onClick={() => nav('Beta 4 Tags', fb.acquireTag.id)} />}
+              {fb.convertTag && <LinkChip text={`convertTag: ${fb.convertTag.name}`} onClick={() => nav('Beta 4 Tags', fb.convertTag.id)} />}
+              {fb.convertGoalTag && <LinkChip text={`convertGoalTag: ${fb.convertGoalTag.name}`} onClick={() => nav('Beta 4 Tags', fb.convertGoalTag.id)} />}
+            </div>
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400 mt-3">Clock rule</p>
+            <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">The goal character acquires their goal prop after half the prior level's rounds; they convert (win their personal reward) after the prior level's full round count.</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400 mt-3">Routine props</p>
+            <div className="flex flex-wrap gap-1 mt-1">
+              {fb.routinePropRefs.map((o: any) => <LinkChip key={o.id} text={o.name} onClick={() => nav('Objects', o.id)} />)}
+            </div>
+          </div>
+          {[
+            { title: 'Acquire lines (acquireLines)', lines: fb.acquireLines },
+            { title: 'Convert lines (convertLines)', lines: fb.convertLines },
+            { title: 'Post-win lines (postWinLines)', lines: fb.postWinLines },
+          ].map((grp) => (
+            <div key={grp.title} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">{grp.title}</p>
+              <ul className="mt-1.5 space-y-1">
+                {(grp.lines || []).map((l: string, i: number) => <li key={i} className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">• {l}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {tab === 'actions' && (
+        <div className="mt-3 space-y-3" data-testid="b4ld-actions">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Tag slots (L.turns) — the tags the goal character's action choice draws from</p>
+            <div className="mt-1.5 space-y-1.5">
+              {level.tagSlots.map((ts: any) => (
+                <div key={ts.id} className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[11px] text-slate-400 w-8">#{ts.index}</span>
+                  <LinkChip text={ts.tag.name} onClick={() => nav('Beta 4 Tags', ts.tag.id)} accent />
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400">{ts.vocabCount} vocab cards</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Action pool (24 slots) with b4LineA spoken templates</p>
+            <div className="mt-2 space-y-2.5">
+              {level.actionSlots.map((a: any) => (
+                <div key={a.id} className="border-t border-dashed border-slate-200 dark:border-slate-700 pt-2" data-testid={`b4-action-slot-${a.id}`}>
+                  <div className="flex flex-wrap items-center gap-1">
+                    <span className="text-[11px] font-mono text-slate-400">{a.id}</span>
+                    <span className="text-[11px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">{a.kind} · {a.verbKey} · {a.gestureClass}</span>
+                    <LinkChip text={`uses: ${a.uses.name}`} onClick={() => nav('Objects', a.uses.id)} />
+                    {a.target && <LinkChip text={`on: ${a.target.name}`} onClick={() => { const t = targetNav(a.target); nav(t.section, t.id); }} />}
+                    <LinkChip text={`tag: ${a.tag.name}`} onClick={() => nav('Beta 4 Tags', a.tag.id)} accent />
+                  </div>
+                  <p className="text-xs italic text-amber-800 dark:text-amber-200 mt-1">“{a.lineA}”</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {tab === 'script' && (
+        <div className="mt-3 space-y-3">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Cast</p>
+            <div className="flex flex-wrap gap-1 mt-1.5">{level.cast.map((c: any) => <LinkChip key={c.id} text={c.name} onClick={() => nav('Characters', c.id)} accent />)}</div>
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400 mt-3">Lek's starting inventory</p>
+            <div className="flex flex-wrap gap-1 mt-1.5">{level.lekInventory.map((o: any) => <LinkChip key={o.id} text={o.name} onClick={() => nav('Objects', o.id)} />)}</div>
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400 mt-3">Containers in this level (with unique art)</p>
+            <div className="mt-1.5 space-y-1.5">
+              {level.containers.map((c: any) => (
+                <button key={c.id} onClick={() => nav('Containers', c.id)} className="w-full flex items-center gap-2 text-left bg-slate-50 dark:bg-slate-800 rounded-lg p-1.5">
+                  <SmallThumb picture={c.picture} label="box" />
+                  <span className="text-xs text-slate-700 dark:text-slate-200">{c.name}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Opening</p>
+            {level.opening.map((l: any, i: number) => <ScriptLine key={i} line={l} />)}
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400 mt-3">Finale</p>
+            {level.finale.map((l: any, i: number) => <ScriptLine key={i} line={l} />)}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+const ActionSlotDetail: React.FC<{ slot: any; onNavigate: (s: BrowserSection, id?: string) => void }> = ({ slot, onNavigate }) => (
+  <div className="mx-4 mb-4 bg-white dark:bg-slate-900 border border-indigo-500 rounded-xl p-4" data-testid="action-slot-detail">
+    <p className="font-semibold text-slate-900 dark:text-white">{slot.name}</p>
+    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{slot.kind} · {slot.verbKey} · gestureClass: <b>{slot.gestureClass}</b></p>
+    <div className="flex flex-wrap gap-1 mt-2">
+      <LinkChip text={`level: ${slot.levelTitle}`} onClick={() => onNavigate('Beta 4 Levels', slot.levelId)} accent />
+      <LinkChip text={`uses: ${slot.uses.name}`} onClick={() => onNavigate('Objects', slot.uses.id)} />
+      {slot.target && <LinkChip text={`target: ${slot.target.name}`} onClick={() => { const t = targetNav(slot.target); onNavigate(t.section, t.id); }} />}
+      <LinkChip text={`tag: ${slot.tag.name}`} onClick={() => onNavigate('Beta 4 Tags', slot.tag.id)} accent />
+    </div>
+    <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400 mt-3">Spoken template (b4LineA)</p>
+    <p className="text-sm italic text-amber-900 dark:text-amber-200 mt-1">“{slot.lineA}”</p>
+  </div>
+);
+
+const TripletDetail: React.FC<{ t: any; onNavigate: (s: BrowserSection, id?: string) => void; links: any[] }> = ({ t, onNavigate, links }) => (
+  <div className="mx-4 mb-4 bg-white dark:bg-slate-900 border border-indigo-500 rounded-xl p-4" data-testid="triplet-detail">
+    <p className="font-semibold text-slate-900 dark:text-white">Triplet · <span className="font-mono text-xs text-slate-400">{t.cardId}</span></p>
+    <div className="flex flex-wrap gap-1 mt-2">
+      <LinkChip text={`tag: ${t.tagRef.name}`} onClick={() => onNavigate('Beta 4 Tags', t.tagId)} accent />
+      {t.vocabRef && <LinkChip text={`vocab: ${t.vocabRef.thai}`} onClick={() => onNavigate('Vocab', t.vocabId!)} />}
+      <LinkChip text={`gesture: ${t.gestureClass}`} />
+    </div>
+    {t.vocabRef && <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">Card ({t.direction}): {t.cardFront} → {t.cardBack}</p>}
+    <div className="mt-3 space-y-2 bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3">
+      <p className="text-xs text-slate-700 dark:text-slate-200"><b className="text-indigo-600 dark:text-indigo-300">s1 ({t.s1Who === 'frc' ? 'goal character' : 'other cast'}):</b> {t.s1}</p>
+      <p className="text-xs text-slate-700 dark:text-slate-200"><b className="text-amber-600 dark:text-amber-300">anchor (goal character, card line):</b> {t.anchorSpoken}</p>
+      <p className="text-xs text-slate-700 dark:text-slate-200"><b className="text-emerald-600 dark:text-emerald-300">s2 ({t.s2Who === 'frc' ? 'goal character' : 'other cast'}):</b> {t.s2}</p>
+    </div>
+    <EntityLinks entries={links} onNavigate={onNavigate} />
+  </div>
+);
+
 const ContentBrowser: React.FC<{ browser: any; onBack: () => void }> = ({ browser, onBack }) => {
-  // Nav stack: cross-links push {section, id}; header back pops (or exits).
   const hasCurrent = !!(browser.currentLevel && browser.currentLevelId);
   const sections: readonly BrowserSection[] = hasCurrent ? (['Current level', ...CONTENT_SECTIONS] as const) : CONTENT_SECTIONS;
   const [stack, setStack] = React.useState<{ section: BrowserSection; id?: string }[]>([{ section: hasCurrent ? 'Current level' : 'Characters' }]);
+  const [tripQuery, setTripQuery] = React.useState('');
+  const [slotLevel, setSlotLevel] = React.useState<string>('');
+  const [slotQuery, setSlotQuery] = React.useState('');
   const top = stack[stack.length - 1];
   const navigate = (section: BrowserSection, id?: string) => setStack((s) => [...s, { section, id }]);
   const goBack = () => { if (stack.length > 1) setStack((s) => s.slice(0, -1)); else onBack(); };
   const jumpSection = (s: BrowserSection) => setStack([{ section: s }]);
 
-  // All content is bundled: pictures resolve under ./cms relative to the app.
-  const pic = (p: string | null) => p ? (p.startsWith('/') ? `cms${p}` : p) : null;
+  const pic = picUrl;
   const items: any[] =
     top.section === 'Characters' ? browser.characters
     : top.section === 'Places' ? browser.places
     : top.section === 'Vocab' ? browser.vocab
     : top.section === 'Tags' ? browser.tags
-    : top.section === 'Levels' ? browser.levels
-    : browser.objects;
+    : top.section === 'Beta 4 Tags' ? (browser.b4Tags || [])
+    : top.section === 'Triplets' ? (browser.b4Triplets || [])
+    : top.section === 'Containers' ? (browser.containers || [])
+    : top.section === 'Action Slots' ? (browser.b4ActionSlots || [])
+    : top.section === 'Beta 4 Levels' ? (browser.b4Levels || [])
+    : top.section === 'Levels' ? (browser.levels || [])
+    : (browser.objects || []);
+
   const selected: any = top.id ? (items.find((it: any) => it.id === top.id) || null) : null;
   const linkKey = top.section === 'Characters' ? 'characters'
     : top.section === 'Places' ? 'places'
     : top.section === 'Tags' ? 'tags'
+    : top.section === 'Beta 4 Tags' ? 'b4Tags'
+    : top.section === 'Triplets' ? 'triplets'
+    : top.section === 'Containers' ? 'containers'
     : top.section === 'Objects' ? 'objects' : null;
   const selectedLinks = selected && linkKey ? (browser.links?.[linkKey]?.[selected.id] || []) : [];
+
+  const filteredTrips = (browser.b4Triplets || []).filter((t: any) => {
+    const q = tripQuery.trim().toLowerCase();
+    if (!q) return true;
+    return [t.anchorSpoken, t.s1, t.s2, t.tagRef?.name, t.cardId, t.vocabRef?.english, t.vocabRef?.thai].some((s) => String(s || '').toLowerCase().includes(q));
+  });
+
+  const effSlotLevel = slotLevel || ((browser.b4LevelDetails || [])[0]?.id || '');
+  const slotBase = effSlotLevel === '__all__' ? (browser.b4ActionSlots || []) : (browser.b4ActionSlots || []).filter((s: any) => s.levelId === effSlotLevel);
+  const filteredSlots = slotBase.filter((s: any) => {
+    const q = slotQuery.trim().toLowerCase();
+    if (!q) return true;
+    return [s.name, s.lineA, s.verbKey, s.kind, s.gestureClass, s.uses?.name, s.tag?.name, s.target?.name].some((v) => String(v || '').toLowerCase().includes(q));
+  });
+
+  const gridSections: BrowserSection[] = ['Characters', 'Places', 'Vocab', 'Tags', 'Beta 4 Tags', 'Containers', 'Objects'];
+  const genericDetail = selected && ['Characters', 'Places', 'Vocab', 'Tags', 'Beta 4 Tags', 'Objects', 'Containers'].includes(top.section);
 
   return (
     <>
@@ -275,64 +521,143 @@ const ContentBrowser: React.FC<{ browser: any; onBack: () => void }> = ({ browse
 
       {top.section === 'Current level' && browser.currentLevel && (
         <div data-testid="content-current-level">
-          <LevelDetail level={browser.currentLevel} onNavigate={navigate} />
+          {browser.currentLevelIsB4
+            ? <B4LevelDetail level={browser.currentLevel} onNavigate={navigate} />
+            : <LevelDetail level={browser.currentLevel} onNavigate={navigate} />}
         </div>
       )}
 
       {top.section === 'Levels' && !selected && (
         <p className="px-4 pb-2 text-xs italic text-slate-500 dark:text-slate-400">
-          {browser.levels.length} written levels — tap one for its full script, choices, and structure
+          {browser.levels.length} Beta 3 levels — tap one for its full script, choices, and structure
+        </p>
+      )}
+      {top.section === 'Beta 4 Levels' && !selected && (
+        <p className="px-4 pb-2 text-xs italic text-slate-500 dark:text-slate-400">
+          {(browser.b4Levels || []).length} Beta 4 levels — call stack, abstract media, goal-character lines, action slots, templates, and outcomes
         </p>
       )}
 
       {top.section === 'Levels' && selected && (() => {
-        const detail = (browser.levelDetails || []).find((d: any) => d.id === selected.id) || browser.levelDetail;
-        return detail && detail.id === selected.id ? <LevelDetail level={detail} onNavigate={navigate} /> : null;
+        const detail = (browser.levelDetails || []).find((d: any) => d.id === selected.id) || (selected.id === browser.levelDetail?.id ? browser.levelDetail : null);
+        return detail ? <LevelDetail level={detail} onNavigate={navigate} /> : null;
+      })()}
+      {top.section === 'Beta 4 Levels' && selected && (() => {
+        const detail = (browser.b4LevelDetails || []).find((d: any) => d.id === selected.id);
+        return detail ? <B4LevelDetail level={detail} onNavigate={navigate} /> : null;
       })()}
 
-      {top.section !== 'Levels' && selected && (
-        <div className="mx-4 mb-4 bg-white dark:bg-slate-900 border border-amber-500 rounded-xl p-4">
+      {/* Selected detail for Triplets and Action Slots */}
+      {top.section === 'Triplets' && selected && <TripletDetail t={selected} onNavigate={navigate} links={selectedLinks} />}
+      {top.section === 'Action Slots' && selected && <ActionSlotDetail slot={selected} onNavigate={navigate} />}
+
+      {/* Generic entity detail */}
+      {genericDetail && (
+        <div className="mx-4 mb-4 bg-white dark:bg-slate-900 border border-amber-500 rounded-xl p-4" data-testid="entity-detail">
           <div className="flex items-start gap-3">
             {pic(selected.picture) && <img src={pic(selected.picture)!} alt="" className="w-16 h-16 rounded-lg object-cover" />}
             <div className="flex-1">
               <p className="font-semibold text-slate-900 dark:text-white">{selected.name || selected.title || selected.thai}</p>
-              {selected.thai && selected.english && (
-                <p className="text-sm text-slate-700 dark:text-slate-300 mt-1">{selected.english}</p>
-              )}
+              {selected.thai && selected.english && <p className="text-sm text-slate-700 dark:text-slate-300 mt-1">{selected.english}</p>}
               {selected.phonetics && <p className="text-xs italic text-teal-700 dark:text-teal-400 mt-1">{selected.phonetics}</p>}
             </div>
           </div>
           {selected.description && <p className="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">{selected.description}</p>}
-          {top.section === 'Vocab' && selected.tagRefs && selected.tagRefs.length > 0 && (
+          {top.section === 'Containers' && selected.itemRefs && selected.itemRefs.length > 0 && (
             <div className="mt-2">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Situation tags</p>
-              <div className="flex flex-wrap gap-1 mt-1">
-                {selected.tagRefs.map((t: any) => <LinkChip key={t.id} text={t.name} onClick={() => navigate('Tags', t.id)} accent />)}
-              </div>
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Contents / items held</p>
+              <div className="flex flex-wrap gap-1 mt-1">{selected.itemRefs.map((it: any) => <LinkChip key={it.id} text={it.name} onClick={() => navigate('Objects', it.id)} />)}</div>
             </div>
           )}
-          {top.section === 'Tags' && selected.vocabRefs && selected.vocabRefs.length > 0 && (
+          {top.section === 'Vocab' && selected.tagRefs && selected.tagRefs.length > 0 && (
+            <div className="mt-2">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Situation tags (Beta 3)</p>
+              <div className="flex flex-wrap gap-1 mt-1">{selected.tagRefs.map((t: any) => <LinkChip key={t.id} text={t.name} onClick={() => navigate('Tags', t.id)} accent />)}</div>
+            </div>
+          )}
+          {top.section === 'Vocab' && selected.b4TagRefs && selected.b4TagRefs.length > 0 && (
+            <div className="mt-2" data-testid="vocab-b4-tags">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Beta 4 tags</p>
+              <div className="flex flex-wrap gap-1 mt-1">{selected.b4TagRefs.map((t: any) => <LinkChip key={t.id} text={t.name} onClick={() => navigate('Beta 4 Tags', t.id)} accent />)}</div>
+            </div>
+          )}
+          {top.section === 'Vocab' && selected.tripletRefs && selected.tripletRefs.length > 0 && (
+            <div className="mt-2" data-testid="vocab-triplets">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Triplets on this vocab's cards</p>
+              <div className="flex flex-wrap gap-1 mt-1">{selected.tripletRefs.map((t: any) => <LinkChip key={t.id} text={t.label} onClick={() => navigate('Triplets', t.id)} />)}</div>
+            </div>
+          )}
+          {(top.section === 'Tags' || top.section === 'Beta 4 Tags') && selected.vocabRefs && selected.vocabRefs.length > 0 && (
             <div className="mt-2">
               <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Vocab in this tag</p>
-              <div className="flex flex-wrap gap-1 mt-1">
-                {selected.vocabRefs.map((v: any) => <LinkChip key={v.id} text={`${v.thai} (${v.english})`} onClick={() => navigate('Vocab', v.id)} accent />)}
-              </div>
+              <div className="flex flex-wrap gap-1 mt-1">{selected.vocabRefs.map((v: any) => <LinkChip key={v.id} text={`${v.thai} (${v.english})`} onClick={() => navigate('Vocab', v.id)} accent />)}</div>
             </div>
           )}
           <EntityLinks entries={selectedLinks} onNavigate={navigate} />
         </div>
       )}
 
-      {top.section !== 'Current level' && !selected && (
+      {/* List / grid views */}
+      {!selected && gridSections.includes(top.section) && (
         <div className="grid grid-cols-3 gap-2 px-4 pb-4">
           {items.map((it: any) => (
             <button key={it.id} onClick={() => navigate(top.section, it.id)} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-2 text-center hover:border-amber-500 transition-colors">
               {pic(it.picture)
                 ? <img src={pic(it.picture)!} alt="" className="w-full h-14 rounded-lg object-cover mb-1" />
-                : <div className="w-full h-14 rounded-lg bg-slate-100 dark:bg-slate-700 mb-1 flex items-center justify-center text-xs text-slate-400">{top.section === 'Vocab' ? 'คำ' : top.section === 'Tags' ? '#' : '—'}</div>}
+                : <div className="w-full h-14 rounded-lg bg-slate-100 dark:bg-slate-700 mb-1 flex items-center justify-center text-xs text-slate-400">{top.section === 'Vocab' ? 'คำ' : (top.section === 'Tags' || top.section === 'Beta 4 Tags') ? '#' : '—'}</div>}
               <span className="block text-xs text-slate-800 dark:text-slate-200 leading-tight">{it.name || it.title || it.thai}</span>
             </button>
           ))}
+        </div>
+      )}
+
+      {top.section === 'Beta 4 Levels' && !selected && (
+        <div className="grid grid-cols-2 gap-2 px-4 pb-4" data-testid="b4-levels-grid">
+          {(browser.b4Levels || []).map((l: any) => (
+            <button key={l.id} onClick={() => navigate('Beta 4 Levels', l.id)} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-2 text-left hover:border-indigo-500 transition-colors flex gap-2 items-center">
+              <SmallThumb picture={l.picture} label="B4" />
+              <span className="text-xs text-slate-800 dark:text-slate-200 leading-tight">{l.title}<span className="block text-[10px] text-slate-400 mt-0.5">{l.id} · {l.frcName}</span></span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {top.section === 'Triplets' && !selected && (
+        <div className="px-4 pb-4" data-testid="triplets-list">
+          <input value={tripQuery} onChange={(e) => setTripQuery(e.target.value)} placeholder="Filter triplets by line, tag, Thai, English…" data-testid="triplets-search"
+            className="w-full px-3 py-2 mb-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-xs text-slate-800 dark:text-slate-100" />
+          <p className="text-[11px] text-slate-400 pb-2">{filteredTrips.length} of {(browser.b4Triplets || []).length} triplets{filteredTrips.length > 120 ? ' — showing first 120 (narrow filter to see more)' : ''}</p>
+          <div className="space-y-1.5">
+            {filteredTrips.slice(0, 120).map((t: any) => (
+              <button key={t.id} onClick={() => navigate('Triplets', t.id)} data-testid="triplet-row" className="w-full text-left bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-2 hover:border-indigo-500">
+                <span className="text-xs font-medium text-slate-800 dark:text-slate-100 block">“{t.anchorSpoken}”</span>
+                <span className="text-[11px] text-indigo-600 dark:text-indigo-300">{t.tagRef?.name} · {t.gestureClass}</span>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400 block mt-0.5">s1: {t.s1}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {top.section === 'Action Slots' && !selected && (
+        <div className="px-4 pb-4" data-testid="action-slots-list">
+          <select value={effSlotLevel} onChange={(e) => setSlotLevel(e.target.value)} data-testid="action-slot-level-filter"
+            className="w-full px-3 py-2 mb-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-xs text-slate-800 dark:text-slate-100">
+            <option value="__all__">All Beta 4 levels ({(browser.b4ActionSlots || []).length} slots)</option>
+            {(browser.b4Levels || []).map((l: any) => <option key={l.id} value={l.id}>{l.id} — {l.title}</option>)}
+          </select>
+          <input value={slotQuery} onChange={(e) => setSlotQuery(e.target.value)} placeholder="Filter action slots by object, verb, template line, tag…" data-testid="action-slot-search"
+            className="w-full px-3 py-2 mb-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-xs text-slate-800 dark:text-slate-100" />
+          <p className="text-[11px] text-slate-400 pb-2">{filteredSlots.length} matching slots{filteredSlots.length > 100 ? ' — showing first 100' : ''}</p>
+          <div className="space-y-1.5">
+            {filteredSlots.slice(0, 100).map((s: any) => (
+              <button key={s.id} onClick={() => navigate('Action Slots', s.id)} data-testid="action-slot-row" className="w-full text-left bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-2 hover:border-indigo-500">
+                <span className="text-[11px] font-mono text-slate-400">{s.id}</span>
+                <span className="text-xs text-slate-800 dark:text-slate-100 block">{s.uses?.name} · {s.verbKey} · tag: {s.tag?.name}</span>
+                <span className="text-xs italic text-amber-800 dark:text-amber-200 block mt-0.5">“{s.lineA}”</span>
+              </button>
+            ))}
+          </div>
         </div>
       )}
     </>

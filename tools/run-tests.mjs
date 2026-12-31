@@ -55,6 +55,7 @@ for (const f of [
   'test-b3v3-round.mjs',
   'test-b3v4-round.mjs',
   'test-beta4.mjs',
+  'test-b4v5-round.mjs',
 ]) {
   results.push(await runCmd(f, 'node', [`src/test/${f}`], 180000));
 }

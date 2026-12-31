@@ -54,7 +54,7 @@ console.log('validate-b3v3-content: manifest, episodes, SW cache & art version..
   const m1 = sw.match(/const CACHE_NAME = '([^']+)'/);
   const m2 = sw.match(/const CONTENT_CACHE_NAME = '([^']+)'/);
   assert(m1 && m2 && m1[1] === m2[1], 'sw.js CACHE_NAME === CONTENT_CACHE_NAME');
-  assert(sw.includes('2026-12-31-paksoi-b4v4'), 'sw.js cache bumped to b3v4');
+  assert(sw.includes('2026-12-31-paksoi-b4v5'), 'sw.js cache bumped to b3v4');
   for (const id of ids) assert(sw.includes(`${id}.json`), `${id} precached/referenced in sw.js`);
 }
 
